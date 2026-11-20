@@ -1,0 +1,49 @@
+{
+  "id": "swept-amount-math",
+  "kind": "article",
+  "category": "projects",
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "title": {
+    "en": {
+      "full": "My balances sing romances",
+      "medium": "Balances sing romances",
+      "short": "Romances"
+    },
+    "ru": {
+      "full": "Мои балансы поют романсы",
+      "medium": "Балансы поют романсы",
+      "short": "Романсы"
+    }
+  },
+  "summary": {
+    "en": "Numbers that hum to themselves and sometimes sing, and one picture that fits every screen, from an icon to a full graph. The rest of the story is for invited readers.",
+    "ru": "Числа, которые мурлычут себе под нос и иногда поют, и одна картинка на любой экран, от иконки до полного графика. Продолжение — для приглашённых читателей."
+  },
+  "icon": {
+    "large": "icons/swept-amount-math.svg",
+    "small": "icons/swept-amount-math-small.svg"
+  },
+  "private": {
+    "url": {
+      "en": "https://private.krm-demo.org/ai-plans-instr/plans-math/article.en.html",
+      "ru": "https://private.krm-demo.org/ai-plans-instr/plans-math/article.ru.html"
+    },
+    "repo": "ai-plans-instr"
+  },
+  "tip": {
+    "wish": {
+      "en": "My balances started singing too",
+      "ru": "Мои балансы тоже запели романсы"
+    }
+  },
+  "createdAt": "2026-11-20T15:30:00-05:00",
+  "updatedAt": "2026-12-09T15:00:00-05:00",
+  "stats": {
+    "lastSeenAt": null,
+    "visitors": null,
+    "uniqueVisitors": null
+  }
+}
