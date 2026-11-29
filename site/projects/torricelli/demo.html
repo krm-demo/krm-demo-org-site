@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Точка Торричелли — чертёж</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-light-32x32.png">
+<style>
+/* Interactive drawing for docs/torricelli.*.md. Self-contained; language from #ru / #en (default: browser). */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--mute:light-dark(#5d5a66,#a3a1b3);--rule:light-dark(#e3e3ea,#262838);--blue:light-dark(#1456b8,#8fc1ff);--blueSoft:light-dark(#eef3fb,#16213a);--red:light-dark(#c2410c,#ffb27a);--gold:light-dark(#b8860b,#e3b74a);--panel:light-dark(#f6f7fa,#141625)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto;padding:16px max(4vw,16px) 32px}
+.top{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}
+h1{font-size:clamp(24px,3.4vw,34px);line-height:1.1;letter-spacing:-.02em;margin:0;font-weight:600}
+.top a{margin-left:auto;font-size:15px}
+.stage{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.fig{position:relative;border:1px solid var(--rule);border-radius:12px;background:var(--panel);min-height:440px;touch-action:none}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.hint{position:absolute;left:14px;bottom:10px;font-size:13px;color:var(--mute);pointer-events:none}
+.side{display:flex;flex-direction:column;gap:12px}
+.num{border-bottom:1px solid var(--rule);padding-bottom:8px}
+.num b{display:block;font-size:clamp(28px,3.4vw,38px);font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.num span{font-size:14px;color:var(--mute)}
+.num.red b{color:var(--red)}
+.toggles{display:flex;flex-direction:column;gap:4px}
+.toggles label{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer;font-size:15px}
+.toggles input{width:20px;height:20px;accent-color:var(--blue)}
+.sw{width:22px;height:4px;border-radius:2px;flex:none}
+.btn{font:inherit;font-size:15px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
+.btn:hover{border-color:var(--blue)}
+.note{font-size:14px;color:var(--mute);margin:0}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.fig{min-height:0;aspect-ratio:5/4}}
+@media(max-width:600px){.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 16px}.toggles,.side .btn,.side .note{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><h1 data-t="title">Точка Торричелли</h1><a id="back" href="../../torricelli.ru.html" data-t="back">← К статье</a></div>
+  <div class="stage">
+    <div class="fig"><svg id="cv" viewBox="0 0 600 480" preserveAspectRatio="xMidYMid meet" role="img"></svg><span class="hint" data-t="hint">Тяните A, B или C</span></div>
+    <div class="side">
+      <div class="num red"><b id="vL">—</b><span data-t="len">длина сети TA + TB + TC</span></div>
+      <div class="num"><b id="vM">—</b><span data-t="mst">две кратчайшие стороны, без точки T</span></div>
+      <div class="num"><b id="vS">—</b><span id="vSt"></span></div>
+      <div class="toggles">
+        <label><input type="checkbox" id="tE" checked><span class="sw" style="background:var(--blue)"></span><span data-t="tE">Равносторонние треугольники и линии Симпсона</span></label>
+        <label><input type="checkbox" id="tC"><span class="sw" style="background:var(--blue);opacity:.5"></span><span data-t="tC">Окружности Торричелли</span></label>
+        <label><input type="checkbox" id="tN"><span class="sw" style="background:var(--gold)"></span><span data-t="tN">Треугольник Наполеона</span></label>
+      </div>
+      <button class="btn" id="reset" type="button" data-t="reset">Вернуть исходный треугольник</button>
+      <p class="note" id="status"></p>
+    </div>
+  </div>
+</div>
+<script>
+const LANGS={
+ ru:{title:'Точка Торричелли',back:'← К статье',hint:'Тяните A, B или C',len:'длина сети TA + TB + TC',mst:'две кратчайшие стороны, без точки T',
+     tE:'Равносторонние треугольники и линии Симпсона',tC:'Окружности Торричелли',tN:'Треугольник Наполеона',reset:'Вернуть исходный треугольник',
+     save:'экономия от точки T (максимум 13,4%)',num:s=>s.replace('.',','),
+     obtuse:(v,a)=>`Угол ${v} = ${a}° ≥ 120°: лучшая сеть — две стороны при вершине ${v}, точка T не нужна.`,
+     acute:l=>`Все углы меньше 120°. Каждая пунктирная линия Симпсона имеет длину ${l} — как и красная сеть. Единица: AB исходного треугольника = 100.`},
+ en:{title:'The Torricelli point',back:'← Back to the article',hint:'Drag A, B or C',len:'network length TA + TB + TC',mst:'two shortest sides, no point T',
+     tE:'Equilateral triangles and Simpson lines',tC:'Torricelli circles',tN:'Napoleon triangle',reset:'Reset the triangle',
+     save:'saved by the point T (at most 13.4%)',num:s=>s,
+     obtuse:(v,a)=>`Angle ${v} = ${a}° ≥ 120°: the best network is the two sides at ${v}; no point T is needed.`,
+     acute:l=>`All angles are below 120°. Each dashed Simpson line has length ${l}, the same as the red network. Unit: AB of the starting triangle = 100.`}};
+let L10N=LANGS.ru;
+function setLang(){const h=location.hash.slice(1);const lang=LANGS[h]?h:((navigator.language||'').startsWith('ru')?'ru':'en');L10N=LANGS[lang];
+  document.documentElement.lang=lang;document.title=L10N.title;
+  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=L10N[e.dataset.t]});
+  document.getElementById('back').href='../../torricelli.'+lang+'.html';
+  document.getElementById('cv').setAttribute('aria-label',L10N.title)}
+setLang();
+</script>
+<script>
+{
+const svg=document.getElementById('cv');
+const NS='http://www.w3.org/2000/svg';
+const init=[[180,272],[420,272],[285,120]];
+let P=init.map(p=>p.slice());
+const names=['A','B','C'];
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],add=(a,b)=>[a[0]+b[0],a[1]+b[1]],mul=(a,k)=>[a[0]*k,a[1]*k];
+const len=a=>Math.hypot(a[0],a[1]),dist=(a,b)=>len(sub(a,b));
+function apex(p,q,r){const m=mul(add(p,q),.5),d=sub(q,p),n=mul([-d[1],d[0]],Math.sqrt(3)/2);const x1=add(m,n),x2=sub(m,n);return dist(x1,r)>dist(x2,r)?x1:x2}
+function cross(p1,p2,p3,p4){const d1=sub(p2,p1),d2=sub(p4,p3),den=d1[0]*d2[1]-d1[1]*d2[0];if(Math.abs(den)<1e-9)return null;const t=((p3[0]-p1[0])*d2[1]-(p3[1]-p1[1])*d2[0])/den;return add(p1,mul(d1,t))}
+function ang(v,a,b){const u=sub(a,v),w=sub(b,v);return Math.acos(Math.max(-1,Math.min(1,(u[0]*w[0]+u[1]*w[1])/(len(u)*len(w)))))*180/Math.PI}
+const f=x=>L10N.num(x.toFixed(1));
+function el(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e}
+function draw(){
+  const [A,B,C]=P;svg.innerHTML='';let mT=-Math.PI/2;
+  const ap=[apex(B,C,A),apex(C,A,B),apex(A,B,C)];
+  const angs=[ang(A,B,C),ang(B,C,A),ang(C,A,B)];
+  const big=angs.findIndex(a=>a>=120);
+  let T=big>=0?P[big]:cross(A,ap[0],B,ap[1])||A;
+  const showE=document.getElementById('tE').checked,showC=document.getElementById('tC').checked,showN=document.getElementById('tN').checked;
+  const sides=[[B,C],[C,A],[A,B]];
+  if(showE){sides.forEach(([p,q],i)=>svg.append(el('polygon',{points:[p,q,ap[i]].map(v=>v.join(',')).join(' '),fill:'var(--blueSoft)',stroke:'var(--blue)','stroke-opacity':.45,'stroke-width':1.2})));
+    P.forEach((v,i)=>svg.append(el('line',{x1:v[0],y1:v[1],x2:ap[i][0],y2:ap[i][1],stroke:'var(--blue)','stroke-width':1.2,'stroke-dasharray':'6 5','stroke-opacity':.7})))}
+  const cents=sides.map(([p,q],i)=>mul(add(add(p,q),ap[i]),1/3));
+  if(showC)cents.forEach((c,i)=>svg.append(el('circle',{cx:c[0],cy:c[1],r:dist(c,sides[i][0]),fill:'none',stroke:'var(--blue)','stroke-opacity':.5,'stroke-width':1.2})));
+  svg.append(el('polygon',{points:P.map(v=>v.join(',')).join(' '),fill:'var(--bg)','fill-opacity':showE?.85:.6,stroke:'var(--ink)','stroke-width':2.4,'stroke-linejoin':'round'}));
+  if(showN){svg.append(el('polygon',{points:cents.map(v=>v.join(',')).join(' '),fill:'none',stroke:'var(--gold)','stroke-width':2.4}));cents.forEach(c=>svg.append(el('circle',{cx:c[0],cy:c[1],r:4,fill:'var(--gold)'})))}
+  if(big<0){P.forEach(v=>svg.append(el('line',{x1:T[0],y1:T[1],x2:v[0],y2:v[1],stroke:'var(--red)','stroke-width':4,'stroke-linecap':'round'})));
+    const a=P.map(v=>Math.atan2(v[1]-T[1],v[0]-T[0])).sort((x,y)=>x-y),r=26;
+    for(let i=0;i<3;i++){const a1=a[i],a2=i<2?a[i+1]:a[0]+2*Math.PI,m=(a1+a2)/2;if(Math.sin(m)>Math.sin(mT))mT=m;
+      svg.append(el('path',{d:`M${T[0]+r*Math.cos(a1)} ${T[1]+r*Math.sin(a1)} A${r} ${r} 0 0 1 ${T[0]+r*Math.cos(a2)} ${T[1]+r*Math.sin(a2)}`,fill:'none',stroke:'var(--red)','stroke-width':1.3}));
+      const t=el('text',{x:T[0]+48*Math.cos(m),y:T[1]+48*Math.sin(m)+4,'text-anchor':'middle','font-size':13,fill:'var(--red)','font-family':'Inter','paint-order':'stroke',stroke:'var(--panel)','stroke-width':4});t.textContent='120°';svg.append(t)}}
+  else{const o=P.filter((_,i)=>i!==big);o.forEach(v=>svg.append(el('line',{x1:T[0],y1:T[1],x2:v[0],y2:v[1],stroke:'var(--red)','stroke-width':4,'stroke-linecap':'round'})))}
+  if(showE)ap.forEach((v,i)=>{const t=el('text',{x:v[0],y:v[1]-9,'text-anchor':'middle','font-size':14,fill:'var(--blue)','font-family':'Inter','font-weight':600,'paint-order':'stroke',stroke:'var(--panel)','stroke-width':4});t.textContent=names[i]+'′';svg.append(t)});
+  P.forEach((v,i)=>{const g=el('g',{'data-i':i,style:'cursor:grab'});g.append(el('circle',{cx:v[0],cy:v[1],r:22,fill:'transparent'}),el('circle',{cx:v[0],cy:v[1],r:8,fill:'var(--ink)',stroke:'var(--panel)','stroke-width':2.5}));
+    const c=mul(add(add(A,B),C),1/3),d=sub(v,c),k=24/(len(d)||1),t=el('text',{x:v[0]+d[0]*k,y:v[1]+d[1]*k+6,'text-anchor':'middle','font-size':19,'font-weight':700,fill:'var(--ink)','font-family':'Inter'});t.textContent=names[i];g.append(t);svg.append(g)});
+  if(big<0){svg.append(el('circle',{id:'Tdot',cx:T[0],cy:T[1],r:7,fill:'var(--red)',stroke:'var(--panel)','stroke-width':2.5}));const t=el('text',{x:T[0]+16*Math.cos(mT),y:T[1]+16*Math.sin(mT)+6,'text-anchor':'middle','font-size':16,'font-weight':700,fill:'var(--red)','font-family':'Inter','paint-order':'stroke',stroke:'var(--panel)','stroke-width':4});t.textContent='T';svg.append(t)}
+  const s=[dist(B,C),dist(C,A),dist(A,B)].sort((x,y)=>x-y),mst=s[0]+s[1];
+  const L=big<0?dist(T,A)+dist(T,B)+dist(T,C):mst;
+  const u=100/dist(...init.slice(0,2));
+  document.getElementById('vL').textContent=f(L*u);
+  document.getElementById('vM').textContent=f(mst*u);
+  document.getElementById('vS').textContent=f((1-L/mst)*100)+'%';
+  document.getElementById('vSt').textContent=L10N.save;
+  document.getElementById('status').textContent=big>=0?L10N.obtuse(names[big],Math.round(angs[big])):L10N.acute(f(dist(A,ap[0])*u));
+}
+let drag=-1;
+function pt(e){const r=svg.getBoundingClientRect(),vb=[600,480],s=Math.min(r.width/vb[0],r.height/vb[1]),ox=(r.width-vb[0]*s)/2,oy=(r.height-vb[1]*s)/2;return[Math.max(15,Math.min(585,(e.clientX-r.left-ox)/s)),Math.max(15,Math.min(465,(e.clientY-r.top-oy)/s))]}
+svg.addEventListener('pointerdown',e=>{const g=e.target.closest('g[data-i]');if(!g)return;drag=+g.dataset.i;svg.setPointerCapture(e.pointerId);e.preventDefault()});
+svg.addEventListener('pointermove',e=>{if(drag<0)return;P[drag]=pt(e);draw()});
+const stop=()=>{drag=-1};svg.addEventListener('pointerup',stop);svg.addEventListener('pointercancel',stop);
+['tE','tC','tN'].forEach(id=>document.getElementById(id).addEventListener('change',draw));
+document.getElementById('reset').addEventListener('click',()=>{P=init.map(p=>p.slice());draw()});
+draw();
+
+
+window.addEventListener('hashchange',()=>{setLang();draw()});
+}
+</script>
+</body>
+</html>
