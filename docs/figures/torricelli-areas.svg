@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 836 577" width="836" height="577" font-family="system-ui, sans-serif">
+<g transform="translate(113.3,0)">
+<polygon points="375.5,547.5 580.9,30.0 30.0,110.8" style="fill:var(--fig-a,#1456b8);fill-opacity:0.07;stroke:var(--fig-a,#1456b8);stroke-width:1.5;stroke-linejoin:round"/>
+<polygon points="162.4,278.2 482.4,278.2 252.4,78.2" style="fill:none;fill-opacity:1.0;stroke:var(--fig-ink,#222);stroke-width:2;stroke-linejoin:round"/>
+<line x1="269.3" y1="193.6" x2="162.4" y2="278.2" style="stroke:var(--fig-b,#c2410c);stroke-width:3"/>
+<line x1="269.3" y1="193.6" x2="482.4" y2="278.2" style="stroke:var(--fig-b,#c2410c);stroke-width:3"/>
+<line x1="269.3" y1="193.6" x2="252.4" y2="78.2" style="stroke:var(--fig-b,#c2410c);stroke-width:3"/>
+<line x1="339.3" y1="233.6" x2="478.2" y2="288.7" style="stroke:var(--fig-a,#1456b8);stroke-width:1.5;stroke-dasharray:5 4"/>
+<line x1="339.3" y1="233.6" x2="315.2" y2="69.0" style="stroke:var(--fig-a,#1456b8);stroke-width:1.5;stroke-dasharray:5 4"/>
+<line x1="339.3" y1="233.6" x2="208.8" y2="336.9" style="stroke:var(--fig-a,#1456b8);stroke-width:1.5;stroke-dasharray:5 4"/>
+<line x1="339.3" y1="233.6" x2="162.4" y2="278.2" style="stroke:var(--fig-grid,#ccc);stroke-width:1.2"/>
+<line x1="339.3" y1="233.6" x2="482.4" y2="278.2" style="stroke:var(--fig-grid,#ccc);stroke-width:1.2"/>
+<line x1="339.3" y1="233.6" x2="252.4" y2="78.2" style="stroke:var(--fig-grid,#ccc);stroke-width:1.2"/>
+<circle cx="162.4" cy="278.2" r="4" style="fill:var(--fig-ink,#222);stroke:var(--fig-ink,#222);stroke-width:1.5"/>
+<text x="148.3" y="295.4" text-anchor="middle" style="fill:var(--fig-ink,#222);font-size:17px;font-style:italic">A</text>
+<circle cx="482.4" cy="278.2" r="4" style="fill:var(--fig-ink,#222);stroke:var(--fig-ink,#222);stroke-width:1.5"/>
+<text x="499.1" y="290.8" text-anchor="middle" style="fill:var(--fig-ink,#222);font-size:17px;font-style:italic">B</text>
+<circle cx="252.4" cy="78.2" r="4" style="fill:var(--fig-ink,#222);stroke:var(--fig-ink,#222);stroke-width:1.5"/>
+<text x="249.8" y="66.4" text-anchor="middle" style="fill:var(--fig-ink,#222);font-size:17px;font-style:italic">C</text>
+<circle cx="269.3" cy="193.6" r="5" style="fill:var(--fig-b,#c2410c);stroke:var(--fig-b,#c2410c);stroke-width:1.5"/>
+<text x="251.3" y="185.6" text-anchor="middle" style="fill:var(--fig-b,#c2410c);font-size:18px;font-style:italic">T</text>
+<circle cx="339.3" cy="233.6" r="4.5" style="fill:var(--fig-a,#1456b8);stroke:var(--fig-a,#1456b8);stroke-width:1.5"/>
+<text x="349.3" y="255.6" text-anchor="middle" style="fill:var(--fig-a,#1456b8);font-size:18px;font-style:italic">P</text>
+</g>
+</svg>

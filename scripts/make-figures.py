@@ -341,7 +341,212 @@ def sampling_random():
     save("sampling-random.svg", w, h, parts)
 
 
+# ---- Torricelli point (docs/torricelli.*.md) -------------------------------------------------------------------
+
+def _apex(p, q, r):
+    """Apex of the equilateral triangle on pq, on the side away from r."""
+    m, d = (p + q) / 2, q - p
+    n = np.array([-d[1], d[0]]) * np.sqrt(3) / 2
+    return m + n if np.linalg.norm(m + n - r) > np.linalg.norm(m - n - r) else m - n
+
+
+def _meet(p1, p2, p3, p4):
+    t = np.linalg.solve(np.array([p2 - p1, p3 - p4]).T, p3 - p1)[0]
+    return p1 + t * (p2 - p1)
+
+
+def _poly(pts, stroke, width=1.5, fill="none", opacity=1.0, dash=None):
+    d = f";stroke-dasharray:{dash}" if dash else ""
+    p = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+    return (f'<polygon points="{p}" style="fill:{fill};fill-opacity:{opacity};stroke:{stroke};'
+            f'stroke-width:{width};stroke-linejoin:round{d}"/>')
+
+
+def _label(p, s, away_from, color=INK, gap=20, size=17):
+    v = p - away_from
+    v = v / (np.linalg.norm(v) or 1)
+    return text(p[0] + gap * v[0], p[1] + gap * v[1] + 6, s, color=color, size=size, italic=True)
+
+
+def _angles120(T, pts, r=24):
+    out = []
+    a = sorted(np.arctan2(p[1] - T[1], p[0] - T[0]) for p in pts)
+    for i in range(3):
+        a1, a2 = a[i], (a[i + 1] if i < 2 else a[0] + 2 * np.pi)
+        out.append(f'<path d="M{T[0] + r * np.cos(a1):.1f} {T[1] + r * np.sin(a1):.1f} A{r} {r} 0 0 1 '
+                   f'{T[0] + r * np.cos(a2):.1f} {T[1] + r * np.sin(a2):.1f}" style="fill:none;stroke:{B};stroke-width:1.3"/>')
+        m = (a1 + a2) / 2
+        out.append(text(T[0] + (r + 24) * np.cos(m), T[1] + (r + 24) * np.sin(m) + 5, "120°", color=B, size=13))
+    return out
+
+
+_TA, _TB, _TC = np.array([130., 330.]), np.array([450., 330.]), np.array([220., 130.])
+
+
+def torricelli_construction():
+    """Equilateral triangles on the sides, Simpson lines and the Torricelli point with its three 120° angles."""
+    A_, B_, C_ = _TA, _TB, _TC
+    ap = [_apex(B_, C_, A_), _apex(C_, A_, B_), _apex(A_, B_, C_)]
+    T = _meet(A_, ap[0], B_, ap[1])
+    pts = np.array([A_, B_, C_] + ap)
+    shift = np.array([30, 30]) - pts.min(axis=0)
+    A_, B_, C_, T = A_ + shift, B_ + shift, C_ + shift, T + shift
+    ap = [a + shift for a in ap]
+    w, h = (pts.max(axis=0) - pts.min(axis=0) + 60).astype(int)
+    parts = []
+    for (p, q), a in zip(((B_, C_), (C_, A_), (A_, B_)), ap):
+        parts.append(_poly([p, q, a], A, 1, A, 0.08))
+    for v, a in zip((A_, B_, C_), ap):
+        parts.append(seg(*v, *a, A, 1.2, "6 5"))
+    parts.append(_poly([A_, B_, C_], INK, 2.2))
+    for v in (A_, B_, C_):
+        parts.append(seg(*T, *v, B, 3.5))
+    parts += _angles120(T, (A_, B_, C_), 30)
+    g = (A_ + B_ + C_) / 3
+    for v, s in zip((A_, B_, C_), "ABC"):
+        parts += [dot(*v, INK, 4), _label(v, s, g)]
+    for a, s, opp in zip(ap, ("A′", "B′", "C′"), (A_, B_, C_)):
+        parts += [dot(*a, A, 3.5), _label(a, s, opp, A)]
+    parts += [dot(*T, B, 5), text(T[0] + 14, T[1] + 22, "T", color=B, size=18, italic=True)]
+    _save_wide("torricelli-construction.svg", int(w), int(h), parts)
+
+
+def torricelli_forces():
+    """Three equal forces at 120° and, beside them, the same vectors head to tail: a closed equilateral triangle."""
+    w, h, L = 600, 260, 100
+    T = np.array([150., 140.])
+    dirs = [np.array([np.cos(t), np.sin(t)]) for t in np.radians([-90, 30, 150])]
+    parts = []
+    for d, s in zip(dirs, ("e_A", "e_B", "e_C")):
+        e = T + L * d
+        parts += [seg(*T, *e, B, 3), _arrow(T, e, B)]
+        parts.append(text(*(T + (L + 22) * d + [0, 5]), "mg", color=B, size=15, italic=True))
+    parts += _angles120(T, [T + L * d for d in dirs], 26)
+    parts.append(dot(*T, INK, 4.5))
+    p = np.array([380., 200.])
+    for d in dirs:
+        q = p + L * d
+        parts += [seg(*p, *q, A, 3), _arrow(p, q, A)]
+        p = q
+    parts.append(text(430, 245, "Σ = 0", color=A, size=16, italic=True))
+    save("torricelli-forces.svg", w, h, parts)
+
+
+def _save_wide(name, w, h, parts, ratio=1.45):
+    """Tall drawings are centred on a wider canvas, so that at full column width they do not fill the screen."""
+    if w < ratio * h:
+        pad = (ratio * h - w) / 2
+        parts = [f'<g transform="translate({pad:.1f},0)">'] + parts + ["</g>"]
+        w = int(ratio * h)
+    save(name, w, h, parts)
+
+
+def _arrow(p, q, color, size=11):
+    d = (q - p) / np.linalg.norm(q - p)
+    n = np.array([-d[1], d[0]])
+    a, b = q - size * d + size * 0.45 * n, q - size * d - size * 0.45 * n
+    return f'<polygon points="{q[0]:.1f},{q[1]:.1f} {a[0]:.1f},{a[1]:.1f} {b[0]:.1f},{b[1]:.1f}" style="fill:{color}"/>'
+
+
+def torricelli_areas():
+    """Lines through A, B, C perpendicular to TA, TB, TC form an equilateral triangle; distances from P to its sides."""
+    A_, B_, C_ = _TA, _TB, _TC
+    T = _meet(A_, _apex(B_, C_, A_), B_, _apex(C_, A_, B_))
+    lines = []
+    for v in (A_, B_, C_):
+        d = (v - T) / np.linalg.norm(v - T)
+        lines.append((v, np.array([-d[1], d[0]]), d))
+    big = [_meet(lines[i][0], lines[i][0] + lines[i][1], lines[j][0], lines[j][0] + lines[j][1])
+           for i, j in ((0, 1), (1, 2), (2, 0))]
+    pts = np.array(big)
+    shift = np.array([30, 30]) - pts.min(axis=0)
+    A_, B_, C_, T = A_ + shift, B_ + shift, C_ + shift, T + shift
+    big = [b + shift for b in big]
+    w, h = (pts.max(axis=0) - pts.min(axis=0) + 60).astype(int)
+    P = T + np.array([70., 40.])
+    parts = [_poly(big, A, 1.5, A, 0.07), _poly([A_, B_, C_], INK, 2)]
+    for v in (A_, B_, C_):
+        parts.append(seg(*T, *v, B, 3))
+    for i, j in ((0, 1), (1, 2), (2, 0)):
+        p, q = big[i], big[j]
+        d = (q - p) / np.linalg.norm(q - p)
+        foot = p + np.dot(P - p, d) * d
+        parts.append(seg(*P, *foot, A, 1.5, "5 4"))
+    for v in (A_, B_, C_):
+        parts.append(seg(*P, *v, GRID, 1.2))
+    g = (A_ + B_ + C_) / 3
+    for v, s in zip((A_, B_, C_), "ABC"):
+        parts += [dot(*v, INK, 4), _label(v, s, T, gap=18)]
+    parts += [dot(*T, B, 5), text(T[0] - 18, T[1] - 8, "T", color=B, size=18, italic=True),
+              dot(*P, A, 4.5), text(P[0] + 10, P[1] + 22, "P", color=A, size=18, italic=True)]
+    _save_wide("torricelli-areas.svg", int(w), int(h), parts)
+
+
+def torricelli_rotation():
+    """Rotation by 60° about B: PA + PB + PC becomes the broken line A′P′PC, never shorter than A′C."""
+    A_, B_, C_ = _TA, _TB, _TC
+    def rot(X, s):
+        x, y = X - B_
+        c, sn = np.cos(s * np.pi / 3), np.sin(s * np.pi / 3)
+        return B_ + np.array([x * c - y * sn, x * sn + y * c])
+    sgn = 1 if np.linalg.norm(rot(A_, 1) - C_) > np.linalg.norm(rot(A_, -1) - C_) else -1
+    A2 = rot(A_, sgn)
+    P = np.array([300., 290.])
+    P2 = rot(P, sgn)
+    pts = np.array([A_, B_, C_, A2])
+    shift = np.array([30, 30]) - pts.min(axis=0)
+    A_, B_, C_, A2, P, P2 = (v + shift for v in (A_, B_, C_, A2, P, P2))
+    w, h = (pts.max(axis=0) - pts.min(axis=0) + 60).astype(int)
+    parts = [_poly([A_, B_, A2], A, 1, A, 0.07, "5 4"), _poly([A_, B_, C_], INK, 2),
+             _poly([B_, P, P2], A, 1.2), seg(*A2, *C_, GRID, 1.5, "4 4")]
+    parts.append(f'<polyline points="{A2[0]:.1f},{A2[1]:.1f} {P2[0]:.1f},{P2[1]:.1f} {P[0]:.1f},{P[1]:.1f} '
+                 f'{C_[0]:.1f},{C_[1]:.1f}" style="fill:none;stroke:{B};stroke-width:3;stroke-linejoin:round"/>')
+    g = (A_ + B_ + C_) / 3
+    for v, s in zip((A_, B_, C_), "ABC"):
+        parts += [dot(*v, INK, 4), _label(v, s, g)]
+    parts += [dot(*A2, A, 4), _label(A2, "A′", B_, A),
+              dot(*P, B, 4.5), text(P[0] + 10, P[1] + 20, "P", color=B, size=17, italic=True),
+              dot(*P2, B, 4.5), text(P2[0] - 26, P2[1] + 4, "P′", color=B, size=17, italic=True)]
+    _save_wide("torricelli-rotation.svg", int(w), int(h), parts)
+
+
+def torricelli_napoleon():
+    """Centres of the outer equilateral triangles form an equilateral triangle; their circles meet at T."""
+    A_, B_, C_ = _TA, _TB, _TC
+    sides = ((B_, C_), (C_, A_), (A_, B_))
+    ap = [_apex(p, q, r) for (p, q), r in zip(sides, (A_, B_, C_))]
+    cen = [(p + q + a) / 3 for (p, q), a in zip(sides, ap)]
+    rad = [np.linalg.norm(c - p) for c, (p, q) in zip(cen, sides)]
+    T = _meet(A_, ap[0], B_, ap[1])
+    lo = np.min([c - r for c, r in zip(cen, rad)], axis=0)
+    hi = np.max([c + r for c, r in zip(cen, rad)], axis=0)
+    shift = np.array([20, 20]) - lo
+    A_, B_, C_, T = A_ + shift, B_ + shift, C_ + shift, T + shift
+    ap, cen = [a + shift for a in ap], [c + shift for c in cen]
+    w, h = (hi - lo + 40).astype(int)
+    parts = []
+    for c, r in zip(cen, rad):
+        parts.append(f'<circle cx="{c[0]:.1f}" cy="{c[1]:.1f}" r="{r:.1f}" style="fill:none;stroke:{GRID};stroke-width:1.3"/>')
+    for (p, q), a in zip(((B_, C_), (C_, A_), (A_, B_)), ap):
+        parts.append(_poly([p, q, a], A, 1, A, 0.06))
+    parts.append(_poly([A_, B_, C_], INK, 2))
+    for v in (A_, B_, C_):
+        parts.append(seg(*T, *v, B, 2.5))
+    parts.append(_poly(cen, A, 2.6))
+    parts += [dot(*c, A, 4) for c in cen]
+    g = (A_ + B_ + C_) / 3
+    for v, s in zip((A_, B_, C_), "ABC"):
+        parts += [dot(*v, INK, 4), _label(v, s, g, gap=16)]
+    parts += [dot(*T, B, 5), text(T[0] - 16, T[1] - 10, "T", color=B, size=18, italic=True)]
+    _save_wide("torricelli-napoleon.svg", int(w), int(h), parts)
+
+
 if __name__ == "__main__":
+    torricelli_construction()
+    torricelli_forces()
+    torricelli_areas()
+    torricelli_rotation()
+    torricelli_napoleon()
     chebyshev_nodes()
     gibbs()
     chebyshev_decay()

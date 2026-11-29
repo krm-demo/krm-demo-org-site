@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 778 537" width="778" height="537" font-family="system-ui, sans-serif">
+<g transform="translate(199.3,0)">
+<polygon points="30.0,230.0 350.0,230.0 190.0,507.1" style="fill:var(--fig-a,#1456b8);fill-opacity:0.07;stroke:var(--fig-a,#1456b8);stroke-width:1;stroke-linejoin:round;stroke-dasharray:5 4"/>
+<polygon points="30.0,230.0 350.0,230.0 120.0,30.0" style="fill:none;fill-opacity:1.0;stroke:var(--fig-ink,#222);stroke-width:2;stroke-linejoin:round"/>
+<polygon points="350.0,230.0 200.0,190.0 240.4,339.9" style="fill:none;fill-opacity:1.0;stroke:var(--fig-a,#1456b8);stroke-width:1.2;stroke-linejoin:round"/>
+<line x1="190.0" y1="507.1" x2="120.0" y2="30.0" style="stroke:var(--fig-grid,#ccc);stroke-width:1.5;stroke-dasharray:4 4"/>
+<polyline points="190.0,507.1 240.4,339.9 200.0,190.0 120.0,30.0" style="fill:none;stroke:var(--fig-b,#c2410c);stroke-width:3;stroke-linejoin:round"/>
+<circle cx="30.0" cy="230.0" r="4" style="fill:var(--fig-ink,#222);stroke:var(--fig-ink,#222);stroke-width:1.5"/>
+<text x="12.0" y="244.8" text-anchor="middle" style="fill:var(--fig-ink,#222);font-size:17px;font-style:italic">A</text>
+<circle cx="350.0" cy="230.0" r="4" style="fill:var(--fig-ink,#222);stroke:var(--fig-ink,#222);stroke-width:1.5"/>
+<text x="368.8" y="242.8" text-anchor="middle" style="fill:var(--fig-ink,#222);font-size:17px;font-style:italic">B</text>
+<circle cx="120.0" cy="30.0" r="4" style="fill:var(--fig-ink,#222);stroke:var(--fig-ink,#222);stroke-width:1.5"/>
+<text x="113.4" y="17.1" text-anchor="middle" style="fill:var(--fig-ink,#222);font-size:17px;font-style:italic">C</text>
+<circle cx="190.0" cy="507.1" r="4" style="fill:var(--fig-a,#1456b8);stroke:var(--fig-a,#1456b8);stroke-width:1.5"/>
+<text x="180.0" y="530.4" text-anchor="middle" style="fill:var(--fig-a,#1456b8);font-size:17px;font-style:italic">A′</text>
+<circle cx="200.0" cy="190.0" r="4.5" style="fill:var(--fig-b,#c2410c);stroke:var(--fig-b,#c2410c);stroke-width:1.5"/>
+<text x="210.0" y="210.0" text-anchor="middle" style="fill:var(--fig-b,#c2410c);font-size:17px;font-style:italic">P</text>
+<circle cx="240.4" cy="339.9" r="4.5" style="fill:var(--fig-b,#c2410c);stroke:var(--fig-b,#c2410c);stroke-width:1.5"/>
+<text x="214.4" y="343.9" text-anchor="middle" style="fill:var(--fig-b,#c2410c);font-size:17px;font-style:italic">P′</text>
+</g>
+</svg>
