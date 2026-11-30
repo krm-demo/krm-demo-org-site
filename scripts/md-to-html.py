@@ -248,6 +248,9 @@ def main(src, dst):
     body = body.replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
     # Links to other articles are written to the Markdown files; on the site they go to the pages.
     body = re.sub(r'href="([\w.-]+)\.md(#[^"]*)?"', lambda m: f'href="{m.group(1)}.html{m.group(2) or ""}"', body)
+    # Links to the site's own pages are written as https://krm-demo.org/<path>, so that they also work on GitHub;
+    # on the site they become relative, and the preview stays in the preview.
+    body = re.sub(r'href="https://krm-demo\.org/([^"#][^"]*)"', r'href="\1"', body)
     # External links open in a new tab; links within this site (relative, or to krm-demo.org) stay in the same one.
     def external(m):
         tag = m.group(0)
