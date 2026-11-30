@@ -2,7 +2,7 @@
 
 *A problem Fermat sent to Torricelli in a letter around 1640, and three solutions: one from physics, one with areas, one by rotating the plane. Along the way: how this point differs from the other notable points of a triangle, what Napoleon has to do with it, why a square has exactly two solutions, and where it all leads when there are more than three towns. Proofs are folded under "Proof".*
 
-**In short.** Join three points $A$, $B$, $C$ by a road network of the least total length. If every angle of the triangle is less than $120^\circ$, there is a point $T$ inside from which each side is seen at $120^\circ$, and the best network is the three segments $TA$, $TB$, $TC$. If one angle is $120^\circ$ or more, the two sides meeting at that vertex are enough. Below are three solutions: weights on strings, an equilateral triangle and areas, a rotation by $60^\circ$. You can drag the vertices on the [interactive drawing](projects/torricelli/demo.html#en): the point $T$ and the lengths follow along.
+**In short.** Join three points $A$, $B$, $C$ by a road network of the least total length. If every angle of the triangle is less than $120^\circ$, there is a point $T$ inside from which each side is seen at $120^\circ$, and the best network is the three segments $TA$, $TB$, $TC$. If one angle is $120^\circ$ or more, the two sides meeting at that vertex are enough. Below are three solutions: weights on strings, an equilateral triangle and areas, a rotation by $60^\circ$. You can drag the vertices on the [interactive drawing](https://krm-demo.org/projects/torricelli/demo.html#en): the point $T$ and the lengths follow along.
 
 ## 0. The problem and the answer
 
@@ -203,7 +203,7 @@ Blue marks: $G$ a dot, $I$ a ring, $H$ a square, $O$ a cross. The orange dot wit
 - **An equilateral triangle.** All five points coincide with the centre. Only here are the roads of the network at once medians, bisectors and altitudes.
 - **An angle of $120^\circ$ or more.** $T$ coincides with the vertex of that angle (§5), and the other points behave as usual.
 
-All these cases can be tried on the [interactive drawing](projects/torricelli/demo.html#en). There the vertices move over 24 equally spaced points of the circumcircle. The angles of the triangle are then multiples of $7.5^\circ$, and the grid contains all the interesting cases: $30^\circ$, $45^\circ$, $60^\circ$, $90^\circ$ and exactly $120^\circ$.
+All these cases can be tried on the [interactive drawing](https://krm-demo.org/projects/torricelli/demo.html#en). There the vertices move over 24 equally spaced points of the circumcircle. The angles of the triangle are then multiples of $7.5^\circ$, and the grid contains all the interesting cases: $30^\circ$, $45^\circ$, $60^\circ$, $90^\circ$ and exactly $120^\circ$.
 
 ## 7. What Napoleon has to do with it
 
