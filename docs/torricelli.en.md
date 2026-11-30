@@ -40,7 +40,9 @@ Torricelli had been Galileo's pupil and secretary and is remembered as the inven
 
 The key fact behind Torricelli's solution is known today as **Viviani's theorem** (§3).
 
-## 2. The physicist's solution: weights on strings
+## 2. Physics
+
+Potential energy and the resultant of forces.
 
 Take a horizontal table and drill three holes at $A$, $B$, $C$. Tie three strings of length $\ell$ in a knot $P$ on the table, pass the free ends through the holes and hang an equal weight of mass $m$ on each. Ignore friction.
 
@@ -68,9 +70,9 @@ Left: the forces acting on the knot. Right: the same vectors head to tail; the t
 
 A soap film between two clear plates with three pins does the same experiment. Surface tension shrinks the film's area, that is, the length of the network, and the films always meet three at a time at $120^\circ$.
 
-## 3. The applied mathematician's solution: an equilateral triangle and areas
+## 3. Applied math
 
-Here we do not look for $T$; we check directly that it beats every other point.
+Areas and an equilateral triangle drawn around ours. Here we do not look for $T$; we check directly that it beats every other point.
 
 > **Lemma (Viviani).** For every point $P$ inside an equilateral triangle of height $h$, the distances from $P$ to its three sides add up to $h$.
 
@@ -103,9 +105,9 @@ Equality needs each of $PA$, $PB$, $PC$ to be perpendicular to its side of $\Del
 
 **The same answer by calculus.** The gradient of $|PA|$ is the unit vector pointing from $A$ to $P$. The condition $\nabla f = 0$ says that three unit vectors add up to zero, so the angles are $120^\circ$ again, as for the forces in §2. The function $f$ is convex, so this point is the global minimum. On a computer, $T$ is found by Weiszfeld's iteration: each step is the average of $A$, $B$, $C$ with weights $1/|PA|$, $1/|PB|$, $1/|PC|$.
 
-## 4. The geometer's solution: a rotation by 60°
+## 4. Pure geometry
 
-The idea: turn part of the path so that the sum of three segments becomes the length of one broken line, and a broken line is never shorter than a straight one.
+No physics and no areas: just a rotation by $60^\circ$. The idea: turn part of the path so that the sum of three segments becomes the length of one broken line, and a broken line is never shorter than a straight one.
 
 Rotate the plane by $60^\circ$ about $B$ so that $A$ goes to a point $A'$ on the other side of $AB$ from $C$. Let $P$ go to $P'$. Triangle $BPP'$ is isosceles with a $60^\circ$ apex angle, hence equilateral, so $PB = PP'$. A rotation keeps lengths, so $PA = P'A'$. Therefore
 
