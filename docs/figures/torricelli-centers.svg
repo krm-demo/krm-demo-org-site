@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 293" width="810" height="293" font-family="system-ui, sans-serif">
+<g transform="translate(25.0,5.0)">
+<polygon points="0.0,230.0 300.0,230.0 95.0,120.0" style="fill:none;fill-opacity:1.0;stroke:var(--fig-ink,#222);stroke-width:1.8;stroke-linejoin:round"/>
+<line x1="95.0" y1="53.0" x2="150.0" y2="263.5" style="stroke:var(--fig-grid,#ccc);stroke-width:1;stroke-dasharray:4 4"/>
+<line x1="99.6" y1="150.9" x2="0.0" y2="230.0" style="stroke:var(--fig-b,#c2410c);stroke-width:1.6"/>
+<line x1="99.6" y1="150.9" x2="300.0" y2="230.0" style="stroke:var(--fig-b,#c2410c);stroke-width:1.6"/>
+<line x1="99.6" y1="150.9" x2="95.0" y2="120.0" style="stroke:var(--fig-b,#c2410c);stroke-width:1.6"/>
+<circle cx="131.7" cy="193.3" r="3.5" style="fill:var(--fig-a,#1456b8);stroke:var(--fig-a,#1456b8);stroke-width:1.5"/>
+<text x="117.7" y="203.9" text-anchor="middle" style="fill:var(--fig-a,#1456b8);font-size:14px;font-style:italic">G</text>
+<circle cx="106.3" cy="181.3" r="4" style="fill:none;stroke:var(--fig-a,#1456b8);stroke-width:1.5"/>
+<text x="109.1" y="172.3" text-anchor="middle" style="fill:var(--fig-a,#1456b8);font-size:14px;font-style:italic">I</text>
+<rect x="91.5" y="49.5" width="7" height="7" style="fill:var(--fig-a,#1456b8)"/>
+<text x="109.0" y="58.0" text-anchor="middle" style="fill:var(--fig-a,#1456b8);font-size:14px;font-style:italic">H</text>
+<line x1="146.0" y1="259.5" x2="154.0" y2="267.5" style="stroke:var(--fig-a,#1456b8);stroke-width:2"/><line x1="146.0" y1="267.5" x2="154.0" y2="259.5" style="stroke:var(--fig-a,#1456b8);stroke-width:2"/>
+<text x="164.0" y="268.5" text-anchor="middle" style="fill:var(--fig-a,#1456b8);font-size:14px;font-style:italic">O</text>
+<circle cx="99.6" cy="150.9" r="4.5" style="fill:var(--fig-b,#c2410c);stroke:var(--fig-b,#c2410c);stroke-width:1.5"/>
+<text x="95.6" y="172.9" text-anchor="middle" style="fill:var(--fig-b,#c2410c);font-size:15px;font-style:italic">T</text>
+<polygon points="370.0,230.0 510.0,230.0 440.0,20.0" style="fill:none;fill-opacity:1.0;stroke:var(--fig-ink,#222);stroke-width:1.8;stroke-linejoin:round"/>
+<line x1="440.0" y1="10.0" x2="440.0" y2="242.0" style="stroke:var(--fig-grid,#ccc);stroke-width:1;stroke-dasharray:4 4"/>
+<line x1="440.0" y1="189.6" x2="370.0" y2="230.0" style="stroke:var(--fig-b,#c2410c);stroke-width:1.6"/>
+<line x1="440.0" y1="189.6" x2="510.0" y2="230.0" style="stroke:var(--fig-b,#c2410c);stroke-width:1.6"/>
+<line x1="440.0" y1="189.6" x2="440.0" y2="20.0" style="stroke:var(--fig-b,#c2410c);stroke-width:1.6"/>
+<circle cx="440.0" cy="160.0" r="3.5" style="fill:var(--fig-a,#1456b8);stroke:var(--fig-a,#1456b8);stroke-width:1.5"/>
+<circle cx="440.0" cy="179.5" r="4" style="fill:none;stroke:var(--fig-a,#1456b8);stroke-width:1.5"/>
+<rect x="436.5" y="203.2" width="7" height="7" style="fill:var(--fig-a,#1456b8)"/>
+<line x1="436.0" y1="132.7" x2="444.0" y2="140.7" style="stroke:var(--fig-a,#1456b8);stroke-width:2"/><line x1="436.0" y1="140.7" x2="444.0" y2="132.7" style="stroke:var(--fig-a,#1456b8);stroke-width:2"/>
+<circle cx="440.0" cy="189.6" r="4.5" style="fill:var(--fig-b,#c2410c);stroke:var(--fig-b,#c2410c);stroke-width:1.5"/>
+<polygon points="570.0,230.0 760.0,230.0 665.0,65.5" style="fill:none;fill-opacity:1.0;stroke:var(--fig-ink,#222);stroke-width:1.8;stroke-linejoin:round"/>
+<line x1="665.0" y1="175.2" x2="570.0" y2="230.0" style="stroke:var(--fig-b,#c2410c);stroke-width:1.6"/>
+<line x1="665.0" y1="175.2" x2="760.0" y2="230.0" style="stroke:var(--fig-b,#c2410c);stroke-width:1.6"/>
+<line x1="665.0" y1="175.2" x2="665.0" y2="65.5" style="stroke:var(--fig-b,#c2410c);stroke-width:1.6"/>
+<circle cx="665.0" cy="175.2" r="3.5" style="fill:var(--fig-a,#1456b8);stroke:var(--fig-a,#1456b8);stroke-width:1.5"/>
+<circle cx="665.0" cy="175.2" r="4" style="fill:none;stroke:var(--fig-a,#1456b8);stroke-width:1.5"/>
+<rect x="661.5" y="171.7" width="7" height="7" style="fill:var(--fig-a,#1456b8)"/>
+<line x1="661.0" y1="171.2" x2="669.0" y2="179.2" style="stroke:var(--fig-a,#1456b8);stroke-width:2"/><line x1="661.0" y1="179.2" x2="669.0" y2="171.2" style="stroke:var(--fig-a,#1456b8);stroke-width:2"/>
+<circle cx="665.0" cy="175.2" r="4.5" style="fill:var(--fig-b,#c2410c);stroke:var(--fig-b,#c2410c);stroke-width:1.5"/>
+</g>
+</svg>
