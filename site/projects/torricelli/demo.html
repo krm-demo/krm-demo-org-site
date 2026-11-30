@@ -6,8 +6,9 @@
 <title>Точка Торричелли — чертёж</title>
 <link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-light-32x32.png">
 <style>
-/* Interactive drawing for docs/torricelli.*.md. Self-contained; language from #ru / #en (default: browser). */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--mute:light-dark(#5d5a66,#a3a1b3);--rule:light-dark(#e3e3ea,#262838);--blue:light-dark(#1456b8,#8fc1ff);--blueSoft:light-dark(#eef3fb,#16213a);--red:light-dark(#c2410c,#ffb27a);--gold:light-dark(#b8860b,#e3b74a);--panel:light-dark(#f6f7fa,#141625)}
+/* Interactive drawing for docs/torricelli.*.md. Self-contained; language from #ru / #en (default: browser).
+   The vertices move over 24 equally spaced points of a fixed circumcircle, so every angle is a multiple of 7.5°. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--mute:light-dark(#5d5a66,#a3a1b3);--rule:light-dark(#e3e3ea,#262838);--blue:light-dark(#1456b8,#8fc1ff);--blueSoft:light-dark(#eef3fb,#16213a);--red:light-dark(#c2410c,#ffb27a);--gold:light-dark(#9a6b00,#e3b74a);--panel:light-dark(#f6f7fa,#141625)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 a{color:var(--blue)}
@@ -15,123 +16,183 @@ a{color:var(--blue)}
 .top{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}
 h1{font-size:clamp(24px,3.4vw,34px);line-height:1.1;letter-spacing:-.02em;margin:0;font-weight:600}
 .top a{margin-left:auto;font-size:15px}
-.stage{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:stretch}
-.fig{position:relative;border:1px solid var(--rule);border-radius:12px;background:var(--panel);min-height:440px;touch-action:none}
+.stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+.fig{position:relative;border:1px solid var(--rule);border-radius:12px;background:var(--panel);aspect-ratio:1/1;touch-action:none}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
 .hint{position:absolute;left:14px;bottom:10px;font-size:13px;color:var(--mute);pointer-events:none}
 .side{display:flex;flex-direction:column;gap:12px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .num{border-bottom:1px solid var(--rule);padding-bottom:8px}
-.num b{display:block;font-size:clamp(28px,3.4vw,38px);font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
-.num span{font-size:14px;color:var(--mute)}
+.num b{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num span{font-size:13px;color:var(--mute)}
 .num.red b{color:var(--red)}
-.toggles{display:flex;flex-direction:column;gap:4px}
-.toggles label{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer;font-size:15px}
-.toggles input{width:20px;height:20px;accent-color:var(--blue)}
+.kind{font-size:18px;font-weight:600}
+.angles{font-variant-numeric:tabular-nums;color:var(--mute);font-size:15px}
+.toggles{display:flex;flex-direction:column;gap:2px}
+.toggles label{display:flex;align-items:center;gap:10px;min-height:38px;cursor:pointer;font-size:15px}
+.toggles input{width:20px;height:20px;accent-color:var(--blue);flex:none}
 .sw{width:22px;height:4px;border-radius:2px;flex:none}
-.btn{font:inherit;font-size:15px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.btn{font:inherit;font-size:14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:9px;min-height:40px;padding:0 12px;cursor:pointer}
 .btn:hover{border-color:var(--blue)}
+.btn:focus-visible,.toggles input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mute)}
+.legend i{font-style:italic;color:var(--blue);font-weight:600}
 .note{font-size:14px;color:var(--mute);margin:0}
-@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.fig{min-height:0;aspect-ratio:5/4}}
-@media(max-width:600px){.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 16px}.toggles,.side .btn,.side .note{grid-column:1/-1}}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top"><h1 data-t="title">Точка Торричелли</h1><a id="back" href="../../torricelli.ru.html" data-t="back">← К статье</a></div>
   <div class="stage">
-    <div class="fig"><svg id="cv" viewBox="0 0 600 480" preserveAspectRatio="xMidYMid meet" role="img"></svg><span class="hint" data-t="hint">Тяните A, B или C</span></div>
+    <div class="fig"><svg id="cv" viewBox="0 0 640 640" preserveAspectRatio="xMidYMid meet" role="img"></svg><span class="hint" data-t="hint">Тяните A, B или C по окружности</span></div>
     <div class="side">
-      <div class="num red"><b id="vL">—</b><span data-t="len">длина сети TA + TB + TC</span></div>
-      <div class="num"><b id="vM">—</b><span data-t="mst">две кратчайшие стороны, без точки T</span></div>
-      <div class="num"><b id="vS">—</b><span id="vSt"></span></div>
+      <div><div class="kind" id="kind"></div><div class="angles" id="angles"></div></div>
+      <div class="nums">
+        <div class="num red"><b id="vL">—</b><span data-t="len">длина сети</span></div>
+        <div class="num"><b id="vM">—</b><span data-t="mst">две короткие стороны</span></div>
+        <div class="num"><b id="vS">—</b><span data-t="save">экономия от T</span></div>
+      </div>
       <div class="toggles">
-        <label><input type="checkbox" id="tE" checked><span class="sw" style="background:var(--blue)"></span><span data-t="tE">Равносторонние треугольники и линии Симпсона</span></label>
-        <label><input type="checkbox" id="tC"><span class="sw" style="background:var(--blue);opacity:.5"></span><span data-t="tC">Окружности Торричелли</span></label>
+        <label><input type="checkbox" id="tP" checked><span class="sw" style="background:var(--blue)"></span><span data-t="tP">Центры G, I, O, H</span></label>
+        <label><input type="checkbox" id="tE"><span class="sw" style="background:var(--blue);opacity:.5"></span><span data-t="tE">Равносторонние треугольники и линии Симпсона</span></label>
+        <label><input type="checkbox" id="tC"><span class="sw" style="background:var(--mute)"></span><span data-t="tC">Окружности Торричелли</span></label>
         <label><input type="checkbox" id="tN"><span class="sw" style="background:var(--gold)"></span><span data-t="tN">Треугольник Наполеона</span></label>
       </div>
-      <button class="btn" id="reset" type="button" data-t="reset">Вернуть исходный треугольник</button>
+      <div class="legend" id="legend"></div>
+      <div class="presets" id="presets"></div>
       <p class="note" id="status"></p>
     </div>
   </div>
 </div>
 <script>
 const LANGS={
- ru:{title:'Точка Торричелли',back:'← К статье',hint:'Тяните A, B или C',len:'длина сети TA + TB + TC',mst:'две кратчайшие стороны, без точки T',
-     tE:'Равносторонние треугольники и линии Симпсона',tC:'Окружности Торричелли',tN:'Треугольник Наполеона',reset:'Вернуть исходный треугольник',
-     save:'экономия от точки T (максимум 13,4%)',num:s=>s.replace('.',','),
-     obtuse:(v,a)=>`Угол ${v} = ${a}° ≥ 120°: лучшая сеть — две стороны при вершине ${v}, точка T не нужна.`,
-     acute:l=>`Все углы меньше 120°. Каждая пунктирная линия Симпсона имеет длину ${l} — как и красная сеть. Единица: AB исходного треугольника = 100.`},
- en:{title:'The Torricelli point',back:'← Back to the article',hint:'Drag A, B or C',len:'network length TA + TB + TC',mst:'two shortest sides, no point T',
-     tE:'Equilateral triangles and Simpson lines',tC:'Torricelli circles',tN:'Napoleon triangle',reset:'Reset the triangle',
-     save:'saved by the point T (at most 13.4%)',num:s=>s,
-     obtuse:(v,a)=>`Angle ${v} = ${a}° ≥ 120°: the best network is the two sides at ${v}; no point T is needed.`,
-     acute:l=>`All angles are below 120°. Each dashed Simpson line has length ${l}, the same as the red network. Unit: AB of the starting triangle = 100.`}};
+ ru:{title:'Точка Торричелли',back:'← К статье',hint:'Тяните A, B или C по окружности',len:'длина сети',mst:'две короткие стороны',save:'экономия от T',
+   tP:'Центры G, I, O, H',tE:'Равносторонние треугольники и линии Симпсона',tC:'Окружности Торричелли',tN:'Треугольник Наполеона',
+   legend:['<i>T</i> точка Торричелли','<i>G</i> медианы','<i>I</i> биссектрисы','<i>O</i> центр окружности','<i>H</i> высоты'],
+   presets:[['equi','Равносторонний'],['iso','Равнобедренный'],['right','Прямоугольный'],['b120','Угол 120°'],['obt','Угол 135°'],['gen','Разносторонний']],
+   kinds:{equi:'Равносторонний',iso:'Равнобедренный',gen:'Разносторонний'},right:'прямоугольный',obtuse:'тупоугольный',acute:'остроугольный',
+   num:s=>s.replace('.',','),angles:a=>'Углы: '+a.join(' · '),
+   st:{equi:'Все пять точек совпадают: отрезки к вершинам — это и медианы, и биссектрисы, и высоты.',
+       iso:'Все точки лежат на оси симметрии, каждая на своём месте. От основания к вершине: ',
+       gen:'Все точки разные. H, G и O лежат на прямой Эйлера, T и I — вне её.',
+       out:' H и O вышли за треугольник, а T пока внутри.',
+       at:v=>`Угол ${v} не меньше 120°: T совпадает с вершиной ${v}, лучшая сеть — две стороны при ней.`,
+       is120:v=>` Угол ${v} ровно 120°: T уже в вершине ${v}, экономия нулевая.`}},
+ en:{title:'The Torricelli point',back:'← Back to the article',hint:'Drag A, B or C along the circle',len:'network length',mst:'two short sides',save:'saved by T',
+   tP:'Centres G, I, O, H',tE:'Equilateral triangles and Simpson lines',tC:'Torricelli circles',tN:'Napoleon triangle',
+   legend:['<i>T</i> Torricelli point','<i>G</i> medians','<i>I</i> bisectors','<i>O</i> circumcentre','<i>H</i> altitudes'],
+   presets:[['equi','Equilateral'],['iso','Isosceles'],['right','Right'],['b120','Angle 120°'],['obt','Angle 135°'],['gen','Scalene']],
+   kinds:{equi:'Equilateral',iso:'Isosceles',gen:'Scalene'},right:'right',obtuse:'obtuse',acute:'acute',
+   num:s=>s,angles:a=>'Angles: '+a.join(' · '),
+   st:{equi:'All five points coincide: the roads to the vertices are medians, bisectors and altitudes at once.',
+       iso:'All points lie on the axis of symmetry, each in its own place. From the base to the apex: ',
+       gen:'All points differ. H, G and O lie on the Euler line; T and I lie off it.',
+       out:' H and O have left the triangle, while T is still inside.',
+       at:v=>`Angle ${v} is 120° or more: T coincides with ${v}, and the best network is the two sides there.`,
+       is120:v=>` Angle ${v} is exactly 120°: T has reached ${v}, the saving is zero.`}}};
 let L10N=LANGS.ru;
 function setLang(){const h=location.hash.slice(1);const lang=LANGS[h]?h:((navigator.language||'').startsWith('ru')?'ru':'en');L10N=LANGS[lang];
   document.documentElement.lang=lang;document.title=L10N.title;
   document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=L10N[e.dataset.t]});
   document.getElementById('back').href='../../torricelli.'+lang+'.html';
-  document.getElementById('cv').setAttribute('aria-label',L10N.title)}
+  document.getElementById('cv').setAttribute('aria-label',L10N.title);
+  document.getElementById('legend').innerHTML=L10N.legend.map(x=>`<span>${x}</span>`).join('');
+  document.getElementById('presets').innerHTML=L10N.presets.map(([k,t])=>`<button class="btn" type="button" data-p="${k}">${t}</button>`).join('')}
 setLang();
 </script>
 <script>
 {
-const svg=document.getElementById('cv');
-const NS='http://www.w3.org/2000/svg';
-const init=[[180,272],[420,272],[285,120]];
-let P=init.map(p=>p.slice());
-const names=['A','B','C'];
+const N=24,CX=320,CY=320,R=195,svg=document.getElementById('cv'),NS='http://www.w3.org/2000/svg';
+const PRE={equi:[4,12,20],iso:[5,19,12],right:[0,12,16],b120:[8,16,11],obt:[9,15,11],gen:[3,21,14]};
+let V=PRE.gen.slice();
+const pos=i=>[CX+R*Math.cos(Math.PI/2+i*2*Math.PI/N),CY+R*Math.sin(Math.PI/2+i*2*Math.PI/N)];
 const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],add=(a,b)=>[a[0]+b[0],a[1]+b[1]],mul=(a,k)=>[a[0]*k,a[1]*k];
-const len=a=>Math.hypot(a[0],a[1]),dist=(a,b)=>len(sub(a,b));
+const len=a=>Math.hypot(a[0],a[1]),dist=(a,b)=>len(sub(a,b)),dotp=(a,b)=>a[0]*b[0]+a[1]*b[1];
 function apex(p,q,r){const m=mul(add(p,q),.5),d=sub(q,p),n=mul([-d[1],d[0]],Math.sqrt(3)/2);const x1=add(m,n),x2=sub(m,n);return dist(x1,r)>dist(x2,r)?x1:x2}
 function cross(p1,p2,p3,p4){const d1=sub(p2,p1),d2=sub(p4,p3),den=d1[0]*d2[1]-d1[1]*d2[0];if(Math.abs(den)<1e-9)return null;const t=((p3[0]-p1[0])*d2[1]-(p3[1]-p1[1])*d2[0])/den;return add(p1,mul(d1,t))}
-function ang(v,a,b){const u=sub(a,v),w=sub(b,v);return Math.acos(Math.max(-1,Math.min(1,(u[0]*w[0]+u[1]*w[1])/(len(u)*len(w)))))*180/Math.PI}
-const f=x=>L10N.num(x.toFixed(1));
-function el(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e}
+function el(t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.append(e);return e}
+const lbl=(x,y,s,col,size,extra={})=>el('text',Object.assign({x,y,'text-anchor':'middle','font-size':size||16,'font-style':'italic','font-weight':600,fill:col||'var(--ink)','paint-order':'stroke',stroke:'var(--panel)','stroke-width':4},extra),s);
+// angle at vertex k (in steps of 7.5°) = half of the opposite arc, counted in steps of 15°
+function angSteps(){const out=[];for(let k=0;k<3;k++){const a=V[(k+1)%3],b=V[(k+2)%3],v=V[k];
+  // arc from a to b not containing v
+  let d=((b-a)%N+N)%N;const vin=((v-a)%N+N)%N; if(vin<d)d=N-d; out.push(d)} return out}
 function draw(){
-  const [A,B,C]=P;svg.innerHTML='';let mT=-Math.PI/2;
-  const ap=[apex(B,C,A),apex(C,A,B),apex(A,B,C)];
-  const angs=[ang(A,B,C),ang(B,C,A),ang(C,A,B)];
+  svg.innerHTML='';
+  const P=V.map(pos),[A,B,C]=P,names=['A','B','C'];
+  const steps=angSteps(),angs=steps.map(s=>s*7.5);
   const big=angs.findIndex(a=>a>=120);
-  let T=big>=0?P[big]:cross(A,ap[0],B,ap[1])||A;
-  const showE=document.getElementById('tE').checked,showC=document.getElementById('tC').checked,showN=document.getElementById('tN').checked;
-  const sides=[[B,C],[C,A],[A,B]];
-  if(showE){sides.forEach(([p,q],i)=>svg.append(el('polygon',{points:[p,q,ap[i]].map(v=>v.join(',')).join(' '),fill:'var(--blueSoft)',stroke:'var(--blue)','stroke-opacity':.45,'stroke-width':1.2})));
-    P.forEach((v,i)=>svg.append(el('line',{x1:v[0],y1:v[1],x2:ap[i][0],y2:ap[i][1],stroke:'var(--blue)','stroke-width':1.2,'stroke-dasharray':'6 5','stroke-opacity':.7})))}
-  const cents=sides.map(([p,q],i)=>mul(add(add(p,q),ap[i]),1/3));
-  if(showC)cents.forEach((c,i)=>svg.append(el('circle',{cx:c[0],cy:c[1],r:dist(c,sides[i][0]),fill:'none',stroke:'var(--blue)','stroke-opacity':.5,'stroke-width':1.2})));
-  svg.append(el('polygon',{points:P.map(v=>v.join(',')).join(' '),fill:'var(--bg)','fill-opacity':showE?.85:.6,stroke:'var(--ink)','stroke-width':2.4,'stroke-linejoin':'round'}));
-  if(showN){svg.append(el('polygon',{points:cents.map(v=>v.join(',')).join(' '),fill:'none',stroke:'var(--gold)','stroke-width':2.4}));cents.forEach(c=>svg.append(el('circle',{cx:c[0],cy:c[1],r:4,fill:'var(--gold)'})))}
-  if(big<0){P.forEach(v=>svg.append(el('line',{x1:T[0],y1:T[1],x2:v[0],y2:v[1],stroke:'var(--red)','stroke-width':4,'stroke-linecap':'round'})));
-    const a=P.map(v=>Math.atan2(v[1]-T[1],v[0]-T[0])).sort((x,y)=>x-y),r=26;
-    for(let i=0;i<3;i++){const a1=a[i],a2=i<2?a[i+1]:a[0]+2*Math.PI,m=(a1+a2)/2;if(Math.sin(m)>Math.sin(mT))mT=m;
-      svg.append(el('path',{d:`M${T[0]+r*Math.cos(a1)} ${T[1]+r*Math.sin(a1)} A${r} ${r} 0 0 1 ${T[0]+r*Math.cos(a2)} ${T[1]+r*Math.sin(a2)}`,fill:'none',stroke:'var(--red)','stroke-width':1.3}));
-      const t=el('text',{x:T[0]+48*Math.cos(m),y:T[1]+48*Math.sin(m)+4,'text-anchor':'middle','font-size':13,fill:'var(--red)','font-family':'Inter','paint-order':'stroke',stroke:'var(--panel)','stroke-width':4});t.textContent='120°';svg.append(t)}}
-  else{const o=P.filter((_,i)=>i!==big);o.forEach(v=>svg.append(el('line',{x1:T[0],y1:T[1],x2:v[0],y2:v[1],stroke:'var(--red)','stroke-width':4,'stroke-linecap':'round'})))}
-  if(showE)ap.forEach((v,i)=>{const t=el('text',{x:v[0],y:v[1]-9,'text-anchor':'middle','font-size':14,fill:'var(--blue)','font-family':'Inter','font-weight':600,'paint-order':'stroke',stroke:'var(--panel)','stroke-width':4});t.textContent=names[i]+'′';svg.append(t)});
-  P.forEach((v,i)=>{const g=el('g',{'data-i':i,style:'cursor:grab'});g.append(el('circle',{cx:v[0],cy:v[1],r:22,fill:'transparent'}),el('circle',{cx:v[0],cy:v[1],r:8,fill:'var(--ink)',stroke:'var(--panel)','stroke-width':2.5}));
-    const c=mul(add(add(A,B),C),1/3),d=sub(v,c),k=24/(len(d)||1),t=el('text',{x:v[0]+d[0]*k,y:v[1]+d[1]*k+6,'text-anchor':'middle','font-size':19,'font-weight':700,fill:'var(--ink)','font-family':'Inter'});t.textContent=names[i];g.append(t);svg.append(g)});
-  if(big<0){svg.append(el('circle',{id:'Tdot',cx:T[0],cy:T[1],r:7,fill:'var(--red)',stroke:'var(--panel)','stroke-width':2.5}));const t=el('text',{x:T[0]+16*Math.cos(mT),y:T[1]+16*Math.sin(mT)+6,'text-anchor':'middle','font-size':16,'font-weight':700,fill:'var(--red)','font-family':'Inter','paint-order':'stroke',stroke:'var(--panel)','stroke-width':4});t.textContent='T';svg.append(t)}
-  const s=[dist(B,C),dist(C,A),dist(A,B)].sort((x,y)=>x-y),mst=s[0]+s[1];
-  const L=big<0?dist(T,A)+dist(T,B)+dist(T,C):mst;
-  const u=100/dist(...init.slice(0,2));
+  const ap=[apex(B,C,A),apex(C,A,B),apex(A,B,C)];
+  const T=big>=0?P[big]:cross(A,ap[0],B,ap[1])||A;
+  const show=id=>document.getElementById(id).checked;
+  el('circle',{cx:CX,cy:CY,r:R,fill:'none',stroke:'var(--rule)','stroke-width':1.5});
+  for(let i=0;i<N;i++){const p=pos(i);el('circle',{cx:p[0],cy:p[1],r:i%2?2.2:3.2,fill:'var(--mute)','fill-opacity':.55})}
+  const sides=[[B,C],[C,A],[A,B]],cents=sides.map(([p,q],i)=>mul(add(add(p,q),ap[i]),1/3));
+  if(show('tE')){sides.forEach(([p,q],i)=>el('polygon',{points:[p,q,ap[i]].map(v=>v.join(',')).join(' '),fill:'var(--blueSoft)','fill-opacity':.7,stroke:'var(--blue)','stroke-opacity':.4}));
+    P.forEach((v,i)=>el('line',{x1:v[0],y1:v[1],x2:ap[i][0],y2:ap[i][1],stroke:'var(--blue)','stroke-width':1.2,'stroke-dasharray':'6 5','stroke-opacity':.7}))}
+  if(show('tC'))cents.forEach((c,i)=>el('circle',{cx:c[0],cy:c[1],r:dist(c,sides[i][0]),fill:'none',stroke:'var(--mute)','stroke-opacity':.6,'stroke-width':1.2}));
+  el('polygon',{points:P.map(v=>v.join(',')).join(' '),fill:'var(--bg)','fill-opacity':.55,stroke:'var(--ink)','stroke-width':2.4,'stroke-linejoin':'round'});
+  if(show('tN')){el('polygon',{points:cents.map(v=>v.join(',')).join(' '),fill:'none',stroke:'var(--gold)','stroke-width':2.4});cents.forEach(c=>el('circle',{cx:c[0],cy:c[1],r:4,fill:'var(--gold)'}))}
+  // network
+  if(big<0)P.forEach(v=>el('line',{x1:T[0],y1:T[1],x2:v[0],y2:v[1],stroke:'var(--red)','stroke-width':4,'stroke-linecap':'round'}));
+  else P.filter((_,i)=>i!==big).forEach(v=>el('line',{x1:T[0],y1:T[1],x2:v[0],y2:v[1],stroke:'var(--red)','stroke-width':4,'stroke-linecap':'round'}));
+  // centres
+  const a=dist(B,C),b=dist(C,A),c=dist(A,B);
+  const G=mul(add(add(A,B),C),1/3),I=mul(add(add(mul(A,a),mul(B,b)),mul(C,c)),1/(a+b+c)),O=[CX,CY],H=sub(add(add(A,B),C),mul(O,2));
+  const centres={G,I,O,H};
+  if(show('tP')){
+    el('line',{x1:H[0],y1:H[1],x2:O[0],y2:O[1],stroke:'var(--blue)','stroke-opacity':.35,'stroke-dasharray':'3 4'});
+    const mk={G:p=>el('circle',{cx:p[0],cy:p[1],r:4.5,fill:'var(--blue)'}),I:p=>el('circle',{cx:p[0],cy:p[1],r:5,fill:'var(--panel)',stroke:'var(--blue)','stroke-width':2}),
+      H:p=>el('rect',{x:p[0]-4.5,y:p[1]-4.5,width:9,height:9,fill:'var(--blue)'}),O:p=>{el('line',{x1:p[0]-5,y1:p[1]-5,x2:p[0]+5,y2:p[1]+5,stroke:'var(--blue)','stroke-width':2.4});el('line',{x1:p[0]-5,y1:p[1]+5,x2:p[0]+5,y2:p[1]-5,stroke:'var(--blue)','stroke-width':2.4})}};
+    // labels: spread around their point, away from T, and nudge apart when two points are close
+    const placed=[[T[0],T[1]]];
+    for(const k of ['G','I','O','H']){const p=centres[k];if(!isFinite(p[0]))continue;mk[k](p);
+      let best=null;for(let j=0;j<12;j++){const t=j*Math.PI/6,q=[p[0]+16*Math.cos(t),p[1]+16*Math.sin(t)+5];const m=Math.min(...placed.map(r=>dist(r,q)),...Object.values(centres).map(r=>dist(r,q)+6));if(!best||m>best[0])best=[m,q]}
+      placed.push(best[1]);lbl(best[1][0],best[1][1],k,'var(--blue)',15)}}
+  // Torricelli point
+  if(big<0){el('circle',{cx:T[0],cy:T[1],r:6.5,fill:'var(--red)',stroke:'var(--panel)','stroke-width':2});
+    const dirs=P.map(v=>Math.atan2(v[1]-T[1],v[0]-T[0])).sort((x,y)=>x-y);let m=0,w=-1;
+    for(let i=0;i<3;i++){const a1=dirs[i],a2=i<2?dirs[i+1]:dirs[0]+2*Math.PI,mid=(a1+a2)/2;const q=[T[0]+18*Math.cos(mid),T[1]+18*Math.sin(mid)];
+      const clear=Math.min(...Object.values(centres).map(r=>dist(r,q)));if(clear>w){w=clear;m=mid}}
+    lbl(T[0]+18*Math.cos(m),T[1]+18*Math.sin(m)+6,'T','var(--red)',17)}
+  // vertices (draggable)
+  P.forEach((v,i)=>{const g=document.createElementNS(NS,'g');g.dataset.i=i;g.style.cursor='grab';svg.append(g);
+    const h=document.createElementNS(NS,'circle');Object.entries({cx:v[0],cy:v[1],r:22,fill:'transparent'}).forEach(([k,x])=>h.setAttribute(k,x));g.append(h);
+    const d=document.createElementNS(NS,'circle');Object.entries({cx:v[0],cy:v[1],r:8,fill:'var(--ink)',stroke:'var(--panel)','stroke-width':2.5}).forEach(([k,x])=>d.setAttribute(k,x));g.append(d);
+    const u=sub(v,[CX,CY]),k=(R+24)/R,t=document.createElementNS(NS,'text');
+    Object.entries({x:CX+u[0]*k,y:CY+u[1]*k+6,'text-anchor':'middle','font-size':19,'font-weight':700,'font-style':'italic',fill:'var(--ink)'}).forEach(([kk,x])=>t.setAttribute(kk,x));t.textContent=names[i];g.append(t)});
+  // numbers
+  const f=x=>L10N.num(x.toFixed(1));
+  const s=[a,b,c].sort((x,y)=>x-y),mst=s[0]+s[1],L=big<0?dist(T,A)+dist(T,B)+dist(T,C):mst,u=100/(2*R);
   document.getElementById('vL').textContent=f(L*u);
   document.getElementById('vM').textContent=f(mst*u);
-  document.getElementById('vS').textContent=f((1-L/mst)*100)+'%';
-  document.getElementById('vSt').textContent=L10N.save;
-  document.getElementById('status').textContent=big>=0?L10N.obtuse(names[big],Math.round(angs[big])):L10N.acute(f(dist(A,ap[0])*u));
+  document.getElementById('vS').textContent=f(Math.max(0,1-L/mst)*100)+'%';
+  const eq=[steps[0]===steps[1],steps[1]===steps[2],steps[0]===steps[2]],kind=eq.every(Boolean)?'equi':eq.some(Boolean)?'iso':'gen';
+  const maxA=Math.max(...angs),sub2=maxA===90?L10N.right:maxA>90?L10N.obtuse:L10N.acute;
+  document.getElementById('kind').textContent=L10N.kinds[kind]+(kind==='equi'?'':', '+sub2);
+  document.getElementById('angles').textContent=L10N.angles(angs.map((x,i)=>names[i]+' '+L10N.num(String(x))+'°'));
+  let st;
+  if(big>=0&&angs[big]>120)st=L10N.st.at(names[big]);
+  else if(big>=0)st=L10N.st.is120(names[big]).trim();
+  else if(kind==='equi')st=L10N.st.equi;
+  else if(kind==='iso'){const apexI=steps.findIndex((x,i)=>steps[(i+1)%3]===steps[(i+2)%3]);const ax=sub(P[apexI],mul(add(P[(apexI+1)%3],P[(apexI+2)%3]),.5));
+    const order=[['T',T],...Object.entries(centres)].map(([k,p])=>[k,dotp(sub(p,P[(apexI+1)%3]),ax)]).sort((x,y)=>x[1]-y[1]).map(x=>x[0]);
+    st=L10N.st.iso+order.join(', ')+'.'}
+  else st=L10N.st.gen;
+  if(maxA>90&&kind!=='equi'&&!(big>=0&&angs[big]>120))st+=L10N.st.out;
+  document.getElementById('status').textContent=st;
 }
 let drag=-1;
-function pt(e){const r=svg.getBoundingClientRect(),vb=[600,480],s=Math.min(r.width/vb[0],r.height/vb[1]),ox=(r.width-vb[0]*s)/2,oy=(r.height-vb[1]*s)/2;return[Math.max(15,Math.min(585,(e.clientX-r.left-ox)/s)),Math.max(15,Math.min(465,(e.clientY-r.top-oy)/s))]}
+function nearest(e){const r=svg.getBoundingClientRect(),s=Math.min(r.width,r.height)/640,ox=(r.width-640*s)/2,oy=(r.height-640*s)/2;
+  const x=(e.clientX-r.left-ox)/s-CX,y=(e.clientY-r.top-oy)/s-CY;let t=Math.atan2(y,x)-Math.PI/2;return((Math.round(t/(2*Math.PI/N))%N)+N)%N}
 svg.addEventListener('pointerdown',e=>{const g=e.target.closest('g[data-i]');if(!g)return;drag=+g.dataset.i;svg.setPointerCapture(e.pointerId);e.preventDefault()});
-svg.addEventListener('pointermove',e=>{if(drag<0)return;P[drag]=pt(e);draw()});
+svg.addEventListener('pointermove',e=>{if(drag<0)return;const i=nearest(e);if(V.some((v,k)=>k!==drag&&v===i)||V[drag]===i)return;V[drag]=i;draw()});
 const stop=()=>{drag=-1};svg.addEventListener('pointerup',stop);svg.addEventListener('pointercancel',stop);
-['tE','tC','tN'].forEach(id=>document.getElementById(id).addEventListener('change',draw));
-document.getElementById('reset').addEventListener('click',()=>{P=init.map(p=>p.slice());draw()});
-draw();
-
-
+['tP','tE','tC','tN'].forEach(id=>document.getElementById(id).addEventListener('change',draw));
+document.getElementById('presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;V=PRE[b.dataset.p].slice();draw()});
 window.addEventListener('hashchange',()=>{setLang();draw()});
+draw();
 }
 </script>
 </body>

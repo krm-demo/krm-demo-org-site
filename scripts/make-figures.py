@@ -541,7 +541,195 @@ def torricelli_napoleon():
     _save_wide("torricelli-napoleon.svg", int(w), int(h), parts)
 
 
+def _torricelli_of(A_, B_, C_):
+    """Torricelli point, or the vertex with an angle of 120° or more."""
+    P = (A_, B_, C_)
+    for i in range(3):
+        u, v = P[(i + 1) % 3] - P[i], P[(i + 2) % 3] - P[i]
+        if np.dot(u, v) / (np.linalg.norm(u) * np.linalg.norm(v)) <= -0.5:
+            return P[i]
+    return _meet(A_, _apex(B_, C_, A_), B_, _apex(C_, A_, B_))
+
+
+def _iso(x, y, z, o=(0., 0.), s=1.0):
+    """Isometric-ish projection: x to the right and down, y to the left and down, z up."""
+    return np.array([o[0] + s * (x - y) * 0.87, o[1] + s * ((x + y) * 0.5 - z)])
+
+
+def torricelli_table():
+    """The physicist's experiment in 3D: a table with three holes, strings tied in a knot, equal weights below."""
+    w, h, o = 640, 470, (300., 70.)
+    P = lambda x, y, z: _iso(x, y, z, o)
+    L, D, th, legh = 300, 220, 14, 250
+    top = [P(0, 0, 0), P(L, 0, 0), P(L, D, 0), P(0, D, 0)]
+    parts = []
+    for x, y in ((14, 14), (L - 14, 14), (L - 14, D - 14), (14, D - 14)):
+        a, b = P(x, y, -th), P(x, y, -th - legh)
+        parts.append(seg(*a, *b, INK, 5))
+    front = [P(0, D, 0), P(L, D, 0), P(L, D, -th), P(0, D, -th)]
+    side = [P(L, 0, 0), P(L, D, 0), P(L, D, -th), P(L, 0, -th)]
+    parts += [_poly(front, INK, 1.2, A, 0.25), _poly(side, INK, 1.2, A, 0.35), _poly(top, INK, 1.5, A, 0.10)]
+    holes3 = [np.array([70., 150.]), np.array([240., 175.]), np.array([150., 45.])]
+    T2 = _torricelli_of(*holes3)
+    knot = P(*T2, 0)
+    hang = (150, 115, 185)
+    for (x, y), dz in zip(holes3, hang):   # strings and weights under the table, drawn first
+        a, b = P(x, y, 0), P(x, y, -dz)
+        parts.append(seg(*a, *b, INK, 1.3))
+    for (x, y), dz in zip(holes3, hang):
+        c = P(x, y, -dz - 16)
+        parts.append(f'<rect x="{c[0] - 13:.1f}" y="{c[1] - 16:.1f}" width="26" height="32" rx="4" '
+                     f'style="fill:{A};stroke:{INK};stroke-width:1"/>')
+    for x, y in holes3:
+        c = P(x, y, 0)
+        parts.append(f'<ellipse cx="{c[0]:.1f}" cy="{c[1]:.1f}" rx="7" ry="4" style="fill:{INK}"/>')
+    for x, y in holes3:
+        parts.append(seg(*knot, *P(x, y, 0), B, 3))
+    parts += [dot(*knot, B, 5)]
+    for (x, y), s in zip(holes3, "ABC"):
+        c = P(x, y, 0)
+        parts.append(text(c[0] - 14, c[1] - 8, s, italic=True, size=17))
+    parts.append(text(knot[0] + 16, knot[1] + 6, "T", color=B, size=18, italic=True))
+    for (x, y), dz in zip(holes3, hang):
+        c = P(x, y, -dz - 16)
+        parts.append(text(c[0], c[1] + 5, "m", color="#fff", size=14, italic=True))
+    save("torricelli-table.svg", w, h, parts)
+
+
+def torricelli_pulleys():
+    """Three rollers at A, B, C, one elastic band wound round them and threaded through a small ring at T."""
+    A_, B_, C_ = np.array([90., 300.]), np.array([470., 300.]), np.array([230., 60.])
+    T = _torricelli_of(A_, B_, C_)
+    r, parts = 22, []
+    for v in (A_, B_, C_):
+        d = (v - T) / np.linalg.norm(v - T)
+        n = np.array([-d[1], d[0]])
+        p1, p2 = v + r * n, v - r * n
+        q1, q2 = T + 5 * n, T - 5 * n
+        parts += [seg(*q1, *p1, B, 2.4), seg(*q2, *p2, B, 2.4)]
+        far = v + r * d
+        cr = lambda u, w: u[0] * w[1] - u[1] * w[0]
+        sw = 1 if cr(p1 - v, far - v) > 0 else 0
+        parts.append(f'<path d="M{p1[0]:.1f} {p1[1]:.1f} A{r} {r} 0 0 {sw} {far[0]:.1f} {far[1]:.1f} '
+                     f'A{r} {r} 0 0 {sw} {p2[0]:.1f} {p2[1]:.1f}" style="fill:none;stroke:{B};stroke-width:2.4"/>')
+    for v, s in zip((A_, B_, C_), "ABC"):
+        parts += [f'<circle cx="{v[0]:.1f}" cy="{v[1]:.1f}" r="{r - 2}" style="fill:{A};fill-opacity:.18;stroke:{INK};stroke-width:1.5"/>',
+                  dot(*v, INK, 3)]
+        g = (A_ + B_ + C_) / 3
+        parts.append(_label(v, s, g, gap=40))
+    parts += [f'<circle cx="{T[0]:.1f}" cy="{T[1]:.1f}" r="9" style="fill:none;stroke:{INK};stroke-width:3"/>',
+              text(T[0] - 26, T[1] + 6, "T", color=INK, size=18, italic=True)]
+    parts += _angles120(T, (A_, B_, C_), 34)
+    save("torricelli-pulleys.svg", 560, 370, parts)
+
+
+def torricelli_obtuse():
+    """An angle of 120° or more at C: no inner point sees the sides at 120°, the best network is CA + CB."""
+    A_, B_, C_ = np.array([40., 220.]), np.array([500., 220.]), np.array([300., 130.])
+    parts = [_poly([A_, B_, C_], INK, 2), seg(*A_, *B_, GRID, 1.2, "5 4"),
+             seg(*C_, *A_, B, 3.5), seg(*C_, *B_, B, 3.5)]
+    u, v = A_ - C_, B_ - C_
+    a1, a2 = np.arctan2(u[1], u[0]), np.arctan2(v[1], v[0])
+    r = 30
+    parts.append(f'<path d="M{C_[0] + r * np.cos(a1):.1f} {C_[1] + r * np.sin(a1):.1f} A{r} {r} 0 0 0 '
+                 f'{C_[0] + r * np.cos(a2):.1f} {C_[1] + r * np.sin(a2):.1f}" style="fill:none;stroke:{B};stroke-width:1.3"/>')
+    ang = np.degrees(np.arccos(np.dot(u, v) / np.linalg.norm(u) / np.linalg.norm(v)))
+    parts.append(text(C_[0] - 4, C_[1] + 54, f"{ang:.0f}° ≥ 120°", color=B, size=14))
+    g = (A_ + B_ + C_) / 3
+    for p, s in zip((A_, B_, C_), "ABC"):
+        parts += [dot(*p, INK, 4), _label(p, s, g, gap=18)]
+    parts.append(text(C_[0] + 14, C_[1] - 14, "= T", color=B, size=16, italic=True, anchor="start"))
+    save("torricelli-obtuse.svg", 540, 260, parts)
+
+
+def _centers(A_, B_, C_):
+    a, b, c = np.linalg.norm(B_ - C_), np.linalg.norm(C_ - A_), np.linalg.norm(A_ - B_)
+    G = (A_ + B_ + C_) / 3
+    I = (a * A_ + b * B_ + c * C_) / (a + b + c)
+    d = 2 * (A_[0] * (B_[1] - C_[1]) + B_[0] * (C_[1] - A_[1]) + C_[0] * (A_[1] - B_[1]))
+    sq = [p @ p for p in (A_, B_, C_)]
+    O = np.array([sq[0] * (B_[1] - C_[1]) + sq[1] * (C_[1] - A_[1]) + sq[2] * (A_[1] - B_[1]),
+                  sq[0] * (C_[0] - B_[0]) + sq[1] * (A_[0] - C_[0]) + sq[2] * (B_[0] - A_[0])]) / d
+    H = A_ + B_ + C_ - 2 * O
+    return {"G": G, "I": I, "H": H, "O": O}
+
+
+def torricelli_centers():
+    """Torricelli point among the classical centres: scalene obtuse, isosceles, equilateral."""
+    tris = [
+        [np.array([0., 230.]), np.array([300., 230.]), np.array([95., 120.])],
+        [np.array([370., 230.]), np.array([510., 230.]), np.array([440., 20.])],
+        [np.array([570., 230.]), np.array([760., 230.]), np.array([665., 230 - 190 * np.sqrt(3) / 2])],
+    ]
+    marks = {"G": lambda p: dot(*p, A, 3.5),
+             "I": lambda p: dot(*p, A, 4, hollow=True),
+             "H": lambda p: f'<rect x="{p[0] - 3.5:.1f}" y="{p[1] - 3.5:.1f}" width="7" height="7" style="fill:{A}"/>',
+             "O": lambda p: seg(p[0] - 4, p[1] - 4, p[0] + 4, p[1] + 4, A, 2) + seg(p[0] - 4, p[1] + 4, p[0] + 4, p[1] - 4, A, 2)}
+    parts, pts = [], []
+    for k, (A_, B_, C_) in enumerate(tris):
+        T = _torricelli_of(A_, B_, C_)
+        cs = _centers(A_, B_, C_)
+        pts += [A_, B_, C_] + list(cs.values())
+        parts.append(_poly([A_, B_, C_], INK, 1.8))
+        if k == 0:
+            O = cs["O"]
+            R = np.linalg.norm(A_ - O)
+            parts.append(seg(*cs["H"], *O, GRID, 1, "4 4"))
+        if k == 1:
+            parts.append(seg(440, 10, 440, 242, GRID, 1, "4 4"))
+        for v in (A_, B_, C_):
+            parts.append(seg(*T, *v, B, 1.6))
+        for name, p in cs.items():
+            parts.append(marks[name](p))
+            if k == 0:
+                dv = np.array({"G": (-1, 0.4), "I": (0.2, -1), "H": (1, 0), "O": (1, 0)}[name])
+                parts.append(text(p[0] + 14 * dv[0], p[1] + 14 * dv[1] + 5, name, color=A, size=14, italic=True))
+        parts.append(dot(*T, B, 4.5))
+        if k == 0:
+            parts.append(text(T[0] - 4, T[1] + 22, "T", color=B, size=15, italic=True))
+    pts = np.array(pts)
+    lo, hi = pts.min(axis=0) - 25, pts.max(axis=0) + 25
+    parts = [f'<g transform="translate({-lo[0]:.1f},{-lo[1]:.1f})">'] + parts + ["</g>"]
+    save("torricelli-centers.svg", int(hi[0] - lo[0]), int(hi[1] - lo[1]), parts)
+
+
+def torricelli_square():
+    """Four networks for the corners of a square: three sides, the cross, and the two Steiner trees."""
+    s, gap, y0, parts = 150, 40, 25, []
+    h = s / (2 * np.sqrt(3))
+    for k in range(4):
+        x0 = 20 + k * (s + gap)
+        Q = [np.array([x0, y0 + s]), np.array([x0 + s, y0 + s]), np.array([x0 + s, y0]), np.array([x0, y0])]
+        c = (Q[0] + Q[2]) / 2
+        parts.append(_poly(Q, GRID, 1, "none", 1, "4 4"))
+        if k == 0:
+            edges = [(Q[0], Q[1]), (Q[1], Q[2]), (Q[2], Q[3])]
+        elif k == 1:
+            edges = [(c, q) for q in Q]
+        elif k == 2:
+            S1, S2 = np.array([x0 + h, c[1]]), np.array([x0 + s - h, c[1]])
+            edges = [(S1, Q[0]), (S1, Q[3]), (S1, S2), (S2, Q[1]), (S2, Q[2])]
+        else:
+            S1, S2 = np.array([c[0], y0 + s - h]), np.array([c[0], y0 + h])
+            edges = [(S1, Q[0]), (S1, Q[1]), (S1, S2), (S2, Q[2]), (S2, Q[3])]
+        col = B if k >= 2 else INK
+        for p, q in edges:
+            parts.append(seg(*p, *q, col, 3))
+        for q in Q:
+            parts.append(dot(*q, INK, 4))
+        if k >= 2:
+            parts += [dot(*S1, B, 4), dot(*S2, B, 4)]
+        label = ["3", "2√2", "1 + √3", "1 + √3"][k]
+        parts.append(text(x0 + s / 2, y0 + s + 30, label, color=col, size=16))
+    save("torricelli-square.svg", 20 + 4 * s + 3 * gap + 20, y0 + s + 45, parts)
+
+
 if __name__ == "__main__":
+    torricelli_table()
+    torricelli_pulleys()
+    torricelli_obtuse()
+    torricelli_centers()
+    torricelli_square()
     torricelli_construction()
     torricelli_forces()
     torricelli_areas()

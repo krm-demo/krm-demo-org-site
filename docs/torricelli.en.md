@@ -1,6 +1,6 @@
 # The Torricelli point: the shortest road between three towns
 
-*A problem Fermat sent to Torricelli in a letter around 1640, and three solutions: one from physics, one with areas, one by rotating the plane. Along the way: what Napoleon has to do with it, and where it all leads when there are more than three towns. Proofs are folded under "Proof".*
+*A problem Fermat sent to Torricelli in a letter around 1640, and three solutions: one from physics, one with areas, one by rotating the plane. Along the way: how this point differs from the other notable points of a triangle, what Napoleon has to do with it, why a square has exactly two solutions, and where it all leads when there are more than three towns. Proofs are folded under "Proof".*
 
 **In short.** Join three points $A$, $B$, $C$ by a road network of the least total length. If every angle of the triangle is less than $120^\circ$, there is a point $T$ inside from which each side is seen at $120^\circ$, and the best network is the three segments $TA$, $TB$, $TC$. If one angle is $120^\circ$ or more, the two sides meeting at that vertex are enough. Below are three solutions: weights on strings, an equilateral triangle and areas, a rotation by $60^\circ$. You can drag the vertices on the [interactive drawing](projects/torricelli/demo.html#en): the point $T$ and the lengths follow along.
 
@@ -46,6 +46,10 @@ Potential energy and the resultant of forces.
 
 Take a horizontal table and drill three holes at $A$, $B$, $C$. Tie three strings of length $\ell$ in a knot $P$ on the table, pass the free ends through the holes and hang an equal weight of mass $m$ on each. Ignore friction.
 
+![A table with three holes, strings tied in a knot, three equal weights hanging below](figures/torricelli-table.svg)
+
+The table top is drawn transparent so that the weights show. The knot $T$ on the table is the Torricelli point of the triangle of holes.
+
 **Energy.** A length $f(P)$ of string lies on the table and $3\ell - f(P)$ hangs below it. The shorter the string on the table, the lower the weights:
 
 $$
@@ -69,6 +73,22 @@ Left: the forces acting on the knot. Right: the same vectors head to tail; the t
 **An obtuse angle.** If $\angle C \ge 120^\circ$, the resultant of the two forces pulling towards $A$ and $B$ is at most $mg$. The third weight wins and the knot slips into the hole $C$. That is the second case of the answer.
 
 A soap film between two clear plates with three pins does the same experiment. Surface tension shrinks the film's area, that is, the length of the network, and the films always meet three at a time at $120^\circ$.
+
+**Rollers and a rubber band.** One more version of the experiment, with no table and no weights. Fix three rollers at $A$, $B$, $C$. Take **one** closed rubber band, stretch it over the rollers and thread all its strands through a small ring $P$. There is no friction in the rollers or in the ring.
+
+![Three rollers, one rubber band and a ring at T](figures/torricelli-pulleys.svg)
+
+Each roller is joined to the ring by two strands of the band, so the band's length is $2f(P)$ plus the arcs on the rollers, which hardly change.
+
+There is one band and it slides freely, so its tension $\tau$ is the same everywhere, however far it is stretched. Each roller pulls the ring with two strands, a force of $2\tau$ towards it. Three equal forces again give angles of $120^\circ$, and the ring settles at $T$. In terms of energy: the band's energy grows with its length, and its length is $2f(P) + \text{const}$.
+
+An important trap: take **three separate** springs of zero rest length (obeying Hooke's law) instead of one band, and the ring goes somewhere else entirely. Each spring pulls with a force proportional to its length:
+
+$$
+k\,(A - P) + k\,(B - P) + k\,(C - P) = 0 \quad\Longrightarrow\quad P = \frac{A + B + C}{3} .
+$$
+
+That is the **centroid**, where the medians meet. It minimises the sum of *squared* distances $PA^2 + PB^2 + PC^2$, while the Torricelli point minimises the sum of the distances themselves. §6 shows how these points differ.
 
 ## 3. Applied math
 
@@ -148,9 +168,44 @@ Substitute $2ac\cos B = a^2 + c^2 - b^2$ and $ac\sin B = 2S$:
 $A'C^2 = a^2 + c^2 - \tfrac12(a^2 + c^2 - b^2) + 2\sqrt3\,S = \tfrac12(a^2+b^2+c^2) + 2\sqrt3\,S$.
 </details>
 
+**An angle of $120^\circ$ or more.** If $\angle C \ge 120^\circ$, no point inside sees the sides at $120^\circ$. The Simpson lines still meet, but outside the triangle, and the formula above does not apply. The minimum of $f$ is at the vertex $C$ itself, and the best network is the two sides $CA$ and $CB$.
+
+![A triangle with an angle over 120°: the best network is the two sides at that vertex](figures/torricelli-obtuse.svg)
+
+The vertex $C$ itself plays the part of $T$. The third side $AB$ (dashed) is not needed.
+
+<details markdown="1">
+<summary>Proof</summary>
+
+Move from $C$ by a small vector $\vec u$. The distances to $A$ and to $B$ together drop by at most $|\vec u|\cdot|\vec e_{CA} + \vec e_{CB}|$, and the distance to $C$ grows by exactly $|\vec u|$. Two unit vectors at an angle $\gamma$ add up to a vector of length $2\cos(\gamma/2)$. For $\gamma \ge 120^\circ$ that is at most $2\cos 60^\circ = 1$, so $f$ does not decrease in any direction. The function $f$ is convex, so $C$ is the global minimum. In the physical model it is the knot that slipped into the hole $C$ (§2).
+</details>
+
 **What the point $T$ saves.** For an equilateral triangle with side 1 the formula gives $\tfrac32 + 2\sqrt3\cdot\tfrac{\sqrt3}{4} = 3$, so the length is $\sqrt3 \approx 1.732$. Without $T$ two sides would be needed, length 2. The saving is $1 - \sqrt3/2 \approx 13.4\%$, and for three points it is never larger. The flatter the triangle, the smaller the saving; at an angle of $120^\circ$ it drops to zero.
 
-## 6. What Napoleon has to do with it
+## 6. Not the centroid, not the circumcentre
+
+A triangle has many notable points, and the Torricelli point is easy to confuse with them. It is a point of its own: in Clark Kimberling's Encyclopedia of Triangle Centers it is number X(13).
+
+| Point | Where lines meet | What it does |
+| --- | --- | --- |
+| $G$, centroid | medians | minimises $PA^2 + PB^2 + PC^2$ |
+| $I$, incentre | angle bisectors | equally far from the sides |
+| $O$, circumcentre | perpendicular bisectors | equally far from the vertices |
+| $H$, orthocentre | altitudes | lies with $G$ and $O$ on the Euler line |
+| $T$, Torricelli point | Simpson lines $AA'$, $BB'$, $CC'$ | minimises $PA + PB + PC$, sees the sides at $120^\circ$ |
+
+![Five notable points in a scalene, an isosceles and an equilateral triangle](figures/torricelli-centers.svg)
+
+Blue marks: $G$ a dot, $I$ a ring, $H$ a square, $O$ a cross. The orange dot with three segments is $T$. The dashed line is the Euler line in the first drawing and the axis of symmetry in the second.
+
+- **A scalene triangle.** All five points differ. $H$, $G$ and $O$ lie on one line, the Euler line, while $T$ and $I$ lie off it. In an obtuse triangle $H$ and $O$ move outside, while $T$ stays inside as long as the angle is below $120^\circ$.
+- **An isosceles triangle.** All five points lie on the axis of symmetry, each in its own place. In a tall, sharp triangle they go $H$, $T$, $I$, $G$, $O$ from bottom to top. As the apex angle grows, the points change places, and at $120^\circ$ the point $T$ reaches the apex.
+- **An equilateral triangle.** All five points coincide with the centre. Only here are the roads of the network at once medians, bisectors and altitudes.
+- **An angle of $120^\circ$ or more.** $T$ coincides with the vertex of that angle (§5), and the other points behave as usual.
+
+All these cases can be tried on the [interactive drawing](projects/torricelli/demo.html#en). There the vertices move over 24 equally spaced points of the circumcircle. The angles of the triangle are then multiples of $7.5^\circ$, and the grid contains all the interesting cases: $30^\circ$, $45^\circ$, $60^\circ$, $90^\circ$ and exactly $120^\circ$.
+
+## 7. What Napoleon has to do with it
 
 > **Napoleon's theorem.** If equilateral triangles are built outward on the sides of any triangle, their centres form an equilateral triangle.
 
@@ -162,9 +217,43 @@ The theorem is tied directly to the Torricelli point. The centres of the outer t
 
 **Did Napoleon prove it?** Probably not. Napoleon did love geometry and knew Laplace and Lagrange well. Laplace is said to have told him in 1797: "We expect all things from you, General, except a lesson in geometry." But the earliest known appearance of the theorem in print is a question by William Rutherford in the English almanac *The Ladies' Diary* for 1825, four years after the emperor's death, and Napoleon's name is not there. Similar problems were set in a University of Dublin examination in 1820. The earliest known attribution to Napoleon is in Faifofer's Italian school geometry of 1911.
 
-## 7. More than three points: Steiner networks
+## 8. The square: exactly two solutions
 
-For $n$ points the shortest network is again a tree, but with extra junctions, the **Steiner points**. Exactly three roads meet at each of them, at $120^\circ$, so locally it is always our problem. There are at most $n - 2$ Steiner points.
+Protasov's lecture starts with the square too: four villages stand at the corners of a square with side 1, and they must be joined by the shortest road network. The obvious candidates:
+
+| Network | Length |
+| --- | --- |
+| three sides of the square | $3$ |
+| one junction (the Torricelli point of three corners) plus one more side | $1 + \sqrt{2+\sqrt3} \approx 2.93$ |
+| the cross along the diagonals | $2\sqrt2 \approx 2.83$ |
+| two junctions at $120^\circ$ | $1 + \sqrt3 \approx 2.73$ |
+
+![Networks for the corners of a square: three sides, the cross and the two Steiner networks](figures/torricelli-square.svg)
+
+Black: three sides and the cross. Orange: the two solutions, the network with a horizontal bridge and the same network turned by $90^\circ$.
+
+That the cross beats three sides is easy to guess. The surprise is that the cross can be improved, and that there are exactly two best solutions. Four observations explain it.
+
+1. **No angle anywhere is below $120^\circ$.** If two roads leave a point at a smaller angle, their beginnings can be replaced by a star with a Torricelli point (§0), and the network gets shorter. So in a shortest network at most three roads meet at any node. The cross, with four roads at $90^\circ$, loses at once: its centre can be split into two junctions.
+2. **One road leaves each corner of the square.** All roads go into the square, and the square's angle is $90^\circ$. Two roads from one corner would be less than $120^\circ$ apart.
+3. **There are exactly two junctions.** The network is a tree with four leaves, the corners, and $k$ junctions of three roads each. The degrees add up to twice the number of edges: $4 + 3k = 2(4 + k - 1)$, so $k = 2$. This is the bound "at most $n - 2$ Steiner points" from §9, reached exactly.
+4. **Each junction serves two neighbouring corners.** Each junction is joined to two corners and to the other junction. The corners split into pairs in three ways: $\{A,B\},\{C,D\}$, $\{B,C\},\{D,A\}$, or along the diagonals. The diagonal split fails: its roads would cross, and a shortest network has no crossings (at a crossing some angle is below $120^\circ$). Two splits into neighbouring pairs remain, and each gives exactly one network.
+
+<details markdown="1">
+<summary>The length of the square's Steiner network</summary>
+
+Let a junction $S$ serve the corners $A = (0, 0)$ and $D = (0, 1)$ and sit on the midline at $(h, \tfrac12)$. The roads $SA$ and $SD$ make $120^\circ$ with the bridge, so they run at $60^\circ$ to the horizontal. Then $h = \tfrac12 \cot 60^\circ = \tfrac{1}{2\sqrt3}$, and each of these roads has length $\tfrac{1/2}{\sin 60^\circ} = \tfrac{1}{\sqrt3}$. In total:
+
+$$
+4\cdot\frac{1}{\sqrt3} + \Bigl(1 - \frac{2}{2\sqrt3}\Bigr) = 1 + \frac{3}{\sqrt3} = 1 + \sqrt3 \approx 2.732 .
+$$
+</details>
+
+**A rectangle.** For an $a \times b$ rectangle with $a > b$ the same reasoning gives two networks, of length $a + \sqrt3\,b$ (bridge along the long side) and $b + \sqrt3\,a$ (along the short side). The first is always shorter, so the solution is unique. The square is the only case where the two are equal. It is a good example that a Steiner problem may have more than one solution, and that the symmetry of the problem need not pass to the solution: the square is symmetric under a $90^\circ$ turn, and neither of its two solutions is.
+
+## 9. More than three points: Steiner networks
+
+For $n$ points the shortest network is again a tree, but with extra junctions, the **Steiner points**. Exactly three roads meet at each of them, at $120^\circ$, so locally it is always our problem. There are at most $n - 2$ Steiner points; the square (§8) has exactly two.
 
 The hard part is elsewhere: there are so many ways to join the points by a tree that the general problem is NP-hard. It comes up in planning roads, pipelines and power grids and in routing microchips. Jarník and Kössler stated it for any number of points in 1934; the name "Steiner problem" stuck thanks to Courant and Robbins' book *What Is Mathematics?*.
 

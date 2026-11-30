@@ -19,15 +19,15 @@
     }
   },
   "summary": {
-    "en": "How to join three points by the shortest network: a problem from Fermat's letter to Torricelli, solved three ways (weights on strings, areas, a 60° rotation), with Napoleon's theorem and Steiner networks on the side.",
-    "ru": "Как соединить три точки кратчайшей сетью: задача из письма Ферма к Торричелли и три её решения (грузы на нитях, площади, поворот на 60°), а заодно теорема Наполеона и сети Штейнера."
+    "en": "How to join three points by the shortest network: a problem from Fermat's letter to Torricelli, solved three ways (physics, applied math, pure geometry), how this point differs from the other centres of a triangle, why a square has exactly two solutions, and Napoleon's theorem on the side.",
+    "ru": "Как соединить три точки кратчайшей сетью: задача из письма Ферма к Торричелли и три её решения (физика, прикладная математика, чистая геометрия), чем эта точка отличается от других центров треугольника, почему у квадрата ровно два решения, а заодно теорема Наполеона."
   },
   "icon": {
     "large": "icons/torricelli.svg",
     "small": "icons/torricelli.svg"
   },
   "createdAt": "2026-11-30T00:45:00+01:00",
-  "updatedAt": "2026-11-30T00:45:00+01:00",
+  "updatedAt": "2026-11-30T14:00:00+01:00",
   "stats": {
     "lastSeenAt": null,
     "visitors": null,
