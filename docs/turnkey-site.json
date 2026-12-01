@@ -1,0 +1,36 @@
+{
+  "id": "turnkey-site",
+  "kind": "article",
+  "category": "it",
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "title": {
+    "en": {
+      "full": "A turnkey site for a friend: from a mailbox to CloudFront",
+      "medium": "A turnkey site for a friend",
+      "short": "Turnkey site"
+    },
+    "ru": {
+      "full": "Сайт для друга под ключ: от почтового ящика до CloudFront",
+      "medium": "Сайт для друга под ключ",
+      "short": "Сайт под ключ"
+    }
+  },
+  "summary": {
+    "en": "Everything in the order worth doing it: the business's own mailbox, GitHub organization, AWS account and domain, a private bucket behind CloudFront, four languages, publishing on every push without a single stored key, a visit counter and search engines. Who presses which buttons, and what changes for other domains.",
+    "ru": "Всё в том порядке, в каком стоит делать: свой почтовый ящик, организация GitHub, аккаунт AWS и домен бизнеса, закрытый бакет за CloudFront, четыре языка, публикация по каждому push без единого сохранённого ключа, счётчик посещений и поисковики. Кто какие кнопки нажимает и что меняется для других доменов."
+  },
+  "icon": {
+    "large": "icons/turnkey-site.svg",
+    "small": "icons/turnkey-site.svg"
+  },
+  "createdAt": "2026-12-01T06:00:00+01:00",
+  "updatedAt": "2026-12-01T06:00:00+01:00",
+  "stats": {
+    "lastSeenAt": null,
+    "visitors": null,
+    "uniqueVisitors": null
+  }
+}
