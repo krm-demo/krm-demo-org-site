@@ -44,6 +44,7 @@ Sources of https://krm-demo.org.
   the profiles by `scripts/Home.java`); articles only in English stay English. On an article the switch opens the
   translation, or is greyed out when there is none. The footer (`build-site-info.js`) speaks both languages.
 - `scripts/install-build-deps.sh` — installs what the build needs (Python: `markdown`, `pygments`; Node: `katex`). Run it once before a local build.
+- `site/site-visits.js` — the footer's second line, "Site visits: N today · N last 7 days · N last 30 days · N all time", from the shared visits API ([ai-sites-visits](https://github.com/krm-demo/ai-sites-visits)); page views are sent by its `visits.js`. Empty on the preview, which is not counted.
 - `site/build-site-info.js` also shares its date wording as `window.krmTime` (`relative`, `natural`); `home.js` uses it for the
   "3 hours ago" under the category and date of each entry in Something New.
 - `site/visit-badge.js` — the "Opened this week: N" line on article pages. It reads `stats.json`, which is **not** built here:

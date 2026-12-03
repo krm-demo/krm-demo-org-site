@@ -228,6 +228,8 @@ html[data-skin="pulp"] .site-foot { border-top-width: 4px; }
 #build-info a:hover { color: var(--link-hover); }
 #build-info .foot-reload { font-weight: 700; color: var(--link); }
 .build-info-dim { font-style: italic; opacity: 0.75; }   /* the words around the data: "published", "yesterday" */
+#site-visits { margin-top: 0.2rem; }   /* site-visits.js: "Site visits: 12 today · 80 last 7 days · …" */
+#site-visits b { font-weight: 700; color: var(--ink); }
 
 /* "New version published" notice (build-site-info.js). Shown only when a newer build exists. */
 .new-version {
