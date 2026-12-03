@@ -5,7 +5,7 @@
 #
 # Used by both workflows so the preview and the release are built the same way.
 # Outside GitHub Actions the GITHUB_* variables are missing and "local" values are written instead.
-# Needs the packages installed by scripts/install-build-deps.sh.
+# Needs the packages installed by scripts/install-build-deps.sh, and th-tool (scripts/th-tool.sh).
 set -euo pipefail
 
 TARGET="${1:-local}"
@@ -26,8 +26,8 @@ for md in docs/*.md; do
   scripts/md-to-html.py "$md" "dist/$(basename "${md%.md}").html"
 done
 
-# Home page: category chips, Current Exhibition and The Collection, from the profiles docs/<id>.json.
-scripts/build-home.py dist
+# Home page: site/index.html is a th-tool template; scripts/Home.java (cu.home) reads the profiles docs/<id>.json.
+scripts/th-tool.sh process site/index.html --output dist/index.html
 
 # Version shown in the footer.
 #   release (a v* tag):  the tag plus the run number of the release workflow, e.g. v0.3.0.3
