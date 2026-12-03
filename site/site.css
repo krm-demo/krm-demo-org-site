@@ -230,6 +230,7 @@ html[data-skin="pulp"] .site-foot { border-top-width: 4px; }
 .build-info-dim { font-style: italic; opacity: 0.75; }   /* the words around the data: "published", "yesterday" */
 #site-visits { margin-top: 0.2rem; }   /* site-visits.js: "Site visits: 12 today · 80 last 7 days · …" */
 #site-visits b { font-weight: 700; color: var(--ink); }
+#site-visits a { color: inherit; }
 
 /* "New version published" notice (build-site-info.js). Shown only when a newer build exists. */
 .new-version {
@@ -506,3 +507,30 @@ article figure + p { margin-bottom: 1.75rem; font-size: 0.875em; line-height: 1.
     .article-layout { display: block; }
     article details { border: 0; background: none; padding: 0; }
 }
+
+/* The visits page (visits.html, visits-page.js) */
+.visits-page h1 { margin-bottom: 0.3rem; }
+.v-controls { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 1rem 0; }
+.v-filter { margin-left: 0.6rem; color: var(--ink-soft); }
+.v-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.6rem; margin: 1rem 0 1.5rem; }
+.v-card { border: 1px solid var(--rule); border-radius: 6px; padding: 0.6rem 0.8rem; }
+.v-card b { display: block; font-size: 1.6rem; color: var(--ink); }
+.v-card span { color: var(--ink-soft); font-size: 0.85rem; }
+.v-chart svg { width: 100%; height: 9rem; display: block; }
+.v-axis { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--ink-soft); }
+.v-table { width: 100%; border-collapse: collapse; }
+.v-table td { padding: 0.25rem 0.4rem; border-bottom: 1px solid var(--rule); }
+.v-table td:last-child { text-align: right; font-variant-numeric: tabular-nums; width: 4rem; }
+.v-table tr { cursor: pointer; }
+.v-table tr.v-on td { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.v-bar { display: inline-block; width: 100%; min-width: 4rem; }
+.v-table td.v-bar { width: 35%; }
+.v-bar i { display: block; height: 0.55rem; border-radius: 3px; background: var(--fig-a); }
+.v-bars { list-style: none; padding: 0; margin: 0; }
+.v-bars li { display: grid; grid-template-columns: minmax(0, 11rem) 1fr 3rem; gap: 0.5rem; align-items: center; padding: 0.12rem 0; }
+.v-bars b { text-align: right; font-variant-numeric: tabular-nums; }
+.v-bar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem 2rem; }
+.v-map svg { width: 100%; height: auto; display: block; border: 1px solid var(--rule); border-radius: 6px; }
+.v-code { overflow-x: auto; font-size: 0.8rem; border: 1px solid var(--rule); border-radius: 6px; padding: 0.6rem; }
+.v-none { color: var(--ink-soft); }

@@ -2,6 +2,7 @@
 // The numbers come from the shared visits API (https://github.com/krm-demo/ai-sites-visits): /stats answers with the
 // daily rows of the site the page comes from (its Origin), so the same script shows nothing on the preview, which is
 // not counted. Page views are sent by visits.js, loaded next to this script. English or Russian, after <html lang>.
+// "Site visits" opens visits.html, the details by article, place, device and version.
 (function () {
   var API = 'https://visits.krm-demo.org/stats?days=92';
   var L = {
@@ -37,7 +38,7 @@
       foot.appendChild(el);
     }
     // The API keeps 92 days per answer; while the counter is younger than that, those days are all of its history.
-    el.innerHTML = '<span class="build-info-dim">' + t.visits + ':</span> ' +
+    el.innerHTML = '<a class="build-info-dim" href="visits.html">' + t.visits + ':</a> ' +
       [item(sum[0], t.today), item(sum[1], t.week), item(sum[2], t.month),
        item(sum[3], oldest < 91 ? t.all : t.d92)].join(' · ');
   }
