@@ -94,6 +94,7 @@ TEMPLATE = """<!DOCTYPE html>
 <script src="build-site-info.js"></script>
 <script src="visit-badge.js"></script>
 <script src="https://visits.krm-demo.org/visits.js" data-version-json="build-site.json" defer></script>
+<script src="site-visits.js" defer></script>
 
 </body>
 </html>

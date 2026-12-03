@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n th:inline="none">
+<head>
+    <title data-ru-text="krm-demo · посещения">krm-demo · visits</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Site icon [(-)]: site.js swaps these for the current skin (drawn by scripts/make-favicons.py). -->
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-light-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-light-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-light-180x180.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#123a73">
+    <link href="site.css" rel="stylesheet">
+    <script src="site.js"></script>
+</head>
+<body>
+
+<!-- Header: site name on the left, skin switcher (built by site.js) on the right -->
+<header class="site-head">
+    <div class="wrap">
+        <a class="brand" href="./" aria-label="krm-demo"><span class="wm-br" aria-hidden="true">[(</span><span class="wm-name" aria-hidden="true">krm-demo</span><span class="wm-br" aria-hidden="true">)]</span></a>
+        <div id="lang-switch"></div>
+        <div id="skin-switch"></div>
+    </div>
+</header>
+
+<main class="wrap visits-page">
+
+    <!-- A th-tool template (scripts/build.sh). The numbers are drawn in the browser by visits-page.js from the shared
+         visits API (https://github.com/krm-demo/ai-sites-visits); the build adds only the list of pages and titles. -->
+    <h1 data-ru-text="Кто и что читает">Who reads what</h1>
+    <p class="section-note" data-ru-text="Посещения krm-demo.org: по дням, статьям, местам, устройствам и версиям сайта. Без cookie и без IP-адресов; данные — общий сервис ai-sites-visits.">Visits to krm-demo.org by day, article, place, device and site version. No cookies, no IP addresses; the numbers come from the shared service ai-sites-visits.</p>
+
+    <div class="v-controls" role="group" aria-label="Period" data-ru-label="Период">
+        <button type="button" class="chip" data-days="7" aria-pressed="false"><span data-ru-text="7 дней">7 days</span></button>
+        <button type="button" class="chip" data-days="30" aria-pressed="true"><span data-ru-text="30 дней">30 days</span></button>
+        <button type="button" class="chip" data-days="92" aria-pressed="false"><span data-ru-text="92 дня">92 days</span></button>
+        <span class="v-filter" id="v-filter" hidden></span>
+    </div>
+
+    <p class="empty-note" id="v-empty" hidden data-ru-text="Здесь пока нет чисел: посещения считаются только на krm-demo.org, не на превью.">No numbers here yet: visits are counted on krm-demo.org only, not on the preview.</p>
+
+    <div class="v-cards" id="v-cards"></div>
+
+    <section aria-labelledby="v-days"><h2 id="v-days" data-ru-text="По дням">By day</h2><div id="v-chart" class="v-chart"></div></section>
+
+    <section aria-labelledby="v-articles"><h2 id="v-articles" data-ru-text="По статьям">By article</h2>
+        <p class="section-note" data-ru-text="Нажмите на статью, чтобы увидеть только её посетителей; ещё раз — чтобы вернуть всех.">Click an article to see only its readers; click again for everyone.</p>
+        <table class="v-table" id="v-pages"></table></section>
+
+    <section aria-labelledby="v-places"><h2 id="v-places" data-ru-text="Откуда">Where from</h2>
+        <div id="v-map" class="v-map"></div>
+        <div class="v-cols"><div><h3 data-ru-text="Страны">Countries</h3><div id="v-countries"></div></div>
+            <div><h3 data-ru-text="Города">Cities</h3><div id="v-cities"></div></div></div></section>
+
+    <section aria-labelledby="v-how"><h2 id="v-how" data-ru-text="На чём читают">What they read on</h2>
+        <div class="v-cols"><div><h3 data-ru-text="Устройства">Devices</h3><div id="v-device"></div></div>
+            <div><h3 data-ru-text="Системы">Systems</h3><div id="v-os"></div></div>
+            <div><h3 data-ru-text="Браузеры">Browsers</h3><div id="v-browser"></div></div>
+            <div><h3 data-ru-text="Языки страниц">Page languages</h3><div id="v-lang"></div></div>
+            <div><h3 data-ru-text="Версии сайта">Site versions</h3><div id="v-version"></div></div></div></section>
+
+    <section aria-labelledby="v-api"><h2 id="v-api" data-ru-text="Те же числа из API">The same numbers from the API</h2>
+        <p class="section-note" data-ru-text="Всё на этой странице — один запрос к общему API. Его можно повторить и сохранить снимок.">Everything on this page is one request to the shared API. Repeat it, or keep a snapshot.</p>
+        <pre class="v-code" id="v-request"></pre>
+        <p><a id="v-download" href="#" download data-ru-text="Скачать этот снимок (JSON)">Download this snapshot (JSON)</a></p>
+        <pre class="v-code" id="v-sample"></pre></section>
+</main>
+
+<script type="application/json" id="v-pages-data" th:utext="${cu.home.pagesJson()}">{}</script>
+
+<footer class="site-foot">
+    <div class="wrap"><span id="build-info">loading build info…</span></div>
+</footer>
+<script src="build-site-info.js"></script>
+<script src="visits-page.js"></script>
+<script src="https://visits.krm-demo.org/visits.js" data-version-json="build-site.json" defer></script>
+<script src="site-visits.js" defer></script>
+
+</body>
+</html>

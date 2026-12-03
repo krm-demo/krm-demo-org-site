@@ -66,6 +66,36 @@ public final class Home {
             .toList();
     }
 
+    /**
+     * Every page of the site by its path, for the visits page: {"/fft.en.html": {"id", "lang", "en", "ru", "category"}},
+     * with "/" for the home page. As JSON that can stand inside a script element.
+     */
+    public static String pagesJson() {
+        Map<String, Object> pages = new LinkedHashMap<>();
+        pages.put("/", Map.of("id", "", "lang", "", "en", "Home page", "ru", "Главная страница", "category", ""));
+        for (Map<String, Object> p : items()) {
+            if (Boolean.TRUE.equals(p.get("external"))) {
+                continue;
+            }
+            @SuppressWarnings("unchecked")
+            List<Map<String, String>> langs = (List<Map<String, String>>) p.get("langs");
+            for (Map<String, String> l : langs) {
+                Map<String, Object> page = new LinkedHashMap<>();
+                page.put("id", p.get("id"));
+                page.put("lang", l.get("code"));
+                page.put("en", p.get("titleMediumEn"));
+                page.put("ru", p.get("titleMediumRu") != null ? p.get("titleMediumRu") : p.get("titleMediumEn"));
+                page.put("category", p.get("category"));
+                pages.put("/" + l.get("url"), page);
+            }
+        }
+        try {
+            return JSON.writeValueAsString(pages).replace("</", "<\\/");
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
     private static void load() {
         if (items != null) {
             return;
