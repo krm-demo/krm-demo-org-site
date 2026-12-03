@@ -1,8 +1,8 @@
 # Who is reading this? Counting visits without a tracker
 
-*How many people open these pages, measured where the pages are served and with nothing added to them: no script, no cookie. What the owner can already see, what it would take to count each article, and which numbers could be shown to everybody. As of 2026-11-18: the counter was switched on that evening, so the numbers start there.*
+*How many people open these pages, measured where the pages are served: what the owner can see, how each article is counted, and which numbers everybody can see. The log counter runs since 2026-11-18, so its numbers start there. Since December 2026 a second, script-based counter adds where readers come from, their devices and the site version they saw ([§6](#s6)). Neither uses a cookie.*
 
-**The short version.** krm-demo.org is served by [Amazon CloudFront](https://aws.amazon.com/cloudfront/){: .tech}, and CloudFront counts every request whether we ask it to or not. Totals for the whole site are available today, and so is a list of the most requested pages; both need an [AWS](https://aws.amazon.com/){: .tech} login. A counter that every visitor can see takes one more step: a small scheduled job that turns the request logs into a tiny file of totals, which the page then reads. That is how it is done here ([§5](#s5)), and it is the same trick this site already uses to notice [a new version of itself](page-refresh.md).
+**The short version.** krm-demo.org is served by [Amazon CloudFront](https://aws.amazon.com/cloudfront/){: .tech}, and CloudFront counts every request whether we ask it to or not. Totals for the whole site are available today, and so is a list of the most requested pages; both need an [AWS](https://aws.amazon.com/){: .tech} login. The counter that every visitor sees comes from a small scheduled job that turns the request logs into a tiny file of totals, which the page then reads ([§5](#s5)) — the same trick this site uses to notice [a new version of itself](page-refresh.md).
 
 ## 1. A request is not a reader
 
@@ -70,9 +70,20 @@ Everything is one CloudFormation template, [`infra/visit-counter.yaml`](https://
 
 Numbers appear with a delay of up to about two hours: CloudFront delivers logs in batches, the function runs hourly, and the file may be cached for five minutes. Removing the whole thing is one action: delete the stack (and empty the log bucket first).
 
-Still optional: a shared CloudWatch dashboard with the requests-per-day chart ([§3](#s3)).
+Possible next step: a shared CloudWatch dashboard with the requests-per-day chart ([§3](#s3)).
 
-## 6. History: "You are visitor number 001337"
+## 6. Where readers come from: the shared visits API
+
+The log counter answers "how many times was this page opened". A second counter answers "from where, on what, and which version of the site": [ai-sites-visits](https://github.com/krm-demo/ai-sites-visits){: .tech}, a small visits service shared by several sites.
+
+- Every page loads one script from `visits.krm-demo.org`. It sends one request per page view, with the page's language and the site version from `build-site.json` (the one in the footer).
+- That request passes through the service's own CloudFront, which adds the reader's approximate country, region, city and device type. A [Lambda](https://aws.amazon.com/lambda/){: .tech} function in Java adds one to a daily counter in [DynamoDB](https://aws.amazon.com/dynamodb/){: .tech}: per country, city, device, system, browser, language and version.
+- No cookie, no IP address. Pages of the preview site are not counted; neither are robots and automated browsers.
+- Counting per version shows how many readers, and which, saw each release.
+
+It complements the log counter instead of replacing it: the logs see every reader, including those who block scripts; the script sees where they come from. The service and its API are described in its [README](https://github.com/krm-demo/ai-sites-visits#readme).
+
+## 7. History: "You are visitor number 001337"
 
 The first web counters were pictures. In the middle of the 1990s a page would embed an image from a counting service; each time the image was requested the service added one and drew the new number, usually as the rolling digits of a car's odometer. Everyone could see the count, and everyone could raise it by pressing reload.
 
@@ -80,7 +91,7 @@ Site owners who wanted honest numbers turned to the record their own server alre
 
 Then caches and content networks moved between the reader and the server, and the server's log stopped seeing most requests. Counting moved into the page itself, as a script that reports each view to an analytics service; Google Analytics, built on a product called Urchin, arrived in 2005. That brought cookies, consent banners and blockers.
 
-The plan above goes back one step, to reading the logs, but reads them at the content network, the one place that sees every request. The odometer returns too, only this time reloading the page does not move it.
+The log counter here goes back one step, to reading the logs, but reads them at the content network, the one place that sees every request. The odometer returns too, only this time reloading the page does not move it.
 
 ## References
 

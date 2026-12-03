@@ -93,6 +93,7 @@ TEMPLATE = """<!DOCTYPE html>
 </footer>
 <script src="build-site-info.js"></script>
 <script src="visit-badge.js"></script>
+<script src="https://visits.krm-demo.org/visits.js" data-version-json="build-site.json" defer></script>
 
 </body>
 </html>

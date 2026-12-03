@@ -6,7 +6,7 @@
 
 ## 1. The night in numbers
 
-Each request in the log carries the time, the address asked for, the answer, the browser's own description of itself (the *user agent*), the page it came from (the *referer*), and the country it came from. There is no IP address: we chose not to keep it ([§5 of the previous note](visit-counter.md#s5)). Grouping the 137 lines by who sent them gives five kinds of guest.
+Each request in the log carries the time, the address asked for, the answer, the browser's own description of itself (the *user agent*), the page it came from (the *referer*), and the country it came from. There is no IP address: it is not stored ([§5 of the previous note](visit-counter.md#s5)). Grouping the 137 lines by who sent them gives five kinds of guest.
 
 | Who | Requests | Share | What they wanted |
 | --- | --- | --- | --- |
