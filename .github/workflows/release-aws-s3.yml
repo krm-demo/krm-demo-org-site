@@ -40,6 +40,9 @@ jobs:
       - name: Install build dependencies
         run: scripts/install-build-deps.sh
 
+      # Java 25 and th-tool for the templates (see scripts/th-tool.sh).
+      - uses: ./.github/actions/th-tool
+
       # Same build as the GitHub Pages preview (see scripts/build.sh).
       - name: Build
         run: scripts/build.sh aws-s3

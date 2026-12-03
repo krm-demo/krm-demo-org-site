@@ -1,0 +1,43 @@
+name: Check
+
+# Every pull request: the same build as the preview, without publishing it. The pages are kept as an artifact,
+# and the home page's text is compared with the one on the preview, so a change in what readers see is visible.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # history and tags: versions and publish dates
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install build dependencies
+        run: scripts/install-build-deps.sh
+
+      # Java 25 and th-tool for the templates (see scripts/th-tool.sh).
+      - uses: ./.github/actions/th-tool
+
+      - name: Build
+        run: scripts/build.sh gh-pages
+
+      - name: Home page text, preview vs. this build
+        run: |
+          text() { python3 -c 'import html,re,sys; t=sys.stdin.read(); t=re.sub(r"(?s)<(script|style|svg)\b.*?</\1>","",t); t=re.sub(r"<[^>]+>"," ",t); print("\n".join(l for l in (" ".join(x.split()) for x in html.unescape(t).splitlines()) if l))'; }
+          curl -fsSL https://krm-demo.github.io/krm-demo-org-site/index.html | text > preview.txt
+          text < dist/index.html > build.txt
+          diff -u preview.txt build.txt || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist
+          retention-days: 7

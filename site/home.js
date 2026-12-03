@@ -1,5 +1,5 @@
 // home.js — the category chips, the "All" checkbox and the search box on the home page.
-// The lists themselves are written by scripts/build-home.py; this only hides and shows their rows.
+// The lists themselves are written at build time (site/index.html is a th-tool template); this only hides and shows their rows.
 //
 // Chips work like checkboxes: each one switches its category on or off, any number at once.
 // The square "all" button is pressed when every chip is on, half-pressed (aria-pressed="mixed", dashed outline)
