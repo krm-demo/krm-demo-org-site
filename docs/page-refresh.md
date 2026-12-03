@@ -42,11 +42,15 @@ Each step cuts the delay between a change and what a visitor sees. Steps 0–2 n
 | 0. Today | Poll `build-site.json` every 60–70 s | Footer adds a reload link; the visitor clicks it | Fair: nothing changes until the visitor reloads | None | ~10–80 s | Same |
 | 1. Silent content refresh | The Phase 2 generator writes a content version; the page swaps only the changed section (plain `fetch`, or htmx `hx-trigger="every 30s"`) | Updated section appears in place; scroll position kept; reload link only for code changes | Good: fresh without any action | Part of the Phase 2 generator plus a small script; CloudFront request charges, pennies at this traffic | ~15–60 s | Same; a good place to try the generator before a release |
 | 2. Faster polling | Poll every 5–10 s with ETag, so unchanged answers are empty `304`s | As step 1, quicker | Good; feels near-live for slow-moving data | Config only; requests grow with visitors × frequency | ~5–20 s | Works; GitHub Pages has a soft bandwidth limit, so keep heavy polling for production |
-| 3. Managed push signal | [AWS AppSync](https://aws.amazon.com/appsync/){: .tech} Events (or Pusher, Ably): the workflow publishes "changed"; pages subscribe and refetch through CloudFront | Updates land about a second after publishing; no polling | Very good: feels live | New AWS service, auth, an [IAM](https://aws.amazon.com/iam/){: .tech} permission for the deploy role, ~50 lines of client code; pay per message and connection-minute | ~1 s | Works with a separate channel and its own credential (the AWS role trusts `v*` tags only) |
+| 3. Managed push signal | [AWS AppSync](https://aws.amazon.com/appsync/){: .tech} Events (or Pusher, Ably): the release publishes "changed" (from the workflow, or from the S3 upload of `build-site.json` through EventBridge); pages subscribe and refetch through CloudFront | Updates land about a second after publishing; no polling | Very good: feels live | New AWS service, auth, an [IAM](https://aws.amazon.com/iam/){: .tech} permission for the deploy role, ~50 lines of client code; pay per message and connection-minute | ~1 s | Works with a separate channel and its own credential (the AWS role trusts `v*` tags only) |
 | 4. Own SSE stream | A server holds connections open and streams events ([Lambda](https://aws.amazon.com/lambda/){: .tech} response streaming, or a small container) | As step 3; data can come in the event itself | Very good | Compute you run and pay for monthly; reconnects and missed events to handle | < 1 s | Not on Pages: the stream must come from another host |
 | 5. Live dashboard | Two-way WebSockets with server-side state | Every value updates in place; visitors can also send actions | Best for trains, alerts, trading-style screens | Largest: stateful backend, scaling, monitoring; highest running cost | ~100 ms | Not on Pages; only the page itself can live there |
 
 CloudFront itself never pushes; it makes steps 0–2 cheap by answering polls from the edge. A service worker (instant load from cache, update in the background) and Web Push (alerts while the tab is closed) can be added to any step.
+
+## Who saw which version
+
+Every page also reports its version (the `version` of `build-site.json`) to the shared visits service [ai-sites-visits](https://github.com/krm-demo/ai-sites-visits){: .tech}, together with the reader's approximate city and device type. Its daily counters are kept per version, so after a release they show how many readers, and which, already see it and how many are still on an open older page. No cookie and no IP address are involved; see [Counting visits](visit-counter.md#s6).
 
 ## A short history of asking again
 
@@ -63,7 +67,7 @@ Each step bought speed and paid for it with a server that must remember who is c
 ## Recommended next steps
 
 - With Phase 2 (pages generated from recent GitHub activity): step 1, ideally Thymeleaf-rendered fragments swapped by htmx.
-- Only if near-instant updates become a requirement: step 3 (AppSync Events), which keeps the site serverless.
+- Only if near-instant updates become a requirement: step 3 (AppSync Events), which keeps the site serverless. The same release event can also record each publication (version, time, commit) in the visits service, so its statistics can mark releases.
 - Steps 4–5 are for a real-time product, not a content site.
 
 ## References
