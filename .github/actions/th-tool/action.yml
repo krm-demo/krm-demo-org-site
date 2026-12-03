@@ -1,0 +1,24 @@
+name: th-tool
+description: >-
+  Java 25 and th-tool built from the sources of krm-demo/core-utils (main), for scripts/th-tool.sh.
+  Sets CORE_UTILS_DIR for the following steps.
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: '25'
+    - uses: actions/checkout@v4
+      with:
+        repository: krm-demo/core-utils
+        ref: main
+        path: .core-utils
+        fetch-depth: 1
+    - uses: gradle/actions/setup-gradle@v4
+    - name: Build th-tool
+      shell: bash
+      run: |
+        (cd .core-utils && ./gradlew -q :th-tool:installDist)
+        echo "TH_TOOL_HOME=$GITHUB_WORKSPACE/.core-utils/th-tool/build/install/th-tool" >> "$GITHUB_ENV"

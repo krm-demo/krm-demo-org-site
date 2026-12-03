@@ -26,15 +26,17 @@
 
 <main class="wrap home">
 
-    <!-- The three sections are filled by scripts/build-home.py from the profiles in docs/<id>.json;
-         edit the profiles, not the generated lists. home.js makes the chips and the search work. -->
+    <!-- A th-tool template (scripts/build.sh): the lists come from the profiles docs/<id>.json through
+         scripts/Home.java (cu.home); edit the profiles, not the lists. home.js makes the chips and the search work. -->
 
     <!-- Category chips: each one switches its category on or off. The square button in the top right corner
          switches every one (on, or off when all are on); the chips flow around it. Icon: Bootstrap Icons "check-all" (MIT). -->
     <div class="filters" role="group" aria-label="Categories" data-ru-label="Категории">
         <button type="button" class="chip-all" id="all-categories" aria-pressed="true"
             aria-label="All categories" title="All categories" data-ru-label="Все категории" data-ru-title="Все категории"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L2.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093L8.95 4.992zm-.92 5.14.92.92a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 1 0-1.091-1.028L9.477 9.417l-.485-.486z"/></svg></button>
-        <!-- build-home:chips -->
+        <button th:each="c : ${cu.home.categories()}" type="button" class="chip" th:attr="data-category=${c.id}"
+            aria-pressed="true" th:disabled="${c.count == 0}"><span th:attr="data-ru-text=${c.ru}" th:text="${c.en}">Math</span>
+            <span class="chip-count" th:text="${c.count}">0</span></button>
     </div>
 
     <!-- Current Exhibition: what is new or worth seeing now. -->
@@ -42,7 +44,21 @@
         <h2 id="exhibition" data-ru-text="Текущая экспозиция">Something New</h2>
         <p class="section-note" data-ru-text="Новое и заметное: длинные заметки, доказательства на месте.">New and noteworthy: long notes with the proofs left in.</p>
         <ul class="reading-list" id="exhibition-list">
-<!-- build-home:exhibition -->
+            <li th:each="p : ${cu.home.exhibition()}" class="entry"
+                th:attr="data-id=${p.id},data-category=${p.category},data-page=${p.page}">
+                <th:block th:utext="${p.glyph}"/>
+                <div>
+                    <h3><a th:href="${p.urlEn}" th:attr="data-ru=${p.urlRu},data-ru-text=${p.titleFullRu},rel=${p.external ? 'external' : null}"
+                        th:text="${p.titleFullEn}">Title</a></h3>
+                    <p class="entry-meta"><span class="item-cat" th:attr="data-ru-text=${p.categoryRu}" th:text="${p.categoryEn}">Math</span>
+                        · <time th:datetime="${p.changedIso}" th:attr="data-ru-text=${p.updatedRu}" th:text="${p.updatedEn}">updated</time>
+                        · <span class="rel-time" th:attr="data-at=${p.changedIso}"></span></p>
+                    <p th:attr="data-ru-text=${p.summaryRu}" th:text="${p.summaryEn}">Summary</p>
+                </div>
+                <div class="entry-langs"><span th:if="${p.external}" class="kind-badge" th:text="${p.linkLabel}">GitHub</span><a
+                    th:each="l : ${p.langs}" class="lang-badge" th:href="${l.url}" th:attr="hreflang=${l.code},lang=${l.code},title=${l.hint}"
+                    th:text="${l.label}">EN</a></div>
+            </li>
         </ul>
         <p class="empty-note" hidden data-ru-text="В выбранных категориях сейчас ничего не выставлено. Попробуйте другую.">Nothing on show in the chosen categories. Try another chip.</p>
     </section>
@@ -57,7 +73,21 @@
             <input type="search" id="collection-search" placeholder="Search the collection…" aria-label="Search the collection" data-ru-placeholder="Поиск по запасникам…" data-ru-label="Поиск по запасникам" autocomplete="off">
         </div>
         <ul class="item-list" id="collection-list">
-<!-- build-home:collection -->
+            <li th:each="p : ${cu.home.items()}" class="item"
+                th:attr="data-id=${p.id},data-category=${p.category},data-page=${p.page},data-search=${p.search}">
+                <th:block th:utext="${p.itemIcon}"/>
+                <div class="item-main">
+                    <span class="item-title"><a th:href="${p.urlEn}" th:attr="data-ru=${p.urlRu},data-ru-text=${p.titleMediumRu},rel=${p.external ? 'external' : null}"
+                        th:text="${p.titleMediumEn}">Title</a></span>
+                    <span class="item-meta"><span class="item-cat" th:attr="data-ru-text=${p.categoryRu}" th:text="${p.categoryEn}">Math</span>
+                        · <time th:datetime="${p.changedIso}" th:attr="data-ru-text=${p.updatedRu}" th:text="${p.updatedEn}">updated</time><th:block
+                        th:if="${p.liveEn}"> · <span class="item-live" th:attr="title=${p.liveTag},data-ru-text=${p.liveRu}" th:text="${p.liveEn}">live</span></th:block><span
+                        class="item-visits"></span></span>
+                </div>
+                <div class="entry-langs"><span th:if="${p.external}" class="kind-badge" th:text="${p.linkLabel}">GitHub</span><a
+                    th:each="l : ${p.langs}" class="lang-badge" th:href="${l.url}" th:attr="hreflang=${l.code},lang=${l.code},title=${l.hint}"
+                    th:text="${l.label}">EN</a></div>
+            </li>
         </ul>
         <p class="empty-note" hidden data-ru-text="Ничего не нашлось. Попробуйте меньше слов или больше категорий.">No exhibits match. Try fewer words or more chips.</p>
     </section>

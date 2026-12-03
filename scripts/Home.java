@@ -1,0 +1,227 @@
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.krmdemo.thtool.helpers.PathHistory;
+
+import java.io.File;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.OffsetDateTime;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Stream;
+
+/**
+ * The home page's lists, for the template site/index.html (th-tool, as {@code cu.home}).
+ *
+ * <p>Reads docs/categories.json and every docs/&lt;id&gt;.json profile (README, "Article profiles"), takes the dates
+ * from git (first and last change of the article's files, the first v* tag that contains it) and returns plain maps
+ * ready to print: titles, links, dates already formatted in English and Russian. A Russian value is null when it is
+ * the same as the English one, so the template writes no data-ru-* attribute for it.
+ *
+ * <p>A bad profile (id not the file name, unknown category, no English title, icon file missing) stops the build.
+ */
+public final class Home {
+
+    /** "Something New": featured entries and those changed within this many days, newest first, at most MAX. */
+    static final int RECENT_DAYS = 45;
+    static final int EXHIBITION_MAX = 4;
+    static final ZoneId ZONE = ZoneId.of("America/New_York");
+    static final String[] MONTHS_EN = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
+    static final String[] MONTHS_RU = {"янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"};
+
+    private static final ObjectMapper JSON = new ObjectMapper();
+    private static final Path DOCS = Path.of("docs");
+
+    private static List<Map<String, Object>> categories;
+    private static List<Map<String, Object>> items;
+
+    private Home() {
+    }
+
+    /** The category chips, in the order of docs/categories.json, with the number of entries in each. */
+    public static synchronized List<Map<String, Object>> categories() {
+        load();
+        return categories;
+    }
+
+    /** The Collection: every entry, newest change first. */
+    public static synchronized List<Map<String, Object>> items() {
+        load();
+        return items;
+    }
+
+    /** Something New: featured or recently changed entries, newest first, at most {@value #EXHIBITION_MAX}. */
+    public static List<Map<String, Object>> exhibition() {
+        OffsetDateTime cutoff = OffsetDateTime.now().minusDays(RECENT_DAYS);
+        return items().stream()
+            .filter(p -> Boolean.TRUE.equals(p.get("featured")) || ((OffsetDateTime) p.get("changed")).isAfter(cutoff))
+            .limit(EXHIBITION_MAX)
+            .toList();
+    }
+
+    private static void load() {
+        if (items != null) {
+            return;
+        }
+        JsonNode cats = read(DOCS.resolve("categories.json")).path("categories");
+        Map<String, JsonNode> catById = new LinkedHashMap<>();
+        cats.forEach(c -> catById.put(c.path("id").asText(), c.path("title")));
+
+        List<Map<String, Object>> list = new ArrayList<>();
+        try (Stream<Path> files = Files.list(DOCS)) {
+            for (Path file : files.filter(f -> f.toString().endsWith(".json")).sorted().toList()) {
+                if (!file.getFileName().toString().equals("categories.json")) {
+                    list.add(item(file, catById));
+                }
+            }
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+        list.sort(Comparator.comparing((Map<String, Object> p) -> (OffsetDateTime) p.get("changed")).reversed());
+
+        List<Map<String, Object>> chips = new ArrayList<>();
+        catById.forEach((id, title) -> {
+            Map<String, Object> c = new LinkedHashMap<>();
+            c.put("id", id);
+            c.put("en", title.path("en").asText());
+            c.put("ru", ru(title.path("ru").asText(null), title.path("en").asText()));
+            c.put("count", list.stream().filter(p -> id.equals(p.get("category"))).count());
+            chips.add(c);
+        });
+        categories = chips;
+        items = list;
+    }
+
+    private static Map<String, Object> item(Path file, Map<String, JsonNode> catById) {
+        JsonNode p = read(file);
+        String name = file.getFileName().toString();
+        String id = p.path("id").asText();
+        if (!name.equals(id + ".json")) {
+            throw new IllegalStateException(name + ": id must be the file name without .json");
+        }
+        String category = p.path("category").asText();
+        JsonNode catTitle = catById.get(category);
+        if (catTitle == null) {
+            throw new IllegalStateException(name + ": unknown category '" + category + "' (see docs/categories.json)");
+        }
+        if (!p.path("title").path("en").has("full")) {
+            throw new IllegalStateException(name + ": title.en.full is required");
+        }
+        String link = p.path("link").asText(null);
+        List<String> languages = new ArrayList<>();
+        p.path("languages").forEach(l -> languages.add(l.asText()));
+
+        PathHistory git = PathHistory.of(new File("."), "v", "docs/" + id + "{.json,.md,.*.md}");
+        OffsetDateTime changed = git.isKnown() ? git.last() : OffsetDateTime.parse(p.path("updatedAt").asText());
+
+        Map<String, Object> m = new LinkedHashMap<>();
+        m.put("id", id);
+        m.put("category", category);
+        m.put("categoryEn", catTitle.path("en").asText());
+        m.put("categoryRu", ru(catTitle.path("ru").asText(null), catTitle.path("en").asText()));
+        m.put("featured", p.path("featured").asBoolean(false));
+        m.put("external", link != null);
+        m.put("linkLabel", p.path("linkLabel").asText("GitHub"));
+        m.put("urlEn", url(id, link, languages, "en"));
+        m.put("urlRu", link == null && languages.size() > 1 && languages.contains("ru") ? url(id, null, languages, "ru") : null);
+        m.put("page", link == null ? url(id, null, languages, "en") : "");
+        for (String size : List.of("full", "medium")) {
+            String en = title(p, "en", size);
+            String suffix = Character.toUpperCase(size.charAt(0)) + size.substring(1);
+            m.put("title" + suffix + "En", en);
+            m.put("title" + suffix + "Ru", p.path("title").has("ru") ? ru(title(p, "ru", size), en) : null);
+        }
+        String summaryEn = p.path("summary").path("en").asText("");
+        m.put("summaryEn", summaryEn);
+        m.put("summaryRu", ru(p.path("summary").path("ru").asText(null), summaryEn));
+        m.put("glyph", icon(p, "large", "glyph", name));
+        m.put("itemIcon", icon(p, "small", "item-icon", name));
+        m.put("changed", changed);
+        m.put("changedIso", changed.toString());
+        m.put("updatedEn", "updated " + day(changed, "en"));
+        m.put("updatedRu", "обновлено " + day(changed, "ru"));
+        if (git.tag() != null) {
+            m.put("liveEn", "live " + day(git.tagged(), "en"));
+            m.put("liveRu", "на сайте с " + day(git.tagged(), "ru"));
+            m.put("liveTag", git.tag());
+        } else if (git.isKnown()) {
+            m.put("liveEn", "preview only");
+            m.put("liveRu", "только превью");
+        }
+        List<Map<String, String>> langs = new ArrayList<>();
+        if (link == null) {
+            for (String lang : languages) {
+                langs.add(Map.of(
+                    "code", lang,
+                    "label", lang.toUpperCase(),
+                    "url", url(id, null, languages, lang),
+                    "hint", lang.equals("en") ? "English" : "Русский: " + title(p, lang, "full")));
+            }
+        }
+        m.put("langs", langs);
+        StringBuilder search = new StringBuilder(category);
+        p.path("title").forEach(t -> t.forEach(v -> search.append(' ').append(v.asText())));
+        p.path("summary").forEach(v -> search.append(' ').append(v.asText()));
+        m.put("search", search.toString().toLowerCase());
+        return m;
+    }
+
+    /** Where the entry opens in a language: its own link, or id.lang.html, or id.html for a one-language article. */
+    static String url(String id, String link, List<String> languages, String lang) {
+        if (link != null) {
+            return link;
+        }
+        return languages.size() > 1 ? id + "." + lang + ".html" : id + ".html";
+    }
+
+    static String title(JsonNode p, String lang, String size) {
+        JsonNode t = p.path("title").has(lang) ? p.path("title").path(lang) : p.path("title").path("en");
+        return t.has(size) ? t.path(size).asText() : t.path("full").asText();
+    }
+
+    /** The Russian text, or null when there is none or it is the same as the English one. */
+    static String ru(String ru, String en) {
+        return ru == null || ru.equals(en) ? null : ru;
+    }
+
+    /** The icon's SVG drawn into the page with a class, or an empty placeholder. */
+    static String icon(JsonNode p, String size, String cssClass, String name) {
+        String path = p.path("icon").path(size).asText(null);
+        if (path == null) {
+            return "<span class=\"" + cssClass + "\" aria-hidden=\"true\"></span>";
+        }
+        Path file = DOCS.resolve(path);
+        if (!Files.isRegularFile(file)) {
+            throw new IllegalStateException(name + ": icon." + size + " " + path + " not found in docs/");
+        }
+        try {
+            String svg = Files.readString(file).strip().replaceFirst("\\s+xmlns=\"[^\"]*\"", "");
+            return svg.replaceFirst("<svg", "<svg class=\"" + cssClass + "\" aria-hidden=\"true\"");
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    /** 2026-Nov-19 / 19 ноя 2026, in the site's time zone. */
+    static String day(OffsetDateTime moment, String lang) {
+        ZonedDateTime d = moment.atZoneSameInstant(ZONE);
+        return lang.equals("ru")
+            ? d.getDayOfMonth() + " " + MONTHS_RU[d.getMonthValue() - 1] + " " + d.getYear()
+            : String.format("%d-%s-%02d", d.getYear(), MONTHS_EN[d.getMonthValue() - 1], d.getDayOfMonth());
+    }
+
+    private static JsonNode read(Path file) {
+        try {
+            return JSON.readTree(file.toFile());
+        } catch (IOException e) {
+            throw new UncheckedIOException("cannot read " + file, e);
+        }
+    }
+}

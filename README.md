@@ -16,7 +16,7 @@ Sources of https://krm-demo.org.
 - `site/` — the hand-written pages and assets: `index.html`, `error.html`, `site.css` (layout and the skins), `site.js` (skin switcher),
   `build-site-info.js` (footer), `home.js` (category chips and search on the home page). No CSS framework is used.
 - Home page sections: **Current Exhibition** (new or featured), **The Collection** (everything, with a search box),
-  **Guestbook** (placeholder). The first two are generated from the profiles below by `scripts/build-home.py`.
+  **Guestbook** (placeholder). The first two are generated from the profiles below: `site/index.html` is a [th-tool](https://github.com/krm-demo/core-utils) template, and `scripts/Home.java` gives it the lists (`cu.home`).
 - `docs/*.md` — the articles. Each one also needs a profile `docs/<name>.json` (see "Article profiles"). The build turns each one into a page; the pages are not committed.
   - Translations are named `<name>.<lang>.md` (`chebyshev.en.md`, `chebyshev.ru.md`); each page links to the others.
   - A heading that starts with a number gets the same id in every language (`## 3. …` → `s3`, `### 1.4 …` → `s1-4`).
@@ -27,8 +27,10 @@ Sources of https://krm-demo.org.
   - The full list of what an article may contain is at the top of `scripts/md-to-html.py`.
 - `scripts/build.sh <target>` — the build used by both workflows: copies `site/` to `dist/`, generates the article pages,
   copies KaTeX's stylesheet and fonts to `dist/vendor/katex/`, and writes `dist/build-site.json`.
-- `scripts/build-home.py` — fills the home page (`<!-- build-home:… -->` markers in `site/index.html`) from the profiles
-  and writes `dist/catalog.json` with all of them.
+- `scripts/th-tool.sh` — runs th-tool with `scripts/Home.java`; th-tool comes from `$TH_TOOL_HOME`, or is built from a clone
+  of krm-demo/core-utils in `../core-utils` (Java 25). The workflows build it with `.github/actions/th-tool`.
+- `scripts/Home.java` — the home page's lists: the profiles, sorted by their last change, with the dates from git
+  (first and last change of the article's files, first `v*` tag containing it) already formatted in English and Russian.
 - `site/fonts/` — JetBrains Mono (SIL Open Font License, `JetBrainsMono-OFL.txt`), extra bold and medium italic, cut down
   to basic Latin (~11 KB each), for the wordmark `[(krm-demo)]` in the header. Its colours are `--wordmark-name` and
   `--wordmark-bracket` in each skin of `site.css`.
@@ -39,7 +41,7 @@ Sources of https://krm-demo.org.
   (the category chips switched off, so a new category shows up switched on).
 - Language: the EN / RU switch in the header. The home page (`<html data-i18n>`) switches in place: Russian texts sit
   in `data-ru-text` / `data-ru-placeholder` / `data-ru-label` attributes (written by hand in `index.html`, generated from
-  the profiles by `build-home.py`); articles only in English stay English. On an article the switch opens the
+  the profiles by `scripts/Home.java`); articles only in English stay English. On an article the switch opens the
   translation, or is greyed out when there is none. The footer (`build-site-info.js`) speaks both languages.
 - `scripts/install-build-deps.sh` — installs what the build needs (Python: `markdown`, `pygments`; Node: `katex`). Run it once before a local build.
 - `site/build-site-info.js` also shares its date wording as `window.krmTime` (`relative`, `natural`); `home.js` uses it for the
@@ -210,8 +212,8 @@ Projects have a profile and a `link` instead of Markdown. A bad profile stops th
 
 - `title.full` is shown in Current Exhibition, `title.medium` in The Collection; `short` is for tight places (tabs, chips).
 - `icon.large` is drawn about 120×68, `icon.small` about 56×32; both may point to the same file until a simpler small drawing is worth making.
-- Current Exhibition = `featured` plus everything updated in the last 45 days, newest first, at most 4 (constants in `scripts/build-home.py`).
-- Publish dates: each article page shows, in small type under the navigation, when it first reached the preview and krm-demo.org (first commit of its files, first `v*` tag containing it; `scripts/publish_dates.py`); The Collection shows the same dates per entry. Both builds therefore check out the full history with tags.
+- Current Exhibition = `featured` plus everything updated in the last 45 days, newest first, at most 4 (constants in `scripts/Home.java`).
+- Publish dates: each article page shows, in small type under the navigation, when it first reached the preview and krm-demo.org (first commit of its files, first `v*` tag containing it; `scripts/publish_dates.py`); The Collection shows the date of the last change and when it went live ("preview only" before the first release containing it). Both builds therefore check out the full history with tags.
 - `docs/categories.json` lists the category chips in order; each has `title.en`/`title.ru` and an `icon` (not used yet).
   Chips for empty categories are shown greyed out. The square button in the top right corner (Bootstrap Icons "check-all", MIT) switches all of them; the chips flow around it.
 - `stats` is reserved. The live numbers are in `stats.json` (hourly, from the CloudFront logs) and are not committed:
