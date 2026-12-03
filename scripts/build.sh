@@ -28,6 +28,8 @@ done
 
 # Home page: site/index.html is a th-tool template; scripts/Home.java (cu.home) reads the profiles docs/<id>.json.
 scripts/th-tool.sh process site/index.html --output dist/index.html
+# Visits page: the numbers are drawn in the browser (site/visits-page.js); the template adds the titles of the pages.
+scripts/th-tool.sh process site/visits.html --output dist/visits.html
 
 # Version shown in the footer.
 #   release (a v* tag):  the tag plus the run number of the release workflow, e.g. v0.3.0.3
