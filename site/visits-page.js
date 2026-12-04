@@ -103,6 +103,8 @@
     }
     if (!lmap) {
       lmap = L.map('v-map', { scrollWheelZoom: false, worldCopyJump: true }).setView([45, 0], 2);
+      // Credit line: Leaflet and OpenStreetMap as plain links, no icons.
+      lmap.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 12, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
       }).addTo(lmap);
