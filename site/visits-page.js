@@ -155,6 +155,18 @@
       .then(done, function () { done({ rows: [] }); });
   }
 
+  // "Back": to the page the reader came from on this site (an article), otherwise to the home page.
+  function back() {
+    var link = $('v-back');
+    var from = document.referrer;
+    if (!link || !from || from.indexOf(location.origin) !== 0 || /visits\.html/.test(from)) return;
+    link.href = from;
+    link.textContent = lang() === 'ru' ? '← Назад' : '← Back';
+    link.removeAttribute('data-ru-text');
+  }
+  back();
+  document.addEventListener('krm:lang', back);
+
   document.addEventListener('click', function (e) {
     var chip = e.target.closest('.v-controls .chip');
     if (chip) {
