@@ -11,6 +11,8 @@
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#123a73">
     <link href="site.css" rel="stylesheet">
+    <!-- The map of the visits page: Leaflet with OpenStreetMap tiles, as on facade-service-pro.com -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin>
     <script src="site.js"></script>
 </head>
 <body>
@@ -74,7 +76,8 @@
     <div class="wrap"><span id="build-info">loading build info…</span></div>
 </footer>
 <script src="build-site-info.js"></script>
-<script src="visits-page.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin defer></script>
+<script src="visits-page.js" defer></script>
 <script src="https://visits.krm-demo.org/visits.js" data-version-json="build-site.json" defer></script>
 <script src="site-visits.js" defer></script>
 

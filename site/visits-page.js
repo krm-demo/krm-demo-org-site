@@ -71,24 +71,54 @@
     return svg + '<div class="v-axis"><span>' + days[0] + '</span><span>' + num(max) + ' max</span><span>' + days[days.length - 1] + '</span></div>';
   }
 
-  // Equirectangular: longitude -180..180 to x 0..360, latitude 90..-90 to y 0..180, a dot per place.
-  function map(rows) {
-    var places = {};
+  // The map: OpenStreetMap tiles through Leaflet, one round pin per city with its number of views (sized by the
+  // logarithm, so one big city does not hide the rest); a click shows the city, the country and the views.
+  // Without Leaflet (its CDN blocked) the map shows the dots on a plain grid instead.
+  var lmap = null, layer = null;
+  function places(rows) {
+    var cities = {};
     rows.forEach(function (r) {
       if (r.lat == null || r.lon == null) return;
-      var k = r.lat + ',' + r.lon;
-      var p = places[k] || (places[k] = { lat: r.lat, lon: r.lon, n: 0, name: [r.city, r.country].filter(function (x) { return x && x !== '-'; }).join(', ') });
-      p.n += r.n;
+      var k = r.country + '|' + r.city;
+      var c = cities[k] || (cities[k] = { n: 0, lat: 0, lon: 0, city: r.city, country: r.country });
+      c.n += r.n; c.lat += r.lat * r.n; c.lon += r.lon * r.n;
     });
-    var svg = '<svg viewBox="0 0 360 180" role="img" aria-label="map">';
-    for (var x = 0; x <= 360; x += 30) svg += '<line x1="' + x + '" y1="0" x2="' + x + '" y2="180" stroke="var(--fig-grid)" stroke-width="0.4"/>';
-    for (var y = 0; y <= 180; y += 30) svg += '<line x1="0" y1="' + y + '" x2="360" y2="' + y + '" stroke="var(--fig-grid)" stroke-width="0.4"/>';
-    Object.keys(places).forEach(function (k) {
-      var p = places[k];
-      svg += '<circle cx="' + (p.lon + 180).toFixed(2) + '" cy="' + (90 - p.lat).toFixed(2) + '" r="' + (1.5 + Math.sqrt(p.n)).toFixed(2) +
-        '" fill="var(--fig-b)" fill-opacity="0.6" stroke="var(--fig-b)" stroke-width="0.4"><title>' + esc(p.name) + ': ' + num(p.n) + '</title></circle>';
+    return Object.keys(cities).map(function (k) {
+      var c = cities[k];
+      return { n: c.n, lat: c.lat / c.n, lon: c.lon / c.n, name: (c.city !== '-' ? c.city + ', ' : '') + country(c.country) };
     });
-    return svg + '</svg>';
+  }
+  function drawMap(rows) {
+    var pts = places(rows);
+    if (!window.L) {
+      var svg = '<svg viewBox="0 0 360 180" role="img" aria-label="map">';
+      for (var x = 0; x <= 360; x += 30) svg += '<line x1="' + x + '" y1="0" x2="' + x + '" y2="180" stroke="var(--fig-grid)" stroke-width="0.4"/>';
+      for (var y = 0; y <= 180; y += 30) svg += '<line x1="0" y1="' + y + '" x2="360" y2="' + y + '" stroke="var(--fig-grid)" stroke-width="0.4"/>';
+      pts.forEach(function (p) {
+        svg += '<circle cx="' + (p.lon + 180).toFixed(2) + '" cy="' + (90 - p.lat).toFixed(2) + '" r="' + (1.5 + Math.sqrt(p.n)).toFixed(2) +
+          '" fill="var(--fig-b)" fill-opacity="0.6"><title>' + esc(p.name) + ': ' + num(p.n) + '</title></circle>';
+      });
+      $('v-map').innerHTML = svg + '</svg>';
+      return;
+    }
+    if (!lmap) {
+      lmap = L.map('v-map', { scrollWheelZoom: false, worldCopyJump: true }).setView([45, 0], 2);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 12, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+      }).addTo(lmap);
+    }
+    if (layer) layer.remove();
+    layer = L.layerGroup().addTo(lmap);
+    var ll = pts.map(function (p) {
+      var size = Math.round(28 + 8 * Math.log10(p.n));
+      L.marker([p.lat, p.lon], {
+        title: p.name,
+        icon: L.divIcon({ className: 'v-pin', iconSize: [size, size], html: '<span>' + num(p.n) + '</span>' })
+      }).bindPopup('<b>' + esc(p.name) + '</b><br>' + num(p.n) + ' ' + t().views).addTo(layer);
+      return [p.lat, p.lon];
+    });
+    if (ll.length === 1) lmap.setView(ll[0], 6);
+    else if (ll.length) lmap.fitBounds(ll, { padding: [40, 40], maxZoom: 7 });
   }
 
   function render(data) {
@@ -122,7 +152,7 @@
         '</td><td class="v-bar"><i style="width:' + Math.max(2, Math.round(100 * g.n / max)) + '%"></i></td><td>' + num(g.n) + '</td></tr>';
     }).join('');
 
-    $('v-map').innerHTML = map(rows);
+    drawMap(rows);
     $('v-countries').innerHTML = bars(group(rows, function (r) { return r.country; }), function (k) { return known(k) ? esc(country(k)) : '?'; });
     $('v-cities').innerHTML = bars(group(rows, function (r) { return [r.city, r.region, r.country].join('|'); }), function (k) {
       var p = k.split('|');
