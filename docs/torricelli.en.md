@@ -42,26 +42,26 @@ The key fact behind Torricelli's solution is known today as **Viviani's theorem*
 
 ## 2. Physics
 
-Potential energy and the resultant of forces.
+Weights on strings, the balance of forces and an inequality that turns balance into a minimum.
 
-Take a horizontal table and drill three holes at $A$, $B$, $C$. Tie three strings of length $\ell$ in a knot $P$ on the table, pass the free ends through the holes and hang an equal weight of mass $m$ on each. Ignore friction.
+Take a horizontal table and drill three holes at $A$, $B$, $C$. Tie three strings of length $L$ in a knot $P$ on the table, pass the free ends through the holes and hang an equal weight of mass $m$ on each. Ignore friction.
 
-![A table with three holes, strings tied in a knot, three equal weights hanging below](figures/torricelli-table.svg)
+![A glass table with three holes, strings tied in a knot P, three equal weights hanging below](figures/torricelli-table.svg)
 
-The table top is drawn transparent so that the weights show. The knot $T$ on the table is the Torricelli point of the triangle of holes.
+The table top is glass so that the weights show. The knot has been pulled to a point $P$; the small circle $T$ is where it will come to rest. The segments $r_A = |PA|$, $r_B = |PB|$, $r_C = |PC|$ lie on the table, and $h_A = L - r_A$, $h_B = L - r_B$, $h_C = L - r_C$ hang below it.
 
-**Energy.** A length $f(P)$ of string lies on the table and $3\ell - f(P)$ hangs below it. The shorter the string on the table, the lower the weights:
-
-$$
-U(P) = -mg\,\bigl(3\ell - f(P)\bigr) = \text{const} + mg\,f(P).
-$$
-
-Stable equilibrium is the minimum of $U$, which is exactly the minimum of $f$. The knot "finds" the point $T$ by itself.
-
-**Forces.** Three tensions act on the knot, each equal to $mg$ and pointing to its hole. In equilibrium they add up to zero:
+**Energy.** The weights hang $h_A$, $h_B$, $h_C$ below the table, so
 
 $$
-mg\,\vec e_A + mg\,\vec e_B + mg\,\vec e_C = \vec 0 .
+U(P) = -mg\,(h_A + h_B + h_C) = \text{const} + mg\,(r_A + r_B + r_C) = \text{const} + mg\,f(P).
+$$
+
+This is an identity: lowering the weights and shortening the network on the table are the same thing. A physicist would add that a system seeks the minimum of its energy, but that claim itself needs a proof (it is in the note below). We do without it: from physics we take only the balance of forces, and prove the minimum with an inequality.
+
+**Forces.** Three tensions act on the knot, each equal to $mg$ and pointing to its hole. Let $\mathbf e_A$, $\mathbf e_B$, $\mathbf e_C$ be the unit vectors from the knot to the holes. In equilibrium the forces add up to zero:
+
+$$
+mg\,\mathbf e_A + mg\,\mathbf e_B + mg\,\mathbf e_C = \mathbf 0 .
 $$
 
 Three vectors of equal length with zero sum, put head to tail, close into an equilateral triangle. Hence the angle between any two of them is $120^\circ$.
@@ -69,6 +69,42 @@ Three vectors of equal length with zero sum, put head to tail, close into an equ
 ![Three equal forces at 120° and the same vectors put head to tail](figures/torricelli-forces.svg)
 
 Left: the forces acting on the knot. Right: the same vectors head to tail; the triangle closes, so the sum is zero.
+
+**From balance to minimum.** Let the forces balance at a point $T$: $\mathbf e_A + \mathbf e_B + \mathbf e_C = \mathbf 0$, where $\mathbf e_X$ is the unit vector from $T$ to $X$. Take any other point $P$. The projection of a segment onto a line is no longer than the segment:
+
+$$
+|PA| \ge \mathbf e_A\cdot(A - P), \qquad |PB| \ge \mathbf e_B\cdot(B - P), \qquad |PC| \ge \mathbf e_C\cdot(C - P).
+$$
+
+Add the three inequalities and add zero, $(P - T)\cdot(\mathbf e_A + \mathbf e_B + \mathbf e_C)$, to the right-hand side:
+
+$$
+|PA| + |PB| + |PC| \;\ge\; \mathbf e_A\cdot(A - T) + \mathbf e_B\cdot(B - T) + \mathbf e_C\cdot(C - T) = |TA| + |TB| + |TC| .
+$$
+
+The last equality holds because $\mathbf e_A$ points along $TA$, so $\mathbf e_A\cdot(A - T) = |TA|$, and likewise for $B$ and $C$. Equality all along the chain needs each of $A - P$, $B - P$, $C - P$ to point the same way as its $\mathbf e$. Then $P$ lies on all three rays $TA$, $TB$, $TC$, that is, $P = T$.
+
+![The unit vectors at T and the projections of PA, PB, PC onto the lines TA, TB, TC](figures/torricelli-projection.svg)
+
+Red arrows: unit vectors with zero sum. Blue dashes: the segments from an arbitrary point $P$ to the vertices; light blue bands: their projections onto the lines $TA$, $TB$, $TC$. Each band is no longer than its dashed segment, and the sum of the bands does not depend on $P$: it is $|TA| + |TB| + |TC|$.
+
+In the language of physics, the right-hand side is the length of the network if the strings kept their directions while the knot moved from $T$ to $P$. In fact the strings turn, and that only makes the network longer.
+
+<details markdown="1">
+<summary>A note for physicists: why the knot reaches T at all</summary>
+
+**Without friction the knot never stops.** Newton's second law determines the motion but promises no rest. Without friction the total energy $E = K + U$ is conserved, $K$ being the kinetic energy of the weights and the knot. Released at $P$, the knot speeds up, passes $T$ at its greatest speed and swings around it for ever. Here the minimum of $U$ is only the centre of the oscillations. Mechanics has no law that "pulls" a system into its minimum of energy.
+
+**Friction makes it stop.** Add viscous friction, acting against the velocity. Then the energy can only decrease: $\dot E = -N_{\text{fr}} \le 0$, where $N_{\text{fr}}$ is the power of friction. The energy is bounded below, so the motion dies down. LaSalle's theorem (the invariance principle, an extension of Lyapunov's second method) makes this precise: the trajectory approaches the points where the system can stay at rest, that is, the equilibria. Our system has one equilibrium, the point $T$ (or a vertex if its angle is $120^\circ$ or more). That it is the minimum of the length is what the inequality above proves. Two caveats:
+
+- with several equilibria, a trajectory may end in a local rather than the global minimum, and from a specially chosen start even in a saddle;
+- dry friction stops the knot wherever the resultant is below the static friction. A real experiment shows $T$ only approximately.
+
+**Where the energy goes.** Friction turns mechanical energy into heat. By the first law of thermodynamics, the total energy including heat is conserved. By the second law, the entropy of a closed system does not decrease, so the reverse never happens: the heat of the table will not lift the weights by itself. If the system exchanges heat with surroundings at temperature $\Theta$, equilibrium minimises not $U$ but the free energy $F = U - \Theta S$ (the letter $T$ is taken). For the weights the correction $\Theta S$ is negligible: the thermal energy $k_B\Theta \approx 4\cdot 10^{-21}$ J, while lifting a 100 g weight by a millimetre changes $U$ by $10^{-3}$ J. So mechanics minimises $U$ with a clear conscience. For molecules, soap films and polymers entropy does matter.
+
+**Physics and mathematics.** The principle of minimum energy is a good hint and almost always guesses the answer. It can serve as a proof only when the energy $U$ is written out, it is shown to differ from the quantity we want by a constant, and the equilibrium is shown to be a minimum. Physics often runs ahead of rigorous mathematics: physicists used Dirac's delta function for some twenty years before Laurent Schwartz built the theory of distributions. But in a minimum problem the honest way is the one taken here: take the hint from physics and leave the proof to an inequality.
+
+</details>
 
 **An obtuse angle.** If $\angle C \ge 120^\circ$, the resultant of the two forces pulling towards $A$ and $B$ is at most $mg$. The third weight wins and the knot slips into the hole $C$. That is the second case of the answer.
 
@@ -177,7 +213,7 @@ The vertex $C$ itself plays the part of $T$. The third side $AB$ (dashed) is not
 <details markdown="1">
 <summary>Proof</summary>
 
-Move from $C$ by a small vector $\vec u$. The distances to $A$ and to $B$ together drop by at most $|\vec u|\cdot|\vec e_{CA} + \vec e_{CB}|$, and the distance to $C$ grows by exactly $|\vec u|$. Two unit vectors at an angle $\gamma$ add up to a vector of length $2\cos(\gamma/2)$. For $\gamma \ge 120^\circ$ that is at most $2\cos 60^\circ = 1$, so $f$ does not decrease in any direction. The function $f$ is convex, so $C$ is the global minimum. In the physical model it is the knot that slipped into the hole $C$ (§2).
+Move from $C$ by a small vector $\mathbf u$. The distances to $A$ and to $B$ together drop by at most $|\mathbf u|\cdot|\mathbf e_{CA} + \mathbf e_{CB}|$, and the distance to $C$ grows by exactly $|\mathbf u|$. Two unit vectors at an angle $\gamma$ add up to a vector of length $2\cos(\gamma/2)$. For $\gamma \ge 120^\circ$ that is at most $2\cos 60^\circ = 1$, so $f$ does not decrease in any direction. The function $f$ is convex, so $C$ is the global minimum. In the physical model it is the knot that slipped into the hole $C$ (§2).
 </details>
 
 **What the point $T$ saves.** For an equilateral triangle with side 1 the formula gives $\tfrac32 + 2\sqrt3\cdot\tfrac{\sqrt3}{4} = 3$, so the length is $\sqrt3 \approx 1.732$. Without $T$ two sides would be needed, length 2. The saving is $1 - \sqrt3/2 \approx 13.4\%$, and for three points it is never larger. The flatter the triangle, the smaller the saving; at an angle of $120^\circ$ it drops to zero.
@@ -267,3 +303,5 @@ How much shorter can a Steiner network be than the minimum spanning tree, the ne
 - [Viviani Polytopes and Fermat Points](https://arxiv.org/abs/1008.1236) — arXiv:1008.1236; what exactly Viviani proved.
 - [Napoleon's Theorem](https://mathpages.com/home/kmath270/kmath270.htm) — MathPages; the theorem's history, Rutherford and Faifofer.
 - R. Courant, H. Robbins. What Is Mathematics? Ch. VII, §5: Steiner's problem.
+- V. I. Arnold. Mathematical Methods of Classical Mechanics. Ch. 5: equilibrium, stability and oscillations (the Lagrange–Dirichlet theorem).
+- J. P. LaSalle. Some extensions of Liapunov's second method. IRE Transactions on Circuit Theory, 1960: the invariance principle.
