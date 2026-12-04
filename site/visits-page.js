@@ -5,7 +5,7 @@
 // The build adds the list of the site's pages and their titles (script#v-pages-data), so rows can be grouped by article.
 (function () {
   var API = 'https://visits.krm-demo.org/stats';
-  var L = {
+  var TEXT = {
     en: { total: 'page views', today: 'today', countries: 'countries', cities: 'cities', articles: 'pages read',
           before: '(before pages were counted)', all: 'everyone', only: 'Only', clear: 'show everyone', views: 'views',
           rows: 'rows', none: '—' },
@@ -18,7 +18,7 @@
   var cache = {}, state = { days: 30, page: null };
 
   function lang() { return (document.documentElement.lang || 'en').slice(0, 2) === 'ru' ? 'ru' : 'en'; }
-  function t() { return L[lang()]; }
+  function t() { return TEXT[lang()]; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function num(n) { return Number(n).toLocaleString(lang()); }
   function $(id) { return document.getElementById(id); }
