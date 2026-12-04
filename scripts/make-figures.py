@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draws the figures of the articles as SVG files in docs/figures/.
 
-    usage: scripts/make-figures.py          (needs numpy and scipy)
+    usage: scripts/make-figures.py          (needs numpy and scipy; formulas need Java and core-utils, see latex())
 
 The SVG files are committed; the site build does not run this script. Colours are CSS variables with
 fallbacks (var(--fig-a, #1456b8)): on GitHub the fallbacks are used, on the site scripts/md-to-html.py
@@ -9,6 +9,7 @@ draws the SVG into the page and the current skin supplies the colours. Figures c
 numbers and symbols, so one file serves every language; the caption is in the article.
 """
 import os
+import subprocess
 
 import numpy as np
 from numpy.polynomial import chebyshev as C
@@ -42,6 +43,17 @@ def seg(x1, y1, x2, y2, color=INK, width=1, dash=None):
 def dot(x, y, color, r=3.2, hollow=False):
     fill = "none" if hollow else color
     return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" style="fill:{fill};stroke:{color};stroke-width:1.5"/>'
+
+
+def latex(items):
+    """Formulas as SVG paths, drawn by core-utils (scripts/LatexPaths.java): no fonts, the same in every viewer.
+    items: (x, baseline y, LaTeX, size, anchor, colour). Needs Java and the core-utils classes: $CU_CLASSPATH,
+    or $TH_TOOL_HOME/lib/* (see scripts/th-tool.sh)."""
+    cp = os.environ.get("CU_CLASSPATH") or os.path.join(os.environ.get("TH_TOOL_HOME", ""), "lib", "*")
+    src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "LatexPaths.java")
+    tsv = "".join(f"{x:.1f}\t{y:.1f}\t{size}\t{anchor}\t{t}\n" for x, y, t, size, anchor, _ in items)
+    res = subprocess.run(["java", "-cp", cp, src], input=tsv, capture_output=True, text=True, check=True)
+    return [f'<g style="fill:{c}">{p}</g>' for p, (*_, c) in zip(res.stdout.splitlines(), items)]
 
 
 class Plot:
@@ -557,43 +569,111 @@ def _iso(x, y, z, o=(0., 0.), s=1.0):
 
 
 def torricelli_table():
-    """The physicist's experiment in 3D: a table with three holes, strings tied in a knot, equal weights below."""
-    w, h, o = 640, 470, (300., 70.)
+    """The physicist's experiment in 3D: a glass table with three holes, strings tied in a knot P, equal weights below.
+    The knot is drawn away from its rest point T, so that the lengths r and h of the energy formula can be read off."""
+    w, h, o = 660, 640, (320., 150.)
     P = lambda x, y, z: _iso(x, y, z, o)
-    L, D, th, legh = 300, 220, 14, 250
-    top = [P(0, 0, 0), P(L, 0, 0), P(L, D, 0), P(0, D, 0)]
-    parts = []
-    for x, y in ((14, 14), (L - 14, 14), (L - 14, D - 14), (14, D - 14)):
-        a, b = P(x, y, -th), P(x, y, -th - legh)
-        parts.append(seg(*a, *b, INK, 5))
-    front = [P(0, D, 0), P(L, D, 0), P(L, D, -th), P(0, D, -th)]
-    side = [P(L, 0, 0), P(L, D, 0), P(L, D, -th), P(L, 0, -th)]
-    parts += [_poly(front, INK, 1.2, A, 0.25), _poly(side, INK, 1.2, A, 0.35), _poly(top, INK, 1.5, A, 0.10)]
-    holes3 = [np.array([70., 150.]), np.array([240., 175.]), np.array([150., 45.])]
+    L, D, th, legh = 300, 220, 14, 270
+    holes3 = [np.array([70., 150.]), np.array([215., 180.]), np.array([175., 40.])]
     T2 = _torricelli_of(*holes3)
-    knot = P(*T2, 0)
-    hang = (150, 115, 185)
-    for (x, y), dz in zip(holes3, hang):   # strings and weights under the table, drawn first
-        a, b = P(x, y, 0), P(x, y, -dz)
-        parts.append(seg(*a, *b, INK, 1.3))
+    K2 = T2 + np.array([-38., 22.])                       # the knot, pulled away from T
+    r = [np.linalg.norm(K2 - q) for q in holes3]
+    ell = max(r) + 150                                    # the length of one string, in table units
+    hang = [ell - ri for ri in r]
+    parts = []
+    for x, y in ((14, 14), (L - 14, 14), (L - 14, D - 14), (14, D - 14)):          # under the glass: legs,
+        leg = seg(*P(x, y, -th), *P(x, y, -th - legh), INK, 5)
+        parts.append(leg.replace("stroke-width:5", "stroke-width:4;stroke-opacity:0.3") if x == y else leg)
+    for (x, y), dz in zip(holes3, hang):                                          # hanging strings, weights
+        parts.append(seg(*P(x, y, 0), *P(x, y, -dz), INK, 1.3))
     for (x, y), dz in zip(holes3, hang):
         c = P(x, y, -dz - 16)
         parts.append(f'<rect x="{c[0] - 13:.1f}" y="{c[1] - 16:.1f}" width="26" height="32" rx="4" '
                      f'style="fill:{A};stroke:{INK};stroke-width:1"/>')
+        parts.append(seg(c[0], c[1] + 18, c[0], c[1] + 42, B, 2))
+        parts.append(_arrow(np.array([c[0], c[1] + 30]), np.array([c[0], c[1] + 46]), B, 9))
+    front = [P(0, D, 0), P(L, D, 0), P(L, D, -th), P(0, D, -th)]
+    side = [P(L, 0, 0), P(L, D, 0), P(L, D, -th), P(L, 0, -th)]
+    top = [P(0, 0, 0), P(L, 0, 0), P(L, D, 0), P(0, D, 0)]
+    parts += [_poly(front, INK, 1.2, A, 0.45), _poly(side, INK, 1.2, A, 0.55), _poly(top, INK, 1.5, A, 0.22)]
+    knot, rest = P(*K2, 0), P(*T2, 0)
     for x, y in holes3:
         c = P(x, y, 0)
         parts.append(f'<ellipse cx="{c[0]:.1f}" cy="{c[1]:.1f}" rx="7" ry="4" style="fill:{INK}"/>')
     for x, y in holes3:
         parts.append(seg(*knot, *P(x, y, 0), B, 3))
-    parts += [dot(*knot, B, 5)]
-    for (x, y), s in zip(holes3, "ABC"):
+    parts += [dot(*rest, B, 5, hollow=True), dot(*knot, B, 5)]
+    tex = []
+    for (x, y), s, d in zip(holes3, "ABC", ((-16, -10), (12, -10), (12, -10))):
         c = P(x, y, 0)
-        parts.append(text(c[0] - 14, c[1] - 8, s, italic=True, size=17))
-    parts.append(text(knot[0] + 16, knot[1] + 6, "T", color=B, size=18, italic=True))
+        tex.append((c[0] + d[0], c[1] + d[1], s, 19, "middle", INK))
+    tex += [(knot[0] - 4, knot[1] + 24, "P", 19, "middle", B), (rest[0] + 16, rest[1] + 20, "T", 19, "middle", B)]
+    for (x, y), s in zip(holes3, "ABC"):                  # r on the table, along each string
+        m = (knot + P(x, y, 0)) / 2
+        v = P(x, y, 0) - knot
+        n = np.array([v[1], -v[0]]) / np.linalg.norm(v)
+        if n[1] > 0:
+            n = -n
+        tex.append((m[0] + 16 * n[0], m[1] + 16 * n[1] + 6, f"r_{s}", 17, "middle", B))
+    for (x, y), dz, s in zip(holes3, hang, "ABC"):         # h under the table, beside each string
+        c = P(x, y, -dz * 0.55)
+        tex.append((c[0] + 8, c[1], f"h_{s}", 17, "start", INK) if s == "B" else (c[0] - 8, c[1], f"h_{s}", 17, "end", INK))
     for (x, y), dz in zip(holes3, hang):
         c = P(x, y, -dz - 16)
-        parts.append(text(c[0], c[1] + 5, "m", color="#fff", size=14, italic=True))
+        tex.append((c[0], c[1] + 6, "m", 15, "middle", "#fff"))
+        tex.append((c[0] + 9, c[1] + 46, "mg", 15, "start", B))
+    tex += [(w / 2, 36, r"h_A = L - r_A, \quad h_B = L - r_B, \quad h_C = L - r_C", 19, "middle", INK),
+            (w / 2, 76, r"U = -mg\,(h_A + h_B + h_C) = \mathrm{const} + mg\,(r_A + r_B + r_C)", 19, "middle", INK)]
+    parts += latex(tex)
     save("torricelli-table.svg", w, h, parts)
+
+
+def torricelli_projection():
+    """Top view: the unit vectors of the strings at T add up to zero, and each |PX| is at least its projection."""
+    w = 640
+    A_, B_, C_ = np.array([70., 250.]), np.array([360., 262.]), np.array([215., 40.])
+    T = _torricelli_of(A_, B_, C_)
+    Pp = T + np.array([62., -58.])
+    parts = [_poly([A_, B_, C_], GRID, 1, dash="4 4")]
+    tex = []
+    for X, s in zip((A_, B_, C_), "ABC"):
+        e = (X - T) / np.linalg.norm(X - T)
+        F = T + np.dot(Pp - T, e) * e                     # the foot of the perpendicular from P to the line TX
+        parts.append(seg(*T, *X, B, 1.5))
+        if np.dot(F - T, e) < 0:
+            parts.append(seg(*F, *T, GRID, 1.5, "4 4"))
+        parts.append(seg(*F, *X, A, 6))
+        parts[-1] = parts[-1].replace("stroke-width:6", "stroke-width:6;stroke-opacity:0.25")
+        parts.append(seg(*Pp, *F, INK, 1, "2 3"))
+        n = (Pp - F) / (np.linalg.norm(Pp - F) or 1)
+        q1, q2 = F + 8 * e, F + 8 * e + 8 * n
+        parts.append(f'<polyline points="{q1[0]:.1f},{q1[1]:.1f} {q2[0]:.1f},{q2[1]:.1f} {F[0] + 8 * n[0]:.1f},'
+                     f'{F[1] + 8 * n[1]:.1f}" style="fill:none;stroke:{INK};stroke-width:1"/>')
+        parts.append(seg(*Pp, *X, A, 1.6, "6 4"))
+        tip = T + 52 * e
+        parts.append(seg(*T, *(tip - 6 * e), B, 3))
+        parts.append(_arrow(T, tip, B, 12))
+        side = np.array([-e[1], e[0]])
+        if np.dot(side, Pp - T) > 0:
+            side = -side
+        lab = T + 40 * e + 18 * side
+        tex.append((lab[0], lab[1] + 6, rf"\mathbf{{e}}_{s}", 18, "middle", B))
+    g = (A_ + B_ + C_) / 3
+    for X, s in zip((A_, B_, C_), "ABC"):
+        parts.append(dot(*X, INK, 4))
+        v = (X - g) / np.linalg.norm(X - g)
+        tex.append((X[0] + 20 * v[0], X[1] + 20 * v[1] + 7, s, 19, "middle", INK))
+    parts += [dot(*T, B, 5), dot(*Pp, A, 5)]
+    tex += [(T[0] - 6, T[1] + 26, "T", 19, "middle", B), (Pp[0] + 14, Pp[1] - 8, "P", 19, "middle", A)]
+    y0 = 320
+    tex += [(w / 2, y0, r"|PA| \ge \mathbf{e}_A\cdot(A - P), \quad |PB| \ge \mathbf{e}_B\cdot(B - P), \quad "
+                        r"|PC| \ge \mathbf{e}_C\cdot(C - P)", 18, "middle", INK),
+            (w / 2, y0 + 40, r"\mathbf{e}_A + \mathbf{e}_B + \mathbf{e}_C = \mathbf{0}", 18, "middle", B),
+            (w / 2, y0 + 80, r"|PA| + |PB| + |PC| \;\ge\; \mathbf{e}_A\cdot(A - T) + \mathbf{e}_B\cdot(B - T) + "
+                             r"\mathbf{e}_C\cdot(C - T)", 18, "middle", INK),
+            (w / 2, y0 + 120, r"= |TA| + |TB| + |TC|", 18, "middle", INK)]
+    parts += latex(tex)
+    _save_wide("torricelli-projection.svg", w, y0 + 140, parts)
 
 
 def torricelli_pulleys():
@@ -726,6 +806,7 @@ def torricelli_square():
 
 if __name__ == "__main__":
     torricelli_table()
+    torricelli_projection()
     torricelli_pulleys()
     torricelli_obtuse()
     torricelli_centers()
