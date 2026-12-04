@@ -511,6 +511,7 @@ article figure + p { margin-bottom: 1.75rem; font-size: 0.875em; line-height: 1.
 
 /* The visits page (visits.html, visits-page.js) */
 .visits-page h1 { margin-bottom: 0.3rem; }
+.v-back { margin: 0.5rem 0 0; font-size: 0.9rem; }
 .v-controls { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 1rem 0; }
 .v-filter { margin-left: 0.6rem; color: var(--ink-soft); }
 .v-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.6rem; margin: 1rem 0 1.5rem; }
