@@ -15,34 +15,40 @@
     return Math.round((Date.parse(today) - Date.parse(day)) / 86400000);
   }
 
+  // The line is there at once with its link, so the visits page is always one click away; the numbers follow
+  // when the API answers (a blocker of "visits" addresses leaves the link alone).
   function render() {
     var foot = document.querySelector('.site-foot .wrap');
-    if (!foot || !data || !data.rows) return;
+    if (!foot) return;
     var lang = (document.documentElement.lang || 'en').slice(0, 2);
     var t = L[lang] || L.en;
-    var sum = [0, 0, 0, 0], oldest = 0;
-    data.rows.forEach(function (r) {
-      var age = dayOffset(data.today, r.day);
-      oldest = Math.max(oldest, age);
-      if (age < 1) sum[0] += r.n;
-      if (age < 7) sum[1] += r.n;
-      if (age < 30) sum[2] += r.n;
-      sum[3] += r.n;
-    });
-    var num = function (n) { return n.toLocaleString(lang); };
-    var item = function (n, label) { return '<span class="foot-stat"><b>' + num(n) + '</b> ' + label + '</span>'; };
     var el = document.getElementById('site-visits');
     if (!el) {
       el = document.createElement('div');
       el.id = 'site-visits';
       foot.appendChild(el);
     }
-    // The API keeps 92 days per answer; while the counter is younger than that, those days are all of its history.
-    el.innerHTML = '<a class="build-info-dim" href="visits.html">' + t.visits + ':</a> ' +
-      [item(sum[0], t.today), item(sum[1], t.week), item(sum[2], t.month),
-       item(sum[3], oldest < 91 ? t.all : t.d92)].join(' · ');
+    var html = '<a href="visits.html">' + t.visits + '</a>';
+    if (data && data.rows) {
+      var sum = [0, 0, 0, 0], oldest = 0;
+      data.rows.forEach(function (r) {
+        var age = dayOffset(data.today, r.day);
+        oldest = Math.max(oldest, age);
+        if (age < 1) sum[0] += r.n;
+        if (age < 7) sum[1] += r.n;
+        if (age < 30) sum[2] += r.n;
+        sum[3] += r.n;
+      });
+      var num = function (n) { return n.toLocaleString(lang); };
+      var item = function (n, label) { return '<span class="foot-stat"><b>' + num(n) + '</b> ' + label + '</span>'; };
+      // The API keeps 92 days per answer; while the counter is younger than that, those days are all of its history.
+      html += ': ' + [item(sum[0], t.today), item(sum[1], t.week), item(sum[2], t.month),
+        item(sum[3], oldest < 91 ? t.all : t.d92)].join(' · ');
+    }
+    el.innerHTML = html;
   }
 
+  render();
   fetch(API, { credentials: 'omit' })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) { data = d; render(); }, function () {});
