@@ -6,14 +6,15 @@
 
 ## 1. What the page shows
 
-A `PlanExecution` is one run of a plan's instructions: read the balance, compare it with the thresholds, read how much may move, move it. The page shows executions in three groups: **to be executed**, **being executed**, **executed**. It has four views, one at a time:
+A `PlanExecution` is one run of a plan's instructions: read the balance, compare it with the thresholds, read how much may move, move it. The page shows executions in three groups: **to be executed**, **being executed**, **executed**. It has five views, four of them ready, one shown at a time:
 
-| View | URL | What it shows |
+| View | Open it | What it shows |
 | --- | --- | --- |
-| Main | `#main` | one row per execution: plan, audit status, total swept, retries, duration |
-| Amount-Scale | `#scale` | the same rows, with amounts as positions on one scale: the threshold band, the balance $x$, the limits $A$ and $L$ |
-| Time-Line | `#timeline` | one lane per plan; each execution is a bar, with its throttle and retry waits drawn inside; it moves right to left |
-| State-chart | `#chart` | the `AuditStatus` state machine, with a live count on every status |
+| Main | [`#main`](https://plans-dashboard.krm-demo.org/#main) | one row per execution: plan, audit status, total swept, retries, duration |
+| Amount-Scale | [`#scale`](https://plans-dashboard.krm-demo.org/#scale) | the same rows, with amounts as positions on one scale: the threshold band, the balance $x$, the limits $A$ and $L$ |
+| Time-Line | [`#timeline`](https://plans-dashboard.krm-demo.org/#timeline) | one lane per plan; each execution is a bar, with its throttle and retry waits drawn inside; it moves right to left |
+| State-chart | [`#chart`](https://plans-dashboard.krm-demo.org/#chart) | the `AuditStatus` state machine, with a live count on every status |
+| Stage activity | not yet | what each saga stage is doing right now; it comes once its diagram is drawn |
 
 The tabs are plain links. CSS `:target` shows the view named after `#`, and Main is shown when there is no `#`. There's no JavaScript and no cookie, and the server never learns which view is open. A view can be bookmarked or sent as a link, and Back returns to the previous one.
 
@@ -33,7 +34,7 @@ The rule behind it: **the last event wins**. An `execution` event carries all th
 
 ## 3. Java renders, CSS places, JavaScript only binds
 
-[Thymeleaf](https://www.thymeleaf.org/){: .tech} renders the whole page once, with empty placeholders. Java formats every text the page shows ("$12,500.00", "3m 05s", "due 09:10:00") and sends positions as plain numbers. CSS turns the numbers into places. On the Amount-Scale, the mark of the balance is just
+The Spring Boot application is called the **sse-app**, and the page it serves is the **sse-live-page**. [Thymeleaf](https://www.thymeleaf.org/){: .tech} renders the whole page once, with empty placeholders. Java formats every text the page shows ("$12,500.00", "3m 05s", "due 09:10:00") and sends positions as plain numbers. CSS turns the numbers into places. On the Amount-Scale, the mark of the balance is just
 
 ```css
 .sc-mark.x { left: calc((var(--x) - var(--min)) / var(--range) * 100%); }
