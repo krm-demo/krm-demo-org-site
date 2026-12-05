@@ -4,18 +4,26 @@
 
 **The short version.** First of all, this was a visit to my oldest friend, Yarik, whom I have known since school and who now lives on Mallorca; the yachts and the flights came after. On the way there, eight hours in Lisbon between flights, a midnight in Barcelona and the Sagrada Família in the morning; then a week with Yarik and his family: Palma, the mountains, three days on a catamaran to Cabrera and Cala Pi, a sunset on the cliffs. Two last days in Madrid, the last one at the Bernabéu.
 
+**The trip on the map.** Every photo of this story is a pin: click one to see it and to jump to its day.
+
+<div class="trip-map" data-points="trips/mallorca-2026/map.json" data-lang="en"></div>
+<script src="trips/trip-map.js" defer></script>
+
 **Who is who.** The people in the pictures, so that in twenty years nobody has to guess:
 
 - **Me**, the author: in a camouflage fleece in the cities, in an old orange-red windbreaker at sea.
-- **Yarik**, my school friend and the reason for the trip; a captain, and more about him in [§5](#s5). Usually in a black cap and sunglasses, and usually the one holding the phone for a selfie.
+- **Yarik**, my school friend and the reason for the trip; a captain, and more about him in [2026-NOV-26](#2026-nov-26-sóller). Usually in a black cap and sunglasses, and usually the one holding the phone for a selfie.
 - **Ira**, Yarik's wife; together they run a facade business; the business got a new website during this trip.
-- **Nikita**, their son: the red Ironman hoodie, the paddleboard and the tree above the cliff are his. Their daughter **Arisha** sailed with us too.
+- **Nikita**, their son: the red Ironman World Championship hoodie, the Red Bull Racing cap, the paddleboard and the highest branch of the pine above the cliff are all his.
+- **Arisha**, their daughter, fourteen: long fair hair, flared jeans on the Cabrera trail and both arms up under the sail.
 - **Timokha**, my nephew, who flew in from Berlin to Barcelona and left from Mallorca for Vilnius.
 - **Katya**, my niece, who flew in from Berlin and left for Hanover.
-- **Lyuda**, Yarik's sister, with her daughter **Angelina** and her husband **Jesús**, who joined us on the catamaran on the second day.
+- **Lyuda**, Yarik's sister, and her husband **Jesús**, who joined us on the catamaran on the second day, with their daughter **Angelina**, the youngest of the crew, in a green parka and always ready with a V for the camera.
 - **Lena**, my sister, appears only in the photo from 2017.
 
-## 1. Sun 22 Nov · Newark: the knife stays as a deposit
+## 2026-NOV-22, Newark
+
+*Sunday. The knife stays as a deposit.*
 
 Years ago work handed out a cutlery set in a black case with the J.P.Morgan logo. Too nice to throw away, it moved into a bag pocket and was forgotten there. Tonight, for the first time ever, the TSA took an interest in my hand luggage. The knife was confiscated for good, together with the lighter; the spoon and fork flew on to Europe, so there would be something to eat the paella with. "Oh well. We'll make it!"
 
@@ -25,7 +33,9 @@ What crossed the Atlantic. The knife stayed in America as a guarantee of return,
 
 At gate 60 we solved puzzles while waiting (the time difference with Lisbon, a snail on a ten-metre pole: day eight). "From here only to the runway, and they don't let you there without wings." Take-off at 00:36, with home somewhere down in the dark under window 11A.
 
-## 2. Mon 23 Nov · Lisbon: eight hours and a turbot
+## 2026-NOV-23, Lissabon
+
+*Monday. Eight hours and a turbot.*
 
 The plane came in over the Tagus, the next flight was at 20:50, and the plan was simple: into the city. The metro goes straight from the airport, no AirTrain needed: red seats with cork inlays, noisy and slow, "just like at home in Kharkiv", and the trains keep to the left.
 
@@ -45,7 +55,9 @@ From the castle walls: red roofs, the Tagus and a cruise ship. The castle is gua
 
 Verizon was beaten twice that day: roaming "on" and nothing coming through, then the website refusing a Portuguese address. In hindsight, it never got better until New York. At the airport the boarding queue was huge: "I thought I'd be flying a little crop-duster."
 
-## 3. Tue 24 Nov · Barcelona: the cathedral that is "finished"
+## 2026-NOV-24, Barselona-Palma-de-Mallorca
+
+*Tuesday. The cathedral that is "finished".*
 
 Around midnight in Barcelona; my nephew Timokha came in from Berlin to the other terminal, we found each other in a café and fell asleep at half past two. In the morning, the Sagrada Família: the news that it had been finished turned out to be fake. The central tower of Jesus is complete, the cranes are still there. We had stood in the same place in 2017, with my niece Katya and my sister Lena:
 
@@ -55,7 +67,9 @@ The Passion façade, April 2017 and November 2026: the towers grew, and so did T
 
 At 15:30, Air Europa to Palma, where Yarik was waiting at the airport.
 
-## 4. Wed 25 Nov · Palma
+## 2026-NOV-25, Palma-de-Mallorca
+
+*Wednesday. Castles, colours and Picasso on a balcony.*
 
 Up to Bellver Castle in the morning, a round Gothic fortress on a hill: Yarik, his wife Ira, their son Nikita, Timokha and me.
 
@@ -87,7 +101,9 @@ Gaudí's canopy, and Barceló's chapel.
 
 On the way back: Picasso keeps an eye on the street from a balcony.
 
-## 5. Thu 26 Nov · The Tramuntana and Sóller
+## 2026-NOV-26, Sóller
+
+*Thursday. The Great Combinator, the Tramuntana and Sóller.*
 
 The morning began at the door of the house, with the host himself.
 
@@ -105,7 +121,9 @@ Sóller: Timokha, me and Katya; and Yarik's selfie, from the left: me, Katya, Ti
 
 Port de Sóller in November: the beach to ourselves, the clouds for free.
 
-## 6. Fri 27 Nov · Cast off: Cabrera
+## 2026-NOV-27, s'Arenal - Cabrera
+
+*Friday. Cast off.*
 
 The catamaran left the marina of s'Arenal with Yarik at the helm and seven of us aboard. My cabin: a double bed and a window right at the water, which in a following sea becomes an aquarium.
 
@@ -119,7 +137,9 @@ On Cabrera, a national park, a walk up the trail with a staff in my hand, in a r
 
 Cabrera in the evening sun. No signal at all: for three days the internet, and Claude with it, kept quiet.
 
-## 7. Sat 28 Nov · A cave, a tower, eleven at the table
+## 2026-NOV-28, Cabrera - Cala Pi
+
+*Saturday. A cave, a tower and eleven at the table.*
 
 The morning at anchor under the cliffs: paddleboards, the dinghy among huge rocks, and a paddleboard ride into a sea cave.
 
@@ -127,13 +147,19 @@ The morning at anchor under the cliffs: paddleboards, the dinghy among huge rock
 
 Nikita sets off for the cliffs; from inside the cave the catamaran looks like a picture in a frame.
 
-In the afternoon Yarik's sister Lyuda came aboard with her daughter Angelina and her husband Jesús. Jesús speaks neither English nor Russian nor Ukrainian (nor Java, Go, Python or Node), so we got along without words, and very well. In the evening all eleven of us sat in the saloon over Skyjo and tea, and at night a lit watchtower stood on the cliff above the water.
+In the afternoon Yarik's sister Lyuda came aboard with her daughter Angelina and her husband Jesús. Jesús speaks neither English nor Russian nor Ukrainian (nor Java, Go, Python or Node), so we got along without words, and very well. In the evening all eleven of us sat in the saloon over Skyjo and tea.
+
+The young crew deserves its own paragraph, because in a couple of years nobody will recognise them. Nikita went everywhere first: onto the paddleboard, toward the cliffs, up the pine, and in the evening he sat at the card table in a headlamp, like a miner on shore leave. Arisha stood on the roof of the deckhouse under the full sail with both arms up, the happiest pose of the whole trip. Angelina, the youngest, joined on the second day and took over the saloon with her V-sign within minutes. Timokha and Katya, my nephew and niece, were the grown-ups of the young crew, which did not stop them losing at Skyjo like everyone else.
+
+At night a lit watchtower stood on the cliff above the water.
 
 <p><img class="photo tall" src="trips/mallorca-2026/1128-night-tower.jpg" alt="A lit watchtower on the cliff and its golden path on the water at night" width="753" height="1000" loading="lazy"></p>
 
 The tower of Cala Pi at night, with its own golden path on the water.
 
-## 8. Sun 29 Nov · Cala Pi, and PG
+## 2026-NOV-29, Cala Pi - s'Arenal
+
+*Sunday. The postcard of the trip, and PG.*
 
 Early in the morning Ira, Timokha and Katya went ashore: Timokha flew to Vilnius at six, Katya to Hanover at 08:40. "That's the rotation of relatives Yarik and I organised on our yacht." The rest of us went into Cala Pi, a narrow cove of turquoise water between pines.
 
@@ -159,7 +185,9 @@ Late that evening, the discovery of the trip:
 
 At work PG is PostgreSQL. On Mallorca it is the best black tea of the trip, PG tips, since 1930 (British, by the way, not Spanish).
 
-## 9. Mon 30 Nov · Sunset at Cap Blanc
+## 2026-NOV-30, Sun Club Eldorado
+
+*Monday. Sunset at Cap Blanc.*
 
 The last evening on the island, with Yarik and Ira, at the stairs of Sun Club Eldorado: they run down the cliffs, about 120 metres, from a lookout with a wooden cross to an old stone jetty at the water. We came just in time, and in a new cap.
 
@@ -183,7 +211,9 @@ Cap Blanc, the stairs to the sea and the sun going into it.
 
 Yarik's video: a wave from the rocks, and the sun takes over.
 
-## 10. Tue 1 Dec · Madrid by train
+## 2026-Dec-01, Madrid
+
+*Tuesday. Madrid by train.*
 
 Ryanair at 08:10, seat 14A. The verdict: seats that don't recline, a walk across the apron to the plane, half an hour at belt 05. The suitcase did arrive. "I can take a taxi in New York", so into town by public transport, to compare with Lisbon: a wrong turn to T4, a parking garage, the wavy ceiling, the Cercanías to Chamartín and on to Sol.
 
@@ -205,7 +235,9 @@ The Plaza de Oriente; the porcelain room; and a violin that lives behind glass.
 
 San Jerónimo el Real next to the Prado, and the evening at the Puerta del Sol under a tree taller than the buildings.
 
-## 11. Wed 2 Dec · The Bernabéu, and home
+## 2026-Dec-02, Real Madrid
+
+*Wednesday. The Bernabéu, and home.*
 
 The last morning: the tour of the Santiago Bernabéu. The museum, the trophies, the stands, the dressing rooms, and a photo with two stars of Real Madrid, made of cardboard.
 
@@ -219,7 +251,7 @@ From the top of the stands: the Mallorca cap at the Bernabéu, a meeting of two 
 
 Then a long search for the pink line 8 at Nuevos Ministerios, and in the afternoon a Dreamliner home to New York.
 
-## 12. The albums and small things
+## The albums and small things
 
 One album per day in [Google Photos](https://photos.google.com/){: .tech}, named by date and place:
 
