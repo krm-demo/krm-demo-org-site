@@ -561,6 +561,7 @@ article .day-grid img { display: block; width: 100%; height: auto; aspect-ratio:
 article .day-grid a:hover img { transform: scale(1.04); }
 article .day-grid + p { margin-bottom: 1.75rem; font-size: 0.875em; line-height: 1.5; color: var(--ink-soft); }
 article video.photo { display: block; width: 100%; max-width: 20rem; height: auto; margin: 1.75rem auto 0.5rem; border-radius: 8px; }
+article video.photo.wide { max-width: 40rem; }
 article p:has(> video.photo) + p { margin-bottom: 1.75rem; font-size: 0.875em; line-height: 1.5; color: var(--ink-soft); }
 
 /* Trips: a map of the story, one round photo pin per picture (site/trips/trip-map.js) */
