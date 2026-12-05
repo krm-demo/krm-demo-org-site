@@ -1,6 +1,6 @@
 # Мальорка на Катамаране: 2026, Ноябрь
 
-*Ньюарк – Лиссабон – Барселона – Мальорка – Мадрид и обратно, 22 ноября – 2 декабря 2026. По дням, с лучшими кадрами каждого дня; полные альбомы, 618 фотографий, в конце.*
+*Ньюарк – Лиссабон – Барселона – Мальорка – Мадрид и обратно, 22 ноября – 2 декабря 2026. По дням, с лучшими кадрами каждого дня; полные альбомы, 618 фотографий, открываются с обложек сразу после карты.*
 
 **Коротко.** Прежде всего это была поездка к моему закадычному другу Ярику, с которым мы знакомы ещё со школы и который теперь живёт на Мальорке; яхты и перелёты были уже потом. По дороге туда — восемь часов в Лиссабоне между рейсами, полночь в Барселоне и Саграда Фамилия утром; дальше неделя с Яриком и его семьёй: Пальма, горы, три дня на катамаране до Кабреры и Кала-Пи, закат на скалах. Два последних дня — Мадрид, последний из них на Бернабеу.
 
@@ -8,6 +8,21 @@
 
 <div class="trip-map" data-points="trips/mallorca-2026/map.json" data-lang="ru"></div>
 <script src="trips/trip-map.js" defer></script>
+
+**Наши альбомы.** У каждого дня поездки свой альбом в [Google Photos](https://photos.google.com/){: .tech}, а обложки получились такими гламурными, что им самое место в оглавлении рассказа. Каждая обложка открывает свой альбом, а главы ниже названы так же, как альбомы.
+
+<div class="album-grid">
+<a class="album" href="https://photos.app.goo.gl/jMLnceUGV3GinMNN7"><img src="trips/mallorca-2026/2026-11-23-lissabon.jpg" alt="2026-NOV-23, Lissabon — 47 фото" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/FuRQnqjP9rtajkGB8"><img src="trips/mallorca-2026/2026-11-24-barcelona-palma.jpg" alt="2026-NOV-24, Barselona-Palma-de-Mallorca — 12 фото" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/1w8XRutpPHyqyoid9"><img src="trips/mallorca-2026/2026-11-25-palma-de-mallorca.jpg" alt="2026-NOV-25, Palma-de-Mallorca — 56 фото" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/kY2hMKxGuRo62vfQA"><img src="trips/mallorca-2026/2026-11-26-soller.jpg" alt="2026-NOV-26, Sóller — 41 фото" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/XngU9yYHBG3Cc78Z9"><img src="trips/mallorca-2026/2026-11-27-s-arenal-cabrera.jpg" alt="2026-NOV-27, s'Arenal - Cabrera — 73 фото" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/KyccCK2XJoNGPdUp9"><img src="trips/mallorca-2026/2026-11-28-cabrera-cala-pi.jpg" alt="2026-NOV-28, Cabrera - Cala Pi — 69 фото" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/2YyXFvd1R3M7xFiJ7"><img src="trips/mallorca-2026/2026-11-29-cala-pi-s-arenal.jpg" alt="2026-NOV-29, Cala Pi - s'Arenal — 105 фото" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/rWLPMaf4RdRSZ8rn6"><img src="trips/mallorca-2026/2026-11-30-sun-club-eldorado.jpg" alt="2026-NOV-30, Sun Club Eldorado — 35 фото" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/5si1FdD4QpHq9Bi2A"><img src="trips/mallorca-2026/2026-12-01-madrid.jpg" alt="2026-Dec-01, Madrid — 118 фото" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/PPLu1i5sey8Ayn8E9"><img src="trips/mallorca-2026/2026-12-02-real-madrid.jpg" alt="2026-Dec-02, Real Madrid — 62 фото" width="480" height="480" loading="lazy"></a>
+</div>
 
 <details markdown="1"><summary>Кто есть кто на фотографиях</summary>
 
@@ -139,6 +154,10 @@ Sa Llotja и вертеп во дворце Марч: впервые готик�
 
 На Кабрере, в национальном парке, — прогулка в гору по тропе, с посохом в руке и в красной ветровке лет двенадцати от роду, к виду на бухту и замок на скале.
 
+<p><img class="photo wide" src="trips/mallorca-2026/1127-cabrera-group.jpg" alt="Семеро на тропе Кабреры, позади бухта и замок" width="1100" height="825" loading="lazy"></p>
+
+На тропе Кабреры, слева направо: Ярик (как всегда, с телефоном), Ира, Ариша, Никита, я с посохом, Катя и Тимоха.
+
 <p class="photo-pair"><img class="photo tall" src="trips/mallorca-2026/1127-staff.jpg" alt="Я с посохом на тропе Кабреры, позади замок на скале" width="750" height="1000" loading="lazy"><img class="photo wide" src="trips/mallorca-2026/1127-cabrera-trail.jpg" alt="Тропа на Кабрере над морем в вечернем солнце" width="1100" height="828" loading="lazy"></p>
 
 Кабрера в вечернем солнце. Связи никакой: три дня интернет, а с ним и Claude, молчали.
@@ -155,7 +174,15 @@ Sa Llotja и вертеп во дворце Марч: впервые готик�
 
 Днём к нам присоединились сестра Ярика Люда, её дочь Ангелина и муж Хесус. Хесус не говорит ни по-английски, ни по-русски, ни по-украински (а Java, Go, Python и NodeJS он тоже не знает), так что общались без слов — и отлично. Вечером все одиннадцать сидели в салоне за Skyjo и чаем.
 
+<p class="photo-pair"><img class="photo wide" src="trips/mallorca-2026/1128-skyjo.jpg" alt="Игра в Skyjo за столом в салоне" width="1280" height="960" loading="lazy"><img class="photo wide" src="trips/mallorca-2026/1128-eleven.jpg" alt="Все одиннадцать в салоне катамарана" width="1280" height="960" loading="lazy"></p>
+
+Skyjo, слева направо: Ярик, я, Никита, Тимоха, Катя, Ариша и Ира. И весь экипаж из одиннадцати: Ярик, Ариша, Ира, Никита в налобном фонарике, Ангелина впереди со своим «виктори», Люда, Хесус, я, Катя и Тимоха.
+
 Молодому экипажу — отдельный абзац, потому что через пару лет их будет не узнать. Никита везде был первым: на сап, к скалам, на сосну, а вечером сидел за картами в налобном фонарике, как шахтёр в увольнительной. Ариша стояла на крыше рубки под полным парусом с поднятыми руками — самая счастливая поза всей поездки. Ангелина, самая младшая, пришла на второй день и за пару минут завоевала салон своим «виктори». Тимоха и Катя, мои племянник и племянница, были взрослыми в молодом экипаже, что не помешало им проигрывать в Skyjo наравне со всеми.
+
+<p><img class="photo tall" src="trips/mallorca-2026/1128-under-sail.jpg" alt="Молодой экипаж и я на крыше рубки под парусом, Ариша стоит с поднятыми руками" width="960" height="1280" loading="lazy"></p>
+
+Единственный раз, когда поставили парус: на крыше рубки, слева направо, Тимоха, Никита, Ариша с поднятыми руками, Ира, Катя и я.
 
 Ночью на скале над водой стояла подсвеченная башня.
 
@@ -240,22 +267,7 @@ Ryanair в 08:10, место 14A. Вердикт: кресла не откиды
 
 Потом долгие поиски розовой линии 8 на Нуэвос-Министериос, и днём «Дримлайнер» домой, в Нью-Йорк.
 
-## Альбомы и мелочи
-
-По альбому на день в [Google Photos](https://photos.google.com/){: .tech}, с датой и местом в названии; обложка открывает альбом:
-
-<div class="album-grid">
-<a class="album" href="https://photos.app.goo.gl/jMLnceUGV3GinMNN7"><img src="trips/mallorca-2026/2026-11-23-lissabon.jpg" alt="2026-NOV-23, Lissabon — 47 фото" width="480" height="480" loading="lazy"></a>
-<a class="album" href="https://photos.app.goo.gl/FuRQnqjP9rtajkGB8"><img src="trips/mallorca-2026/2026-11-24-barcelona-palma.jpg" alt="2026-NOV-24, Barselona-Palma-de-Mallorca — 12 фото" width="480" height="480" loading="lazy"></a>
-<a class="album" href="https://photos.app.goo.gl/1w8XRutpPHyqyoid9"><img src="trips/mallorca-2026/2026-11-25-palma-de-mallorca.jpg" alt="2026-NOV-25, Palma-de-Mallorca — 56 фото" width="480" height="480" loading="lazy"></a>
-<a class="album" href="https://photos.app.goo.gl/kY2hMKxGuRo62vfQA"><img src="trips/mallorca-2026/2026-11-26-soller.jpg" alt="2026-NOV-26, Sóller — 41 фото" width="480" height="480" loading="lazy"></a>
-<a class="album" href="https://photos.app.goo.gl/XngU9yYHBG3Cc78Z9"><img src="trips/mallorca-2026/2026-11-27-s-arenal-cabrera.jpg" alt="2026-NOV-27, s'Arenal - Cabrera — 73 фото" width="480" height="480" loading="lazy"></a>
-<a class="album" href="https://photos.app.goo.gl/KyccCK2XJoNGPdUp9"><img src="trips/mallorca-2026/2026-11-28-cabrera-cala-pi.jpg" alt="2026-NOV-28, Cabrera - Cala Pi — 69 фото" width="480" height="480" loading="lazy"></a>
-<a class="album" href="https://photos.app.goo.gl/2YyXFvd1R3M7xFiJ7"><img src="trips/mallorca-2026/2026-11-29-cala-pi-s-arenal.jpg" alt="2026-NOV-29, Cala Pi - s'Arenal — 105 фото" width="480" height="480" loading="lazy"></a>
-<a class="album" href="https://photos.app.goo.gl/rWLPMaf4RdRSZ8rn6"><img src="trips/mallorca-2026/2026-11-30-sun-club-eldorado.jpg" alt="2026-NOV-30, Sun Club Eldorado — 35 фото" width="480" height="480" loading="lazy"></a>
-<a class="album" href="https://photos.app.goo.gl/5si1FdD4QpHq9Bi2A"><img src="trips/mallorca-2026/2026-12-01-madrid.jpg" alt="2026-Dec-01, Madrid — 118 фото" width="480" height="480" loading="lazy"></a>
-<a class="album" href="https://photos.app.goo.gl/PPLu1i5sey8Ayn8E9"><img src="trips/mallorca-2026/2026-12-02-real-madrid.jpg" alt="2026-Dec-02, Real Madrid — 62 фото" width="480" height="480" loading="lazy"></a>
-</div>
+## Мелочи
 
 - **Фото с пяти телефонов** собрались в [Google Drive](https://drive.google.com/){: .tech}. Присланные «файлом» сохранили время и место съёмки, присланные как фото потеряли и то и другое. Автозагрузка с телефона, настроенная у гейта в Лиссабоне, первым делом выгрузила всю историю камеры с 2024 года.
 - **Улыбки, подретушированные.** [Gemini](https://ai.google.dev/){: .tech} ретуширует лицо, а [MediaPipe](https://ai.google.dev/edge/mediapipe){: .tech} вклеивает обратно только рот, всё остальное остаётся оригиналом ([krm-demo/photo-retouch](https://github.com/krm-demo/photo-retouch)). На групповых фото Gemini сначала отбелил зубы Ярику вместо меня.

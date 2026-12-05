@@ -153,6 +153,14 @@
 "day": "2026-NOV-27, s'Arenal - Cabrera"
 },
 {
+"lat": 39.1515,
+"lon": 2.9335,
+"src": "trips/mallorca-2026/1127-cabrera-group.jpg",
+"pin": "trips/mallorca-2026/pins/1127-cabrera-group.jpg",
+"alt": "Seven of us on the Cabrera trail with the bay and the castle behind",
+"day": "2026-NOV-27, s'Arenal - Cabrera"
+},
+{
 "lat": 39.152,
 "lon": 2.933,
 "src": "trips/mallorca-2026/1127-staff.jpg",
@@ -182,6 +190,30 @@
 "src": "trips/mallorca-2026/1128-sea-cave.jpg",
 "pin": "trips/mallorca-2026/pins/1128-sea-cave.jpg",
 "alt": "From inside a sea cave: the catamaran framed by the arch",
+"day": "2026-NOV-28, Cabrera - Cala Pi"
+},
+{
+"lat": 39.3612,
+"lon": 2.8352,
+"src": "trips/mallorca-2026/1128-skyjo.jpg",
+"pin": "trips/mallorca-2026/pins/1128-skyjo.jpg",
+"alt": "A game of Skyjo at the saloon table",
+"day": "2026-NOV-28, Cabrera - Cala Pi"
+},
+{
+"lat": 39.3616,
+"lon": 2.8356,
+"src": "trips/mallorca-2026/1128-eleven.jpg",
+"pin": "trips/mallorca-2026/pins/1128-eleven.jpg",
+"alt": "All eleven of us in the saloon of the catamaran",
+"day": "2026-NOV-28, Cabrera - Cala Pi"
+},
+{
+"lat": 39.159,
+"lon": 2.944,
+"src": "trips/mallorca-2026/1128-under-sail.jpg",
+"pin": "trips/mallorca-2026/pins/1128-under-sail.jpg",
+"alt": "The young crew and me on the roof of the deckhouse under the sail, Arisha standing with her arms up",
 "day": "2026-NOV-28, Cabrera - Cala Pi"
 },
 {
@@ -475,6 +507,14 @@
 "day": "2026-NOV-27, s'Arenal - Cabrera"
 },
 {
+"lat": 39.1515,
+"lon": 2.9335,
+"src": "trips/mallorca-2026/1127-cabrera-group.jpg",
+"pin": "trips/mallorca-2026/pins/1127-cabrera-group.jpg",
+"alt": "Семеро на тропе Кабреры, позади бухта и замок",
+"day": "2026-NOV-27, s'Arenal - Cabrera"
+},
+{
 "lat": 39.152,
 "lon": 2.933,
 "src": "trips/mallorca-2026/1127-staff.jpg",
@@ -504,6 +544,30 @@
 "src": "trips/mallorca-2026/1128-sea-cave.jpg",
 "pin": "trips/mallorca-2026/pins/1128-sea-cave.jpg",
 "alt": "Вид из морской пещеры: катамаран в арке как в раме",
+"day": "2026-NOV-28, Cabrera - Cala Pi"
+},
+{
+"lat": 39.3612,
+"lon": 2.8352,
+"src": "trips/mallorca-2026/1128-skyjo.jpg",
+"pin": "trips/mallorca-2026/pins/1128-skyjo.jpg",
+"alt": "Игра в Skyjo за столом в салоне",
+"day": "2026-NOV-28, Cabrera - Cala Pi"
+},
+{
+"lat": 39.3616,
+"lon": 2.8356,
+"src": "trips/mallorca-2026/1128-eleven.jpg",
+"pin": "trips/mallorca-2026/pins/1128-eleven.jpg",
+"alt": "Все одиннадцать в салоне катамарана",
+"day": "2026-NOV-28, Cabrera - Cala Pi"
+},
+{
+"lat": 39.159,
+"lon": 2.944,
+"src": "trips/mallorca-2026/1128-under-sail.jpg",
+"pin": "trips/mallorca-2026/pins/1128-under-sail.jpg",
+"alt": "Молодой экипаж и я на крыше рубки под парусом, Ариша стоит с поднятыми руками",
 "day": "2026-NOV-28, Cabrera - Cala Pi"
 },
 {

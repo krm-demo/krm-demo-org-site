@@ -1,6 +1,6 @@
 # Mallorca by Catamaran: 2026, November
 
-*Newark – Lisbon – Barcelona – Mallorca – Madrid and back, 22 November – 2 December 2026. Day by day, with the best pictures of each day; the full albums, 618 photos, are at the end.*
+*Newark – Lisbon – Barcelona – Mallorca – Madrid and back, 22 November – 2 December 2026. Day by day, with the best pictures of each day; the full albums, 618 photos, open from their covers right after the map.*
 
 **The short version.** First of all, this was a visit to my oldest friend, Yarik, whom I have known since school and who now lives on Mallorca; the yachts and the flights came after. On the way there, eight hours in Lisbon between flights, a midnight in Barcelona and the Sagrada Família in the morning; then a week with Yarik and his family: Palma, the mountains, three days on a catamaran to Cabrera and Cala Pi, a sunset on the cliffs. Two last days in Madrid, the last one at the Bernabéu.
 
@@ -8,6 +8,21 @@
 
 <div class="trip-map" data-points="trips/mallorca-2026/map.json" data-lang="en"></div>
 <script src="trips/trip-map.js" defer></script>
+
+**Our albums.** Each day of the trip has its own album in [Google Photos](https://photos.google.com/){: .tech}, and the covers below came out so glamorous that they deserve to be the table of contents of this story. Each cover opens its album; each chapter below is named after its album.
+
+<div class="album-grid">
+<a class="album" href="https://photos.app.goo.gl/jMLnceUGV3GinMNN7"><img src="trips/mallorca-2026/2026-11-23-lissabon.jpg" alt="2026-NOV-23, Lissabon — 47 photos" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/FuRQnqjP9rtajkGB8"><img src="trips/mallorca-2026/2026-11-24-barcelona-palma.jpg" alt="2026-NOV-24, Barselona-Palma-de-Mallorca — 12 photos" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/1w8XRutpPHyqyoid9"><img src="trips/mallorca-2026/2026-11-25-palma-de-mallorca.jpg" alt="2026-NOV-25, Palma-de-Mallorca — 56 photos" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/kY2hMKxGuRo62vfQA"><img src="trips/mallorca-2026/2026-11-26-soller.jpg" alt="2026-NOV-26, Sóller — 41 photos" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/XngU9yYHBG3Cc78Z9"><img src="trips/mallorca-2026/2026-11-27-s-arenal-cabrera.jpg" alt="2026-NOV-27, s'Arenal - Cabrera — 73 photos" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/KyccCK2XJoNGPdUp9"><img src="trips/mallorca-2026/2026-11-28-cabrera-cala-pi.jpg" alt="2026-NOV-28, Cabrera - Cala Pi — 69 photos" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/2YyXFvd1R3M7xFiJ7"><img src="trips/mallorca-2026/2026-11-29-cala-pi-s-arenal.jpg" alt="2026-NOV-29, Cala Pi - s'Arenal — 105 photos" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/rWLPMaf4RdRSZ8rn6"><img src="trips/mallorca-2026/2026-11-30-sun-club-eldorado.jpg" alt="2026-NOV-30, Sun Club Eldorado — 35 photos" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/5si1FdD4QpHq9Bi2A"><img src="trips/mallorca-2026/2026-12-01-madrid.jpg" alt="2026-Dec-01, Madrid — 118 photos" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/PPLu1i5sey8Ayn8E9"><img src="trips/mallorca-2026/2026-12-02-real-madrid.jpg" alt="2026-Dec-02, Real Madrid — 62 photos" width="480" height="480" loading="lazy"></a>
+</div>
 
 <details markdown="1"><summary>Who is who in the pictures</summary>
 
@@ -139,6 +154,10 @@ Katya's video: the young crew on Tuzik, heading for Cabrera with the castle on t
 
 On Cabrera, a national park, a walk up the trail with a staff in my hand, in a red windbreaker about twelve years old, to the view of the bay and the castle on its rock.
 
+<p><img class="photo wide" src="trips/mallorca-2026/1127-cabrera-group.jpg" alt="Seven of us on the Cabrera trail with the bay and the castle behind" width="1100" height="825" loading="lazy"></p>
+
+On the Cabrera trail, from the left: Yarik (holding the phone, as always), Ira, Arisha, Nikita, me with the staff, Katya and Timokha.
+
 <p class="photo-pair"><img class="photo tall" src="trips/mallorca-2026/1127-staff.jpg" alt="Me with a staff on the trail of Cabrera, the castle on a rock behind" width="750" height="1000" loading="lazy"><img class="photo wide" src="trips/mallorca-2026/1127-cabrera-trail.jpg" alt="The trail on Cabrera above the sea in the evening sun" width="1100" height="828" loading="lazy"></p>
 
 Cabrera in the evening sun. No signal at all: for three days the internet, and Claude with it, kept quiet.
@@ -155,7 +174,15 @@ Nikita sets off for the cliffs; from inside the cave the catamaran looks like a 
 
 In the afternoon Yarik's sister Lyuda came aboard with her daughter Angelina and her husband Jesús. Jesús speaks neither English nor Russian nor Ukrainian (nor Java, Go, Python or Node), so we got along without words, and very well. In the evening all eleven of us sat in the saloon over Skyjo and tea.
 
+<p class="photo-pair"><img class="photo wide" src="trips/mallorca-2026/1128-skyjo.jpg" alt="A game of Skyjo at the saloon table" width="1280" height="960" loading="lazy"><img class="photo wide" src="trips/mallorca-2026/1128-eleven.jpg" alt="All eleven of us in the saloon of the catamaran" width="1280" height="960" loading="lazy"></p>
+
+Skyjo, from the left: Yarik, me, Nikita, Timokha, Katya, Arisha and Ira. And the whole crew of eleven: Yarik, Arisha, Ira, Nikita in his headlamp, Angelina in front with her V, Lyuda, Jesús, me, Katya and Timokha.
+
 The young crew deserves its own paragraph, because in a couple of years nobody will recognise them. Nikita went everywhere first: onto the paddleboard, toward the cliffs, up the pine, and in the evening he sat at the card table in a headlamp, like a miner on shore leave. Arisha stood on the roof of the deckhouse under the full sail with both arms up, the happiest pose of the whole trip. Angelina, the youngest, joined on the second day and took over the saloon with her V-sign within minutes. Timokha and Katya, my nephew and niece, were the grown-ups of the young crew, which did not stop them losing at Skyjo like everyone else.
+
+<p><img class="photo tall" src="trips/mallorca-2026/1128-under-sail.jpg" alt="The young crew and me on the roof of the deckhouse under the sail, Arisha standing with her arms up" width="960" height="1280" loading="lazy"></p>
+
+The only time the sail went up: on the roof of the deckhouse, from the left, Timokha, Nikita, Arisha with her arms up, Ira, Katya and me.
 
 At night a lit watchtower stood on the cliff above the water.
 
@@ -240,22 +267,7 @@ From the top of the stands: the Mallorca cap at the Bernabéu, a meeting of two 
 
 Then a long search for the pink line 8 at Nuevos Ministerios, and in the afternoon a Dreamliner home to New York.
 
-## The albums and small things
-
-One album per day in [Google Photos](https://photos.google.com/){: .tech}, named by date and place; each cover opens its album:
-
-<div class="album-grid">
-<a class="album" href="https://photos.app.goo.gl/jMLnceUGV3GinMNN7"><img src="trips/mallorca-2026/2026-11-23-lissabon.jpg" alt="2026-NOV-23, Lissabon — 47 photos" width="480" height="480" loading="lazy"></a>
-<a class="album" href="https://photos.app.goo.gl/FuRQnqjP9rtajkGB8"><img src="trips/mallorca-2026/2026-11-24-barcelona-palma.jpg" alt="2026-NOV-24, Barselona-Palma-de-Mallorca — 12 photos" width="480" height="480" loading="lazy"></a>
-<a class="album" href="https://photos.app.goo.gl/1w8XRutpPHyqyoid9"><img src="trips/mallorca-2026/2026-11-25-palma-de-mallorca.jpg" alt="2026-NOV-25, Palma-de-Mallorca — 56 photos" width="480" height="480" loading="lazy"></a>
-<a class="album" href="https://photos.app.goo.gl/kY2hMKxGuRo62vfQA"><img src="trips/mallorca-2026/2026-11-26-soller.jpg" alt="2026-NOV-26, Sóller — 41 photos" width="480" height="480" loading="lazy"></a>
-<a class="album" href="https://photos.app.goo.gl/XngU9yYHBG3Cc78Z9"><img src="trips/mallorca-2026/2026-11-27-s-arenal-cabrera.jpg" alt="2026-NOV-27, s'Arenal - Cabrera — 73 photos" width="480" height="480" loading="lazy"></a>
-<a class="album" href="https://photos.app.goo.gl/KyccCK2XJoNGPdUp9"><img src="trips/mallorca-2026/2026-11-28-cabrera-cala-pi.jpg" alt="2026-NOV-28, Cabrera - Cala Pi — 69 photos" width="480" height="480" loading="lazy"></a>
-<a class="album" href="https://photos.app.goo.gl/2YyXFvd1R3M7xFiJ7"><img src="trips/mallorca-2026/2026-11-29-cala-pi-s-arenal.jpg" alt="2026-NOV-29, Cala Pi - s'Arenal — 105 photos" width="480" height="480" loading="lazy"></a>
-<a class="album" href="https://photos.app.goo.gl/rWLPMaf4RdRSZ8rn6"><img src="trips/mallorca-2026/2026-11-30-sun-club-eldorado.jpg" alt="2026-NOV-30, Sun Club Eldorado — 35 photos" width="480" height="480" loading="lazy"></a>
-<a class="album" href="https://photos.app.goo.gl/5si1FdD4QpHq9Bi2A"><img src="trips/mallorca-2026/2026-12-01-madrid.jpg" alt="2026-Dec-01, Madrid — 118 photos" width="480" height="480" loading="lazy"></a>
-<a class="album" href="https://photos.app.goo.gl/PPLu1i5sey8Ayn8E9"><img src="trips/mallorca-2026/2026-12-02-real-madrid.jpg" alt="2026-Dec-02, Real Madrid — 62 photos" width="480" height="480" loading="lazy"></a>
-</div>
+## Small things
 
 - **Photos from five phones** came together in [Google Drive](https://drive.google.com/){: .tech}. The ones sent "as files" kept their time and place; the ones sent as photos lost both. The phone's auto-upload, set up at the Lisbon gate, first sent the whole camera history since 2024.
 - **Smiles, touched up.** [Gemini](https://ai.google.dev/){: .tech} retouches a face, and [MediaPipe](https://ai.google.dev/edge/mediapipe){: .tech} puts back only the mouth, so the rest stays the original ([krm-demo/photo-retouch](https://github.com/krm-demo/photo-retouch)). On group photos Gemini first whitened Yarik's teeth instead of mine.
