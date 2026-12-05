@@ -280,3 +280,26 @@ Ryanair в 08:10, место 14A. Вердикт: кресла не откиды
 2. Parque Nacional Marítimo-Terrestre del Archipiélago de Cabrera. https://www.miteco.gob.es/es/red-parques-nacionales/nuestros-parques/cabrera.html
 3. UNESCO. *Cultural Landscape of the Serra de Tramuntana.* https://whc.unesco.org/en/list/1371/
 4. Real Madrid. *Tour Bernabéu.* https://www.realmadrid.com/en-US/tour-bernabeu
+
+<details markdown="1"><summary>Обратные ссылки (back references)</summary>
+
+Как вернуться к этому рассказу откуда угодно: с камеры телефона, с распечатанной фотографии или из текста альбома в Google Photos.
+
+**Короткие адреса.** `krm-demo.org/mallorca-2026-nov` открывает рассказ на языке читателя (русский, а для браузеров на других языках английский); `/ru` и `/en` после него выбирают язык; название главы после `#` открывает эту главу.
+
+<div class="qr-row"><figure><img src="trips/mallorca-2026/qr-mallorca-2026-nov.svg" alt="QR: krm-demo.org/mallorca-2026-nov" width="150" height="150"><figcaption>рассказ<br><code>mallorca-2026-nov</code></figcaption></figure><figure><img src="trips/mallorca-2026/qr-mallorca-2026-nov-ru.svg" alt="QR: krm-demo.org/mallorca-2026-nov/ru" width="150" height="150"><figcaption>по-русски<br><code>mallorca-2026-nov/ru</code></figcaption></figure><figure><img src="trips/mallorca-2026/qr-mallorca-2026-nov-en.svg" alt="QR: krm-demo.org/mallorca-2026-nov/en" width="150" height="150"><figcaption>по-английски<br><code>mallorca-2026-nov/en</code></figcaption></figure></div>
+
+**Главы — для текстов альбомов.** В альбом Google Photos можно добавить текст (кнопка «Aa» в режиме редактирования); вставьте туда строку его главы:
+
+- 2026-NOV-23, Lissabon: `krm-demo.org/mallorca-2026-nov/ru#2026-nov-23-lissabon`
+- 2026-NOV-24, Barselona-Palma-de-Mallorca: `krm-demo.org/mallorca-2026-nov/ru#2026-nov-24-barselona-palma-de-mallorca`
+- 2026-NOV-25, Palma-de-Mallorca: `krm-demo.org/mallorca-2026-nov/ru#2026-nov-25-palma-de-mallorca`
+- 2026-NOV-26, Sóller: `krm-demo.org/mallorca-2026-nov/ru#2026-nov-26-sóller`
+- 2026-NOV-27, s'Arenal - Cabrera: `krm-demo.org/mallorca-2026-nov/ru#2026-nov-27-sarenal-cabrera`
+- 2026-NOV-28, Cabrera - Cala Pi: `krm-demo.org/mallorca-2026-nov/ru#2026-nov-28-cabrera-cala-pi`
+- 2026-NOV-29, Cala Pi - s'Arenal: `krm-demo.org/mallorca-2026-nov/ru#2026-nov-29-cala-pi-sarenal`
+- 2026-NOV-30, Sun Club Eldorado: `krm-demo.org/mallorca-2026-nov/ru#2026-nov-30-sun-club-eldorado`
+- 2026-Dec-01, Madrid: `krm-demo.org/mallorca-2026-nov/ru#2026-dec-01-madrid`
+- 2026-Dec-02, Real Madrid: `krm-demo.org/mallorca-2026-nov/ru#2026-dec-02-real-madrid`
+
+</details>
