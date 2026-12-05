@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 68" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Two database cylinders (local, cloud) and bars of latencies: short ones, then long ones. -->
+    <ellipse cx="18" cy="14" rx="12" ry="5"/>
+    <path d="M6 14V54c0 3 5 5 12 5s12-2 12-5V14M6 34c0 3 5 5 12 5s12-2 12-5"/>
+    <path d="M42 22H50M42 32H52M42 42H49M42 52H51" stroke-width="5" opacity="0.7"/>
+    <path d="M62 22H104M62 32H110M62 42H100M62 52H114" stroke="#3B82F6" stroke-width="5" opacity="0.6"/>
+    <path d="M57 14V60" stroke-width="2" opacity="0.45"/>
+</svg>
