@@ -107,9 +107,9 @@
 {
 "lat": 39.5694,
 "lon": 2.64877,
-"src": "trips/mallorca-2026/1125-picasso.jpg",
-"pin": "trips/mallorca-2026/pins/1125-picasso.jpg",
-"alt": "Under a balcony with a Picasso mannequin in a striped shirt",
+"src": "trips/mallorca-2026/picasso-2017-2026.en.jpg",
+"pin": "trips/mallorca-2026/pins/picasso-2017-2026.en.jpg",
+"alt": "Timokha in 2017 in front of Picasso's Las Meninas in Barcelona, and me in 2026 under the Picasso mannequin on a balcony in Palma",
 "day": "2026-NOV-25, Palma-de-Mallorca"
 },
 {
@@ -429,9 +429,9 @@
 {
 "lat": 39.5694,
 "lon": 2.64877,
-"src": "trips/mallorca-2026/1125-picasso.jpg",
-"pin": "trips/mallorca-2026/pins/1125-picasso.jpg",
-"alt": "Под балконом с манекеном Пикассо в полосатой тельняшке",
+"src": "trips/mallorca-2026/picasso-2017-2026.ru.jpg",
+"pin": "trips/mallorca-2026/pins/picasso-2017-2026.ru.jpg",
+"alt": "Тимоха в 2017 году у «Менин» Пикассо в Барселоне и я в 2026 году под манекеном Пикассо на балконе в Пальме",
 "day": "2026-NOV-25, Palma-de-Mallorca"
 },
 {
