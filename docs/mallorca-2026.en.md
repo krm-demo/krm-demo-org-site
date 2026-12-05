@@ -1,4 +1,4 @@
-# Mallorca by catamaran: eleven days
+# Mallorca by Catamaran: 2026, November
 
 *Newark – Lisbon – Barcelona – Mallorca – Madrid and back, 22 November – 2 December 2026. Day by day, with the best pictures of each day; the full albums, 618 photos, are at the end.*
 
