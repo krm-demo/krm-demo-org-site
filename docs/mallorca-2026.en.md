@@ -4,6 +4,17 @@
 
 **The short version.** First of all, this was a visit to my oldest friend, Yarik, whom I have known since school and who now lives on Mallorca; the yachts and the flights came after. On the way there, eight hours in Lisbon between flights, a midnight in Barcelona and the Sagrada Família in the morning; then a week with Yarik and his family: Palma, the mountains, three days on a catamaran to Cabrera and Cala Pi, a sunset on the cliffs. Two last days in Madrid, the last one at the Bernabéu.
 
+**Who is who.** The people in the pictures, so that in twenty years nobody has to guess:
+
+- **Me**, the author: in a camouflage fleece in the cities, in an old orange-red windbreaker at sea.
+- **Yarik**, my school friend and the reason for the trip; a captain, and more about him in [§5](#s5). Usually in a black cap and sunglasses, and usually the one holding the phone for a selfie.
+- **Ira**, Yarik's wife; together they run a facade business, and the catamaran was chartered in her name.
+- **Nikita**, their son: the red Ironman hoodie, the paddleboard and the tree above the cliff are his. Their daughter **Arisha** sailed with us too.
+- **Timokha**, my nephew, who flew in from Berlin to Barcelona and left from Mallorca for Vilnius.
+- **Katya**, my niece, who flew in from Berlin and left for Hanover.
+- **Lyuda**, Yarik's sister, with her daughter **Angelina** and her husband **Jesús**, who joined us on the catamaran on the second day.
+- **Lena**, my sister, appears only in the photo from 2017.
+
 ## 1. Sun 22 Nov · Newark: the knife stays as a deposit
 
 Years ago work handed out a cutlery set in a black case with the J.P.Morgan logo. Too nice to throw away, it moved into a bag pocket and was forgotten there. Tonight, for the first time ever, the TSA took an interest in my hand luggage. The knife was confiscated for good, together with the lighter; the spoon and fork flew on to Europe, so there would be something to eat the paella with. "Oh well. We'll make it!"
@@ -50,7 +61,7 @@ Up to Bellver Castle in the morning, a round Gothic fortress on a hill: Yarik, h
 
 <p><img class="photo wide" src="trips/mallorca-2026/1125-bellver-group.jpg" alt="Five people at the parapet of Bellver Castle, the bay of Palma behind" width="1100" height="825" loading="lazy"></p>
 
-The team at Bellver. The camouflage fleece, bought at a mall in New Jersey the day before the flight, will be in every photo from now on.
+The team at Bellver, from the left: Yarik, Ira, Nikita, Timokha and me. The camouflage fleece, bought at a mall in New Jersey the day before the flight, will be in every photo from now on.
 
 <div class="day-grid">
 <a href="trips/mallorca-2026/1125-bellver-court.jpg"><img class="thumb" src="trips/mallorca-2026/1125-bellver-court.jpg" alt="A selfie in the round Gothic courtyard of Bellver with its tower" width="1000" height="751" loading="lazy"></a>
@@ -58,7 +69,7 @@ The team at Bellver. The camouflage fleece, bought at a mall in New Jersey the d
 <a href="trips/mallorca-2026/1125-almudaina.jpg"><img class="thumb" src="trips/mallorca-2026/1125-almudaina.jpg" alt="A selfie of four in front of the cathedral and the Almudaina walls" width="1000" height="751" loading="lazy"></a>
 </div>
 
-The round courtyard of Bellver; the bay with more masts than people; and four of us under La Seu.
+The round courtyard of Bellver; the bay with more masts than people; and under La Seu: me, Ira, Yarik and Nikita.
 
 Then the old town. Sa Llotja, the old exchange with twisted columns, was full of Katharina Grosse's colour: mountains of pigment, a painted tree trunk and a painted floor. The Palau March keeps a huge eighteenth-century Neapolitan nativity scene, with a whole city of figures around the manger.
 
@@ -88,7 +99,7 @@ Katya flew in from Berlin at 08:45, and the team was complete. The whole day in 
 
 <p class="photo-pair"><img class="photo tall" src="trips/mallorca-2026/1126-soller.jpg" alt="Timokha, me and Katya in front of the church of Sant Bartomeu in Sóller" width="750" height="1000" loading="lazy"><img class="photo wide" src="trips/mallorca-2026/1126-soller-five.jpg" alt="A selfie of five in front of the church in Sóller" width="1000" height="750" loading="lazy"></p>
 
-Sóller: Timokha, me and Katya; and the whole team in Yarik's selfie.
+Sóller: Timokha, me and Katya; and Yarik's selfie, from the left: me, Katya, Timokha, Nikita and Yarik himself.
 
 <p><img class="photo tall" src="trips/mallorca-2026/1126-port-de-soller.jpg" alt="The empty beach of Port de Sóller under low clouds, Katya at the water" width="750" height="1000" loading="lazy"></p>
 
@@ -136,7 +147,7 @@ The postcard of the trip: Cala Pi, with our catamaran at anchor.
 <a href="trips/mallorca-2026/1129-white-lighthouse.jpg"><img class="thumb" src="trips/mallorca-2026/1129-white-lighthouse.jpg" alt="A white lighthouse on a high cliff seen from the sea" width="1000" height="753" loading="lazy"></a>
 </div>
 
-Above the cove; Nikita and I in a dry pine over the cliff (the pine survived); and the white lighthouse on the way back.
+Above the cove; me on a branch and Nikita higher up in a dry pine over the cliff (the pine survived); and the white lighthouse on the way back.
 
 <p class="photo-pair"><img class="photo wide" src="trips/mallorca-2026/1129-golden-rocks.jpg" alt="Golden cliffs with a grotto in the evening sun" width="1000" height="753" loading="lazy"><img class="photo tall" src="trips/mallorca-2026/1129-stern-nap.jpg" alt="Me asleep on the stern of the catamaran, the sun on the sea" width="750" height="1000" loading="lazy"></p>
 
@@ -154,7 +165,7 @@ The last evening on the island, with Yarik and Ira, at the stairs of Sun Club El
 
 <p class="photo-pair"><img class="photo wide" src="trips/mallorca-2026/1130-cap.jpg" alt="A selfie in a "Mallorca Beautiful Life" cap with the sun path on the sea behind" width="1000" height="751" loading="lazy"><img class="photo tall" src="trips/mallorca-2026/1130-gorge.jpg" alt="Ira on the stairs in a gorge, me waving below, the sea and the sunset beyond" width="750" height="1000" loading="lazy"></p>
 
-The cap "Mallorca Beautiful Life" says it all; on the right, Yarik's shot from above: Ira on the stairs and me waving from the lookout.
+The cap "Mallorca Beautiful Life" says it all; on the right, Yarik's shot from above: Ira on the stairs and me waving from the lookout below.
 
 <div class="day-grid">
 <a href="trips/mallorca-2026/1130-golden-cliff.jpg"><img class="thumb" src="trips/mallorca-2026/1130-golden-cliff.jpg" alt="Golden cliffs with a grotto and old jetty piles at the water" width="1000" height="753" loading="lazy"></a>
@@ -162,7 +173,7 @@ The cap "Mallorca Beautiful Life" says it all; on the right, Yarik's shot from a
 <a href="trips/mallorca-2026/1130-cross.jpg"><img class="thumb" src="trips/mallorca-2026/1130-cross.jpg" alt="The wooden cross on the lookout and a sign "Mind the steps"" width="753" height="1000" loading="lazy"></a>
 </div>
 
-Down at the jetty, the cliffs turn gold; the sign at the top says "mind the steps" in four languages.
+Down at the jetty the cliffs turn gold; Ira and I on the old jetty; the sign at the top says "mind the steps" in four languages.
 
 <p><img class="photo wide" src="trips/mallorca-2026/1130-stairs-sunset.jpg" alt="Sunset over the sea from the top of the stairs down the cliffs" width="1100" height="828" loading="lazy"></p>
 
