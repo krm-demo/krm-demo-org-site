@@ -193,6 +193,30 @@
 "day": "2026-NOV-28, Cabrera - Cala Pi"
 },
 {
+"lat": 39.16015,
+"lon": 2.94583,
+"src": "trips/mallorca-2026/1128-sup-katya.jpg",
+"pin": "trips/mallorca-2026/pins/1128-sup-katya.jpg",
+"alt": "Katya kneeling on the paddleboard on blue water",
+"day": "2026-NOV-28, Cabrera - Cala Pi"
+},
+{
+"lat": 39.16007,
+"lon": 2.94592,
+"src": "trips/mallorca-2026/1128-sup-timokha.jpg",
+"pin": "trips/mallorca-2026/pins/1128-sup-timokha.jpg",
+"alt": "Timokha on the paddleboard in front of the island",
+"day": "2026-NOV-28, Cabrera - Cala Pi"
+},
+{
+"lat": 39.15,
+"lon": 2.9345,
+"src": "trips/mallorca-2026/1127-tuzik-beach.jpg",
+"pin": "trips/mallorca-2026/pins/1127-tuzik-beach.jpg",
+"alt": "The young crew sitting on Tuzik, pulled up on the beach of Cabrera",
+"day": "2026-NOV-28, Cabrera - Cala Pi"
+},
+{
 "lat": 39.3612,
 "lon": 2.8352,
 "src": "trips/mallorca-2026/1128-skyjo.jpg",
@@ -544,6 +568,30 @@
 "src": "trips/mallorca-2026/1128-sea-cave.jpg",
 "pin": "trips/mallorca-2026/pins/1128-sea-cave.jpg",
 "alt": "Вид из морской пещеры: катамаран в арке как в раме",
+"day": "2026-NOV-28, Cabrera - Cala Pi"
+},
+{
+"lat": 39.16015,
+"lon": 2.94583,
+"src": "trips/mallorca-2026/1128-sup-katya.jpg",
+"pin": "trips/mallorca-2026/pins/1128-sup-katya.jpg",
+"alt": "Катя на сапе на синей воде",
+"day": "2026-NOV-28, Cabrera - Cala Pi"
+},
+{
+"lat": 39.16007,
+"lon": 2.94592,
+"src": "trips/mallorca-2026/1128-sup-timokha.jpg",
+"pin": "trips/mallorca-2026/pins/1128-sup-timokha.jpg",
+"alt": "Тимоха на сапе на фоне острова",
+"day": "2026-NOV-28, Cabrera - Cala Pi"
+},
+{
+"lat": 39.15,
+"lon": 2.9345,
+"src": "trips/mallorca-2026/1127-tuzik-beach.jpg",
+"pin": "trips/mallorca-2026/pins/1127-tuzik-beach.jpg",
+"alt": "Молодой экипаж сидит на Тузике, вытащенном на пляж Кабреры",
 "day": "2026-NOV-28, Cabrera - Cala Pi"
 },
 {
