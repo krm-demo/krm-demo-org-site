@@ -574,3 +574,7 @@ html[data-skin="dark"] .trip-map .leaflet-tile { filter: invert(1) hue-rotate(18
 .trip-pop { margin: 0; }
 .trip-pop img { display: block; width: 100%; max-width: 100% !important; height: auto; border-radius: 4px; }
 .trip-pop figcaption { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.35; }
+/* Trips: QR codes of the short addresses, in the "back references" fold at the end of a story */
+article .qr-row { display: flex; flex-wrap: wrap; gap: 1.25rem; justify-content: center; margin: 1.25rem 0; }
+article .qr-row figure { margin: 0; text-align: center; font-size: 0.8rem; color: var(--ink-soft); }
+article .qr-row img { display: block; width: 150px; height: 150px; margin: 0 auto 0.4rem; border-radius: 4px; }
