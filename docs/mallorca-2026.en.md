@@ -97,9 +97,9 @@ The cathedral, La Seu, isn't Gaudí's (it was begun in the fourteenth century), 
 
 Gaudí's canopy, and Barceló's chapel.
 
-<p><img class="photo tall" src="trips/mallorca-2026/1125-picasso.jpg" alt="Under a balcony with a Picasso mannequin in a striped shirt" width="753" height="1000" loading="lazy"></p>
+<p><img class="photo" src="trips/mallorca-2026/picasso-2017-2026.en.jpg" alt="Timokha in 2017 in front of Picasso's Las Meninas in Barcelona, and me in 2026 under the Picasso mannequin on a balcony in Palma" width="1000" height="1783" loading="lazy"></p>
 
-On the way back: Picasso keeps an eye on the street from a balcony.
+Picasso through the ages. In April 2017, at the Museu Picasso in Barcelona, Timokha shrugs in front of *Las Meninas*: when you are young, Picasso is a mystery. In November 2026, in Palma, everything is clear at last: there he is, sitting on the balcony!
 
 ## 2026-NOV-26, Sóller
 
