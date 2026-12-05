@@ -99,7 +99,7 @@ Gaudí's canopy, and Barceló's chapel.
 
 <p><img class="photo" src="trips/mallorca-2026/picasso-2017-2026.en.jpg" alt="Timokha in 2017 in front of Picasso's Las Meninas in Barcelona, and me in 2026 under the Picasso mannequin on a balcony in Palma" width="1000" height="1783" loading="lazy"></p>
 
-Two meetings with Picasso. In April 2017 at the Museu Picasso in Barcelona, Timokha shrugs in front of *Las Meninas*, Picasso's version of the Velázquez painting: "and what is this supposed to be?" In November 2026 Picasso himself looks down on the street from a balcony in Palma, and this time I am delighted.
+Picasso through the ages. In April 2017, at the Museu Picasso in Barcelona, Timokha shrugs in front of *Las Meninas*: when you are young, Picasso is a mystery. In November 2026, in Palma, everything is clear at last: there he is, sitting on the balcony!
 
 ## 2026-NOV-26, Sóller
 
