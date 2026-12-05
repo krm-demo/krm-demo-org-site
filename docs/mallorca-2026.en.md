@@ -172,6 +172,18 @@ The morning at anchor under the cliffs: paddleboards, the dinghy among huge rock
 
 Nikita sets off for the cliffs; from inside the cave the catamaran looks like a picture in a frame.
 
+<p><video class="photo wide" src="trips/mallorca-2026/1128-katya-swim.mp4" poster="trips/mallorca-2026/1128-katya-swim-poster.jpg" controls muted playsinline preload="none" aria-label="Katya swimming under our catamaran in clear turquoise water"></video></p>
+
+Katya swims right under our catamaran: in that calm, the water at Cabrera is as clear as in a pool.
+
+<p class="photo-pair"><img class="photo wide" src="trips/mallorca-2026/1128-sup-katya.jpg" alt="Katya kneeling on the paddleboard on blue water" width="1000" height="753" loading="lazy"><img class="photo tall" src="trips/mallorca-2026/1128-sup-timokha.jpg" alt="Timokha on the paddleboard in front of the island" width="753" height="1000" loading="lazy"></p>
+
+Yarik's "sapik", the inflatable paddleboard: Katya, and Timokha after her.
+
+<p><img class="photo wide" src="trips/mallorca-2026/1127-tuzik-beach.jpg" alt="The young crew sitting on Tuzik, pulled up on the beach of Cabrera" width="1100" height="619" loading="lazy"></p>
+
+And here is Tuzik himself, resting on the beach of Cabrera with the young crew on board.
+
 In the afternoon Yarik's sister Lyuda came aboard with her daughter Angelina and her husband Jesús. Jesús speaks neither English nor Russian nor Ukrainian (nor Java, Go, Python or Node), so we got along without words, and very well. In the evening all eleven of us sat in the saloon over Skyjo and tea.
 
 <p class="photo-pair"><img class="photo wide" src="trips/mallorca-2026/1128-skyjo.jpg" alt="A game of Skyjo at the saloon table" width="1280" height="960" loading="lazy"><img class="photo wide" src="trips/mallorca-2026/1128-eleven.jpg" alt="All eleven of us in the saloon of the catamaran" width="1280" height="960" loading="lazy"></p>
