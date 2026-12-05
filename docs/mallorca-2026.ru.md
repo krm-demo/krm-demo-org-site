@@ -39,7 +39,7 @@
 
 ## 2026-NOV-23, Lissabon
 
-*Понедельник. Восемь часов и тюрбо.*
+*Понедельник. Восемь часов и тюрбо.* [→ альбом](https://photos.app.goo.gl/jMLnceUGV3GinMNN7)
 
 Самолёт заходил на посадку над Тежу, следующий рейс в 20:50, план простой — в город. Метро прямо из аэропорта, никаких AirTrain: красные сиденья со вставками из пробки, шумно и медленно — «как в моём родном Харькове», а поезда ходят по левой стороне.
 
@@ -61,7 +61,7 @@ Verizon в тот день был побеждён дважды: роуминг 
 
 ## 2026-NOV-24, Barselona-Palma-de-Mallorca
 
-*Вторник. Собор, который «достроили».*
+*Вторник. Собор, который «достроили».* [→ альбом](https://photos.app.goo.gl/FuRQnqjP9rtajkGB8)
 
 Около полуночи в Барселоне; племянник Тимоха прилетел из Берлина в другой терминал, нашлись в кафе, спать легли в половине третьего. Утром — Саграда Фамилия: новость о том, что её наконец достроили, оказалась фейком. Центральная башня Иисуса закончена, краны на месте. На этом же месте мы стояли в 2017 году — с племянницей Катей и сестрой Леной:
 
@@ -73,7 +73,7 @@ Verizon в тот день был побеждён дважды: роуминг 
 
 ## 2026-NOV-25, Palma-de-Mallorca
 
-*Среда. Замки, краски и Пикассо на балконе.*
+*Среда. Замки, краски и Пикассо на балконе.* [→ альбом](https://photos.app.goo.gl/1w8XRutpPHyqyoid9)
 
 Утром поднялись к замку Бельвер — круглой готической крепости на холме: Ярик, его жена Ира, их сын Никита, Тимоха и я.
 
@@ -103,7 +103,7 @@ Sa Llotja и вертеп во дворце Марч: впервые готик�
 
 ## 2026-NOV-26, Sóller
 
-*Четверг. Великий Комбинатор, Трамунтана и Сóльер.*
+*Четверг. Великий Комбинатор, Трамунтана и Сóльер.* [→ альбом](https://photos.app.goo.gl/kY2hMKxGuRo62vfQA)
 
 Утро началось у дверей дома, с самим хозяином.
 
@@ -123,7 +123,7 @@ Sa Llotja и вертеп во дворце Марч: впервые готик�
 
 ## 2026-NOV-27, s'Arenal - Cabrera
 
-*Пятница. Отдать швартовы.*
+*Пятница. Отдать швартовы.* [→ альбом](https://photos.app.goo.gl/XngU9yYHBG3Cc78Z9)
 
 Катамаран вышел из марины s'Arenal, за штурвалом Ярик, на борту семеро. Моя каюта: двуспальная кровать и окно прямо у воды, которое на попутной волне превращается в аквариум.
 
@@ -145,7 +145,7 @@ Sa Llotja и вертеп во дворце Марч: впервые готик�
 
 ## 2026-NOV-28, Cabrera - Cala Pi
 
-*Суббота. Пещера, башня и одиннадцать за столом.*
+*Суббота. Пещера, башня и одиннадцать за столом.* [→ альбом](https://photos.app.goo.gl/KyccCK2XJoNGPdUp9)
 
 Утро на якоре под скалами: сапы, тузик среди огромных камней и заплыв на сапе в морскую пещеру.
 
@@ -165,7 +165,7 @@ Sa Llotja и вертеп во дворце Марч: впервые готик�
 
 ## 2026-NOV-29, Cala Pi - s'Arenal
 
-*Воскресенье. Открытка поездки.*
+*Воскресенье. Открытка поездки.* [→ альбом](https://photos.app.goo.gl/2YyXFvd1R3M7xFiJ7)
 
 Рано утром Ира, Тимоха и Катя сошли на берег: Тимоха улетел в Вильнюс в шесть, Катя в Ганновер в 08:40. «Такую вот мы с Яриком ротацию родственников на нашей яхте организовали». Остальные зашли в Кала-Пи — узкую бухту с бирюзовой водой между соснами.
 
@@ -185,7 +185,7 @@ Sa Llotja и вертеп во дворце Марч: впервые готик�
 
 ## 2026-NOV-30, Sun Club Eldorado
 
-*Понедельник. Закат на Кап-Блан.*
+*Понедельник. Закат на Кап-Блан.* [→ альбом](https://photos.app.goo.gl/rWLPMaf4RdRSZ8rn6)
 
 Последний вечер на острове, с Яриком и Ирой, у лестницы Sun Club Eldorado: она спускается по скалам метров на 120, от смотровой с деревянным крестом к старому каменному причалу у воды. Успели как раз вовремя, и в новой кепке.
 
@@ -207,7 +207,7 @@ Sa Llotja и вертеп во дворце Марч: впервые готик�
 
 ## 2026-Dec-01, Madrid
 
-*Вторник. Мадрид на электричке.*
+*Вторник. Мадрид на электричке.* [→ альбом](https://photos.app.goo.gl/5si1FdD4QpHq9Bi2A)
 
 Ryanair в 08:10, место 14A. Вердикт: кресла не откидываются, к самолёту пешком по полю, полчаса у ленты 05. Чемодан всё-таки приехал. «На такси я и в Нью-Йорке покатаюсь», поэтому в город общественным транспортом, чтобы сравнить с Лиссабоном: не туда в T4, парковка, волнистый потолок, электричка Cercanías до Чамартина и дальше до Соль.
 
@@ -229,7 +229,7 @@ Ryanair в 08:10, место 14A. Вердикт: кресла не откиды
 
 ## 2026-Dec-02, Real Madrid
 
-*Среда. Бернабеу и домой.*
+*Среда. Бернабеу и домой.* [→ альбом](https://photos.app.goo.gl/PPLu1i5sey8Ayn8E9)
 
 Последнее утро: экскурсия по стадиону Сантьяго Бернабеу. Музей, трофеи, трибуны, раздевалки и фото с двумя звёздами «Реала» — картонными.
 
@@ -242,19 +242,19 @@ Ryanair в 08:10, место 14A. Вердикт: кресла не откиды
 
 ## Альбомы и мелочи
 
-По альбому на день в [Google Photos](https://photos.google.com/){: .tech}, с датой и местом в названии:
+По альбому на день в [Google Photos](https://photos.google.com/){: .tech}, с датой и местом в названии; обложка открывает альбом:
 
 <div class="album-grid">
-<span class="album" data-album="2026-11-23-lissabon"><img src="trips/mallorca-2026/2026-11-23-lissabon.jpg" alt="2026-NOV-23, Lissabon — 47 фото" width="480" height="480" loading="lazy"></span>
-<span class="album" data-album="2026-11-24-barcelona-palma"><img src="trips/mallorca-2026/2026-11-24-barcelona-palma.jpg" alt="2026-NOV-24, Barselona-Palma-de-Mallorca — 12 фото" width="480" height="480" loading="lazy"></span>
-<span class="album" data-album="2026-11-25-palma-de-mallorca"><img src="trips/mallorca-2026/2026-11-25-palma-de-mallorca.jpg" alt="2026-NOV-25, Palma-de-Mallorca — 56 фото" width="480" height="480" loading="lazy"></span>
-<span class="album" data-album="2026-11-26-soller"><img src="trips/mallorca-2026/2026-11-26-soller.jpg" alt="2026-NOV-26, Sóller — 41 фото" width="480" height="480" loading="lazy"></span>
-<span class="album" data-album="2026-11-27-s-arenal-cabrera"><img src="trips/mallorca-2026/2026-11-27-s-arenal-cabrera.jpg" alt="2026-NOV-27, s'Arenal - Cabrera — 73 фото" width="480" height="480" loading="lazy"></span>
-<span class="album" data-album="2026-11-28-cabrera-cala-pi"><img src="trips/mallorca-2026/2026-11-28-cabrera-cala-pi.jpg" alt="2026-NOV-28, Cabrera - Cala Pi — 69 фото" width="480" height="480" loading="lazy"></span>
-<span class="album" data-album="2026-11-29-cala-pi-s-arenal"><img src="trips/mallorca-2026/2026-11-29-cala-pi-s-arenal.jpg" alt="2026-NOV-29, Cala Pi - s'Arenal — 105 фото" width="480" height="480" loading="lazy"></span>
-<span class="album" data-album="2026-11-30-sun-club-eldorado"><img src="trips/mallorca-2026/2026-11-30-sun-club-eldorado.jpg" alt="2026-NOV-30, Sun Club Eldorado — 35 фото" width="480" height="480" loading="lazy"></span>
-<span class="album" data-album="2026-12-01-madrid"><img src="trips/mallorca-2026/2026-12-01-madrid.jpg" alt="2026-Dec-01, Madrid — 118 фото" width="480" height="480" loading="lazy"></span>
-<span class="album" data-album="2026-12-02-real-madrid"><img src="trips/mallorca-2026/2026-12-02-real-madrid.jpg" alt="2026-Dec-02, Real Madrid — 62 фото" width="480" height="480" loading="lazy"></span>
+<a class="album" href="https://photos.app.goo.gl/jMLnceUGV3GinMNN7"><img src="trips/mallorca-2026/2026-11-23-lissabon.jpg" alt="2026-NOV-23, Lissabon — 47 фото" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/FuRQnqjP9rtajkGB8"><img src="trips/mallorca-2026/2026-11-24-barcelona-palma.jpg" alt="2026-NOV-24, Barselona-Palma-de-Mallorca — 12 фото" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/1w8XRutpPHyqyoid9"><img src="trips/mallorca-2026/2026-11-25-palma-de-mallorca.jpg" alt="2026-NOV-25, Palma-de-Mallorca — 56 фото" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/kY2hMKxGuRo62vfQA"><img src="trips/mallorca-2026/2026-11-26-soller.jpg" alt="2026-NOV-26, Sóller — 41 фото" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/XngU9yYHBG3Cc78Z9"><img src="trips/mallorca-2026/2026-11-27-s-arenal-cabrera.jpg" alt="2026-NOV-27, s'Arenal - Cabrera — 73 фото" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/KyccCK2XJoNGPdUp9"><img src="trips/mallorca-2026/2026-11-28-cabrera-cala-pi.jpg" alt="2026-NOV-28, Cabrera - Cala Pi — 69 фото" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/2YyXFvd1R3M7xFiJ7"><img src="trips/mallorca-2026/2026-11-29-cala-pi-s-arenal.jpg" alt="2026-NOV-29, Cala Pi - s'Arenal — 105 фото" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/rWLPMaf4RdRSZ8rn6"><img src="trips/mallorca-2026/2026-11-30-sun-club-eldorado.jpg" alt="2026-NOV-30, Sun Club Eldorado — 35 фото" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/5si1FdD4QpHq9Bi2A"><img src="trips/mallorca-2026/2026-12-01-madrid.jpg" alt="2026-Dec-01, Madrid — 118 фото" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/PPLu1i5sey8Ayn8E9"><img src="trips/mallorca-2026/2026-12-02-real-madrid.jpg" alt="2026-Dec-02, Real Madrid — 62 фото" width="480" height="480" loading="lazy"></a>
 </div>
 
 - **Фото с пяти телефонов** собрались в [Google Drive](https://drive.google.com/){: .tech}. Присланные «файлом» сохранили время и место съёмки, присланные как фото потеряли и то и другое. Автозагрузка с телефона, настроенная у гейта в Лиссабоне, первым делом выгрузила всю историю камеры с 2024 года.
