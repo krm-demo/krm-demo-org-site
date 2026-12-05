@@ -41,10 +41,10 @@
       "icon": null
     },
     {
-      "id": "photos",
+      "id": "trips",
       "title": {
-        "en": "Photos",
-        "ru": "Фото"
+        "en": "Trips",
+        "ru": "Путешествия"
       },
       "icon": null
     }
