@@ -541,3 +541,40 @@ html[data-skin="dark"] .v-map .leaflet-tile { filter: invert(1) hue-rotate(180de
 @media (max-width: 760px) { .v-map { height: 300px; } }
 .v-code { overflow-x: auto; font-size: 0.8rem; border: 1px solid var(--rule); border-radius: 6px; padding: 0.6rem; }
 .v-none { color: var(--ink-soft); }
+
+/* Trips: a grid of photo-album covers (each opens its album) and a wide photo with its caption below */
+.album-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; margin: 1.25rem 0 1.75rem; }   /* ten days: 5 × 2 */
+@media (max-width: 720px) { .album-grid { grid-template-columns: repeat(2, 1fr); } }
+.album-grid .album { display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--rule); }
+.album-grid img { display: block; width: 100%; height: auto; transition: transform 0.2s ease; }
+.album-grid a.album:hover img { transform: scale(1.04); }
+article img.photo { display: block; width: 100%; height: auto; max-width: 40rem; margin: 1.75rem auto 0.5rem; border-radius: 8px; }
+article img.photo.tall { max-width: 24rem; }
+article p.photo-pair { display: flex; gap: 0.5rem; max-width: 40rem; margin: 1.75rem auto 0.5rem; }   /* two photos of the same height side by side */
+article p.photo-pair img.photo { margin: 0; min-width: 0; width: 0; flex: 1 1 0; }
+article p.photo-pair img.tall { flex-grow: 0.753; max-width: none; }
+article p.photo-pair img.wide { flex-grow: 1.33; }
+article p:has(> img.photo) + p { margin-bottom: 1.75rem; font-size: 0.875em; line-height: 1.5; color: var(--ink-soft); }
+article .day-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; max-width: 40rem; margin: 1.5rem auto 0.5rem; }   /* small photos of a day; each opens full size */
+article .day-grid a { display: block; border-radius: 6px; overflow: hidden; }
+article .day-grid img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; transition: transform 0.2s ease; }
+article .day-grid a:hover img { transform: scale(1.04); }
+article .day-grid + p { margin-bottom: 1.75rem; font-size: 0.875em; line-height: 1.5; color: var(--ink-soft); }
+article video.photo { display: block; width: 100%; max-width: 20rem; height: auto; margin: 1.75rem auto 0.5rem; border-radius: 8px; }
+article video.photo.wide { max-width: 40rem; }
+article p:has(> video.photo) + p { margin-bottom: 1.75rem; font-size: 0.875em; line-height: 1.5; color: var(--ink-soft); }
+
+/* Trips: a map of the story, one round photo pin per picture (site/trips/trip-map.js) */
+.trip-map { height: 440px; max-width: 40rem; margin: 1.25rem auto 1.75rem; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; z-index: 0; color: var(--ink-soft); font-size: 0.875em; }
+@media (max-width: 720px) { .trip-map { height: 340px; } }
+.trip-map img { max-width: none; }
+html[data-skin="dark"] .trip-map .leaflet-tile { filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.9); }
+.trip-pin img { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.45); display: block; }
+.trip-pin:hover { z-index: 1000 !important; }
+.trip-pop { margin: 0; }
+.trip-pop img { display: block; width: 100%; max-width: 100% !important; height: auto; border-radius: 4px; }
+.trip-pop figcaption { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.35; }
+/* Trips: QR codes of the short addresses, in the "back references" fold at the end of a story */
+article .qr-row { display: flex; flex-wrap: wrap; gap: 1.25rem; justify-content: center; margin: 1.25rem 0; }
+article .qr-row figure { margin: 0; text-align: center; font-size: 0.8rem; color: var(--ink-soft); }
+article .qr-row img { display: block; width: 150px; height: 150px; margin: 0 auto 0.4rem; border-radius: 4px; }

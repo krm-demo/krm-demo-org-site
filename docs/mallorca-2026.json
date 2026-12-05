@@ -1,0 +1,37 @@
+{
+  "id": "mallorca-2026",
+  "kind": "article",
+  "category": "trips",
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "title": {
+    "en": {
+      "full": "Mallorca by Catamaran: 2026, November",
+      "medium": "Mallorca by catamaran",
+      "short": "Mallorca"
+    },
+    "ru": {
+      "full": "Мальорка на Катамаране: 2026, Ноябрь",
+      "medium": "Мальорка на катамаране",
+      "short": "Мальорка"
+    }
+  },
+  "summary": {
+    "en": "Lisbon between flights, the still unfinished Sagrada Família, Palma, the Tramuntana mountains, three days on a catamaran to Cabrera and Cala Pi, a sunset at Cap Blanc and the Bernabéu: ten photo albums, one per day.",
+    "ru": "Лиссабон между рейсами, всё ещё недостроенная Саграда Фамилия, Пальма, горы Трамунтана, три дня на катамаране до Кабреры и Кала-Пи, закат на Кап-Блан и Бернабеу: десять фотоальбомов, по одному на день."
+  },
+  "icon": {
+    "large": "icons/mallorca-2026.svg",
+    "small": "icons/mallorca-2026.svg"
+  },
+  "featured": true,
+  "createdAt": "2026-12-05T00:00:00-05:00",
+  "updatedAt": "2026-12-05T00:00:00-05:00",
+  "stats": {
+    "lastSeenAt": null,
+    "visitors": null,
+    "uniqueVisitors": null
+  }
+}
