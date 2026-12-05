@@ -39,7 +39,7 @@ At gate 60 we solved puzzles while waiting (the time difference with Lisbon, a s
 
 ## 2026-NOV-23, Lissabon
 
-*Monday. Eight hours and a turbot.*
+*Monday. Eight hours and a turbot.* [→ the album](https://photos.app.goo.gl/jMLnceUGV3GinMNN7)
 
 The plane came in over the Tagus, the next flight was at 20:50, and the plan was simple: into the city. The metro goes straight from the airport, no AirTrain needed: red seats with cork inlays, noisy and slow, "just like at home in Kharkiv", and the trains keep to the left.
 
@@ -61,7 +61,7 @@ Verizon was beaten twice that day: roaming "on" and nothing coming through, then
 
 ## 2026-NOV-24, Barselona-Palma-de-Mallorca
 
-*Tuesday. The cathedral that is "finished".*
+*Tuesday. The cathedral that is "finished".* [→ the album](https://photos.app.goo.gl/FuRQnqjP9rtajkGB8)
 
 Around midnight in Barcelona; my nephew Timokha came in from Berlin to the other terminal, we found each other in a café and fell asleep at half past two. In the morning, the Sagrada Família: the news that it had been finished turned out to be fake. The central tower of Jesus is complete, the cranes are still there. We had stood in the same place in 2017, with my niece Katya and my sister Lena:
 
@@ -73,7 +73,7 @@ At 15:30, Air Europa to Palma, where Yarik was waiting at the airport.
 
 ## 2026-NOV-25, Palma-de-Mallorca
 
-*Wednesday. Castles, colours and Picasso on a balcony.*
+*Wednesday. Castles, colours and Picasso on a balcony.* [→ the album](https://photos.app.goo.gl/1w8XRutpPHyqyoid9)
 
 Up to Bellver Castle in the morning, a round Gothic fortress on a hill: Yarik, his wife Ira, their son Nikita, Timokha and me.
 
@@ -103,7 +103,7 @@ Picasso through the ages. In April 2017, at the Museu Picasso in Barcelona, Timo
 
 ## 2026-NOV-26, Sóller
 
-*Thursday. The Great Combinator, the Tramuntana and Sóller.*
+*Thursday. The Great Combinator, the Tramuntana and Sóller.* [→ the album](https://photos.app.goo.gl/kY2hMKxGuRo62vfQA)
 
 The morning began at the door of the house, with the host himself.
 
@@ -123,7 +123,7 @@ Port de Sóller in November: the beach to ourselves, the clouds for free.
 
 ## 2026-NOV-27, s'Arenal - Cabrera
 
-*Friday. Cast off.*
+*Friday. Cast off.* [→ the album](https://photos.app.goo.gl/XngU9yYHBG3Cc78Z9)
 
 The catamaran left the marina of s'Arenal with Yarik at the helm and seven of us aboard. My cabin: a double bed and a window right at the water, which in a following sea becomes an aquarium.
 
@@ -145,7 +145,7 @@ Cabrera in the evening sun. No signal at all: for three days the internet, and C
 
 ## 2026-NOV-28, Cabrera - Cala Pi
 
-*Saturday. A cave, a tower and eleven at the table.*
+*Saturday. A cave, a tower and eleven at the table.* [→ the album](https://photos.app.goo.gl/KyccCK2XJoNGPdUp9)
 
 The morning at anchor under the cliffs: paddleboards, the dinghy among huge rocks, and a paddleboard ride into a sea cave.
 
@@ -165,7 +165,7 @@ The tower of Cala Pi at night, with its own golden path on the water.
 
 ## 2026-NOV-29, Cala Pi - s'Arenal
 
-*Sunday. The postcard of the trip.*
+*Sunday. The postcard of the trip.* [→ the album](https://photos.app.goo.gl/2YyXFvd1R3M7xFiJ7)
 
 Early in the morning Ira, Timokha and Katya went ashore: Timokha flew to Vilnius at six, Katya to Hanover at 08:40. "That's the rotation of relatives Yarik and I organised on our yacht." The rest of us went into Cala Pi, a narrow cove of turquoise water between pines.
 
@@ -185,7 +185,7 @@ That evening was also the end of the sailing, so here is its honest summary. For
 
 ## 2026-NOV-30, Sun Club Eldorado
 
-*Monday. Sunset at Cap Blanc.*
+*Monday. Sunset at Cap Blanc.* [→ the album](https://photos.app.goo.gl/rWLPMaf4RdRSZ8rn6)
 
 The last evening on the island, with Yarik and Ira, at the stairs of Sun Club Eldorado: they run down the cliffs, about 120 metres, from a lookout with a wooden cross to an old stone jetty at the water. We came just in time, and in a new cap.
 
@@ -207,7 +207,7 @@ Yarik's video: a wave from the rocks, and the sun takes over.
 
 ## 2026-Dec-01, Madrid
 
-*Tuesday. Madrid by train.*
+*Tuesday. Madrid by train.* [→ the album](https://photos.app.goo.gl/5si1FdD4QpHq9Bi2A)
 
 Ryanair at 08:10, seat 14A. The verdict: seats that don't recline, a walk across the apron to the plane, half an hour at belt 05. The suitcase did arrive. "I can take a taxi in New York", so into town by public transport, to compare with Lisbon: a wrong turn to T4, a parking garage, the wavy ceiling, the Cercanías to Chamartín and on to Sol.
 
@@ -229,7 +229,7 @@ Then the Prado, next door to San Jerónimo el Real. Honestly, all that biblical 
 
 ## 2026-Dec-02, Real Madrid
 
-*Wednesday. The Bernabéu, and home.*
+*Wednesday. The Bernabéu, and home.* [→ the album](https://photos.app.goo.gl/PPLu1i5sey8Ayn8E9)
 
 The last morning: the tour of the Santiago Bernabéu. The museum, the trophies, the stands, the dressing rooms, and a photo with two stars of Real Madrid, made of cardboard.
 
@@ -242,19 +242,19 @@ Then a long search for the pink line 8 at Nuevos Ministerios, and in the afterno
 
 ## The albums and small things
 
-One album per day in [Google Photos](https://photos.google.com/){: .tech}, named by date and place:
+One album per day in [Google Photos](https://photos.google.com/){: .tech}, named by date and place; each cover opens its album:
 
 <div class="album-grid">
-<span class="album" data-album="2026-11-23-lissabon"><img src="trips/mallorca-2026/2026-11-23-lissabon.jpg" alt="2026-NOV-23, Lissabon — 47 photos" width="480" height="480" loading="lazy"></span>
-<span class="album" data-album="2026-11-24-barcelona-palma"><img src="trips/mallorca-2026/2026-11-24-barcelona-palma.jpg" alt="2026-NOV-24, Barselona-Palma-de-Mallorca — 12 photos" width="480" height="480" loading="lazy"></span>
-<span class="album" data-album="2026-11-25-palma-de-mallorca"><img src="trips/mallorca-2026/2026-11-25-palma-de-mallorca.jpg" alt="2026-NOV-25, Palma-de-Mallorca — 56 photos" width="480" height="480" loading="lazy"></span>
-<span class="album" data-album="2026-11-26-soller"><img src="trips/mallorca-2026/2026-11-26-soller.jpg" alt="2026-NOV-26, Sóller — 41 photos" width="480" height="480" loading="lazy"></span>
-<span class="album" data-album="2026-11-27-s-arenal-cabrera"><img src="trips/mallorca-2026/2026-11-27-s-arenal-cabrera.jpg" alt="2026-NOV-27, s'Arenal - Cabrera — 73 photos" width="480" height="480" loading="lazy"></span>
-<span class="album" data-album="2026-11-28-cabrera-cala-pi"><img src="trips/mallorca-2026/2026-11-28-cabrera-cala-pi.jpg" alt="2026-NOV-28, Cabrera - Cala Pi — 69 photos" width="480" height="480" loading="lazy"></span>
-<span class="album" data-album="2026-11-29-cala-pi-s-arenal"><img src="trips/mallorca-2026/2026-11-29-cala-pi-s-arenal.jpg" alt="2026-NOV-29, Cala Pi - s'Arenal — 105 photos" width="480" height="480" loading="lazy"></span>
-<span class="album" data-album="2026-11-30-sun-club-eldorado"><img src="trips/mallorca-2026/2026-11-30-sun-club-eldorado.jpg" alt="2026-NOV-30, Sun Club Eldorado — 35 photos" width="480" height="480" loading="lazy"></span>
-<span class="album" data-album="2026-12-01-madrid"><img src="trips/mallorca-2026/2026-12-01-madrid.jpg" alt="2026-Dec-01, Madrid — 118 photos" width="480" height="480" loading="lazy"></span>
-<span class="album" data-album="2026-12-02-real-madrid"><img src="trips/mallorca-2026/2026-12-02-real-madrid.jpg" alt="2026-Dec-02, Real Madrid — 62 photos" width="480" height="480" loading="lazy"></span>
+<a class="album" href="https://photos.app.goo.gl/jMLnceUGV3GinMNN7"><img src="trips/mallorca-2026/2026-11-23-lissabon.jpg" alt="2026-NOV-23, Lissabon — 47 photos" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/FuRQnqjP9rtajkGB8"><img src="trips/mallorca-2026/2026-11-24-barcelona-palma.jpg" alt="2026-NOV-24, Barselona-Palma-de-Mallorca — 12 photos" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/1w8XRutpPHyqyoid9"><img src="trips/mallorca-2026/2026-11-25-palma-de-mallorca.jpg" alt="2026-NOV-25, Palma-de-Mallorca — 56 photos" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/kY2hMKxGuRo62vfQA"><img src="trips/mallorca-2026/2026-11-26-soller.jpg" alt="2026-NOV-26, Sóller — 41 photos" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/XngU9yYHBG3Cc78Z9"><img src="trips/mallorca-2026/2026-11-27-s-arenal-cabrera.jpg" alt="2026-NOV-27, s'Arenal - Cabrera — 73 photos" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/KyccCK2XJoNGPdUp9"><img src="trips/mallorca-2026/2026-11-28-cabrera-cala-pi.jpg" alt="2026-NOV-28, Cabrera - Cala Pi — 69 photos" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/2YyXFvd1R3M7xFiJ7"><img src="trips/mallorca-2026/2026-11-29-cala-pi-s-arenal.jpg" alt="2026-NOV-29, Cala Pi - s'Arenal — 105 photos" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/rWLPMaf4RdRSZ8rn6"><img src="trips/mallorca-2026/2026-11-30-sun-club-eldorado.jpg" alt="2026-NOV-30, Sun Club Eldorado — 35 photos" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/5si1FdD4QpHq9Bi2A"><img src="trips/mallorca-2026/2026-12-01-madrid.jpg" alt="2026-Dec-01, Madrid — 118 photos" width="480" height="480" loading="lazy"></a>
+<a class="album" href="https://photos.app.goo.gl/PPLu1i5sey8Ayn8E9"><img src="trips/mallorca-2026/2026-12-02-real-madrid.jpg" alt="2026-Dec-02, Real Madrid — 62 photos" width="480" height="480" loading="lazy"></a>
 </div>
 
 - **Photos from five phones** came together in [Google Drive](https://drive.google.com/){: .tech}. The ones sent "as files" kept their time and place; the ones sent as photos lost both. The phone's auto-upload, set up at the Lisbon gate, first sent the whole camera history since 2024.
