@@ -562,3 +562,14 @@ article .day-grid a:hover img { transform: scale(1.04); }
 article .day-grid + p { margin-bottom: 1.75rem; font-size: 0.875em; line-height: 1.5; color: var(--ink-soft); }
 article video.photo { display: block; width: 100%; max-width: 20rem; height: auto; margin: 1.75rem auto 0.5rem; border-radius: 8px; }
 article p:has(> video.photo) + p { margin-bottom: 1.75rem; font-size: 0.875em; line-height: 1.5; color: var(--ink-soft); }
+
+/* Trips: a map of the story, one round photo pin per picture (site/trips/trip-map.js) */
+.trip-map { height: 440px; max-width: 40rem; margin: 1.25rem auto 1.75rem; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; z-index: 0; color: var(--ink-soft); font-size: 0.875em; }
+@media (max-width: 720px) { .trip-map { height: 340px; } }
+.trip-map img { max-width: none; }
+html[data-skin="dark"] .trip-map .leaflet-tile { filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.9); }
+.trip-pin img { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.45); display: block; }
+.trip-pin:hover { z-index: 1000 !important; }
+.trip-pop { margin: 0; }
+.trip-pop img { display: block; width: 100%; max-width: 100% !important; height: auto; border-radius: 4px; }
+.trip-pop figcaption { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.35; }

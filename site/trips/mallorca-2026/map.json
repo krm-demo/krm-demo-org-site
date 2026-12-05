@@ -1,0 +1,774 @@
+{
+"en": [
+{
+"lat": 40.69235,
+"lon": -74.17419,
+"src": "trips/mallorca-2026/1122-jpm-case.jpg",
+"pin": "trips/mallorca-2026/pins/1122-jpm-case.jpg",
+"alt": "A black J.P.Morgan cutlery case in a hand",
+"day": "2026-NOV-22, Newark"
+},
+{
+"lat": 38.76889,
+"lon": -9.12849,
+"src": "trips/mallorca-2026/1123-metro.jpg",
+"pin": "trips/mallorca-2026/pins/1123-metro.jpg",
+"alt": "A selfie in an almost empty Lisbon metro car with red and cork seats",
+"day": "2026-NOV-23, Lissabon"
+},
+{
+"lat": 38.70705,
+"lon": -9.13588,
+"src": "trips/mallorca-2026/1123-lisboa.jpg",
+"pin": "trips/mallorca-2026/pins/1123-lisboa.jpg",
+"alt": "A selfie at the LISBOA letters on Praça do Comércio",
+"day": "2026-NOV-23, Lissabon"
+},
+{
+"lat": 38.70886,
+"lon": -9.13195,
+"src": "trips/mallorca-2026/1123-turbot.jpg",
+"pin": "trips/mallorca-2026/pins/1123-turbot.jpg",
+"alt": "Grilled turbot with prawns and potatoes",
+"day": "2026-NOV-23, Lissabon"
+},
+{
+"lat": 38.71371,
+"lon": -9.13312,
+"src": "trips/mallorca-2026/1123-castle.jpg",
+"pin": "trips/mallorca-2026/pins/1123-castle.jpg",
+"alt": "A selfie on the castle wall with the roofs of Lisbon, the Tagus and a cruise ship behind",
+"day": "2026-NOV-23, Lissabon"
+},
+{
+"lat": 38.7128,
+"lon": -9.13363,
+"src": "trips/mallorca-2026/1123-peahen.jpg",
+"pin": "trips/mallorca-2026/pins/1123-peahen.jpg",
+"alt": "A peahen on a railing in the castle garden",
+"day": "2026-NOV-23, Lissabon"
+},
+{
+"lat": 41.40337,
+"lon": 2.17307,
+"src": "trips/mallorca-2026/sagrada-2017-2026.jpg",
+"pin": "trips/mallorca-2026/pins/sagrada-2017-2026.jpg",
+"alt": "The Sagrada Família in April 2017 and in November 2026",
+"day": "2026-NOV-24, Barselona-Palma-de-Mallorca"
+},
+{
+"lat": 39.5637,
+"lon": 2.6194,
+"src": "trips/mallorca-2026/1125-bellver-group.jpg",
+"pin": "trips/mallorca-2026/pins/1125-bellver-group.jpg",
+"alt": "Five people at the parapet of Bellver Castle, the bay of Palma behind",
+"day": "2026-NOV-25, Palma-de-Mallorca"
+},
+{
+"lat": 39.56378,
+"lon": 2.61935,
+"src": "trips/mallorca-2026/1125-bellver-court.jpg",
+"pin": "trips/mallorca-2026/pins/1125-bellver-court.jpg",
+"alt": "A selfie in the round Gothic courtyard of Bellver with its tower",
+"day": "2026-NOV-25, Palma-de-Mallorca"
+},
+{
+"lat": 39.56377,
+"lon": 2.61961,
+"src": "trips/mallorca-2026/1125-palma-bay.jpg",
+"pin": "trips/mallorca-2026/pins/1125-palma-bay.jpg",
+"alt": "The bay of Palma from Bellver: the marina, the old town and the cathedral",
+"day": "2026-NOV-25, Palma-de-Mallorca"
+},
+{
+"lat": 39.56872,
+"lon": 2.64726,
+"src": "trips/mallorca-2026/1125-almudaina.jpg",
+"pin": "trips/mallorca-2026/pins/1125-almudaina.jpg",
+"alt": "A selfie of four in front of the cathedral and the Almudaina walls",
+"day": "2026-NOV-25, Palma-de-Mallorca"
+},
+{
+"lat": 39.56836,
+"lon": 2.64443,
+"src": "trips/mallorca-2026/1125-llotja.jpg",
+"pin": "trips/mallorca-2026/pins/1125-llotja.jpg",
+"alt": "Heaps of coloured pigment and a painted floor among the twisted columns of Sa Llotja",
+"day": "2026-NOV-25, Palma-de-Mallorca"
+},
+{
+"lat": 39.56869,
+"lon": 2.64768,
+"src": "trips/mallorca-2026/1125-belen.jpg",
+"pin": "trips/mallorca-2026/pins/1125-belen.jpg",
+"alt": "The Neapolitan nativity scene in the Palau March",
+"day": "2026-NOV-25, Palma-de-Mallorca"
+},
+{
+"lat": 39.56757,
+"lon": 2.64824,
+"src": "trips/mallorca-2026/1125-la-seu.jpg",
+"pin": "trips/mallorca-2026/pins/1125-la-seu.jpg",
+"alt": "The apse of La Seu with Gaudí's canopy and the rose window",
+"day": "2026-NOV-25, Palma-de-Mallorca"
+},
+{
+"lat": 39.56757,
+"lon": 2.64824,
+"src": "trips/mallorca-2026/1125-barcelo.jpg",
+"pin": "trips/mallorca-2026/pins/1125-barcelo.jpg",
+"alt": "Miquel Barceló's ceramic chapel in La Seu",
+"day": "2026-NOV-25, Palma-de-Mallorca"
+},
+{
+"lat": 39.5694,
+"lon": 2.64877,
+"src": "trips/mallorca-2026/1125-picasso.jpg",
+"pin": "trips/mallorca-2026/pins/1125-picasso.jpg",
+"alt": "Under a balcony with a Picasso mannequin in a striped shirt",
+"day": "2026-NOV-25, Palma-de-Mallorca"
+},
+{
+"lat": 39.7668,
+"lon": 2.7149,
+"src": "trips/mallorca-2026/1126-soller.jpg",
+"pin": "trips/mallorca-2026/pins/1126-soller.jpg",
+"alt": "Timokha, me and Katya in front of the church of Sant Bartomeu in Sóller",
+"day": "2026-NOV-26, Sóller"
+},
+{
+"lat": 39.7666,
+"lon": 2.7152,
+"src": "trips/mallorca-2026/1126-soller-five.jpg",
+"pin": "trips/mallorca-2026/pins/1126-soller-five.jpg",
+"alt": "A selfie of five in front of the church in Sóller",
+"day": "2026-NOV-26, Sóller"
+},
+{
+"lat": 39.7958,
+"lon": 2.6935,
+"src": "trips/mallorca-2026/1126-port-de-soller.jpg",
+"pin": "trips/mallorca-2026/pins/1126-port-de-soller.jpg",
+"alt": "The empty beach of Port de Sóller under low clouds, Katya at the water",
+"day": "2026-NOV-26, Sóller"
+},
+{
+"lat": 39.29304,
+"lon": 2.82737,
+"src": "trips/mallorca-2026/1127-cabin.jpg",
+"pin": "trips/mallorca-2026/pins/1127-cabin.jpg",
+"alt": "A cabin of the catamaran: a double bed and a window at the waterline",
+"day": "2026-NOV-27, s'Arenal - Cabrera"
+},
+{
+"lat": 39.252,
+"lon": 2.954,
+"src": "trips/mallorca-2026/1127-lighthouse.jpg",
+"pin": "trips/mallorca-2026/pins/1127-lighthouse.jpg",
+"alt": "A small island with a striped lighthouse seen from the deck",
+"day": "2026-NOV-27, s'Arenal - Cabrera"
+},
+{
+"lat": 39.152,
+"lon": 2.933,
+"src": "trips/mallorca-2026/1127-staff.jpg",
+"pin": "trips/mallorca-2026/pins/1127-staff.jpg",
+"alt": "Me with a staff on the trail of Cabrera, the castle on a rock behind",
+"day": "2026-NOV-27, s'Arenal - Cabrera"
+},
+{
+"lat": 39.15299,
+"lon": 2.9323,
+"src": "trips/mallorca-2026/1127-cabrera-trail.jpg",
+"pin": "trips/mallorca-2026/pins/1127-cabrera-trail.jpg",
+"alt": "The trail on Cabrera above the sea in the evening sun",
+"day": "2026-NOV-27, s'Arenal - Cabrera"
+},
+{
+"lat": 39.16007,
+"lon": 2.94592,
+"src": "trips/mallorca-2026/1128-sup.jpg",
+"pin": "trips/mallorca-2026/pins/1128-sup.jpg",
+"alt": "Nikita paddling a board toward the cliffs from the catamaran",
+"day": "2026-NOV-28, Cabrera - Cala Pi"
+},
+{
+"lat": 39.1605,
+"lon": 2.947,
+"src": "trips/mallorca-2026/1128-sea-cave.jpg",
+"pin": "trips/mallorca-2026/pins/1128-sea-cave.jpg",
+"alt": "From inside a sea cave: the catamaran framed by the arch",
+"day": "2026-NOV-28, Cabrera - Cala Pi"
+},
+{
+"lat": 39.36204,
+"lon": 2.83433,
+"src": "trips/mallorca-2026/1128-night-tower.jpg",
+"pin": "trips/mallorca-2026/pins/1128-night-tower.jpg",
+"alt": "A lit watchtower on the cliff and its golden path on the water at night",
+"day": "2026-NOV-28, Cabrera - Cala Pi"
+},
+{
+"lat": 39.3614,
+"lon": 2.83544,
+"src": "trips/mallorca-2026/1129-cala-pi.jpg",
+"pin": "trips/mallorca-2026/pins/1129-cala-pi.jpg",
+"alt": "Cala Pi: a turquoise cove between pine-covered cliffs with a catamaran at anchor",
+"day": "2026-NOV-29, Cala Pi - s'Arenal"
+},
+{
+"lat": 39.3627,
+"lon": 2.8358,
+"src": "trips/mallorca-2026/1129-above-cala-pi.jpg",
+"pin": "trips/mallorca-2026/pins/1129-above-cala-pi.jpg",
+"alt": "Me above the turquoise cove with the catamaran below",
+"day": "2026-NOV-29, Cala Pi - s'Arenal"
+},
+{
+"lat": 39.3633,
+"lon": 2.8372,
+"src": "trips/mallorca-2026/1129-tree.jpg",
+"pin": "trips/mallorca-2026/pins/1129-tree.jpg",
+"alt": "Nikita and me in a dry pine above the cliff",
+"day": "2026-NOV-29, Cala Pi - s'Arenal"
+},
+{
+"lat": 39.36139,
+"lon": 2.78788,
+"src": "trips/mallorca-2026/1129-white-lighthouse.jpg",
+"pin": "trips/mallorca-2026/pins/1129-white-lighthouse.jpg",
+"alt": "A white lighthouse on a high cliff seen from the sea",
+"day": "2026-NOV-29, Cala Pi - s'Arenal"
+},
+{
+"lat": 39.47543,
+"lon": 2.72119,
+"src": "trips/mallorca-2026/1129-golden-rocks.jpg",
+"pin": "trips/mallorca-2026/pins/1129-golden-rocks.jpg",
+"alt": "Golden cliffs with a grotto in the evening sun",
+"day": "2026-NOV-29, Cala Pi - s'Arenal"
+},
+{
+"lat": 39.49448,
+"lon": 2.74518,
+"src": "trips/mallorca-2026/1129-pg-tips.jpg",
+"pin": "trips/mallorca-2026/pins/1129-pg-tips.jpg",
+"alt": "A green box of PG tips tea on a wooden table",
+"day": "2026-NOV-29, Cala Pi - s'Arenal"
+},
+{
+"lat": 39.41572,
+"lon": 2.74029,
+"src": "trips/mallorca-2026/1130-cap.jpg",
+"pin": "trips/mallorca-2026/pins/1130-cap.jpg",
+"alt": "A selfie in a ",
+"day": "2026-NOV-30, Sun Club Eldorado"
+},
+{
+"lat": 39.4157,
+"lon": 2.7401,
+"src": "trips/mallorca-2026/1130-gorge.jpg",
+"pin": "trips/mallorca-2026/pins/1130-gorge.jpg",
+"alt": "Ira on the stairs in a gorge, me waving below, the sea and the sunset beyond",
+"day": "2026-NOV-30, Sun Club Eldorado"
+},
+{
+"lat": 39.41564,
+"lon": 2.73949,
+"src": "trips/mallorca-2026/1130-golden-cliff.jpg",
+"pin": "trips/mallorca-2026/pins/1130-golden-cliff.jpg",
+"alt": "Golden cliffs with a grotto and old jetty piles at the water",
+"day": "2026-NOV-30, Sun Club Eldorado"
+},
+{
+"lat": 39.4153,
+"lon": 2.7393,
+"src": "trips/mallorca-2026/1130-jetty.jpg",
+"pin": "trips/mallorca-2026/pins/1130-jetty.jpg",
+"alt": "Me and Ira on the old stone jetty, seen from above",
+"day": "2026-NOV-30, Sun Club Eldorado"
+},
+{
+"lat": 39.41566,
+"lon": 2.74012,
+"src": "trips/mallorca-2026/1130-cross.jpg",
+"pin": "trips/mallorca-2026/pins/1130-cross.jpg",
+"alt": "The wooden cross on the lookout and a sign ",
+"day": "2026-NOV-30, Sun Club Eldorado"
+},
+{
+"lat": 39.41584,
+"lon": 2.74004,
+"src": "trips/mallorca-2026/1130-stairs-sunset.jpg",
+"pin": "trips/mallorca-2026/pins/1130-stairs-sunset.jpg",
+"alt": "Sunset over the sea from the top of the stairs down the cliffs",
+"day": "2026-NOV-30, Sun Club Eldorado"
+},
+{
+"lat": 40.49202,
+"lon": -3.5934,
+"src": "trips/mallorca-2026/1201-cercanias.jpg",
+"pin": "trips/mallorca-2026/pins/1201-cercanias.jpg",
+"alt": "A doubtful selfie in a Cercanías train",
+"day": "2026-Dec-01, Madrid"
+},
+{
+"lat": 40.41825,
+"lon": -3.71291,
+"src": "trips/mallorca-2026/1201-plaza-oriente.jpg",
+"pin": "trips/mallorca-2026/pins/1201-plaza-oriente.jpg",
+"alt": "The Plaza de Oriente with clipped hedges and the Teatro Real",
+"day": "2026-Dec-01, Madrid"
+},
+{
+"lat": 40.41846,
+"lon": -3.71432,
+"src": "trips/mallorca-2026/1201-porcelain-room.jpg",
+"pin": "trips/mallorca-2026/pins/1201-porcelain-room.jpg",
+"alt": "The porcelain room of the Royal Palace with a crystal chandelier",
+"day": "2026-Dec-01, Madrid"
+},
+{
+"lat": 40.41816,
+"lon": -3.71194,
+"src": "trips/mallorca-2026/1201-palace-violin.jpg",
+"pin": "trips/mallorca-2026/pins/1201-palace-violin.jpg",
+"alt": "A violin in a glass case in a hall of the Royal Palace",
+"day": "2026-Dec-01, Madrid"
+},
+{
+"lat": 40.41498,
+"lon": -3.69209,
+"src": "trips/mallorca-2026/1201-san-jeronimo.jpg",
+"pin": "trips/mallorca-2026/pins/1201-san-jeronimo.jpg",
+"alt": "The church of San Jerónimo el Real",
+"day": "2026-Dec-01, Madrid"
+},
+{
+"lat": 40.41687,
+"lon": -3.70333,
+"src": "trips/mallorca-2026/1201-sol-tree.jpg",
+"pin": "trips/mallorca-2026/pins/1201-sol-tree.jpg",
+"alt": "A selfie at night at the Puerta del Sol in front of a giant Christmas tree",
+"day": "2026-Dec-01, Madrid"
+},
+{
+"lat": 40.44918,
+"lon": -3.69076,
+"src": "trips/mallorca-2026/1202-crest.jpg",
+"pin": "trips/mallorca-2026/pins/1202-crest.jpg",
+"alt": "A selfie next to the big Real Madrid crest",
+"day": "2026-Dec-02, Real Madrid"
+},
+{
+"lat": 40.44918,
+"lon": -3.69076,
+"src": "trips/mallorca-2026/1202-ballon-dor.jpg",
+"pin": "trips/mallorca-2026/pins/1202-ballon-dor.jpg",
+"alt": "A Ballon d'Or in a museum display",
+"day": "2026-Dec-02, Real Madrid"
+},
+{
+"lat": 40.45352,
+"lon": -3.68934,
+"src": "trips/mallorca-2026/1202-stands-selfie.jpg",
+"pin": "trips/mallorca-2026/pins/1202-stands-selfie.jpg",
+"alt": "A selfie in the upper stand with REAL MADRID on the seats behind",
+"day": "2026-Dec-02, Real Madrid"
+},
+{
+"lat": 40.45367,
+"lon": -3.68986,
+"src": "trips/mallorca-2026/1202-bernabeu.jpg",
+"pin": "trips/mallorca-2026/pins/1202-bernabeu.jpg",
+"alt": "The Santiago Bernabéu stadium from the upper stand",
+"day": "2026-Dec-02, Real Madrid"
+}
+],
+"ru": [
+{
+"lat": 40.69235,
+"lon": -74.17419,
+"src": "trips/mallorca-2026/1122-jpm-case.jpg",
+"pin": "trips/mallorca-2026/pins/1122-jpm-case.jpg",
+"alt": "Чёрный футляр со столовым набором J.P.Morgan в руке",
+"day": "2026-NOV-22, Newark"
+},
+{
+"lat": 38.76889,
+"lon": -9.12849,
+"src": "trips/mallorca-2026/1123-metro.jpg",
+"pin": "trips/mallorca-2026/pins/1123-metro.jpg",
+"alt": "Селфи в почти пустом вагоне лиссабонского метро с красными пробковыми сиденьями",
+"day": "2026-NOV-23, Lissabon"
+},
+{
+"lat": 38.70705,
+"lon": -9.13588,
+"src": "trips/mallorca-2026/1123-lisboa.jpg",
+"pin": "trips/mallorca-2026/pins/1123-lisboa.jpg",
+"alt": "Селфи у букв LISBOA на площади Коммерции",
+"day": "2026-NOV-23, Lissabon"
+},
+{
+"lat": 38.70886,
+"lon": -9.13195,
+"src": "trips/mallorca-2026/1123-turbot.jpg",
+"pin": "trips/mallorca-2026/pins/1123-turbot.jpg",
+"alt": "Тюрбо на гриле с креветками и картошкой",
+"day": "2026-NOV-23, Lissabon"
+},
+{
+"lat": 38.71371,
+"lon": -9.13312,
+"src": "trips/mallorca-2026/1123-castle.jpg",
+"pin": "trips/mallorca-2026/pins/1123-castle.jpg",
+"alt": "Селфи на стене крепости, позади крыши Лиссабона, Тежу и круизный лайнер",
+"day": "2026-NOV-23, Lissabon"
+},
+{
+"lat": 38.7128,
+"lon": -9.13363,
+"src": "trips/mallorca-2026/1123-peahen.jpg",
+"pin": "trips/mallorca-2026/pins/1123-peahen.jpg",
+"alt": "Пава на ограде в саду крепости",
+"day": "2026-NOV-23, Lissabon"
+},
+{
+"lat": 41.40337,
+"lon": 2.17307,
+"src": "trips/mallorca-2026/sagrada-2017-2026.jpg",
+"pin": "trips/mallorca-2026/pins/sagrada-2017-2026.jpg",
+"alt": "Саграда Фамилия в апреле 2017 и в ноябре 2026",
+"day": "2026-NOV-24, Barselona-Palma-de-Mallorca"
+},
+{
+"lat": 39.5637,
+"lon": 2.6194,
+"src": "trips/mallorca-2026/1125-bellver-group.jpg",
+"pin": "trips/mallorca-2026/pins/1125-bellver-group.jpg",
+"alt": "Пятеро у парапета замка Бельвер, позади залив Пальмы",
+"day": "2026-NOV-25, Palma-de-Mallorca"
+},
+{
+"lat": 39.56378,
+"lon": 2.61935,
+"src": "trips/mallorca-2026/1125-bellver-court.jpg",
+"pin": "trips/mallorca-2026/pins/1125-bellver-court.jpg",
+"alt": "Селфи в круглом готическом дворике Бельвера с башней",
+"day": "2026-NOV-25, Palma-de-Mallorca"
+},
+{
+"lat": 39.56377,
+"lon": 2.61961,
+"src": "trips/mallorca-2026/1125-palma-bay.jpg",
+"pin": "trips/mallorca-2026/pins/1125-palma-bay.jpg",
+"alt": "Залив Пальмы с Бельвера: марина, старый город и собор",
+"day": "2026-NOV-25, Palma-de-Mallorca"
+},
+{
+"lat": 39.56872,
+"lon": 2.64726,
+"src": "trips/mallorca-2026/1125-almudaina.jpg",
+"pin": "trips/mallorca-2026/pins/1125-almudaina.jpg",
+"alt": "Селфи вчетвером на фоне собора и стен Альмудайны",
+"day": "2026-NOV-25, Palma-de-Mallorca"
+},
+{
+"lat": 39.56836,
+"lon": 2.64443,
+"src": "trips/mallorca-2026/1125-llotja.jpg",
+"pin": "trips/mallorca-2026/pins/1125-llotja.jpg",
+"alt": "Горы цветного пигмента и раскрашенный пол среди витых колонн Sa Llotja",
+"day": "2026-NOV-25, Palma-de-Mallorca"
+},
+{
+"lat": 39.56869,
+"lon": 2.64768,
+"src": "trips/mallorca-2026/1125-belen.jpg",
+"pin": "trips/mallorca-2026/pins/1125-belen.jpg",
+"alt": "Неаполитанский вертеп во дворце Palau March",
+"day": "2026-NOV-25, Palma-de-Mallorca"
+},
+{
+"lat": 39.56757,
+"lon": 2.64824,
+"src": "trips/mallorca-2026/1125-la-seu.jpg",
+"pin": "trips/mallorca-2026/pins/1125-la-seu.jpg",
+"alt": "Апсида Ла Сеу с балдахином Гауди и розеткой",
+"day": "2026-NOV-25, Palma-de-Mallorca"
+},
+{
+"lat": 39.56757,
+"lon": 2.64824,
+"src": "trips/mallorca-2026/1125-barcelo.jpg",
+"pin": "trips/mallorca-2026/pins/1125-barcelo.jpg",
+"alt": "Керамическая капелла Микеля Барсело в Ла Сеу",
+"day": "2026-NOV-25, Palma-de-Mallorca"
+},
+{
+"lat": 39.5694,
+"lon": 2.64877,
+"src": "trips/mallorca-2026/1125-picasso.jpg",
+"pin": "trips/mallorca-2026/pins/1125-picasso.jpg",
+"alt": "Под балконом с манекеном Пикассо в полосатой тельняшке",
+"day": "2026-NOV-25, Palma-de-Mallorca"
+},
+{
+"lat": 39.7668,
+"lon": 2.7149,
+"src": "trips/mallorca-2026/1126-soller.jpg",
+"pin": "trips/mallorca-2026/pins/1126-soller.jpg",
+"alt": "Тимоха, я и Катя у церкви Сант-Бартомеу в Сóльере",
+"day": "2026-NOV-26, Sóller"
+},
+{
+"lat": 39.7666,
+"lon": 2.7152,
+"src": "trips/mallorca-2026/1126-soller-five.jpg",
+"pin": "trips/mallorca-2026/pins/1126-soller-five.jpg",
+"alt": "Селфи впятером у церкви в Сóльере",
+"day": "2026-NOV-26, Sóller"
+},
+{
+"lat": 39.7958,
+"lon": 2.6935,
+"src": "trips/mallorca-2026/1126-port-de-soller.jpg",
+"pin": "trips/mallorca-2026/pins/1126-port-de-soller.jpg",
+"alt": "Пустой пляж Порт-де-Сóльера под низкими тучами, Катя у воды",
+"day": "2026-NOV-26, Sóller"
+},
+{
+"lat": 39.29304,
+"lon": 2.82737,
+"src": "trips/mallorca-2026/1127-cabin.jpg",
+"pin": "trips/mallorca-2026/pins/1127-cabin.jpg",
+"alt": "Каюта катамарана: двуспальная кровать и окно у самой воды",
+"day": "2026-NOV-27, s'Arenal - Cabrera"
+},
+{
+"lat": 39.252,
+"lon": 2.954,
+"src": "trips/mallorca-2026/1127-lighthouse.jpg",
+"pin": "trips/mallorca-2026/pins/1127-lighthouse.jpg",
+"alt": "Островок с полосатым маяком, вид с палубы",
+"day": "2026-NOV-27, s'Arenal - Cabrera"
+},
+{
+"lat": 39.152,
+"lon": 2.933,
+"src": "trips/mallorca-2026/1127-staff.jpg",
+"pin": "trips/mallorca-2026/pins/1127-staff.jpg",
+"alt": "Я с посохом на тропе Кабреры, позади замок на скале",
+"day": "2026-NOV-27, s'Arenal - Cabrera"
+},
+{
+"lat": 39.15299,
+"lon": 2.9323,
+"src": "trips/mallorca-2026/1127-cabrera-trail.jpg",
+"pin": "trips/mallorca-2026/pins/1127-cabrera-trail.jpg",
+"alt": "Тропа на Кабрере над морем в вечернем солнце",
+"day": "2026-NOV-27, s'Arenal - Cabrera"
+},
+{
+"lat": 39.16007,
+"lon": 2.94592,
+"src": "trips/mallorca-2026/1128-sup.jpg",
+"pin": "trips/mallorca-2026/pins/1128-sup.jpg",
+"alt": "Никита на сапе плывёт от катамарана к скалам",
+"day": "2026-NOV-28, Cabrera - Cala Pi"
+},
+{
+"lat": 39.1605,
+"lon": 2.947,
+"src": "trips/mallorca-2026/1128-sea-cave.jpg",
+"pin": "trips/mallorca-2026/pins/1128-sea-cave.jpg",
+"alt": "Вид из морской пещеры: катамаран в арке как в раме",
+"day": "2026-NOV-28, Cabrera - Cala Pi"
+},
+{
+"lat": 39.36204,
+"lon": 2.83433,
+"src": "trips/mallorca-2026/1128-night-tower.jpg",
+"pin": "trips/mallorca-2026/pins/1128-night-tower.jpg",
+"alt": "Подсвеченная сторожевая башня на скале и золотая дорожка на воде ночью",
+"day": "2026-NOV-28, Cabrera - Cala Pi"
+},
+{
+"lat": 39.3614,
+"lon": 2.83544,
+"src": "trips/mallorca-2026/1129-cala-pi.jpg",
+"pin": "trips/mallorca-2026/pins/1129-cala-pi.jpg",
+"alt": "Кала-Пи: бирюзовая бухта между скалами с соснами, катамаран на якоре",
+"day": "2026-NOV-29, Cala Pi - s'Arenal"
+},
+{
+"lat": 39.3627,
+"lon": 2.8358,
+"src": "trips/mallorca-2026/1129-above-cala-pi.jpg",
+"pin": "trips/mallorca-2026/pins/1129-above-cala-pi.jpg",
+"alt": "Я над бирюзовой бухтой, внизу катамаран",
+"day": "2026-NOV-29, Cala Pi - s'Arenal"
+},
+{
+"lat": 39.3633,
+"lon": 2.8372,
+"src": "trips/mallorca-2026/1129-tree.jpg",
+"pin": "trips/mallorca-2026/pins/1129-tree.jpg",
+"alt": "Никита и я на сухой сосне над обрывом",
+"day": "2026-NOV-29, Cala Pi - s'Arenal"
+},
+{
+"lat": 39.36139,
+"lon": 2.78788,
+"src": "trips/mallorca-2026/1129-white-lighthouse.jpg",
+"pin": "trips/mallorca-2026/pins/1129-white-lighthouse.jpg",
+"alt": "Белый маяк на высоком обрыве, вид с моря",
+"day": "2026-NOV-29, Cala Pi - s'Arenal"
+},
+{
+"lat": 39.47543,
+"lon": 2.72119,
+"src": "trips/mallorca-2026/1129-golden-rocks.jpg",
+"pin": "trips/mallorca-2026/pins/1129-golden-rocks.jpg",
+"alt": "Золотые скалы с гротом в вечернем солнце",
+"day": "2026-NOV-29, Cala Pi - s'Arenal"
+},
+{
+"lat": 39.49448,
+"lon": 2.74518,
+"src": "trips/mallorca-2026/1129-pg-tips.jpg",
+"pin": "trips/mallorca-2026/pins/1129-pg-tips.jpg",
+"alt": "Зелёная коробка чая PG tips на деревянном столе",
+"day": "2026-NOV-29, Cala Pi - s'Arenal"
+},
+{
+"lat": 39.41572,
+"lon": 2.74029,
+"src": "trips/mallorca-2026/1130-cap.jpg",
+"pin": "trips/mallorca-2026/pins/1130-cap.jpg",
+"alt": "Селфи в кепке «Mallorca Beautiful Life» на фоне солнечной дорожки",
+"day": "2026-NOV-30, Sun Club Eldorado"
+},
+{
+"lat": 39.4157,
+"lon": 2.7401,
+"src": "trips/mallorca-2026/1130-gorge.jpg",
+"pin": "trips/mallorca-2026/pins/1130-gorge.jpg",
+"alt": "Ира на лестнице в расщелине, я машу внизу, за нами море и закат",
+"day": "2026-NOV-30, Sun Club Eldorado"
+},
+{
+"lat": 39.41564,
+"lon": 2.73949,
+"src": "trips/mallorca-2026/1130-golden-cliff.jpg",
+"pin": "trips/mallorca-2026/pins/1130-golden-cliff.jpg",
+"alt": "Золотые скалы с гротом и старые сваи причала у воды",
+"day": "2026-NOV-30, Sun Club Eldorado"
+},
+{
+"lat": 39.4153,
+"lon": 2.7393,
+"src": "trips/mallorca-2026/1130-jetty.jpg",
+"pin": "trips/mallorca-2026/pins/1130-jetty.jpg",
+"alt": "Я и Ира на старом каменном причале, вид сверху",
+"day": "2026-NOV-30, Sun Club Eldorado"
+},
+{
+"lat": 39.41566,
+"lon": 2.74012,
+"src": "trips/mallorca-2026/1130-cross.jpg",
+"pin": "trips/mallorca-2026/pins/1130-cross.jpg",
+"alt": "Деревянный крест на смотровой и табличка «Осторожно, ступени»",
+"day": "2026-NOV-30, Sun Club Eldorado"
+},
+{
+"lat": 39.41584,
+"lon": 2.74004,
+"src": "trips/mallorca-2026/1130-stairs-sunset.jpg",
+"pin": "trips/mallorca-2026/pins/1130-stairs-sunset.jpg",
+"alt": "Закат над морем с верха лестницы по скалам",
+"day": "2026-NOV-30, Sun Club Eldorado"
+},
+{
+"lat": 40.49202,
+"lon": -3.5934,
+"src": "trips/mallorca-2026/1201-cercanias.jpg",
+"pin": "trips/mallorca-2026/pins/1201-cercanias.jpg",
+"alt": "Сомневающееся селфи в электричке Cercanías",
+"day": "2026-Dec-01, Madrid"
+},
+{
+"lat": 40.41825,
+"lon": -3.71291,
+"src": "trips/mallorca-2026/1201-plaza-oriente.jpg",
+"pin": "trips/mallorca-2026/pins/1201-plaza-oriente.jpg",
+"alt": "Площадь Ориенте со стрижеными кустами и Королевским театром",
+"day": "2026-Dec-01, Madrid"
+},
+{
+"lat": 40.41846,
+"lon": -3.71432,
+"src": "trips/mallorca-2026/1201-porcelain-room.jpg",
+"pin": "trips/mallorca-2026/pins/1201-porcelain-room.jpg",
+"alt": "Фарфоровый кабинет Королевского дворца с хрустальной люстрой",
+"day": "2026-Dec-01, Madrid"
+},
+{
+"lat": 40.41816,
+"lon": -3.71194,
+"src": "trips/mallorca-2026/1201-palace-violin.jpg",
+"pin": "trips/mallorca-2026/pins/1201-palace-violin.jpg",
+"alt": "Скрипка в стеклянной витрине в зале Королевского дворца",
+"day": "2026-Dec-01, Madrid"
+},
+{
+"lat": 40.41498,
+"lon": -3.69209,
+"src": "trips/mallorca-2026/1201-san-jeronimo.jpg",
+"pin": "trips/mallorca-2026/pins/1201-san-jeronimo.jpg",
+"alt": "Церковь Сан-Херонимо-эль-Реаль",
+"day": "2026-Dec-01, Madrid"
+},
+{
+"lat": 40.41687,
+"lon": -3.70333,
+"src": "trips/mallorca-2026/1201-sol-tree.jpg",
+"pin": "trips/mallorca-2026/pins/1201-sol-tree.jpg",
+"alt": "Вечернее селфи на Пуэрта-дель-Соль у гигантской ёлки",
+"day": "2026-Dec-01, Madrid"
+},
+{
+"lat": 40.44918,
+"lon": -3.69076,
+"src": "trips/mallorca-2026/1202-crest.jpg",
+"pin": "trips/mallorca-2026/pins/1202-crest.jpg",
+"alt": "Селфи у большого герба «Реала»",
+"day": "2026-Dec-02, Real Madrid"
+},
+{
+"lat": 40.44918,
+"lon": -3.69076,
+"src": "trips/mallorca-2026/1202-ballon-dor.jpg",
+"pin": "trips/mallorca-2026/pins/1202-ballon-dor.jpg",
+"alt": "«Золотой мяч» в витрине музея",
+"day": "2026-Dec-02, Real Madrid"
+},
+{
+"lat": 40.45352,
+"lon": -3.68934,
+"src": "trips/mallorca-2026/1202-stands-selfie.jpg",
+"pin": "trips/mallorca-2026/pins/1202-stands-selfie.jpg",
+"alt": "Селфи на верхней трибуне, позади надпись REAL MADRID на креслах",
+"day": "2026-Dec-02, Real Madrid"
+},
+{
+"lat": 40.45367,
+"lon": -3.68986,
+"src": "trips/mallorca-2026/1202-bernabeu.jpg",
+"pin": "trips/mallorca-2026/pins/1202-bernabeu.jpg",
+"alt": "Стадион Сантьяго Бернабеу с верхней трибуны",
+"day": "2026-Dec-02, Real Madrid"
+}
+]
+}
