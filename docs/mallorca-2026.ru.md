@@ -172,6 +172,18 @@ Sa Llotja и вертеп во дворце Марч: впервые готик�
 
 Никита отправляется к скалам; из пещеры катамаран виден как картина в раме.
 
+<p><video class="photo wide" src="trips/mallorca-2026/1128-katya-swim.mp4" poster="trips/mallorca-2026/1128-katya-swim-poster.jpg" controls muted playsinline preload="none" aria-label="Катя плавает под нашим катамараном в прозрачной бирюзовой воде"></video></p>
+
+Катя плавает прямо под нашим катамараном: в такой штиль вода у Кабреры прозрачная, как в бассейне.
+
+<p class="photo-pair"><img class="photo wide" src="trips/mallorca-2026/1128-sup-katya.jpg" alt="Катя на сапе на синей воде" width="1000" height="753" loading="lazy"><img class="photo tall" src="trips/mallorca-2026/1128-sup-timokha.jpg" alt="Тимоха на сапе на фоне острова" width="753" height="1000" loading="lazy"></p>
+
+Сапик Ярика — надувная доска: Катя, а за ней Тимоха.
+
+<p><img class="photo wide" src="trips/mallorca-2026/1127-tuzik-beach.jpg" alt="Молодой экипаж сидит на Тузике, вытащенном на пляж Кабреры" width="1100" height="619" loading="lazy"></p>
+
+А вот и сам Тузик: отдыхает на пляже Кабреры, а на нём молодой экипаж.
+
 Днём к нам присоединились сестра Ярика Люда, её дочь Ангелина и муж Хесус. Хесус не говорит ни по-английски, ни по-русски, ни по-украински (а Java, Go, Python и NodeJS он тоже не знает), так что общались без слов — и отлично. Вечером все одиннадцать сидели в салоне за Skyjo и чаем.
 
 <p class="photo-pair"><img class="photo wide" src="trips/mallorca-2026/1128-skyjo.jpg" alt="Игра в Skyjo за столом в салоне" width="1280" height="960" loading="lazy"><img class="photo wide" src="trips/mallorca-2026/1128-eleven.jpg" alt="Все одиннадцать в салоне катамарана" width="1280" height="960" loading="lazy"></p>
