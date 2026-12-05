@@ -8,7 +8,7 @@
 
 - **Me**, the author: in a camouflage fleece in the cities, in an old orange-red windbreaker at sea.
 - **Yarik**, my school friend and the reason for the trip; a captain, and more about him in [§5](#s5). Usually in a black cap and sunglasses, and usually the one holding the phone for a selfie.
-- **Ira**, Yarik's wife; together they run a facade business, and the catamaran was chartered in her name.
+- **Ira**, Yarik's wife; together they run a facade business; the business got a new website during this trip.
 - **Nikita**, their son: the red Ironman hoodie, the paddleboard and the tree above the cliff are his. Their daughter **Arisha** sailed with us too.
 - **Timokha**, my nephew, who flew in from Berlin to Barcelona and left from Mallorca for Vilnius.
 - **Katya**, my niece, who flew in from Berlin and left for Hanover.
@@ -35,7 +35,7 @@ Landing over the Tagus, and the metro with its cork seats and a poster: "Christm
 
 <p class="photo-pair"><img class="photo wide" src="trips/mallorca-2026/1123-lisboa.jpg" alt="A selfie at the LISBOA letters on Praça do Comércio" width="1000" height="751" loading="lazy"><img class="photo wide" src="trips/mallorca-2026/1123-turbot.jpg" alt="Grilled turbot with prawns and potatoes" width="1000" height="753" loading="lazy"></p>
 
-Praça do Comércio, and lunch at Bel Forno: a grilled turbot with prawns, sold by the kilo (70 € a kilo, but who's weighing).
+Praça do Comércio, and lunch at Bel Forno: a grilled turbot with prawns, the best fish of the trip.
 
 Every pavement is the black-and-white *calçada portuguesa*, which the locals are unreasonably proud of, and every corner smells of roasted chestnuts: November, the season of São Martinho. By sunset the walk went up to the castle of São Jorge.
 
