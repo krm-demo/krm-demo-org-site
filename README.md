@@ -99,7 +99,7 @@ without it the page follows the system's light or dark setting. A skin is one bl
 
 ```bash
 # 0. Try it locally (no commit needed)
-scripts/install-build-deps.sh              # once: Python and Node packages for the article pages
+scripts/install-build-deps.sh              # once: Python and Node packages for the article pages (see "Build")
 scripts/build.sh local && python3 -m http.server -d dist 8000     # open http://localhost:8000
 
 # 1. Preview: commit and push to main, then check the GitHub Pages URL
@@ -222,3 +222,19 @@ Projects have a profile and a `link` instead of Markdown. A bad profile stops th
   writing counters into git every hour would fill the history with noise and rebuild the preview each time.
   The Collection shows `total` from `stats.json` where it exists. `lastSeenAt` and `uniqueVisitors` need a change to the
   counter function (and, for unique visitors, a field in the logs that tells visitors apart), so they stay `null` for now.
+
+## Build
+
+Python 3, Node.js, a JDK 25, and a clone of [core-utils](https://github.com/krm-demo/core-utils) next to this one
+(th-tool renders the home page).
+
+```bash
+git clone https://github.com/krm-demo/core-utils.git                # once: th-tool, next to the site
+git clone https://github.com/krm-demo/krm-demo-org-site.git && cd krm-demo-org-site
+python3 -m venv .venv && . .venv/bin/activate                       # once (and ". .venv/bin/activate" in a new shell)
+scripts/install-build-deps.sh                                       # once: markdown, pygments, katex
+scripts/build.sh local                                              # dist/: every page, about half a minute
+python3 -m http.server -d dist 8000                                 # open http://localhost:8000
+```
+
+More (what each part needs, targets, figures and icons, preview and release): [scripts/README.md](scripts/README.md).
