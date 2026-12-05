@@ -65,27 +65,11 @@
 "day": "2026-NOV-25, Palma-de-Mallorca"
 },
 {
-"lat": 39.56378,
-"lon": 2.61935,
-"src": "trips/mallorca-2026/1125-bellver-court.jpg",
-"pin": "trips/mallorca-2026/pins/1125-bellver-court.jpg",
-"alt": "A selfie in the round Gothic courtyard of Bellver with its tower",
-"day": "2026-NOV-25, Palma-de-Mallorca"
-},
-{
 "lat": 39.56377,
 "lon": 2.61961,
 "src": "trips/mallorca-2026/1125-palma-bay.jpg",
 "pin": "trips/mallorca-2026/pins/1125-palma-bay.jpg",
 "alt": "The bay of Palma from Bellver: the marina, the old town and the cathedral",
-"day": "2026-NOV-25, Palma-de-Mallorca"
-},
-{
-"lat": 39.56872,
-"lon": 2.64726,
-"src": "trips/mallorca-2026/1125-almudaina.jpg",
-"pin": "trips/mallorca-2026/pins/1125-almudaina.jpg",
-"alt": "A selfie of four in front of the cathedral and the Almudaina walls",
 "day": "2026-NOV-25, Palma-de-Mallorca"
 },
 {
@@ -233,27 +217,11 @@
 "day": "2026-NOV-29, Cala Pi - s'Arenal"
 },
 {
-"lat": 39.36139,
-"lon": 2.78788,
-"src": "trips/mallorca-2026/1129-white-lighthouse.jpg",
-"pin": "trips/mallorca-2026/pins/1129-white-lighthouse.jpg",
-"alt": "A white lighthouse on a high cliff seen from the sea",
-"day": "2026-NOV-29, Cala Pi - s'Arenal"
-},
-{
 "lat": 39.47543,
 "lon": 2.72119,
 "src": "trips/mallorca-2026/1129-golden-rocks.jpg",
 "pin": "trips/mallorca-2026/pins/1129-golden-rocks.jpg",
 "alt": "Golden cliffs with a grotto in the evening sun",
-"day": "2026-NOV-29, Cala Pi - s'Arenal"
-},
-{
-"lat": 39.49448,
-"lon": 2.74518,
-"src": "trips/mallorca-2026/1129-pg-tips.jpg",
-"pin": "trips/mallorca-2026/pins/1129-pg-tips.jpg",
-"alt": "A green box of PG tips tea on a wooden table",
 "day": "2026-NOV-29, Cala Pi - s'Arenal"
 },
 {
@@ -289,14 +257,6 @@
 "day": "2026-NOV-30, Sun Club Eldorado"
 },
 {
-"lat": 39.41566,
-"lon": 2.74012,
-"src": "trips/mallorca-2026/1130-cross.jpg",
-"pin": "trips/mallorca-2026/pins/1130-cross.jpg",
-"alt": "The wooden cross on the lookout and a sign ",
-"day": "2026-NOV-30, Sun Club Eldorado"
-},
-{
 "lat": 39.41584,
 "lon": 2.74004,
 "src": "trips/mallorca-2026/1130-stairs-sunset.jpg",
@@ -313,14 +273,6 @@
 "day": "2026-Dec-01, Madrid"
 },
 {
-"lat": 40.41825,
-"lon": -3.71291,
-"src": "trips/mallorca-2026/1201-plaza-oriente.jpg",
-"pin": "trips/mallorca-2026/pins/1201-plaza-oriente.jpg",
-"alt": "The Plaza de Oriente with clipped hedges and the Teatro Real",
-"day": "2026-Dec-01, Madrid"
-},
-{
 "lat": 40.41846,
 "lon": -3.71432,
 "src": "trips/mallorca-2026/1201-porcelain-room.jpg",
@@ -331,9 +283,9 @@
 {
 "lat": 40.41816,
 "lon": -3.71194,
-"src": "trips/mallorca-2026/1201-palace-violin.jpg",
-"pin": "trips/mallorca-2026/pins/1201-palace-violin.jpg",
-"alt": "A violin in a glass case in a hall of the Royal Palace",
+"src": "trips/mallorca-2026/1201-stradivari-cello.jpg",
+"pin": "trips/mallorca-2026/pins/1201-stradivari-cello.jpg",
+"alt": "The decorated cello of the Royal Quartet by Antonio Stradivari in a glass case",
 "day": "2026-Dec-01, Madrid"
 },
 {
@@ -351,22 +303,6 @@
 "pin": "trips/mallorca-2026/pins/1201-sol-tree.jpg",
 "alt": "A selfie at night at the Puerta del Sol in front of a giant Christmas tree",
 "day": "2026-Dec-01, Madrid"
-},
-{
-"lat": 40.44918,
-"lon": -3.69076,
-"src": "trips/mallorca-2026/1202-crest.jpg",
-"pin": "trips/mallorca-2026/pins/1202-crest.jpg",
-"alt": "A selfie next to the big Real Madrid crest",
-"day": "2026-Dec-02, Real Madrid"
-},
-{
-"lat": 40.44918,
-"lon": -3.69076,
-"src": "trips/mallorca-2026/1202-ballon-dor.jpg",
-"pin": "trips/mallorca-2026/pins/1202-ballon-dor.jpg",
-"alt": "A Ballon d'Or in a museum display",
-"day": "2026-Dec-02, Real Madrid"
 },
 {
 "lat": 40.45352,
@@ -451,27 +387,11 @@
 "day": "2026-NOV-25, Palma-de-Mallorca"
 },
 {
-"lat": 39.56378,
-"lon": 2.61935,
-"src": "trips/mallorca-2026/1125-bellver-court.jpg",
-"pin": "trips/mallorca-2026/pins/1125-bellver-court.jpg",
-"alt": "Селфи в круглом готическом дворике Бельвера с башней",
-"day": "2026-NOV-25, Palma-de-Mallorca"
-},
-{
 "lat": 39.56377,
 "lon": 2.61961,
 "src": "trips/mallorca-2026/1125-palma-bay.jpg",
 "pin": "trips/mallorca-2026/pins/1125-palma-bay.jpg",
 "alt": "Залив Пальмы с Бельвера: марина, старый город и собор",
-"day": "2026-NOV-25, Palma-de-Mallorca"
-},
-{
-"lat": 39.56872,
-"lon": 2.64726,
-"src": "trips/mallorca-2026/1125-almudaina.jpg",
-"pin": "trips/mallorca-2026/pins/1125-almudaina.jpg",
-"alt": "Селфи вчетвером на фоне собора и стен Альмудайны",
 "day": "2026-NOV-25, Palma-de-Mallorca"
 },
 {
@@ -619,27 +539,11 @@
 "day": "2026-NOV-29, Cala Pi - s'Arenal"
 },
 {
-"lat": 39.36139,
-"lon": 2.78788,
-"src": "trips/mallorca-2026/1129-white-lighthouse.jpg",
-"pin": "trips/mallorca-2026/pins/1129-white-lighthouse.jpg",
-"alt": "Белый маяк на высоком обрыве, вид с моря",
-"day": "2026-NOV-29, Cala Pi - s'Arenal"
-},
-{
 "lat": 39.47543,
 "lon": 2.72119,
 "src": "trips/mallorca-2026/1129-golden-rocks.jpg",
 "pin": "trips/mallorca-2026/pins/1129-golden-rocks.jpg",
 "alt": "Золотые скалы с гротом в вечернем солнце",
-"day": "2026-NOV-29, Cala Pi - s'Arenal"
-},
-{
-"lat": 39.49448,
-"lon": 2.74518,
-"src": "trips/mallorca-2026/1129-pg-tips.jpg",
-"pin": "trips/mallorca-2026/pins/1129-pg-tips.jpg",
-"alt": "Зелёная коробка чая PG tips на деревянном столе",
 "day": "2026-NOV-29, Cala Pi - s'Arenal"
 },
 {
@@ -675,14 +579,6 @@
 "day": "2026-NOV-30, Sun Club Eldorado"
 },
 {
-"lat": 39.41566,
-"lon": 2.74012,
-"src": "trips/mallorca-2026/1130-cross.jpg",
-"pin": "trips/mallorca-2026/pins/1130-cross.jpg",
-"alt": "Деревянный крест на смотровой и табличка «Осторожно, ступени»",
-"day": "2026-NOV-30, Sun Club Eldorado"
-},
-{
 "lat": 39.41584,
 "lon": 2.74004,
 "src": "trips/mallorca-2026/1130-stairs-sunset.jpg",
@@ -699,14 +595,6 @@
 "day": "2026-Dec-01, Madrid"
 },
 {
-"lat": 40.41825,
-"lon": -3.71291,
-"src": "trips/mallorca-2026/1201-plaza-oriente.jpg",
-"pin": "trips/mallorca-2026/pins/1201-plaza-oriente.jpg",
-"alt": "Площадь Ориенте со стрижеными кустами и Королевским театром",
-"day": "2026-Dec-01, Madrid"
-},
-{
 "lat": 40.41846,
 "lon": -3.71432,
 "src": "trips/mallorca-2026/1201-porcelain-room.jpg",
@@ -717,9 +605,9 @@
 {
 "lat": 40.41816,
 "lon": -3.71194,
-"src": "trips/mallorca-2026/1201-palace-violin.jpg",
-"pin": "trips/mallorca-2026/pins/1201-palace-violin.jpg",
-"alt": "Скрипка в стеклянной витрине в зале Королевского дворца",
+"src": "trips/mallorca-2026/1201-stradivari-cello.jpg",
+"pin": "trips/mallorca-2026/pins/1201-stradivari-cello.jpg",
+"alt": "Расписная виолончель Королевского квартета Антонио Страдивари в витрине",
 "day": "2026-Dec-01, Madrid"
 },
 {
@@ -737,22 +625,6 @@
 "pin": "trips/mallorca-2026/pins/1201-sol-tree.jpg",
 "alt": "Вечернее селфи на Пуэрта-дель-Соль у гигантской ёлки",
 "day": "2026-Dec-01, Madrid"
-},
-{
-"lat": 40.44918,
-"lon": -3.69076,
-"src": "trips/mallorca-2026/1202-crest.jpg",
-"pin": "trips/mallorca-2026/pins/1202-crest.jpg",
-"alt": "Селфи у большого герба «Реала»",
-"day": "2026-Dec-02, Real Madrid"
-},
-{
-"lat": 40.44918,
-"lon": -3.69076,
-"src": "trips/mallorca-2026/1202-ballon-dor.jpg",
-"pin": "trips/mallorca-2026/pins/1202-ballon-dor.jpg",
-"alt": "«Золотой мяч» в витрине музея",
-"day": "2026-Dec-02, Real Madrid"
 },
 {
 "lat": 40.45352,

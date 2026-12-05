@@ -1,4 +1,4 @@
-# Mallorca by catamaran: eleven days, eleven people
+# Mallorca by catamaran: eleven days
 
 *Newark – Lisbon – Barcelona – Mallorca – Madrid and back, 22 November – 2 December 2026. Day by day, with the best pictures of each day; the full albums, 618 photos, are at the end.*
 
@@ -9,17 +9,21 @@
 <div class="trip-map" data-points="trips/mallorca-2026/map.json" data-lang="en"></div>
 <script src="trips/trip-map.js" defer></script>
 
-**Who is who.** The people in the pictures, so that in twenty years nobody has to guess:
+<details markdown="1"><summary>Who is who in the pictures</summary>
+
+The people in the pictures, so that in twenty years nobody has to guess:
 
 - **Me**, the author: in a camouflage fleece in the cities, in an old orange-red windbreaker at sea.
 - **Yarik**, my school friend and the reason for the trip; a captain, and more about him in [2026-NOV-26](#2026-nov-26-sóller). Usually in a black cap and sunglasses, and usually the one holding the phone for a selfie.
-- **Ira**, Yarik's wife; together they run a facade business; the business got a new website during this trip.
+- **Ira**, Yarik's wife: a white cap at sea, a beige trench coat in Palma, and the calm in every photo.
 - **Nikita**, their son: the red Ironman World Championship hoodie, the Red Bull Racing cap, the paddleboard and the highest branch of the pine above the cliff are all his.
 - **Arisha**, their daughter, fourteen: long fair hair, flared jeans on the Cabrera trail and both arms up under the sail.
 - **Timokha**, my nephew, who flew in from Berlin to Barcelona and left from Mallorca for Vilnius.
 - **Katya**, my niece, who flew in from Berlin and left for Hanover.
 - **Lyuda**, Yarik's sister, and her husband **Jesús**, who joined us on the catamaran on the second day, with their daughter **Angelina**, the youngest of the crew, in a green parka and always ready with a V for the camera.
 - **Lena**, my sister, appears only in the photo from 2017.
+
+</details>
 
 ## 2026-NOV-22, Newark
 
@@ -77,13 +81,9 @@ Up to Bellver Castle in the morning, a round Gothic fortress on a hill: Yarik, h
 
 The team at Bellver, from the left: Yarik, Ira, Nikita, Timokha and me. The camouflage fleece, bought at a mall in New Jersey the day before the flight, will be in every photo from now on.
 
-<div class="day-grid">
-<a href="trips/mallorca-2026/1125-bellver-court.jpg"><img class="thumb" src="trips/mallorca-2026/1125-bellver-court.jpg" alt="A selfie in the round Gothic courtyard of Bellver with its tower" width="1000" height="751" loading="lazy"></a>
-<a href="trips/mallorca-2026/1125-palma-bay.jpg"><img class="thumb" src="trips/mallorca-2026/1125-palma-bay.jpg" alt="The bay of Palma from Bellver: the marina, the old town and the cathedral" width="1100" height="828" loading="lazy"></a>
-<a href="trips/mallorca-2026/1125-almudaina.jpg"><img class="thumb" src="trips/mallorca-2026/1125-almudaina.jpg" alt="A selfie of four in front of the cathedral and the Almudaina walls" width="1000" height="751" loading="lazy"></a>
-</div>
+<p><img class="photo wide" src="trips/mallorca-2026/1125-palma-bay.jpg" alt="The bay of Palma from Bellver: the marina, the old town and the cathedral" width="1100" height="828" loading="lazy"></p>
 
-The round courtyard of Bellver; the bay with more masts than people; and under La Seu: me, Ira, Yarik and Nikita.
+The bay from Bellver: more masts than people, and the cathedral in the middle.
 
 Then the old town. Sa Llotja, the old exchange with twisted columns, was full of Katharina Grosse's colour: mountains of pigment, a painted tree trunk and a painted floor. The Palau March keeps a huge eighteenth-century Neapolitan nativity scene, with a whole city of figures around the manger.
 
@@ -159,7 +159,7 @@ The tower of Cala Pi at night, with its own golden path on the water.
 
 ## 2026-NOV-29, Cala Pi - s'Arenal
 
-*Sunday. The postcard of the trip, and PG.*
+*Sunday. The postcard of the trip.*
 
 Early in the morning Ira, Timokha and Katya went ashore: Timokha flew to Vilnius at six, Katya to Hanover at 08:40. "That's the rotation of relatives Yarik and I organised on our yacht." The rest of us went into Cala Pi, a narrow cove of turquoise water between pines.
 
@@ -167,23 +167,15 @@ Early in the morning Ira, Timokha and Katya went ashore: Timokha flew to Vilnius
 
 The postcard of the trip: Cala Pi, with our catamaran at anchor.
 
-<div class="day-grid">
-<a href="trips/mallorca-2026/1129-above-cala-pi.jpg"><img class="thumb" src="trips/mallorca-2026/1129-above-cala-pi.jpg" alt="Me above the turquoise cove with the catamaran below" width="750" height="1000" loading="lazy"></a>
-<a href="trips/mallorca-2026/1129-tree.jpg"><img class="thumb" src="trips/mallorca-2026/1129-tree.jpg" alt="Nikita and me in a dry pine above the cliff" width="1000" height="750" loading="lazy"></a>
-<a href="trips/mallorca-2026/1129-white-lighthouse.jpg"><img class="thumb" src="trips/mallorca-2026/1129-white-lighthouse.jpg" alt="A white lighthouse on a high cliff seen from the sea" width="1000" height="753" loading="lazy"></a>
-</div>
+<p class="photo-pair"><img class="photo tall" src="trips/mallorca-2026/1129-above-cala-pi.jpg" alt="Me above the turquoise cove with the catamaran below" width="750" height="1000" loading="lazy"><img class="photo wide" src="trips/mallorca-2026/1129-tree.jpg" alt="Nikita and me in a dry pine above the cliff" width="1000" height="750" loading="lazy"></p>
 
-Above the cove; me on a branch and Nikita higher up in a dry pine over the cliff (the pine survived); and the white lighthouse on the way back.
+Above the cove, and me on a branch with Nikita higher up in a dry pine over the cliff (the pine survived).
 
 <p class="photo-pair"><img class="photo wide" src="trips/mallorca-2026/1129-golden-rocks.jpg" alt="Golden cliffs with a grotto in the evening sun" width="1000" height="753" loading="lazy"><img class="photo tall" src="trips/mallorca-2026/1129-stern-nap.jpg" alt="Me asleep on the stern of the catamaran, the sun on the sea" width="750" height="1000" loading="lazy"></p>
 
 Golden rocks with grottoes, and the captain's guest asleep on the stern: sea air works.
 
-Late that evening, the discovery of the trip:
-
-<p><img class="photo wide" src="trips/mallorca-2026/1129-pg-tips.jpg" alt="A green box of PG tips tea on a wooden table" width="1000" height="753" loading="lazy"></p>
-
-At work PG is PostgreSQL. On Mallorca it is the best black tea of the trip, PG tips, since 1930 (British, by the way, not Spanish).
+That evening was also the end of the sailing, so here is its honest summary. For all three days there was a dead calm: the sea like a mirror, and the catamaran went everywhere on its engines. The sail went up only once, for the photos, and under it we squeezed out no more than three knots. Nobody complained: a sea like that is good for paddleboards, caves and sleeping on the stern.
 
 ## 2026-NOV-30, Sun Club Eldorado
 
@@ -195,13 +187,9 @@ The last evening on the island, with Yarik and Ira, at the stairs of Sun Club El
 
 The cap "Mallorca Beautiful Life" says it all; on the right, Yarik's shot from above: Ira on the stairs and me waving from the lookout below.
 
-<div class="day-grid">
-<a href="trips/mallorca-2026/1130-golden-cliff.jpg"><img class="thumb" src="trips/mallorca-2026/1130-golden-cliff.jpg" alt="Golden cliffs with a grotto and old jetty piles at the water" width="1000" height="753" loading="lazy"></a>
-<a href="trips/mallorca-2026/1130-jetty.jpg"><img class="thumb" src="trips/mallorca-2026/1130-jetty.jpg" alt="Me and Ira on the old stone jetty, seen from above" width="750" height="1000" loading="lazy"></a>
-<a href="trips/mallorca-2026/1130-cross.jpg"><img class="thumb" src="trips/mallorca-2026/1130-cross.jpg" alt="The wooden cross on the lookout and a sign "Mind the steps"" width="753" height="1000" loading="lazy"></a>
-</div>
+<p class="photo-pair"><img class="photo wide" src="trips/mallorca-2026/1130-golden-cliff.jpg" alt="Golden cliffs with a grotto and old jetty piles at the water" width="1000" height="753" loading="lazy"><img class="photo tall" src="trips/mallorca-2026/1130-jetty.jpg" alt="Me and Ira on the old stone jetty, seen from above" width="750" height="1000" loading="lazy"></p>
 
-Down at the jetty the cliffs turn gold; Ira and I on the old jetty; the sign at the top says "mind the steps" in four languages.
+Down at the jetty the cliffs turn gold; Ira and I on the old jetty, seen by Yarik from above.
 
 <p><img class="photo wide" src="trips/mallorca-2026/1130-stairs-sunset.jpg" alt="Sunset over the sea from the top of the stairs down the cliffs" width="1100" height="828" loading="lazy"></p>
 
@@ -221,19 +209,17 @@ Ryanair at 08:10, seat 14A. The verdict: seats that don't recline, a walk across
 
 The face of a man who has just compared Madrid's airport transport with Lisbon's. Lisbon wins on simplicity, Madrid on ceilings.
 
-The afternoon went to the Royal Palace: the Plaza de Oriente with the Teatro Real across it, and rooms inside where every surface is decorated, including the ceiling, which is porcelain.
+The first impression of Madrid surprised me: it looks very much like Moscow, and even more like my native Kharkiv. The same wide avenues and the same heavy stone buildings with columns and domes; walking down the street I kept expecting a familiar corner. Only the sun is Spanish, and in December too.
 
-<div class="day-grid">
-<a href="trips/mallorca-2026/1201-plaza-oriente.jpg"><img class="thumb" src="trips/mallorca-2026/1201-plaza-oriente.jpg" alt="The Plaza de Oriente with clipped hedges and the Teatro Real" width="1000" height="753" loading="lazy"></a>
-<a href="trips/mallorca-2026/1201-porcelain-room.jpg"><img class="thumb" src="trips/mallorca-2026/1201-porcelain-room.jpg" alt="The porcelain room of the Royal Palace with a crystal chandelier" width="753" height="1000" loading="lazy"></a>
-<a href="trips/mallorca-2026/1201-palace-violin.jpg"><img class="thumb" src="trips/mallorca-2026/1201-palace-violin.jpg" alt="A violin in a glass case in a hall of the Royal Palace" width="753" height="1000" loading="lazy"></a>
-</div>
+The afternoon went to the Royal Palace, where every surface is decorated, including the ceiling of the porcelain room, which is porcelain. The real treasure of the palace is quieter: the Stradivari instruments. Antonio Stradivari decorated this quartet himself, two violins, a viola and a cello, with drawings and a border of ivory diamonds; it is the only decorated quartet of his that has stayed together, and the palace keeps one more cello of his without decoration. They live behind glass and come out a few times a year for concerts in the palace.
 
-The Plaza de Oriente; the porcelain room; and a violin that lives behind glass.
+<p class="photo-pair"><img class="photo tall" src="trips/mallorca-2026/1201-porcelain-room.jpg" alt="The porcelain room of the Royal Palace with a crystal chandelier" width="753" height="1000" loading="lazy"><img class="photo wide" src="trips/mallorca-2026/1201-stradivari-cello.jpg" alt="The decorated cello of the Royal Quartet by Antonio Stradivari in a glass case" width="1100" height="828" loading="lazy"></p>
+
+The porcelain room, and the cello of the Royal Quartet: Stradivari's own drawings on the ribs and an ivory border.
 
 <p class="photo-pair"><img class="photo tall" src="trips/mallorca-2026/1201-san-jeronimo.jpg" alt="The church of San Jerónimo el Real" width="753" height="1000" loading="lazy"><img class="photo tall" src="trips/mallorca-2026/1201-sol-tree.jpg" alt="A selfie at night at the Puerta del Sol in front of a giant Christmas tree" width="751" height="1000" loading="lazy"></p>
 
-San Jerónimo el Real next to the Prado, and the evening at the Puerta del Sol under a tree taller than the buildings.
+Then the Prado, next door to San Jerónimo el Real. Honestly, all that biblical subject matter did not work for me at all: a great museum, just not my story. The evening at the Puerta del Sol under a Christmas tree taller than the buildings went much better.
 
 ## 2026-Dec-02, Real Madrid
 
@@ -241,9 +227,6 @@ San Jerónimo el Real next to the Prado, and the evening at the Puerta del Sol u
 
 The last morning: the tour of the Santiago Bernabéu. The museum, the trophies, the stands, the dressing rooms, and a photo with two stars of Real Madrid, made of cardboard.
 
-<p class="photo-pair"><img class="photo wide" src="trips/mallorca-2026/1202-crest.jpg" alt="A selfie next to the big Real Madrid crest" width="1000" height="751" loading="lazy"><img class="photo tall" src="trips/mallorca-2026/1202-ballon-dor.jpg" alt="A Ballon d'Or in a museum display" width="753" height="1000" loading="lazy"></p>
-
-The crest, and a Ballon d'Or in the club museum.
 
 <p class="photo-pair"><img class="photo wide" src="trips/mallorca-2026/1202-stands-selfie.jpg" alt="A selfie in the upper stand with REAL MADRID on the seats behind" width="1000" height="751" loading="lazy"><img class="photo wide" src="trips/mallorca-2026/1202-bernabeu.jpg" alt="The Santiago Bernabéu stadium from the upper stand" width="1100" height="828" loading="lazy"></p>
 
@@ -270,8 +253,8 @@ One album per day in [Google Photos](https://photos.google.com/){: .tech}, named
 
 - **Photos from five phones** came together in [Google Drive](https://drive.google.com/){: .tech}. The ones sent "as files" kept their time and place; the ones sent as photos lost both. The phone's auto-upload, set up at the Lisbon gate, first sent the whole camera history since 2024.
 - **Smiles, touched up.** [Gemini](https://ai.google.dev/){: .tech} retouches a face, and [MediaPipe](https://ai.google.dev/edge/mediapipe){: .tech} puts back only the mouth, so the rest stays the original ([krm-demo/photo-retouch](https://github.com/krm-demo/photo-retouch)). On group photos Gemini first whitened Yarik's teeth instead of mine.
-- **A website as a present.** Yarik and Ira run a facade business; during the trip it got a new site, [facade-service-pro.com](https://facade-service-pro.com/).
 - **Who reads this.** The [visits page](https://krm-demo.org/visits.html) of this site was built at the gates and on the planes of this trip.
+- **PG.** At work PG is PostgreSQL; on Mallorca it was the best black tea of the trip, PG tips, since 1930 (British, by the way).
 
 ## References
 
