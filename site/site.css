@@ -549,4 +549,16 @@ html[data-skin="dark"] .v-map .leaflet-tile { filter: invert(1) hue-rotate(180de
 .album-grid img { display: block; width: 100%; height: auto; transition: transform 0.2s ease; }
 .album-grid a.album:hover img { transform: scale(1.04); }
 article img.photo { display: block; width: 100%; height: auto; max-width: 40rem; margin: 1.75rem auto 0.5rem; border-radius: 8px; }
+article img.photo.tall { max-width: 24rem; }
+article p.photo-pair { display: flex; gap: 0.5rem; max-width: 40rem; margin: 1.75rem auto 0.5rem; }   /* two photos of the same height side by side */
+article p.photo-pair img.photo { margin: 0; min-width: 0; width: 0; flex: 1 1 0; }
+article p.photo-pair img.tall { flex-grow: 0.753; max-width: none; }
+article p.photo-pair img.wide { flex-grow: 1.33; }
 article p:has(> img.photo) + p { margin-bottom: 1.75rem; font-size: 0.875em; line-height: 1.5; color: var(--ink-soft); }
+article .day-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; max-width: 40rem; margin: 1.5rem auto 0.5rem; }   /* small photos of a day; each opens full size */
+article .day-grid a { display: block; border-radius: 6px; overflow: hidden; }
+article .day-grid img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; transition: transform 0.2s ease; }
+article .day-grid a:hover img { transform: scale(1.04); }
+article .day-grid + p { margin-bottom: 1.75rem; font-size: 0.875em; line-height: 1.5; color: var(--ink-soft); }
+article video.photo { display: block; width: 100%; max-width: 20rem; height: auto; margin: 1.75rem auto 0.5rem; border-radius: 8px; }
+article p:has(> video.photo) + p { margin-bottom: 1.75rem; font-size: 0.875em; line-height: 1.5; color: var(--ink-soft); }

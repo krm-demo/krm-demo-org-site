@@ -1,12 +1,216 @@
-# Mallorca by catamaran: eleven days, eleven people, one cup of PG
+# Mallorca by catamaran: eleven days, eleven people
 
-*From Newark to Mallorca and back through Lisbon, Barcelona and Madrid, 22 November – 2 December 2026: five flights, a week with friends on Mallorca, three days on a catamaran around Cabrera, and the photo albums of every day. The pictures are in Google Photos; the covers below open them.*
+*Newark – Lisbon – Barcelona – Mallorca – Madrid and back, 22 November – 2 December 2026. Day by day, with the best pictures of each day; the full albums, 618 photos, are at the end.*
 
-**The short version.** A night flight to Lisbon and a day in its streets; midnight in Barcelona and the Sagrada Família in the morning; then Mallorca with my school friend Yarik, a sailing captain, and his family. Palma, the mountains of the Serra de Tramuntana, three days on a catamaran to the island of Cabrera and the cove of Cala Pi, a sunset on the cliffs of Cap Blanc. Two last days in Madrid, the last one at the Bernabéu. 618 photos in ten albums.
+**The short version.** First of all, this was a visit to my oldest friend, Yarik, whom I have known since school and who now lives on Mallorca; the yachts and the flights came after. On the way there, eight hours in Lisbon between flights, a midnight in Barcelona and the Sagrada Família in the morning; then a week with Yarik and his family: Palma, the mountains, three days on a catamaran to Cabrera and Cala Pi, a sunset on the cliffs. Two last days in Madrid, the last one at the Bernabéu.
 
-## 1. The albums
+## 1. Sun 22 Nov · Newark: the knife stays as a deposit
 
-One album per day, named the way they are named in [Google Photos](https://photos.google.com/){: .tech}: the date and the places. Each cover opens its album.
+Years ago work handed out a cutlery set in a black case with the J.P.Morgan logo. Too nice to throw away, it moved into a bag pocket and was forgotten there. Tonight, for the first time ever, the TSA took an interest in my hand luggage. The knife was confiscated for good, together with the lighter; the spoon and fork flew on to Europe, so there would be something to eat the paella with. "Oh well. We'll make it!"
+
+<p><img class="photo wide" src="trips/mallorca-2026/1122-jpm-case.jpg" alt="A black J.P.Morgan cutlery case in a hand" width="800" height="602" loading="lazy"></p>
+
+What crossed the Atlantic. The knife stayed in America as a guarantee of return, and it worked.
+
+At gate 60 we solved puzzles while waiting (the time difference with Lisbon, a snail on a ten-metre pole: day eight). "From here only to the runway, and they don't let you there without wings." Take-off at 00:36, with home somewhere down in the dark under window 11A.
+
+## 2. Mon 23 Nov · Lisbon: eight hours and a turbot
+
+The plane came in over the Tagus, the next flight was at 20:50, and the plan was simple: into the city. The metro goes straight from the airport, no AirTrain needed: red seats with cork inlays, noisy and slow, "just like at home in Kharkiv", and the trains keep to the left.
+
+<p class="photo-pair"><img class="photo wide" src="trips/mallorca-2026/1123-landing.jpg" alt="Lisbon and the Tagus from the plane, an engine with flytap.com in front" width="1000" height="753" loading="lazy"><img class="photo wide" src="trips/mallorca-2026/1123-metro.jpg" alt="A selfie in an almost empty Lisbon metro car with red and cork seats" width="1000" height="751" loading="lazy"></p>
+
+Landing over the Tagus, and the metro with its cork seats and a poster: "Christmas comes by metro".
+
+<p class="photo-pair"><img class="photo wide" src="trips/mallorca-2026/1123-lisboa.jpg" alt="A selfie at the LISBOA letters on Praça do Comércio" width="1000" height="751" loading="lazy"><img class="photo wide" src="trips/mallorca-2026/1123-turbot.jpg" alt="Grilled turbot with prawns and potatoes" width="1000" height="753" loading="lazy"></p>
+
+Praça do Comércio, and lunch at Bel Forno: a grilled turbot with prawns, sold by the kilo (70 € a kilo, but who's weighing).
+
+Every pavement is the black-and-white *calçada portuguesa*, which the locals are unreasonably proud of, and every corner smells of roasted chestnuts: November, the season of São Martinho. By sunset the walk went up to the castle of São Jorge.
+
+<p class="photo-pair"><img class="photo wide" src="trips/mallorca-2026/1123-castle.jpg" alt="A selfie on the castle wall with the roofs of Lisbon, the Tagus and a cruise ship behind" width="1000" height="751" loading="lazy"><img class="photo wide" src="trips/mallorca-2026/1123-peahen.jpg" alt="A peahen on a railing in the castle garden" width="1000" height="753" loading="lazy"></p>
+
+From the castle walls: red roofs, the Tagus and a cruise ship. The castle is guarded by peacocks; this one checked my ticket.
+
+Verizon was beaten twice that day: roaming "on" and nothing coming through, then the website refusing a Portuguese address. In hindsight, it never got better until New York. At the airport the boarding queue was huge: "I thought I'd be flying a little crop-duster."
+
+## 3. Tue 24 Nov · Barcelona: the cathedral that is "finished"
+
+Around midnight in Barcelona; my nephew Timokha came in from Berlin to the other terminal, we found each other in a café and fell asleep at half past two. In the morning, the Sagrada Família: the news that it had been finished turned out to be fake. The central tower of Jesus is complete, the cranes are still there. We had stood in the same place in 2017, with my niece Katya and my sister Lena:
+
+<p><img class="photo" src="trips/mallorca-2026/sagrada-2017-2026.jpg" alt="The Sagrada Família in April 2017 and in November 2026" width="1000" loading="lazy"></p>
+
+The Passion façade, April 2017 and November 2026: the towers grew, and so did Timokha.
+
+At 15:30, Air Europa to Palma, where Yarik was waiting at the airport.
+
+## 4. Wed 25 Nov · Palma
+
+Up to Bellver Castle in the morning, a round Gothic fortress on a hill: Yarik, his wife Ira, their son Nikita, Timokha and me.
+
+<p><img class="photo wide" src="trips/mallorca-2026/1125-bellver-group.jpg" alt="Five people at the parapet of Bellver Castle, the bay of Palma behind" width="1100" height="825" loading="lazy"></p>
+
+The team at Bellver. The camouflage fleece, bought at a mall in New Jersey the day before the flight, will be in every photo from now on.
+
+<div class="day-grid">
+<a href="trips/mallorca-2026/1125-bellver-court.jpg"><img class="thumb" src="trips/mallorca-2026/1125-bellver-court.jpg" alt="A selfie in the round Gothic courtyard of Bellver with its tower" width="1000" height="751" loading="lazy"></a>
+<a href="trips/mallorca-2026/1125-palma-bay.jpg"><img class="thumb" src="trips/mallorca-2026/1125-palma-bay.jpg" alt="The bay of Palma from Bellver: the marina, the old town and the cathedral" width="1100" height="828" loading="lazy"></a>
+<a href="trips/mallorca-2026/1125-almudaina.jpg"><img class="thumb" src="trips/mallorca-2026/1125-almudaina.jpg" alt="A selfie of four in front of the cathedral and the Almudaina walls" width="1000" height="751" loading="lazy"></a>
+</div>
+
+The round courtyard of Bellver; the bay with more masts than people; and four of us under La Seu.
+
+Then the old town. Sa Llotja, the old exchange with twisted columns, was full of Katharina Grosse's colour: mountains of pigment, a painted tree trunk and a painted floor. The Palau March keeps a huge eighteenth-century Neapolitan nativity scene, with a whole city of figures around the manger.
+
+<p class="photo-pair"><img class="photo wide" src="trips/mallorca-2026/1125-llotja.jpg" alt="Heaps of coloured pigment and a painted floor among the twisted columns of Sa Llotja" width="1000" height="753" loading="lazy"><img class="photo wide" src="trips/mallorca-2026/1125-belen.jpg" alt="The Neapolitan nativity scene in the Palau March" width="1000" height="753" loading="lazy"></p>
+
+Sa Llotja and the nativity scene at the Palau March: for once, the Gothic was the quiet part of the picture.
+
+The cathedral, La Seu, isn't Gaudí's (it was begun in the fourteenth century), but his canopy hangs over the altar under the great rose window, and next to it Miquel Barceló turned a whole chapel into a ceramic seabed, with fish, fruit and loaves coming out of the walls.
+
+<p class="photo-pair"><img class="photo tall" src="trips/mallorca-2026/1125-la-seu.jpg" alt="The apse of La Seu with Gaudí's canopy and the rose window" width="753" height="1000" loading="lazy"><img class="photo tall" src="trips/mallorca-2026/1125-barcelo.jpg" alt="Miquel Barceló's ceramic chapel in La Seu" width="753" height="1000" loading="lazy"></p>
+
+Gaudí's canopy, and Barceló's chapel.
+
+<p><img class="photo tall" src="trips/mallorca-2026/1125-picasso.jpg" alt="Under a balcony with a Picasso mannequin in a striped shirt" width="753" height="1000" loading="lazy"></p>
+
+On the way back: Picasso keeps an eye on the street from a balcony.
+
+## 5. Thu 26 Nov · The Tramuntana and Sóller
+
+The morning began at the door of the house, with the host himself.
+
+<p><img class="photo tall" src="trips/mallorca-2026/1126-yarik-porch.jpg" alt="Yarik in a checked shirt leaning on the wall of his porch" width="753" height="1000" loading="lazy"></p>
+
+Yarik, the Great Combinator of Our Time, the reason for this whole trip. Lord of yachts, kayaks and bicycles, and the owner of medals from every kind of race and competition: he really has more of them than Brezhnev. He can also arrange a yacht, a dinner for eleven and a rotation of relatives with one phone call.
+
+Katya flew in from Berlin at 08:45, and the team was complete. The whole day in the Serra de Tramuntana, a UNESCO site: hairpin roads and olive terraces down to Sóller, with Christmas lights already strung across the square in front of Sant Bartomeu.
+
+<p class="photo-pair"><img class="photo tall" src="trips/mallorca-2026/1126-soller.jpg" alt="Timokha, me and Katya in front of the church of Sant Bartomeu in Sóller" width="750" height="1000" loading="lazy"><img class="photo wide" src="trips/mallorca-2026/1126-soller-five.jpg" alt="A selfie of five in front of the church in Sóller" width="1000" height="750" loading="lazy"></p>
+
+Sóller: Timokha, me and Katya; and the whole team in Yarik's selfie.
+
+<p><img class="photo tall" src="trips/mallorca-2026/1126-port-de-soller.jpg" alt="The empty beach of Port de Sóller under low clouds, Katya at the water" width="750" height="1000" loading="lazy"></p>
+
+Port de Sóller in November: the beach to ourselves, the clouds for free.
+
+## 6. Fri 27 Nov · Cast off: Cabrera
+
+The catamaran left the marina of s'Arenal with Yarik at the helm and seven of us aboard. My cabin: a double bed and a window right at the water, which in a following sea becomes an aquarium.
+
+<p class="photo-pair"><img class="photo tall" src="trips/mallorca-2026/1127-cabin.jpg" alt="A cabin of the catamaran: a double bed and a window at the waterline" width="753" height="1000" loading="lazy"><img class="photo wide" src="trips/mallorca-2026/1127-lighthouse.jpg" alt="A small island with a striped lighthouse seen from the deck" width="1000" height="750" loading="lazy"></p>
+
+Home for three days, and the striped lighthouse on the way.
+
+On Cabrera, a national park, a walk up the trail with a staff in my hand, in a red windbreaker about twelve years old, to the view of the bay and the castle on its rock.
+
+<p class="photo-pair"><img class="photo tall" src="trips/mallorca-2026/1127-staff.jpg" alt="Me with a staff on the trail of Cabrera, the castle on a rock behind" width="750" height="1000" loading="lazy"><img class="photo wide" src="trips/mallorca-2026/1127-cabrera-trail.jpg" alt="The trail on Cabrera above the sea in the evening sun" width="1100" height="828" loading="lazy"></p>
+
+Cabrera in the evening sun. No signal at all: for three days the internet, and Claude with it, kept quiet.
+
+## 7. Sat 28 Nov · A cave, a tower, eleven at the table
+
+The morning at anchor under the cliffs: paddleboards, the dinghy among huge rocks, and a paddleboard ride into a sea cave.
+
+<p class="photo-pair"><img class="photo wide" src="trips/mallorca-2026/1128-sup.jpg" alt="Nikita paddling a board toward the cliffs from the catamaran" width="1000" height="753" loading="lazy"><img class="photo wide" src="trips/mallorca-2026/1128-sea-cave.jpg" alt="From inside a sea cave: the catamaran framed by the arch" width="1100" height="825" loading="lazy"></p>
+
+Nikita sets off for the cliffs; from inside the cave the catamaran looks like a picture in a frame.
+
+In the afternoon Yarik's sister Lyuda came aboard with her daughter Angelina and her husband Jesús. Jesús speaks neither English nor Russian nor Ukrainian (nor Java, Go, Python or Node), so we got along without words, and very well. In the evening all eleven of us sat in the saloon over Skyjo and tea, and at night a lit watchtower stood on the cliff above the water.
+
+<p><img class="photo tall" src="trips/mallorca-2026/1128-night-tower.jpg" alt="A lit watchtower on the cliff and its golden path on the water at night" width="753" height="1000" loading="lazy"></p>
+
+The tower of Cala Pi at night, with its own golden path on the water.
+
+## 8. Sun 29 Nov · Cala Pi, and PG
+
+Early in the morning Ira, Timokha and Katya went ashore: Timokha flew to Vilnius at six, Katya to Hanover at 08:40. "That's the rotation of relatives Yarik and I organised on our yacht." The rest of us went into Cala Pi, a narrow cove of turquoise water between pines.
+
+<p><img class="photo wide" src="trips/mallorca-2026/1129-cala-pi.jpg" alt="Cala Pi: a turquoise cove between pine-covered cliffs with a catamaran at anchor" width="1100" height="828" loading="lazy"></p>
+
+The postcard of the trip: Cala Pi, with our catamaran at anchor.
+
+<div class="day-grid">
+<a href="trips/mallorca-2026/1129-above-cala-pi.jpg"><img class="thumb" src="trips/mallorca-2026/1129-above-cala-pi.jpg" alt="Me above the turquoise cove with the catamaran below" width="750" height="1000" loading="lazy"></a>
+<a href="trips/mallorca-2026/1129-tree.jpg"><img class="thumb" src="trips/mallorca-2026/1129-tree.jpg" alt="Nikita and me in a dry pine above the cliff" width="1000" height="750" loading="lazy"></a>
+<a href="trips/mallorca-2026/1129-white-lighthouse.jpg"><img class="thumb" src="trips/mallorca-2026/1129-white-lighthouse.jpg" alt="A white lighthouse on a high cliff seen from the sea" width="1000" height="753" loading="lazy"></a>
+</div>
+
+Above the cove; Nikita and I in a dry pine over the cliff (the pine survived); and the white lighthouse on the way back.
+
+<p class="photo-pair"><img class="photo wide" src="trips/mallorca-2026/1129-golden-rocks.jpg" alt="Golden cliffs with a grotto in the evening sun" width="1000" height="753" loading="lazy"><img class="photo tall" src="trips/mallorca-2026/1129-stern-nap.jpg" alt="Me asleep on the stern of the catamaran, the sun on the sea" width="750" height="1000" loading="lazy"></p>
+
+Golden rocks with grottoes, and the captain's guest asleep on the stern: sea air works.
+
+Late that evening, the discovery of the trip:
+
+<p><img class="photo wide" src="trips/mallorca-2026/1129-pg-tips.jpg" alt="A green box of PG tips tea on a wooden table" width="1000" height="753" loading="lazy"></p>
+
+At work PG is PostgreSQL. On Mallorca it is the best black tea of the trip, PG tips, since 1930 (British, by the way, not Spanish).
+
+## 9. Mon 30 Nov · Sunset at Cap Blanc
+
+The last evening on the island, with Yarik and Ira, at the stairs of Sun Club Eldorado: they run down the cliffs, about 120 metres, from a lookout with a wooden cross to an old stone jetty at the water. We came just in time, and in a new cap.
+
+<p class="photo-pair"><img class="photo wide" src="trips/mallorca-2026/1130-cap.jpg" alt="A selfie in a "Mallorca Beautiful Life" cap with the sun path on the sea behind" width="1000" height="751" loading="lazy"><img class="photo tall" src="trips/mallorca-2026/1130-gorge.jpg" alt="Ira on the stairs in a gorge, me waving below, the sea and the sunset beyond" width="750" height="1000" loading="lazy"></p>
+
+The cap "Mallorca Beautiful Life" says it all; on the right, Yarik's shot from above: Ira on the stairs and me waving from the lookout.
+
+<div class="day-grid">
+<a href="trips/mallorca-2026/1130-golden-cliff.jpg"><img class="thumb" src="trips/mallorca-2026/1130-golden-cliff.jpg" alt="Golden cliffs with a grotto and old jetty piles at the water" width="1000" height="753" loading="lazy"></a>
+<a href="trips/mallorca-2026/1130-jetty.jpg"><img class="thumb" src="trips/mallorca-2026/1130-jetty.jpg" alt="Me and Ira on the old stone jetty, seen from above" width="750" height="1000" loading="lazy"></a>
+<a href="trips/mallorca-2026/1130-cross.jpg"><img class="thumb" src="trips/mallorca-2026/1130-cross.jpg" alt="The wooden cross on the lookout and a sign "Mind the steps"" width="753" height="1000" loading="lazy"></a>
+</div>
+
+Down at the jetty, the cliffs turn gold; the sign at the top says "mind the steps" in four languages.
+
+<p><img class="photo wide" src="trips/mallorca-2026/1130-stairs-sunset.jpg" alt="Sunset over the sea from the top of the stairs down the cliffs" width="1100" height="828" loading="lazy"></p>
+
+Cap Blanc, the stairs to the sea and the sun going into it.
+
+<p><video class="photo" src="trips/mallorca-2026/1130-sunset.mp4" poster="trips/mallorca-2026/1130-sunset-poster.jpg" controls muted playsinline preload="none" aria-label="A short video by Yarik: me on the rocks, then the sun going into the sea"></video></p>
+
+Yarik's video: a wave from the rocks, and the sun takes over.
+
+## 10. Tue 1 Dec · Madrid by train
+
+Ryanair at 08:10, seat 14A. The verdict: seats that don't recline, a walk across the apron to the plane, half an hour at belt 05. The suitcase did arrive. "I can take a taxi in New York", so into town by public transport, to compare with Lisbon: a wrong turn to T4, a parking garage, the wavy ceiling, the Cercanías to Chamartín and on to Sol.
+
+<p><img class="photo wide" src="trips/mallorca-2026/1201-cercanias.jpg" alt="A doubtful selfie in a Cercanías train" width="1000" height="751" loading="lazy"></p>
+
+The face of a man who has just compared Madrid's airport transport with Lisbon's. Lisbon wins on simplicity, Madrid on ceilings.
+
+The afternoon went to the Royal Palace: the Plaza de Oriente with the Teatro Real across it, and rooms inside where every surface is decorated, including the ceiling, which is porcelain.
+
+<div class="day-grid">
+<a href="trips/mallorca-2026/1201-plaza-oriente.jpg"><img class="thumb" src="trips/mallorca-2026/1201-plaza-oriente.jpg" alt="The Plaza de Oriente with clipped hedges and the Teatro Real" width="1000" height="753" loading="lazy"></a>
+<a href="trips/mallorca-2026/1201-porcelain-room.jpg"><img class="thumb" src="trips/mallorca-2026/1201-porcelain-room.jpg" alt="The porcelain room of the Royal Palace with a crystal chandelier" width="753" height="1000" loading="lazy"></a>
+<a href="trips/mallorca-2026/1201-palace-violin.jpg"><img class="thumb" src="trips/mallorca-2026/1201-palace-violin.jpg" alt="A violin in a glass case in a hall of the Royal Palace" width="753" height="1000" loading="lazy"></a>
+</div>
+
+The Plaza de Oriente; the porcelain room; and a violin that lives behind glass.
+
+<p class="photo-pair"><img class="photo tall" src="trips/mallorca-2026/1201-san-jeronimo.jpg" alt="The church of San Jerónimo el Real" width="753" height="1000" loading="lazy"><img class="photo tall" src="trips/mallorca-2026/1201-sol-tree.jpg" alt="A selfie at night at the Puerta del Sol in front of a giant Christmas tree" width="751" height="1000" loading="lazy"></p>
+
+San Jerónimo el Real next to the Prado, and the evening at the Puerta del Sol under a tree taller than the buildings.
+
+## 11. Wed 2 Dec · The Bernabéu, and home
+
+The last morning: the tour of the Santiago Bernabéu. The museum, the trophies, the stands, the dressing rooms, and a photo with two stars of Real Madrid, made of cardboard.
+
+<p class="photo-pair"><img class="photo wide" src="trips/mallorca-2026/1202-crest.jpg" alt="A selfie next to the big Real Madrid crest" width="1000" height="751" loading="lazy"><img class="photo tall" src="trips/mallorca-2026/1202-ballon-dor.jpg" alt="A Ballon d'Or in a museum display" width="753" height="1000" loading="lazy"></p>
+
+The crest, and a Ballon d'Or in the club museum.
+
+<p class="photo-pair"><img class="photo wide" src="trips/mallorca-2026/1202-stands-selfie.jpg" alt="A selfie in the upper stand with REAL MADRID on the seats behind" width="1000" height="751" loading="lazy"><img class="photo wide" src="trips/mallorca-2026/1202-bernabeu.jpg" alt="The Santiago Bernabéu stadium from the upper stand" width="1100" height="828" loading="lazy"></p>
+
+From the top of the stands: the Mallorca cap at the Bernabéu, a meeting of two islands of happiness.
+
+Then a long search for the pink line 8 at Nuevos Ministerios, and in the afternoon a Dreamliner home to New York.
+
+## 12. The albums and small things
+
+One album per day in [Google Photos](https://photos.google.com/){: .tech}, named by date and place:
 
 <div class="album-grid">
 <span class="album" data-album="2026-11-23-lissabon"><img src="trips/mallorca-2026/2026-11-23-lissabon.jpg" alt="2026-NOV-23, Lissabon — 47 photos" width="480" height="480" loading="lazy"></span>
@@ -21,71 +225,14 @@ One album per day, named the way they are named in [Google Photos](https://photo
 <span class="album" data-album="2026-12-02-real-madrid"><img src="trips/mallorca-2026/2026-12-02-real-madrid.jpg" alt="2026-Dec-02, Real Madrid — 62 photos" width="480" height="480" loading="lazy"></span>
 </div>
 
-## 2. The route
-
-| Day | Where | What |
-| --- | --- | --- |
-| Sun 22 Nov | Newark | Evening flight to Lisbon |
-| Mon 23 Nov | Lisbon | Eight hours between flights, in the city |
-| Tue 24 Nov | Barcelona → Palma | Sagrada Família, flight to Mallorca |
-| Wed 25 Nov | Palma | Bellver Castle, Sa Llotja, Palau March, the cathedral |
-| Thu 26 Nov | Serra de Tramuntana | Sóller and Port de Sóller |
-| Fri 27 Nov | s'Arenal → Cabrera | On the catamaran, a walk on Cabrera |
-| Sat 28 Nov | Cabrera → Cala Pi | Paddleboard into a sea cave, eleven people at the table |
-| Sun 29 Nov | Cala Pi → s'Arenal | The turquoise cove, back along the coast |
-| Mon 30 Nov | Cap Blanc | Sunset at the stairs to the sea of Sun Club Eldorado |
-| Tue 1 Dec | Madrid | Puerta del Sol, the Royal Palace, the Almudena |
-| Wed 2 Dec | Madrid → New York | Santiago Bernabéu, flight home |
-
-## 3. Lisbon, between two flights
-
-The night flight landed in Lisbon at noon, and the flight to Barcelona left at nine in the evening: enough for the city. The metro goes straight from the airport, with cork-covered seats and trains that keep to the left. Lunch was a grilled turbot with prawns at a small café, sold by the kilo. Every street is paved with the small black-and-white stones of the *calçada portuguesa*, and in November every corner smells of roasted chestnuts, the season of São Martinho.
-
-## 4. Barcelona: the Sagrada Família is still being built
-
-In Barcelona the plane landed around midnight, my nephew Timokha came in from Berlin half an hour later, and we met in the other terminal. In the morning we went to the Sagrada Família. The news that it had been "finished" turned out to be wrong: the central tower of Jesus is complete, but the cranes are still there. We had stood in the same place in 2017, with my niece Katya and my sister Lena:
-
-<p><img class="photo" src="trips/mallorca-2026/sagrada-2017-2026.jpg" alt="The Sagrada Família in April 2017 and in November 2026" width="1000" loading="lazy"></p>
-
-The Passion façade, April 2017 and November 2026: the towers grew, and so did Timokha.
-
-In the afternoon a short flight to Palma, where Yarik was waiting.
-
-## 5. Palma
-
-A day in the old town. Bellver Castle, a round Gothic fortress on a hill, with the whole bay below. Sa Llotja, the old exchange, with the colours of Katharina Grosse's exhibition among its twisted columns. The Palau March with its huge eighteenth-century Neapolitan nativity scene. The cathedral, La Seu: not Gaudí's building (it was begun in the fourteenth century), but Gaudí reworked its interior, and his canopy hangs over the altar; next to it, a chapel in ceramics by Miquel Barceló. On the way back, a Picasso mannequin waving from a balcony.
-
-## 6. The Serra de Tramuntana and Sóller
-
-Katya flew in from Berlin in the morning, and the whole team went to the mountains of the Serra de Tramuntana, a UNESCO World Heritage site: hairpin roads and olive terraces down to Sóller, with Christmas lights already up at the church of Sant Bartomeu, and then to Port de Sóller and its empty beach under low clouds.
-
-## 7. Three days on a catamaran
-
-From the marina of s'Arenal, with Yarik at the helm. On the first day, past a small island with a striped lighthouse to Cabrera, and a walk up to the view of the bay and the medieval castle on its rock. On the second, paddleboards and the dinghy among huge rocks, and a paddleboard into a sea cave, from which the catamaran looks like a picture in a frame. Yarik's sister Lyuda came aboard with her family; her husband Jesús speaks only Spanish, so we got along without words. In the evening the whole crew, eleven people, sat in the saloon over a game of Skyjo, and at night a lit tower stood on the cliff above the water.
-
-On the third morning the nephews left, one flight to Vilnius, the other to Hanover, and the rest of us went into Cala Pi: a narrow cove of turquoise water between pines, with our catamaran at anchor, the postcard of the trip. Then back along the coast, past a white lighthouse on a high cliff and golden rocks with grottoes in the evening sun.
-
-## 8. Sunset at Cap Blanc
-
-On the last evening on Mallorca, with Yarik and Ira, to the stairs that run down the cliffs at Sun Club Eldorado, from a lookout with a wooden cross to an old stone jetty at the water, just as the sun went down into the sea.
-
-## 9. Madrid and the Bernabéu
-
-An early flight to Madrid, and the airport-to-centre trip by train instead of a taxi, to compare with Lisbon. The afternoon at the Puerta del Sol, the Royal Palace and the Almudena Cathedral. On the last morning, the tour of the Santiago Bernabéu: the stands, the dressing rooms, the trophies, and a photo with two stars of Real Madrid (made of cardboard). The way to the airport went through Nuevos Ministerios and a long search for the pink line 8, and in the afternoon a Dreamliner took me home to New York.
-
-## 10. Small things
-
-- **A spoon and a fork crossed the ocean.** At the security check in Newark, a cutlery set that had lived forgotten in a bag pocket for years was found: the knife stayed in America, the spoon and fork came along for the paella.
-- **PG.** At work, PG is PostgreSQL; on Mallorca it was the best black tea of the trip, PG tips.
-- **The photos found their way.** Pictures from five phones came together in [Google Drive](https://drive.google.com/){: .tech} and Google Photos; the ones sent "as files" kept their time and place, the ones sent as photos lost both.
+- **Photos from five phones** came together in [Google Drive](https://drive.google.com/){: .tech}. The ones sent "as files" kept their time and place; the ones sent as photos lost both. The phone's auto-upload, set up at the Lisbon gate, first sent the whole camera history since 2024.
+- **Smiles, touched up.** [Gemini](https://ai.google.dev/){: .tech} retouches a face, and [MediaPipe](https://ai.google.dev/edge/mediapipe){: .tech} puts back only the mouth, so the rest stays the original ([krm-demo/photo-retouch](https://github.com/krm-demo/photo-retouch)). On group photos Gemini first whitened Yarik's teeth instead of mine.
 - **A website as a present.** Yarik and Ira run a facade business; during the trip it got a new site, [facade-service-pro.com](https://facade-service-pro.com/).
-- **Smiles, touched up.** A small experiment: [Gemini](https://ai.google.dev/){: .tech} retouches a face and [MediaPipe](https://ai.google.dev/edge/mediapipe){: .tech} puts back only the mouth, so the rest of the photo stays the original ([krm-demo/photo-retouch](https://github.com/krm-demo/photo-retouch)).
-- **Who reads this.** The [visits page](https://krm-demo.org/visits.html) of this site was built in the last days of the trip, at the gate and on the plane.
+- **Who reads this.** The [visits page](https://krm-demo.org/visits.html) of this site was built at the gates and on the planes of this trip.
 
 ## References
 
-1. Google Photos albums of the trip: the covers in [§1](#s1).
-2. Sagrada Família. *Official site.* https://sagradafamilia.org/
-3. Parque Nacional Marítimo-Terrestre del Archipiélago de Cabrera. https://www.miteco.gob.es/es/red-parques-nacionales/nuestros-parques/cabrera.html
-4. UNESCO. *Cultural Landscape of the Serra de Tramuntana.* https://whc.unesco.org/en/list/1371/
-5. Real Madrid. *Tour Bernabéu.* https://www.realmadrid.com/en-US/tour-bernabeu
+1. Sagrada Família. *Official site.* https://sagradafamilia.org/
+2. Parque Nacional Marítimo-Terrestre del Archipiélago de Cabrera. https://www.miteco.gob.es/es/red-parques-nacionales/nuestros-parques/cabrera.html
+3. UNESCO. *Cultural Landscape of the Serra de Tramuntana.* https://whc.unesco.org/en/list/1371/
+4. Real Madrid. *Tour Bernabéu.* https://www.realmadrid.com/en-US/tour-bernabeu
