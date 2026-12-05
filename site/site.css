@@ -541,3 +541,11 @@ html[data-skin="dark"] .v-map .leaflet-tile { filter: invert(1) hue-rotate(180de
 @media (max-width: 760px) { .v-map { height: 300px; } }
 .v-code { overflow-x: auto; font-size: 0.8rem; border: 1px solid var(--rule); border-radius: 6px; padding: 0.6rem; }
 .v-none { color: var(--ink-soft); }
+
+/* Trips: a grid of photo-album covers (each opens its album) and a wide photo with its caption below */
+.album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 0.6rem; margin: 1.25rem 0 1.75rem; }
+.album-grid .album { display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--rule); }
+.album-grid img { display: block; width: 100%; height: auto; transition: transform 0.2s ease; }
+.album-grid a.album:hover img { transform: scale(1.04); }
+article img.photo { display: block; width: 100%; height: auto; max-width: 40rem; margin: 1.75rem auto 0.5rem; border-radius: 8px; }
+article p:has(> img.photo) + p { margin-bottom: 1.75rem; font-size: 0.875em; line-height: 1.5; color: var(--ink-soft); }
