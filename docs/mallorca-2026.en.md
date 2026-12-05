@@ -131,6 +131,12 @@ The catamaran left the marina of s'Arenal with Yarik at the helm and seven of us
 
 Home for three days, and the striped lighthouse on the way.
 
+Ashore we went by Tuzik. That is what we called the rubber dinghy that hung on the stern of the catamaran: when there is nothing to fasten it with on board, it is towed behind the yacht on a rope, like a little dog on a lead, hence the name (Tuzik is the classic Russian name for a yard dog). Like a proper dog, Tuzik obeyed only its master: for Yarik the outboard started at once, while for Nikita and Timokha it kept stalling halfway, to the general delight of the passengers.
+
+<p><video class="photo wide" src="trips/mallorca-2026/1127-tuzik.mp4" poster="trips/mallorca-2026/1127-tuzik-poster.jpg" controls muted playsinline preload="none" aria-label="Katya's video: the young crew in the dinghy on the way to Cabrera"></video></p>
+
+Katya's video: the young crew on Tuzik, heading for Cabrera with the castle on the cape.
+
 On Cabrera, a national park, a walk up the trail with a staff in my hand, in a red windbreaker about twelve years old, to the view of the bay and the castle on its rock.
 
 <p class="photo-pair"><img class="photo tall" src="trips/mallorca-2026/1127-staff.jpg" alt="Me with a staff on the trail of Cabrera, the castle on a rock behind" width="750" height="1000" loading="lazy"><img class="photo wide" src="trips/mallorca-2026/1127-cabrera-trail.jpg" alt="The trail on Cabrera above the sea in the evening sun" width="1100" height="828" loading="lazy"></p>
