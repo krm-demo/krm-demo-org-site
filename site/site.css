@@ -543,7 +543,8 @@ html[data-skin="dark"] .v-map .leaflet-tile { filter: invert(1) hue-rotate(180de
 .v-none { color: var(--ink-soft); }
 
 /* Trips: a grid of photo-album covers (each opens its album) and a wide photo with its caption below */
-.album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 0.6rem; margin: 1.25rem 0 1.75rem; }
+.album-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; margin: 1.25rem 0 1.75rem; }   /* ten days: 5 × 2 */
+@media (max-width: 720px) { .album-grid { grid-template-columns: repeat(2, 1fr); } }
 .album-grid .album { display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--rule); }
 .album-grid img { display: block; width: 100%; height: auto; transition: transform 0.2s ease; }
 .album-grid a.album:hover img { transform: scale(1.04); }
