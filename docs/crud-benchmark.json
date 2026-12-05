@@ -1,0 +1,36 @@
+{
+  "id": "crud-benchmark",
+  "kind": "article",
+  "category": "projects",
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "title": {
+    "en": {
+      "full": "CRUD on a versioned entity: one scenario, six storages",
+      "medium": "CRUD benchmark: six storages",
+      "short": "CRUD benchmark"
+    },
+    "ru": {
+      "full": "CRUD над версионированной сущностью: один сценарий, шесть хранилищ",
+      "medium": "CRUD-benchmark: шесть хранилищ",
+      "short": "CRUD-benchmark"
+    }
+  },
+  "summary": {
+    "en": "Create, load, update with a version check, search and delete, the same on H2, embedded Postgres, DynamoDB Local, Aurora Serverless v2, DynamoDB and S3. The numbers are in the report of the latest run of a GitHub workflow.",
+    "ru": "Создать, прочитать, обновить с проверкой версии, найти и удалить — одинаково на H2, встроенном Postgres, DynamoDB Local, Aurora Serverless v2, DynamoDB и S3. Числа — в отчёте последнего прогона GitHub workflow."
+  },
+  "icon": {
+    "large": "icons/crud-benchmark.svg",
+    "small": "icons/crud-benchmark.svg"
+  },
+  "createdAt": "2026-12-04T23:21:00-05:00",
+  "updatedAt": "2026-12-04T23:21:00-05:00",
+  "stats": {
+    "lastSeenAt": null,
+    "visitors": null,
+    "uniqueVisitors": null
+  }
+}
