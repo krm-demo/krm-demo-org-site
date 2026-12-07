@@ -125,14 +125,7 @@ $$
 
 Все формулы на рисунках этой статьи нарисованы библиотекой [core-utils](https://github.com/krm-demo/core-utils){: .tech}: каждая буква становится контуром SVG, расставленным по правилам LaTeX, поэтому рисунку не нужны ни шрифты, ни [KaTeX](https://katex.org/){: .tech}. Формулы в тексте статьи набирает KaTeX при сборке сайта.
 
-Тот же вывод интеграла есть в галерее примеров core-utils: каждый шаг — строка LaTeX в JSON-файле, а шаблон рисует из них карточку. Утилита [th-tool](https://github.com/krm-demo/core-utils/tree/main/th-tool){: .cmd} кладёт результат прямо в буфер обмена как картинку SVG вместе с исходником, и его можно вставить в документ или редактор без промежуточного файла:
-
-```shell
-th-tool --vars-dir examples/th-tool/gallery/vars process --clip examples/th-tool/gallery/src/gauss.svg
-th-tool --vars-dir examples/th-tool/gallery/vars eval --clip-as=svg 'cu.latex(gallery.gauss.latex).size(48).svg()'
-```
-
-Первая команда копирует всю карточку с выводом, вторая — одну формулу. Карточку и шаблон можно посмотреть в [галерее core-utils](https://github.com/krm-demo/core-utils/blob/main/examples/th-tool/gallery/rendered/README.md#the-area-under-the-bell-curve).
+Тот же вывод интеграла — пример в галерее core-utils: каждый шаг записан строкой LaTeX в JSON-файле, шаблон рисует из них карточку, а утилита [th-tool](https://github.com/krm-demo/core-utils/tree/main/th-tool){: .cmd} одной командой кладёт её в буфер обмена как картинку SVG вместе с исходником, чтобы вставить в документ или редактор без промежуточного файла. Пример с командами запуска и описанием — в разделе [«The area under the bell curve»](https://github.com/krm-demo/core-utils/blob/main/examples/th-tool/gallery/rendered/README.md#the-area-under-the-bell-curve) галереи core-utils.
 
 ## Литература
 
