@@ -1,4 +1,4 @@
-# th-tool without Java: native binaries and the release chain of core-utils
+# The Holy Grail and `th-tool`
 
 *[th-tool](https://github.com/krm-demo/core-utils/tree/main/th-tool){: .cmd} renders [Thymeleaf](https://www.thymeleaf.org/){: .tech} templates from the command line. It is a Java program, and a Java program spends half a second just to start. A native binary made by [GraalVM](https://www.graalvm.org/){: .tech} answers in 41 ms and needs no Java at all. Here is how such binaries come out of every release by themselves, and get to `brew`, `scoop`, `apt` and `dnf`, and what the GitHub workflows of [core-utils](https://github.com/krm-demo/core-utils) do around them.*
 

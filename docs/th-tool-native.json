@@ -8,14 +8,14 @@
   ],
   "title": {
     "en": {
-      "full": "th-tool without Java: native binaries and the release chain of core-utils",
-      "medium": "th-tool without Java",
-      "short": "Native th-tool"
+      "full": "The Holy Grail and th-tool",
+      "medium": "The Holy Grail and th-tool",
+      "short": "The Holy Grail"
     },
     "ru": {
-      "full": "th-tool без Java: нативные бинарники и цепочка релизов core-utils",
-      "medium": "th-tool без Java",
-      "short": "Нативный th-tool"
+      "full": "Священный Грааль и th-tool",
+      "medium": "Священный Грааль и th-tool",
+      "short": "Священный Грааль"
     }
   },
   "summary": {
