@@ -804,7 +804,49 @@ def torricelli_square():
     save("torricelli-square.svg", 20 + 4 * s + 3 * gap + 20, y0 + s + 45, parts)
 
 
+# ---- Что тебе снится, крейсер Аврора? (docs/crud-benchmark.*.md) ------------------------------------------------
+# Run 47731741070 of krm-demo/ai-benchmarks (2026-12-07), a table of 10 000 orders, ops/s by threads K.
+CRUD_K = [1, 2, 4, 8, 16, 32, 64, 128, 256]
+CRUD_DDB_UPDATE = [23, 46, 92, 183, 370, 747, 1577, 3247, 6337]
+CRUD_PG_UPDATE = [38, 69, 118, 186, 394, 773, 1267, 1776]
+CRUD_PG_NEWEST = [17, 25, 28, 29, 25, 26, 32, 32]
+
+
+def crud_threads():
+    """ops/s against threads, both axes logarithmic: the dashed grey line is K times one thread (Little's law),
+    DynamoDB (b) follows it to 256, Aurora PostgreSQL update (a) bends at 128, its query over the whole table
+    (a, dashed, hollow) stays flat."""
+    x0, y0, w, h = 70, 20, 560, 300
+    lx = lambda k: x0 + np.log2(k) / 8 * w
+    ly = lambda v: y0 + h - (np.log10(v) - 1) / 3 * h
+    parts = []
+    for e in (1, 2, 3, 4):
+        y = ly(10 ** e)
+        parts.append(seg(x0, y, x0 + w, y, GRID))
+        parts.append(text(x0 - 8, y + 5, pow10(e), "end"))
+    for k in (1, 4, 16, 64, 256):
+        x = lx(k)
+        parts.append(seg(x, y0 + h, x, y0 + h + 5))
+        parts.append(text(x, y0 + h + 22, str(k)))
+    parts.append(seg(x0, y0 + h, x0 + w, y0 + h))
+    parts.append(seg(x0, y0, x0, y0 + h))
+    parts.append(text(x0 + w + 14, y0 + h + 5, "K", "start", italic=True))
+
+    def series(ks, vs, color, dash=None, hollow=False, dots=True):
+        pts = " ".join(f"{lx(k):.1f},{ly(v):.1f}" for k, v in zip(ks, vs))
+        d = f";stroke-dasharray:{dash}" if dash else ""
+        out = [f'<polyline points="{pts}" style="fill:none;stroke:{color};stroke-width:2;stroke-linejoin:round{d}"/>']
+        return out + ([dot(lx(k), ly(v), color, 3.6, hollow) for k, v in zip(ks, vs)] if dots else [])
+
+    parts += series([1, 256], [23, 23 * 256], INK, dash="2 6", dots=False)
+    parts += series(CRUD_K, CRUD_DDB_UPDATE, B)
+    parts += series(CRUD_K[:8], CRUD_PG_UPDATE, A)
+    parts += series(CRUD_K[:8], CRUD_PG_NEWEST, A, dash="6 5", hollow=True)
+    save("crud-benchmark-threads.svg", x0 + w + 40, y0 + h + 40, parts)
+
+
 if __name__ == "__main__":
+    crud_threads()
     torricelli_table()
     torricelli_projection()
     torricelli_pulleys()
