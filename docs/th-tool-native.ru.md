@@ -1,4 +1,4 @@
-# th-tool без Java: нативные бинарники и цепочка релизов core-utils
+# Священный Грааль и `th-tool`
 
 *[th-tool](https://github.com/krm-demo/core-utils/tree/main/th-tool){: .cmd} рендерит шаблоны [Thymeleaf](https://www.thymeleaf.org/){: .tech} из командной строки. Это программа на Java, а программа на Java полсекунды тратит только на запуск. Нативный бинарник, собранный [GraalVM](https://www.graalvm.org/){: .tech}, отвечает за 41 мс и вообще не требует Java. Здесь о том, как такие бинарники сами получаются из каждого релиза и попадают в `brew`, `scoop`, `apt` и `dnf`, и что делают вокруг них GitHub-воркфлоу [core-utils](https://github.com/krm-demo/core-utils).*
 
