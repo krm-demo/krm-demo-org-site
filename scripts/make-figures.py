@@ -805,22 +805,25 @@ def torricelli_square():
 
 
 # ---- Что тебе снится, крейсер Аврора? (docs/crud-benchmark.*.md) ------------------------------------------------
-# Run 47731741070 of krm-demo/ai-benchmarks (2026-12-07), a table of 10 000 orders, ops/s by threads K.
-CRUD_K = [1, 2, 4, 8, 16, 32, 64, 128, 256]
-CRUD_DDB_UPDATE = [23, 46, 92, 183, 370, 747, 1577, 3247, 6337]
-CRUD_PG_UPDATE = [38, 69, 118, 186, 394, 773, 1267, 1776]
-CRUD_PG_NEWEST = [17, 25, 28, 29, 25, 26, 32, 32]
+# Run 47753846452 of krm-demo/ai-benchmarks (2026-12-07), a table of 10 000 orders, ops/s by threads K
+# (each target up to its own most: Aurora PostgreSQL 128, MongoDB Atlas 100, DynamoDB 256).
+CRUD_K = [1, 4, 16, 64]
+CRUD_DDB_UPDATE = [16.4, 65.4, 261.5, 1022.7, 3882.3]
+CRUD_PG_UPDATE = [16.9, 65.8, 266.2, 845.8, 1424.5]
+CRUD_PG_NEWEST = [8.5, 19.2, 24.6, 25.9, 26.5]
+CRUD_ATLAS_UPDATE = [16.8, 67.1, 257.7, 898.0, 1280.9]
+CRUD_ATLAS_NEWEST = [6.6, 19.8, 26.9, 38.4, 38.2]
 
 
 def crud_threads():
-    """ops/s against threads, both axes logarithmic: the dashed grey line is K times one thread (Little's law),
-    DynamoDB (b) follows it to 256, Aurora PostgreSQL update (a) bends at 128, its query over the whole table
-    (a, dashed, hollow) stays flat."""
+    """ops/s against threads, both axes logarithmic: the dotted line is K times one thread (Little's law),
+    DynamoDB update (b) follows it to 256, Aurora PostgreSQL (a) and MongoDB Atlas (ink) updates bend after 64,
+    their query over the whole table (dashed, hollow) stays flat."""
     x0, y0, w, h = 70, 20, 560, 300
     lx = lambda k: x0 + np.log2(k) / 8 * w
-    ly = lambda v: y0 + h - (np.log10(v) - 1) / 3 * h
+    ly = lambda v: y0 + h - np.log10(v) / 4 * h
     parts = []
-    for e in (1, 2, 3, 4):
+    for e in (0, 1, 2, 3, 4):
         y = ly(10 ** e)
         parts.append(seg(x0, y, x0 + w, y, GRID))
         parts.append(text(x0 - 8, y + 5, pow10(e), "end"))
@@ -838,10 +841,12 @@ def crud_threads():
         out = [f'<polyline points="{pts}" style="fill:none;stroke:{color};stroke-width:2;stroke-linejoin:round{d}"/>']
         return out + ([dot(lx(k), ly(v), color, 3.6, hollow) for k, v in zip(ks, vs)] if dots else [])
 
-    parts += series([1, 256], [23, 23 * 256], INK, dash="2 6", dots=False)
-    parts += series(CRUD_K, CRUD_DDB_UPDATE, B)
-    parts += series(CRUD_K[:8], CRUD_PG_UPDATE, A)
-    parts += series(CRUD_K[:8], CRUD_PG_NEWEST, A, dash="6 5", hollow=True)
+    parts += series([1, 256], [16.4, 16.4 * 256], INK, dash="2 6", dots=False)
+    parts += series(CRUD_K + [256], CRUD_DDB_UPDATE, B)
+    parts += series(CRUD_K + [128], CRUD_PG_UPDATE, A)
+    parts += series(CRUD_K + [100], CRUD_ATLAS_UPDATE, INK)
+    parts += series(CRUD_K + [128], CRUD_PG_NEWEST, A, dash="6 5", hollow=True)
+    parts += series(CRUD_K + [100], CRUD_ATLAS_NEWEST, INK, dash="6 5", hollow=True)
     save("crud-benchmark-threads.svg", x0 + w + 40, y0 + h + 40, parts)
 
 

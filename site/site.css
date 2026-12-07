@@ -462,6 +462,10 @@ article th { border-bottom: 1px solid var(--ink); white-space: nowrap; font-weig
 article td { border-bottom: 1px solid var(--rule); }
 article tr:last-child td { border-bottom: 0; }
 article td:first-child { font-weight: 600; }
+/* Numbers stay on one line and line up by digit; so do the names in the first column and code in a cell.
+   A table too wide for the column scrolls in its .table-wrap instead of breaking a cell. */
+article td[style*="right"], article th[style*="right"] { white-space: nowrap; font-variant-numeric: tabular-nums; }
+article td:first-child, article td code { white-space: nowrap; }
 
 /* Code */
 article code { font-size: 0.875em; background: var(--surface); padding: 0.1em 0.3em; border-radius: 0.25em; }

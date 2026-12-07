@@ -8,26 +8,26 @@
   ],
   "title": {
     "en": {
-      "full": "What does the cruiser Aurora dream of? CRUD on ten storages, one thread and 256",
+      "full": "What does the cruiser Aurora dream of? CRUD on eleven storages, one thread and 256",
       "medium": "What does the cruiser Aurora dream of?",
       "short": "Cruiser Aurora"
     },
     "ru": {
-      "full": "Что тебе снится, крейсер Аврора? CRUD на десяти хранилищах, в один поток и в 256",
+      "full": "Что тебе снится, крейсер Аврора? CRUD на одиннадцати хранилищах, в один поток и в 256",
       "medium": "Что тебе снится, крейсер Аврора?",
       "short": "Крейсер Аврора"
     }
   },
   "summary": {
-    "en": "Create, load, update with a version check, search and delete on H2, embedded Postgres, MongoDB and MySQL, Aurora PostgreSQL and MySQL, DynamoDB, S3 and S3 Express, on 1 to 256 threads: the latency of one operation, the throughput and the speedup, where parallelism stops helping, and two bugs of optimistic locking found on the way.",
-    "ru": "Создать, прочитать, обновить с проверкой версии, найти и удалить на H2, встроенных Postgres, MongoDB и MySQL, Aurora PostgreSQL и MySQL, DynamoDB, S3 и S3 Express, в 1–256 потоков: латентность одной операции, пропускная способность и ускорение, где параллельность перестаёт помогать, и две ошибки оптимистичной блокировки, найденные по дороге."
+    "en": "Create, load, update with a version check, search and delete on H2, embedded Postgres, MongoDB and MySQL, Aurora PostgreSQL and MySQL, DynamoDB, MongoDB Atlas, S3 and S3 Express, on 1 to 256 threads: the latency of one operation, the throughput and the speedup, where parallelism stops helping, and two bugs of optimistic locking found on the way.",
+    "ru": "Создать, прочитать, обновить с проверкой версии, найти и удалить на H2, встроенных Postgres, MongoDB и MySQL, Aurora PostgreSQL и MySQL, DynamoDB, MongoDB Atlas, S3 и S3 Express, в 1–256 потоков: латентность одной операции, пропускная способность и ускорение, где параллельность перестаёт помогать, и две ошибки оптимистичной блокировки, найденные по дороге."
   },
   "icon": {
     "large": "icons/crud-benchmark.svg",
     "small": "icons/crud-benchmark.svg"
   },
   "createdAt": "2026-12-04T23:21:00-05:00",
-  "updatedAt": "2026-12-07T00:00:00-05:00",
+  "updatedAt": "2026-12-07T02:00:00-05:00",
   "stats": {
     "lastSeenAt": null,
     "visitors": null,
