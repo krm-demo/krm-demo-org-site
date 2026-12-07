@@ -123,6 +123,8 @@ The native binaries live outside core-utils by the owner's decision ([core-utils
 | `release-internal` | by hand | builds and tests once, signs, and publishes the next internal version: GitHub Packages, a GitHub pre-release with the signed Maven Central bundle, the documentation |
 | `release-public` | by hand, with an approval | uploads the bundle of an internal release to Maven Central without building again, checks it through JBang, starts th-tool-native |
 
+How the work itself runs (tasks as GitHub issues, several sessions at once, CI decides and the owner releases) is described in [How core-utils is built](https://github.com/krm-demo/core-utils/blob/main/docs/how-it-is-built.md).
+
 What the [GitHub Pages of core-utils](https://krm-demo.github.io/core-utils/) show:
 
 - [`/`](https://krm-demo.github.io/core-utils/): the release catalog, rendered by th-tool itself;
@@ -140,7 +142,7 @@ What the [GitHub Pages of core-utils](https://krm-demo.github.io/core-utils/) sh
 1. [krm-demo/th-tool-native](https://github.com/krm-demo/th-tool-native): the builder, its README and the [releases](https://github.com/krm-demo/th-tool-native/releases).
 2. [krm-demo/homebrew-native](https://github.com/krm-demo/homebrew-native), [krm-demo/scoop-native](https://github.com/krm-demo/scoop-native), [krm-demo/linux-native](https://github.com/krm-demo/linux-native): the channels.
 3. [core-utils#42](https://github.com/krm-demo/core-utils/issues/42): no GraalVM in core-utils; [core-utils#48](https://github.com/krm-demo/core-utils/issues/48): krm-demo-release-bot.
-4. [The GitHub Pages of core-utils](https://krm-demo.github.io/core-utils/) and [th-tool everywhere](https://github.com/krm-demo/core-utils/blob/main/docs/th-tool-everywhere.md).
+4. [How core-utils is built](https://github.com/krm-demo/core-utils/blob/main/docs/how-it-is-built.md), [the GitHub Pages of core-utils](https://krm-demo.github.io/core-utils/) and [th-tool everywhere](https://github.com/krm-demo/core-utils/blob/main/docs/th-tool-everywhere.md).
 5. [GraalVM Native Image](https://www.graalvm.org/latest/reference-manual/native-image/), [reachability metadata](https://www.graalvm.org/latest/reference-manual/native-image/metadata/) and the [tracing agent](https://www.graalvm.org/latest/reference-manual/native-image/metadata/AutomaticMetadataCollection/).
 6. [JEP 483: Ahead-of-Time Class Loading & Linking](https://openjdk.org/jeps/483).
 7. [GitHub Apps: authenticating in a workflow](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/making-authenticated-api-requests-with-a-github-app-in-a-github-actions-workflow).
