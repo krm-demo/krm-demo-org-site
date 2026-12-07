@@ -49,7 +49,7 @@ A separate check is **the race**: 16 threads update the same order from the same
 **Locally**, on the same runner, for tests:
 
 - [H2](https://h2database.com/){: .tech} in the JVM of the test;
-- embedded [PostgreSQL](https://www.postgresql.org/){: .tech} ([Zonky](https://github.com/zonkyio/embedded-postgres){: .tech}) with the same code as on Aurora: JSONB, [Flyway](https://www.red-gate.com/products/flyway/){: .tech} migrations;
+- embedded [PostgreSQL](https://www.postgresql.org/){: .tech} ([Zonky](https://github.com/zonkyio/embedded-postgres){: .tech}) with the same code and the same schema as on Aurora: JSONB, one `schema.sql`;
 - [DynamoDB Local](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.html){: .tech};
 - embedded [MongoDB](https://www.mongodb.com/){: .tech} ([Flapdoodle](https://github.com/flapdoodle-oss/de.flapdoodle.embed.mongo){: .tech}) — the same code as for Atlas;
 - MySQL 8.0 in [Docker](https://www.docker.com/){: .tech} ([Testcontainers](https://testcontainers.com/){: .tech}): there is no embedded MySQL like Zonky for Postgres.

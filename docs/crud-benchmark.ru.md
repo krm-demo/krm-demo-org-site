@@ -49,7 +49,7 @@
 **Локально**, на том же runner'е, для тестов:
 
 - [H2](https://h2database.com/){: .tech} в JVM теста;
-- встроенный [PostgreSQL](https://www.postgresql.org/){: .tech} ([Zonky](https://github.com/zonkyio/embedded-postgres){: .tech}) с тем же кодом, что на Aurora: JSONB, миграции [Flyway](https://www.red-gate.com/products/flyway/){: .tech};
+- встроенный [PostgreSQL](https://www.postgresql.org/){: .tech} ([Zonky](https://github.com/zonkyio/embedded-postgres){: .tech}) с тем же кодом и той же схемой, что на Aurora: JSONB, один `schema.sql`;
 - [DynamoDB Local](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.html){: .tech};
 - встроенный [MongoDB](https://www.mongodb.com/){: .tech} ([Flapdoodle](https://github.com/flapdoodle-oss/de.flapdoodle.embed.mongo){: .tech}) — тот же код, что для Atlas;
 - MySQL 8.0 в [Docker](https://www.docker.com/){: .tech} ([Testcontainers](https://testcontainers.com/){: .tech}): встроенного MySQL, как Zonky для Postgres, нет.
