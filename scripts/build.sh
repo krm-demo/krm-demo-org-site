@@ -26,6 +26,11 @@ for md in docs/*.md; do
   scripts/md-to-html.py "$md" "dist/$(basename "${md%.md}").html"
 done
 
+# Sitemap for search engines (site/robots.txt points to it). It lists krm-demo.org, so the preview has none.
+if [ "$TARGET" != "gh-pages" ]; then
+  scripts/make-sitemap.py docs dist/sitemap.xml
+fi
+
 # Home page: site/index.html is a th-tool template; scripts/Home.java (cu.home) reads the profiles docs/<id>.json.
 scripts/th-tool.sh process site/index.html --output dist/index.html
 # Visits page: the numbers are drawn in the browser (site/visits-page.js); the template adds the titles of the pages.
