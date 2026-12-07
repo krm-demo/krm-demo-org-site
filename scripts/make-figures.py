@@ -850,7 +850,84 @@ def crud_threads():
     save("crud-benchmark-threads.svg", x0 + w + 40, y0 + h + 40, parts)
 
 
+def _bell_quads(n=18, lim=3.0, hz=130.0):
+    """The bell surface z = e^(-(x² + y²)/2) as quads (x, y, corners in 3D), for the painter's algorithm."""
+    g = np.linspace(-lim, lim, n + 1)
+    f = lambda x, y: hz * np.exp(-(x * x + y * y) / 2)
+    quads = []
+    for i in range(n):
+        for j in range(n):
+            xs, ys = (g[i], g[i + 1], g[i + 1], g[i]), (g[j], g[j], g[j + 1], g[j + 1])
+            quads.append(((g[i] + g[i + 1]) / 2 + (g[j] + g[j + 1]) / 2,
+                          [(x, y, f(x, y)) for x, y in zip(xs, ys)]))
+    return quads, f
+
+
+def _bell_panel(o, s, extra):
+    """One view of the bell: the base square, then the surface and the extra pieces, from the back to the front.
+    extra: (depth, 3D polygon, stroke, fill, opacity) of a slice or a shell."""
+    P = lambda x, y, z: _iso(x, y, z / s, o, s)
+    quads, f = _bell_quads()
+    base = [P(-3, -3, 0), P(3, -3, 0), P(3, 3, 0), P(-3, 3, 0)]
+    parts = [_poly(base, GRID, 1, "none", 1, "4 3")]
+    items = [(d, q, A, A, 0.16, 0.4) for d, q in quads] + [(d, q, st, fi, op, 1.2) for d, q, st, fi, op in extra]
+    for _, q, st, fi, op, w in sorted(items, key=lambda t: t[0]):
+        parts.append(_poly([P(*c) for c in q], st, w, fi, op))
+    return parts, P, f
+
+
+def gauss_bell():
+    """The volume under the bell e^(-(x² + y²)/2), two ways: a slice x = const (left) and a cylindrical shell (right)."""
+    s, hz = 34.0, 130.0
+    f = lambda x, y: hz * np.exp(-(x * x + y * y) / 2)
+    x0, ys = 0.6, np.linspace(-3, 3, 61)
+    slice_ = [(x0 + (a + b) / 2 + 0.01, [(x0, a, 0), (x0, b, 0), (x0, b, f(x0, b)), (x0, a, f(x0, a))], B, B, 0.55)
+              for a, b in zip(ys[:-1], ys[1:])]
+    r0, ts = 1.1, np.linspace(0, 2 * np.pi, 73)
+    h0 = hz * np.exp(-r0 * r0 / 2)
+    shell = [(r0 * (np.cos(a) + np.sin(a) + np.cos(b) + np.sin(b)) / 2 + 0.01,
+              [(r0 * np.cos(a), r0 * np.sin(a), 0), (r0 * np.cos(b), r0 * np.sin(b), 0),
+               (r0 * np.cos(b), r0 * np.sin(b), h0), (r0 * np.cos(a), r0 * np.sin(a), h0)], B, B, 0.45)
+             for a, b in zip(ts[:-1], ts[1:])]
+    left, P1, _ = _bell_panel((220., 150.), s, slice_)
+    right, P2, _ = _bell_panel((660., 150.), s, shell)
+    parts = left + right
+    tex = [(220, 312, r"I^2 = \int_{-\infty}^{\infty} \Big(\int_{-\infty}^{\infty} e^{-(x^2+y^2)/2}\,dy\Big)\,dx = I \cdot I", 21, "middle", INK),
+           (660, 312, r"\int_0^{\infty} 2\pi r \cdot e^{-r^2/2}\,dr = 2\pi", 21, "middle", INK)]
+    a = P1(x0, 3, 0)
+    tex.append((a[0] - 10, a[1] + 10, r"x = \mathrm{const}", 19, "end", B))
+    c, b = P2(0, 0, 0), P2(r0 / np.sqrt(2), -r0 / np.sqrt(2), 0)
+    parts.append(seg(*c, *b, B, 1.6))
+    tex.append((b[0] + 10, b[1] + 7, r"r", 21, "start", B))
+    parts += latex(tex)
+    save("gauss-bell.svg", 880, 335, parts)
+
+
+def gauss_binomial():
+    """De Moivre's discovery: the binomial distribution for n = 20 coin tosses and the bell that fits it."""
+    n = 20
+    k = np.arange(n + 1)
+    from math import comb
+    pk = np.array([comb(n, int(i)) for i in k]) / 2 ** n
+    m, sd = n / 2, np.sqrt(n) / 2
+    p = Plot(60, 20, 560, 260, (-0.5, n + 0.5), (0, 0.19))
+    parts = p.frame([0, 5, 10, 15, 20], [0, 0.05, 0.1, 0.15], "k", xfmt=lambda v: str(int(v)),
+                    yfmt=lambda v: f"{v:.2f}")
+    for i, v in zip(k, pk):
+        x0, x1 = p.px(i - 0.42), p.px(i + 0.42)
+        parts.append(f'<rect x="{x0:.1f}" y="{p.py(v):.1f}" width="{x1 - x0:.1f}" height="{p.py(0) - p.py(v):.1f}" '
+                     f'style="fill:{A};fill-opacity:0.35;stroke:{A};stroke-width:1"/>')
+    xs = np.linspace(-0.5, n + 0.5, 300)
+    parts += p.line(xs, np.exp(-(xs - m) ** 2 / (2 * sd * sd)) / (sd * np.sqrt(2 * np.pi)), B, 2.2)
+    parts += latex([(p.px(14.2), p.py(0.15), r"\frac{1}{\sigma\sqrt{2\pi}}\, e^{-(k-n/2)^2/(2\sigma^2)}", 19, "start", B),
+                    (p.px(14.2), p.py(0.112), r"\sigma = \sqrt{n}/2", 19, "start", B),
+                    (p.px(0.3), p.py(0.16), r"\frac{n!}{k!\,(n-k)!\,2^n}, \quad n = 20", 19, "start", A)])
+    save("gauss-binomial.svg", 680, 330, parts)
+
+
 if __name__ == "__main__":
+    gauss_bell()
+    gauss_binomial()
     crud_threads()
     torricelli_table()
     torricelli_projection()
