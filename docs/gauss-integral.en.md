@@ -125,14 +125,7 @@ All of this is a case of **Stigler's law**: no scientific discovery is named aft
 
 Every formula in the figures of this article is drawn by [core-utils](https://github.com/krm-demo/core-utils){: .tech}: each letter becomes an SVG outline laid out by LaTeX's rules, so a figure needs neither fonts nor [KaTeX](https://katex.org/){: .tech}. The formulas in the text are typeset by KaTeX when the site is built.
 
-The same derivation is in the gallery of core-utils examples: every step is a LaTeX string in a JSON file, and a template draws a card from them. The [th-tool](https://github.com/krm-demo/core-utils/tree/main/th-tool){: .cmd} utility puts the result straight on the clipboard as an SVG image together with its source, so it can be pasted into a document or an editor with no file in between:
-
-```shell
-th-tool --vars-dir examples/th-tool/gallery/vars process --clip examples/th-tool/gallery/src/gauss.svg
-th-tool --vars-dir examples/th-tool/gallery/vars eval --clip-as=svg 'cu.latex(gallery.gauss.latex).size(48).svg()'
-```
-
-The first command copies the whole card with the derivation, the second one the formula alone. The card and its template are in the [core-utils gallery](https://github.com/krm-demo/core-utils/blob/main/examples/th-tool/gallery/rendered/README.md#the-area-under-the-bell-curve).
+The same derivation is an example in the core-utils gallery: every step is a LaTeX string in a JSON file, a template draws a card from them, and the [th-tool](https://github.com/krm-demo/core-utils/tree/main/th-tool){: .cmd} utility puts the card on the clipboard with one command, as an SVG image together with its source, ready to paste into a document or an editor with no file in between. The example, with the commands and how it works, is in the section ["The area under the bell curve"](https://github.com/krm-demo/core-utils/blob/main/examples/th-tool/gallery/rendered/README.md#the-area-under-the-bell-curve) of the core-utils gallery.
 
 ## References
 
