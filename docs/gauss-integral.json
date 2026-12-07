@@ -1,0 +1,36 @@
+{
+  "id": "gauss-integral",
+  "kind": "article",
+  "category": "math",
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "title": {
+    "en": {
+      "full": "The area under the bell curve, through the volume of a bell",
+      "medium": "The area under the bell curve",
+      "short": "Gaussian integral"
+    },
+    "ru": {
+      "full": "Площадь под гауссианой через объём колокола",
+      "medium": "Площадь под гауссианой",
+      "short": "Интеграл Гаусса"
+    }
+  },
+  "summary": {
+    "en": "Why the area under e^(−x²/2) is √(2π): square the integral and compute the volume of a bell by slices and by cylindrical walls. Where de Moivre found the bell in 1733, who really evaluated the integral first (Euler, then Laplace, while Gauss credited Laplace and Poisson gave the famous trick), why it has a different name in every country, and how core-utils draws the derivation and puts it on the clipboard.",
+    "ru": "Почему площадь под e^(−x²/2) равна √(2π): интеграл возводят в квадрат и считают объём колокола срезами и цилиндрическими стенками. Откуда колокол взялся у Муавра в 1733 году, кто на самом деле первым взял интеграл (Эйлер, потом Лаплас; Гаусс ссылался на Лапласа, а Пуассон придумал знаменитый приём), почему в каждой стране его называют по-своему и как core-utils рисует вывод и кладёт его в буфер обмена."
+  },
+  "icon": {
+    "large": "icons/gauss-integral.svg",
+    "small": "icons/gauss-integral.svg"
+  },
+  "createdAt": "2026-12-07T11:30:00-05:00",
+  "updatedAt": "2026-12-07T11:30:00-05:00",
+  "stats": {
+    "lastSeenAt": null,
+    "visitors": null,
+    "uniqueVisitors": null
+  }
+}
