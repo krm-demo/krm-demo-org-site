@@ -1,0 +1,146 @@
+# The area under the bell curve, through the volume of a bell
+
+*Why the area under $e^{-x^2/2}$ is $\sqrt{2\pi}$ although the function has no elementary antiderivative: square the integral and compute the volume of a bell in two ways. Along the way: where de Moivre found the bell, who really evaluated the integral first, and why every country calls it by a different name. The rigorous bounds are hidden under "Proof".*
+
+**In short.** Let $I = \int_{-\infty}^{\infty} e^{-x^2/2}\,dx$. Then $I^2$ is the volume under the surface $z = e^{-(x^2+y^2)/2}$. Cut the bell by planes $x = \mathrm{const}$, and the volume is $I \cdot I$. Cut it into thin cylindrical walls around the axis, and each wall gives $2\pi r\,e^{-r^2/2}\,dr$, which integrates in one line: the volume is $2\pi$. So $I = \sqrt{2\pi}$, and $\frac{1}{\sqrt{2\pi}}\,e^{-x^2/2}$ is a probability density: the area under it is one.
+
+## 0. The problem and the answer
+
+The Gaussian $e^{-x^2/2}$ is in the normal distribution, in the de Moivre–Laplace theorem and in the central limit theorem. To make it a probability density, the area under it has to be normalised, so we need
+
+$$
+I = \int_{-\infty}^{\infty} e^{-x^2/2}\,dx .
+$$
+
+The usual road through an antiderivative is closed here. Liouville proved that the antiderivative of $e^{-x^2}$ is not an elementary function: it got a name of its own, the error function $\operatorname{erf}$. Still, the integral over the whole line can be computed exactly.
+
+> **Answer.**
+> $$\int_{-\infty}^{\infty} e^{-x^2/2}\,dx = \sqrt{2\pi}, \qquad \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} e^{-x^2/2}\,dx = 1 .$$
+> An equivalent form: $\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}$. In Russia it is called the Euler–Poisson integral (§5).
+
+## 1. The volume of the bell, two ways
+
+Put a bell of height $z = e^{-(x^2+y^2)/2}$ over the $(x, y)$ plane and compute its volume $V$. The bell is round: the height depends only on the distance $r = \sqrt{x^2+y^2}$ from the axis.
+
+![Left: the bell cut by a plane x = const; right: the same bell and a thin cylindrical wall of radius r](figures/gauss-bell.svg)
+
+Left: a slice by the plane $x = \mathrm{const}$; right: a cylindrical wall of radius $r$. The same volume is made of slices or of walls.
+
+**Slices.** The height factors into a product: $e^{-(x^2+y^2)/2} = e^{-x^2/2}\cdot e^{-y^2/2}$. So the area of the slice at a fixed $x$ is
+
+$$
+\int_{-\infty}^{\infty} e^{-x^2/2}\,e^{-y^2/2}\,dy = e^{-x^2/2}\cdot I ,
+$$
+
+and the slices add up to
+
+$$
+V = \int_{-\infty}^{\infty} e^{-x^2/2}\cdot I\,dx = I^2 .
+$$
+
+**Walls.** A thin wall of radius $r$ and thickness $dr$ has the height $e^{-r^2/2}$, the circumference $2\pi r$ and the volume $2\pi r\,e^{-r^2/2}\,dr$. The factor $r$ is exactly what was missing: $r\,e^{-r^2/2}$ does have an antiderivative, $-e^{-r^2/2}$. Therefore
+
+$$
+V = \int_0^{\infty} 2\pi r\,e^{-r^2/2}\,dr = 2\pi\Big[-e^{-r^2/2}\Big]_0^{\infty} = 2\pi .
+$$
+
+**Result.** $I^2 = 2\pi$ and $I > 0$, so $I = \sqrt{2\pi}$.
+
+Textbooks write the same with polar coordinates $x = r\cos\varphi$, $y = r\sin\varphi$ and the Jacobian $dx\,dy = r\,dr\,d\varphi$:
+
+$$
+I^2 = \iint_{\mathbb{R}^2} e^{-(x^2+y^2)/2}\,dx\,dy = \int_0^{2\pi} d\varphi \int_0^{\infty} e^{-r^2/2}\,r\,dr = 2\pi .
+$$
+
+The volume of the bell explains where the $r$ comes from: the circumference of a circle of radius $r$ is proportional to $r$.
+
+<details markdown="1">
+<summary>Proof: why the limits can be exchanged</summary>
+
+The integrals are improper, so let us check the computation on finite regions. Let $I(R) = \int_{-R}^{R} e^{-x^2/2}\,dx$. Then $I(R)^2$ is the integral of $e^{-(x^2+y^2)/2} > 0$ over the square $[-R, R]^2$. The square contains the disc of radius $R$ and lies in the disc of radius $R\sqrt2$. The integral over a disc of radius $\rho$ is computed by walls: $2\pi\,(1 - e^{-\rho^2/2})$. The function is positive, so a larger region gives a larger integral:
+
+$$
+2\pi\,\big(1 - e^{-R^2/2}\big) \le I(R)^2 \le 2\pi\,\big(1 - e^{-R^2}\big).
+$$
+
+As $R \to \infty$, both bounds tend to $2\pi$, so $I(R)^2 \to 2\pi$ and $I = \lim I(R) = \sqrt{2\pi}$.
+</details>
+
+## 2. Normalisation and relatives
+
+**Any $\mu$ and $\sigma$.** The substitution $t = (x - \mu)/\sigma$ reduces the general case to the one computed:
+
+$$
+\int_{-\infty}^{\infty} e^{-(x-\mu)^2/(2\sigma^2)}\,dx = \sigma\int_{-\infty}^{\infty} e^{-t^2/2}\,dt = \sigma\sqrt{2\pi} .
+$$
+
+Hence the factor in the density of the normal distribution: $\frac{1}{\sigma\sqrt{2\pi}}\,e^{-(x-\mu)^2/(2\sigma^2)}$.
+
+**Without the half in the exponent.** The substitution $x = \sqrt2\,t$ gives $\int_{-\infty}^{\infty} e^{-t^2}\,dt = \sqrt{\pi}$. Physicists and analysts meet the integral more often in this form.
+
+**The gamma function.** The substitution $u = t^2$ turns half of this integral into $\frac12\Gamma(\frac12)$, where $\Gamma(s) = \int_0^\infty u^{s-1}e^{-u}\,du$. So $\Gamma(\frac12) = \sqrt{\pi}$ and $\Gamma(\frac32) = \frac12\sqrt{\pi}$. This is the form in which the answer first appeared, in Euler's work (§4).
+
+## 3. Where the bell came from: de Moivre's coins
+
+Toss a coin $n$ times. The probability of exactly $k$ heads is $\binom{n}{k}2^{-n}$. For large $n$, computing binomial coefficients by hand is hopeless, and in 1733 Abraham de Moivre found an approximation: the bars of the histogram lie on a bell.
+
+![The bars of the binomial distribution for 20 tosses and the Gaussian that fits them](figures/gauss-binomial.svg)
+
+The blue bars are the probabilities of $k$ heads in $n = 20$ tosses. The orange curve is the Gaussian centred at $n/2$ with $\sigma = \sqrt{n}/2$. Even at twenty tosses the difference is hard to see.
+
+Today this is the **de Moivre–Laplace theorem**: as $n \to \infty$,
+
+$$
+\binom{n}{k}p^k(1-p)^{n-k} \approx \frac{1}{\sqrt{2\pi np(1-p)}}\,e^{-(k-np)^2/(2np(1-p))} .
+$$
+
+The factor $\sqrt{2\pi}$ is there for a reason: all the probabilities add up to one, so the area under the bell has to be one as well. De Moivre knew this constant numerically, and James Stirling showed its exact value $\sqrt{2\pi}$. De Moivre did not write about the integral as such. Laplace later extended the result to any $p$, and the theorem carries both names.
+
+## 4. Who evaluated the integral first
+
+| Year | Who | What |
+| --- | --- | --- |
+| 1729 | Euler | interpolates the factorial in a letter to Goldbach and finds $\Gamma(\frac32) = \frac12\sqrt{\pi}$: the same integral in disguise |
+| 1733 | de Moivre | *Approximatio ad summam terminorum binomii*: the bell as an approximation of the binomial distribution |
+| 1772 | Euler | proves $\int_0^1 (\ln\frac1x)^{-1/2}\,dx = \sqrt{\pi}$; the substitution $x = e^{-t^2}$ turns it into our integral |
+| 1774 | Laplace | the memoir on inverse probability: evaluates the integral, referring to "the integral calculus of M. Euler" |
+| 1809 | Gauss | *Theoria motus*: the normal law of errors of observations; Gauss credits the value of the integral to Laplace |
+| 1812 | Laplace | *Théorie analytique des probabilités*: a new proof |
+| 19th century | Poisson | the trick of squaring the integral and going to polar coordinates; Sturm brought it into textbooks (*Cours d'analyse*) |
+
+The irony is that none of the three famous candidates was first. Gauss himself referred to Laplace. Laplace referred to Euler. Poisson owns the beautiful method, not the result: the trick with the square and polar coordinates went into every textbook, which is why the Russian tradition often calls the integral "the Poisson integral".
+
+## 5. What it is called in different countries
+
+The same formula travels under different names, and almost none of them points at the discoverer.
+
+- **Russia.** "The Euler–Poisson integral" or simply "the Poisson integral"; the distribution is "normal" or "Gaussian". The double name is unusually fair: Euler gave the value, Poisson the method.
+- **English.** *Gaussian integral* or *probability integral*; the distribution is *normal* or *Gaussian*.
+- **France.** *Loi de Laplace–Gauss*, and the curve is the *courbe en cloche*, the bell curve. The French encyclopedia Larousse notes that Laplace found the law in 1780, when Gauss was three years old.
+- **"Normal".** The word took hold at the end of the 19th century: Galton writes systematically about the "normal curve" in *Natural Inheritance* (1889). Karl Pearson recalled in 1920 that he had called the Laplace–Gaussian curve normal to avoid an international question of priority. The funny part is that one of the main themes of Pearson's own work was that real data often do not follow this distribution.
+
+All of this is a case of **Stigler's law**: no scientific discovery is named after its original discoverer. Stephen Stigler stated it in 1980 and at once credited it to the sociologist Robert Merton, so the law became an example of itself. The normal distribution, named after Gauss and discovered by de Moivre, is a textbook example of the law.
+
+## 6. A formula as a picture: core-utils and the clipboard
+
+Every formula in the figures of this article is drawn by [core-utils](https://github.com/krm-demo/core-utils){: .tech}: each letter becomes an SVG outline laid out by LaTeX's rules, so a figure needs neither fonts nor [KaTeX](https://katex.org/){: .tech}. The formulas in the text are typeset by KaTeX when the site is built.
+
+The same derivation is in the gallery of core-utils examples: every step is a LaTeX string in a JSON file, and a template draws a card from them. The [th-tool](https://github.com/krm-demo/core-utils/tree/main/th-tool){: .cmd} utility puts the result straight on the clipboard as an SVG image together with its source, so it can be pasted into a document or an editor with no file in between:
+
+```shell
+th-tool --vars-dir examples/th-tool/gallery/vars process --clip examples/th-tool/gallery/src/gauss.svg
+th-tool --vars-dir examples/th-tool/gallery/vars eval --clip-as=svg 'cu.latex(gallery.gauss.latex).size(48).svg()'
+```
+
+The first command copies the whole card with the derivation, the second one the formula alone. The card and its template are in the [core-utils gallery](https://github.com/krm-demo/core-utils/blob/main/examples/th-tool/gallery/rendered/README.md#the-area-under-the-bell-curve).
+
+## References
+
+- [Gaussian integral](https://en.wikipedia.org/wiki/Gaussian_integral) — Wikipedia: several proofs, including the rigorous one with squares and discs.
+- [The probability integral](https://www.york.ac.uk/depts/maths/histstat/normal_history.pdf) — the history of the integral from de Moivre to Poisson and Sturm; from the history of statistics collection of the University of York.
+- [A correction of the historiographical record on the probability integral](https://arxiv.org/abs/1910.08791) — arXiv:1910.08791; Euler in 1772, Laplace in 1774 and Gauss's note.
+- S. M. Stigler. [Laplace's 1774 Memoir on Inverse Probability](https://projecteuclid.org/euclid.ss/1177013620). Statistical Science 1 (3), 1986.
+- S. M. Stigler. The History of Statistics: The Measurement of Uncertainty before 1900. Harvard University Press, 1986.
+- W. E. Deming. [De Moivre's "Miscellanea Analytica", and the Origin of the Normal Curve](https://www.nature.com/articles/132713a0). Nature 132, 713 (1933).
+- [Earliest Known Uses of Some of the Words of Mathematics: Normal](https://condor.depaul.edu/ntiourir/NormalOrigin.htm) — Galton, Pearson and the word "normal".
+- B. V. Gnedenko. The Theory of Probability. §22: the Poisson integral.
