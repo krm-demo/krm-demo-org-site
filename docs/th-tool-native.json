@@ -1,0 +1,36 @@
+{
+  "id": "th-tool-native",
+  "kind": "article",
+  "category": "projects",
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "title": {
+    "en": {
+      "full": "th-tool without Java: native binaries and the release chain of core-utils",
+      "medium": "th-tool without Java",
+      "short": "Native th-tool"
+    },
+    "ru": {
+      "full": "th-tool без Java: нативные бинарники и цепочка релизов core-utils",
+      "medium": "th-tool без Java",
+      "short": "Нативный th-tool"
+    }
+  },
+  "summary": {
+    "en": "How th-tool starts in 41 ms instead of 570: GraalVM native binaries for five systems, built in a repository of their own from the jars on Maven Central and checked with every example of the help; the chain from a release of core-utils to brew, scoop, apt and dnf, started by a GitHub App with schedules as a safety net; what went wrong on the way; and what each workflow of core-utils puts on its GitHub Pages.",
+    "ru": "Как th-tool запускается за 41 мс вместо 570: нативные бинарники GraalVM для пяти систем, собранные в отдельном репозитории из джарников с Maven Central и проверенные всеми примерами справки; цепочка от релиза core-utils до brew, scoop, apt и dnf, которую запускает GitHub App, а расписания страхуют; что ломалось по дороге; и что каждый воркфлоу core-utils кладёт на свои GitHub Pages."
+  },
+  "icon": {
+    "large": "icons/th-tool-native.svg",
+    "small": "icons/th-tool-native.svg"
+  },
+  "createdAt": "2026-12-07T16:59:00-05:00",
+  "updatedAt": "2026-12-07T16:59:00-05:00",
+  "stats": {
+    "lastSeenAt": null,
+    "visitors": null,
+    "uniqueVisitors": null
+  }
+}

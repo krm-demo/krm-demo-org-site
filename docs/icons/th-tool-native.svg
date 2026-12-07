@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 68" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- A chip with a lightning bolt (the native binary), fanning out to three packages. -->
+    <rect x="14" y="16" width="36" height="36" rx="4"/>
+    <path d="M14 26H8M14 34H8M14 42H8M50 26H56M50 34H56M50 42H56M24 16V10M32 16V10M40 16V10M24 52V58M32 52V58M40 52V58" stroke-width="2" opacity="0.6"/>
+    <path d="M35 22L26 36H33L29 46L38 32H31Z" stroke="#3B82F6"/>
+    <path d="M60 34L78 14M60 34H78M60 34L78 54" stroke-width="2" opacity="0.5"/>
+    <rect x="82" y="6" width="22" height="16" rx="3"/>
+    <rect x="82" y="26" width="22" height="16" rx="3"/>
+    <rect x="82" y="46" width="22" height="16" rx="3"/>
+</svg>

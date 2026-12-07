@@ -1038,7 +1038,114 @@ def gauss_tails():
     save("gauss-tails.svg", w, h, parts)
 
 
+# ---- Native th-tool (docs/th-tool-native.*.md) ------------------------------------------------------------------
+# Figures without words: the boxes carry numbers, the captions say what they are.
+
+def _box(x, y, w, h, n=None, color=INK, fill="none", size=17, width=1.6, dash=None):
+    d = f";stroke-dasharray:{dash}" if dash else ""
+    out = [f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="7" '
+           f'style="fill:{fill};stroke:{color};stroke-width:{width}{d}"/>']
+    if n is not None:
+        out.append(text(x + w / 2, y + h / 2 + size * 0.35, n, color=color, size=size))
+    return out
+
+
+def _link(p, q, color=INK, width=1.6, dash=None, bend=0.0):
+    """An arrow from p to q; bend > 0 curves it to the left of the direction of travel."""
+    p, q = np.array(p, float), np.array(q, float)
+    d = f";stroke-dasharray:{dash}" if dash else ""
+    if bend:
+        m = (p + q) / 2
+        t = (q - p) / np.linalg.norm(q - p)
+        c = m + bend * np.array([t[1], -t[0]])
+        path = f'<path d="M{p[0]:.1f},{p[1]:.1f} Q{c[0]:.1f},{c[1]:.1f} {q[0]:.1f},{q[1]:.1f}" '
+        tip = _arrow(c, q, color, 10)
+    else:
+        path = f'<path d="M{p[0]:.1f},{p[1]:.1f} L{q[0]:.1f},{q[1]:.1f}" '
+        tip = _arrow(p, q, color, 10)
+    return [path + f'style="fill:none;stroke:{color};stroke-width:{width}{d}"/>', tip]
+
+
+def _clock(cx, cy, r=9, color=B):
+    return [f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r}" style="fill:var(--fig-bg,#fff);stroke:{color};stroke-width:1.6"/>',
+            seg(cx, cy, cx, cy - r * 0.62, color, 1.6), seg(cx, cy, cx + r * 0.5, cy, color, 1.6)]
+
+
+def native_chain():
+    """The repositories from a release of core-utils to brew, scoop, apt and dnf.
+    1 core-utils, 2 Maven Central, 3 th-tool-native (five builds), 4 homebrew-native, 5 scoop-native,
+    6 linux-native, 7-9 the user's brew, scoop, apt/dnf. Ink: what moves (jars, binaries, packages);
+    a (curved): krm-demo-release-bot starts the next stage at once; b (clocks): each stage also polls every 30 min."""
+    parts = []
+    parts += _box(20, 120, 90, 70, "1")
+    parts += _box(170, 120, 90, 70, "2")
+    parts += _box(330, 70, 130, 170)
+    parts.append(text(395, 97, "3", size=17))
+    for i in range(5):
+        parts += _box(345, 110 + i * 24, 100, 17, width=1.2)
+    chans = [(530, 40), (530, 125), (530, 210)]
+    for i, (x, y) in enumerate(chans):
+        parts += _box(x, y, 90, 60, str(4 + i))
+        parts += _box(690, y + 8, 60, 44, str(7 + i), color=A)
+        parts += _link((x + 90, y + 30), (688, y + 30))
+        parts += _link((460, 155), (x - 2, y + 30))
+        parts += _clock(x + 90, y)
+    parts += _link((110, 155), (168, 155))
+    parts += _link((260, 155), (328, 155))
+    parts += _link((65, 118), (395, 68), A, bend=60)
+    parts += _link((430, 68), (575, 38), A, bend=25)
+    parts += _clock(460, 70)
+    save("th-tool-native-chain.svg", 770, 290, parts)
+
+
+def native_startup():
+    """th-tool eval '1 + 2' on an M-series Mac, ms (2026-12-05), top to bottom: JDK 25, GraalVM 25 as a JVM,
+    JDK 25 with an AOT cache, the native binary; for scale a native hello world and /bin/echo."""
+    rows = [(570, INK), (590, INK), (290, A), (41, B), (10, GRID), (7, GRID)]
+    x0, y0, step, scale = 20, 20, 38, 0.8
+    parts = []
+    for i, (ms, color) in enumerate(rows):
+        y = y0 + i * step
+        parts.append(f'<rect x="{x0}" y="{y}" width="{ms * scale:.1f}" height="24" rx="3" style="fill:{color}"/>')
+        parts.append(text(x0 + ms * scale + 8, y + 18, f"{ms}", "start"))
+    parts.append(seg(x0, y0 - 6, x0, y0 + len(rows) * step - 6))
+    save("th-tool-native-startup.svg", 560, y0 + len(rows) * step + 4, parts)
+
+
+def core_utils_workflows():
+    """The workflows of core-utils (left) and what they make (right).
+    Workflows: 1 build, 2 dependabot-merge, 3 os-matrix (with os-test, os-matrix-macos), 4 main-pages, 5 pages,
+    6 release-internal, 7 release-public. Filled dot: every push (and pull request); hollow dot: by hand.
+    Right: a /os-matrix/, b /main/, c the release catalog /, d /<version>/ and /latest/ on GitHub Pages,
+    e the GitHub pre-release, f Maven Central, g th-tool-native (Fig. 1)."""
+    wx, tx, w, h, step, y0 = 50, 430, 120, 30, 44, 16
+    wy = lambda i: y0 + (i - 1) * step
+    parts = []
+    for i in range(1, 8):
+        parts += _box(wx, wy(i), w, h, str(i), size=15)
+        parts.append(dot(wx - 18, wy(i) + h / 2, INK, 5, hollow=i in (6, 7)) if i != 2 else "")
+    targets = {"a": 3, "b": 4, "c": 5, "d": 6, "e": 6.9, "f": 7.8, "g": 8.7}
+    ty = {k: y0 + (v - 1) * step for k, v in targets.items()}
+    for k in targets:
+        parts += _box(tx, ty[k], w, h, k, color=A if k in "abcd" else INK, size=15)
+    mid = lambda y: y + h / 2
+    parts += _link((wx + 60, wy(1) + h), (wx + 60, wy(2) - 2))
+    parts += _link((wx + w, mid(wy(3))), (tx - 2, mid(ty["a"])))
+    parts += _link((wx + w, mid(wy(4))), (tx - 2, mid(ty["b"])))
+    parts += _link((wx + w, mid(wy(5))), (tx - 2, mid(ty["c"])))
+    parts += _link((wx + w, mid(wy(5)) + 6), (tx - 2, mid(ty["d"])))
+    parts += _link((wx + 30, wy(6)), (wx + 30, wy(5) + h + 2), dash="5 4")
+    parts += _link((wx + w, mid(wy(6))), (tx - 2, mid(ty["e"])))
+    parts += _link((tx, mid(ty["e"]) + 6), (wx + w + 2, mid(wy(7))), dash="5 4")
+    parts += _link((wx + w, mid(wy(7)) + 6), (tx - 2, mid(ty["f"])))
+    parts += _link((wx + w - 20, wy(7) + h), (tx - 2, mid(ty["g"])), A, bend=-30)
+    save("core-utils-workflows.svg", tx + w + 20, int(ty["g"] + h + 16), parts)
+
+
 if __name__ == "__main__":
+    native_chain()
+    native_startup()
+    core_utils_workflows()
     gauss_bells()
     gauss_tails()
     gauss_bell()
