@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 252" width="560" height="252" font-family="system-ui, sans-serif">
+<rect x="20" y="20" width="456.0" height="24" rx="3" style="fill:var(--fig-ink,#222)"/>
+<text x="484.0" y="38.0" text-anchor="start" style="fill:var(--fig-ink,#222);font-size:15px">570</text>
+<rect x="20" y="58" width="472.0" height="24" rx="3" style="fill:var(--fig-ink,#222)"/>
+<text x="500.0" y="76.0" text-anchor="start" style="fill:var(--fig-ink,#222);font-size:15px">590</text>
+<rect x="20" y="96" width="232.0" height="24" rx="3" style="fill:var(--fig-a,#1456b8)"/>
+<text x="260.0" y="114.0" text-anchor="start" style="fill:var(--fig-ink,#222);font-size:15px">290</text>
+<rect x="20" y="134" width="32.8" height="24" rx="3" style="fill:var(--fig-b,#c2410c)"/>
+<text x="60.8" y="152.0" text-anchor="start" style="fill:var(--fig-ink,#222);font-size:15px">41</text>
+<rect x="20" y="172" width="8.0" height="24" rx="3" style="fill:var(--fig-grid,#ccc)"/>
+<text x="36.0" y="190.0" text-anchor="start" style="fill:var(--fig-ink,#222);font-size:15px">10</text>
+<rect x="20" y="210" width="5.6" height="24" rx="3" style="fill:var(--fig-grid,#ccc)"/>
+<text x="33.6" y="228.0" text-anchor="start" style="fill:var(--fig-ink,#222);font-size:15px">7</text>
+<line x1="20.0" y1="14.0" x2="20.0" y2="242.0" style="stroke:var(--fig-ink,#222);stroke-width:1"/>
+</svg>
