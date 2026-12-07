@@ -170,7 +170,13 @@ The throughput stands still, and the wait grows to seconds: the queries just que
 - **MongoDB Atlas** — the document model: nested documents, indexes on any field, aggregations, a document of up to 16 MB. On a par with Aurora PostgreSQL in speed: the same 1–3 ms a write, the same thousand operations a second on 64 threads. You pay for the hours of the cluster, not per request.
 - **S3** is for large objects that change rarely, not for records updated every second: a write costs 60–90 ms above the network. Express is much faster on reads, but not on writes.
 - **A heavy query over the whole table** cannot be sped up with threads in any database. Capacity, an index or an answer computed in advance can.
-- **What is not here.** Oracle, Microsoft SQL Server, [Apache Cassandra](https://cassandra.apache.org/){: .tech} (and its serverless twin in AWS, [Amazon Keyspaces](https://aws.amazon.com/keyspaces/){: .tech}) and [Apache Ignite](https://ignite.apache.org/){: .tech} were not measured. They can all store such records, but they are unlikely to show anything new next to the eleven above, and every cloud storage costs money on every run. The measurement is easy to repeat and to extend: a new storage is one more class next to the others, and the workflow runs on any GitHub account with its own AWS account. If you want to see one of them, measure it yourself or ask us: we will gladly add it, with the cloud bill of those runs paid by whoever asks. This is not an advertisement, only a door left open.
+- **What is not here.**
+
+    - **Oracle and Microsoft SQL Server** are old-timers that charge a lot for their years of service: their licences cost more than everything else in this article put together, while the open PostgreSQL and MySQL, which are here, do the same in the cloud. We did not measure them.
+    - **[SQLite](https://sqlite.org/){: .tech}** is not here either: from Java the embedded database here is [H2](https://h2database.com/){: .tech}, written in Java itself, while SQLite goes to its native library through a JDBC driver. We expect no miracles from it in Java, but we did not measure that either.
+    - **[Apache Cassandra](https://cassandra.apache.org/){: .tech}** (and its serverless twin in AWS, [Amazon Keyspaces](https://aws.amazon.com/keyspaces/){: .tech}) and **[Apache Ignite](https://ignite.apache.org/){: .tech}** can store such records, but they are unlikely to show anything new next to the eleven above, and every cloud storage costs money on every run.
+
+    The measurement is easy to repeat and to extend: a new storage is one more class next to the others, and the workflow runs on any GitHub account with its own AWS account. If you want to see one of them, measure it yourself or ask us: we will gladly add it, with the cloud bill of those runs paid by whoever asks. This is not an advertisement, only a door left open.
 
 ## References
 
