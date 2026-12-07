@@ -925,7 +925,122 @@ def gauss_binomial():
     save("gauss-binomial.svg", 680, 330, parts)
 
 
+def _mix(c1, c2, t):
+    a = [int(c1[i:i + 2], 16) for i in (1, 3, 5)]
+    b = [int(c2[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#" + "".join(f"{round(x + (y - x) * t):02x}" for x, y in zip(a, b))
+
+
+def _bell3d(kind, o, s=58.0, az=np.radians(35), el=np.radians(28), hz=3.2):
+    """A shaded Gaussian bell e^(-(x² + y²)/2) over a square (a cartesian grid on it) or a disc (rings and diameters).
+    Painter's algorithm for the surface; the grid lines go on top, cut where a depth buffer says they are hidden.
+    The shading is fixed colours (a light porcelain blue), not CSS variables: it must stay opaque in both skins."""
+    from scipy.ndimage import maximum_filter
+    f = lambda x, y: np.exp(-(x * x + y * y) / 2)
+    c, si = np.cos(az), np.sin(az)
+
+    def P(x, y, z):
+        xr, yr = c * x - si * y, si * x + c * y
+        return (o[0] + s * xr, o[1] + s * (yr * np.sin(el) - hz * z * np.cos(el))), yr * np.cos(el) + hz * z * np.sin(el)
+
+    def shade(x, y):
+        n = np.array([x * f(x, y) * hz, y * f(x, y) * hz, 1.0])
+        lt = np.array([-0.5, 0.6, 0.75])
+        return max(0.0, float(n @ lt) / np.linalg.norm(n) / np.linalg.norm(lt))
+
+    cells, lines = [], []
+    if kind == "square":
+        n, k, lim = 40, 5, 3.0
+        g = np.linspace(-lim, lim, n + 1)
+        for i in range(n):
+            for j in range(n):
+                cells.append([(g[i], g[j]), (g[i + 1], g[j]), (g[i + 1], g[j + 1]), (g[i], g[j + 1])])
+        for v in g[::k]:
+            ts = np.linspace(-lim, lim, 121)
+            lines += [[(v, t) for t in ts], [(t, v) for t in ts]]
+        rim = [(-lim, -lim), (lim, -lim), (lim, lim), (-lim, lim), (-lim, -lim)]
+        X, Y = np.meshgrid(np.linspace(-lim, lim, 900), np.linspace(-lim, lim, 900))
+    else:
+        R, nr, nt = 3.0 * 2 / np.sqrt(np.pi), 14, 64           # the disc of the same area as the square
+        rs, ts = np.linspace(0, R, nr + 1), np.linspace(0, 2 * np.pi, nt + 1)
+        pt = lambda r, t: (r * np.cos(t), r * np.sin(t))
+        for i in range(nr):
+            for j in range(nt):
+                cells.append([pt(rs[i], ts[j]), pt(rs[i + 1], ts[j]), pt(rs[i + 1], ts[j + 1]), pt(rs[i], ts[j + 1])])
+        for r in rs[2::2]:
+            lines.append([pt(r, t) for t in np.linspace(0, 2 * np.pi, 181)])
+        for t in ts[:-1:8]:
+            lines.append([pt(r, t) for r in np.linspace(0, R, 61)])
+        rim = [pt(R, t) for t in np.linspace(0, 2 * np.pi, 121)]
+        rr, tt = np.meshgrid(np.linspace(0, R, 500), np.linspace(0, 2 * np.pi, 1800))
+        X, Y = rr * np.cos(tt), rr * np.sin(tt)
+    parts = []
+    depth = lambda q: np.mean([P(x, y, f(x, y))[1] for x, y in q])
+    for q in sorted(cells, key=depth):
+        cx, cy = np.mean([a for a, _ in q]), np.mean([b for _, b in q])
+        col = _mix("#ffffff", "#1456b8", 0.12 + 0.6 * (1 - shade(cx, cy)) ** 1.2)
+        pts = " ".join(f"{a:.1f},{b:.1f}" for a, b in (P(x, y, f(x, y))[0] for x, y in q))
+        parts.append(f'<polygon points="{pts}" style="fill:{col};stroke:{col};stroke-width:0.6"/>')
+    W, H, SC = 1000, 500, 2                                   # depth buffer, half-pixel cells
+    zb = np.full((H * SC, W * SC), -1e9)
+    (px, py), dd = P(X, Y, f(X, Y))
+    np.maximum.at(zb, (np.clip((py * SC).astype(int), 0, H * SC - 1), np.clip((px * SC).astype(int), 0, W * SC - 1)), dd)
+    zb = maximum_filter(zb, size=5)
+    ink = "#1d3a66"
+
+    def polyline(run, width=1.0, opacity=0.85):
+        pts = " ".join(f"{a:.1f},{b:.1f}" for a, b in run)
+        return (f'<polyline points="{pts}" style="fill:none;stroke:{ink};stroke-width:{width};stroke-opacity:{opacity};'
+                f'stroke-linejoin:round;stroke-linecap:round"/>')
+
+    for ln in lines + [rim]:
+        run = []
+        for x, y in ln:
+            (sx, sy), d = P(x, y, f(x, y))
+            if d >= zb[min(int(sy * SC), H * SC - 1), min(int(sx * SC), W * SC - 1)] - 0.12:
+                run.append((sx, sy))
+            else:
+                if len(run) > 1:
+                    parts.append(polyline(run))
+                run = []
+        if len(run) > 1:
+            parts.append(polyline(run))
+    return parts
+
+
+def gauss_bells():
+    """The same bell over a square (a cartesian grid: slices x = const) and over a disc (rings of equal height and
+    diameters, the lines of steepest descent)."""
+    save("gauss-bells.svg", 970, 400, _bell3d("square", (250, 240)) + _bell3d("round", (720, 240)))
+
+
+def gauss_tails():
+    """Top view: the disc of radius R inside the square [-R, R]² inside the disc of radius R√2. The bell is positive,
+    so the integrals over them are in the same order, and both discs give 2π in the limit."""
+    w, h, cx, cy, u = 620, 330, 165, 165, 95
+    parts = []
+    big, sq, small = u * np.sqrt(2), u, u
+    parts.append(f'<circle cx="{cx}" cy="{cy}" r="{big:.1f}" style="fill:{A};fill-opacity:0.10;stroke:{A};stroke-width:1.5;stroke-dasharray:5 4"/>')
+    parts.append(f'<rect x="{cx - sq}" y="{cy - sq}" width="{2 * sq}" height="{2 * sq}" style="fill:{B};fill-opacity:0.18;stroke:{B};stroke-width:2"/>')
+    parts.append(f'<circle cx="{cx}" cy="{cy}" r="{small}" style="fill:{A};fill-opacity:0.22;stroke:{A};stroke-width:1.5"/>')
+    for r in (0.6, 1.2, 1.8):                                   # level lines of the bell, faint
+        parts.append(f'<circle cx="{cx}" cy="{cy}" r="{r * u / 2:.1f}" style="fill:none;stroke:{INK};stroke-opacity:0.25;stroke-width:1"/>')
+    parts.append(seg(cx, cy, cx + small, cy, A, 1.5))
+    parts.append(seg(cx, cy, cx + big / np.sqrt(2), cy - big / np.sqrt(2), A, 1.5, "4 3"))
+    parts.append(dot(cx, cy, INK, 2.5))
+    tex = [(cx + small / 2, cy + 20, "R", 18, "middle", A),
+           (cx + u + 8, cy - u - 8, r"R\sqrt{2}", 18, "start", A),
+           (450, 95, r"2\pi\,(1 - e^{-R^2/2})", 20, "middle", A),
+           (450, 135, r"\le \; I(R)^2 \; \le", 20, "middle", B),
+           (450, 175, r"2\pi\,(1 - e^{-R^2})", 20, "middle", A),
+           (450, 245, r"R \to \infty: \quad I^2 = 2\pi", 22, "middle", INK)]
+    parts += latex(tex)
+    save("gauss-tails.svg", w, h, parts)
+
+
 if __name__ == "__main__":
+    gauss_bells()
+    gauss_tails()
     gauss_bell()
     gauss_binomial()
     crud_threads()
