@@ -1,8 +1,8 @@
 # Как мистер Джексон навалял мисс jq, переехав на GraalVM (а потом пришёл Go)
 
-*История про одну маленькую утилиту на Java, девять рантаймов и benchmark, который должен был короновать Java, а в итоге поставил на место всех, включая саму Java. Все числа ниже взяты из [прогона benchmark'а №9](https://github.com/krm-demo/ai-benchmarks/releases/tag/json-table-bench-9) от 20 ноября 2026 года; код лежит в [krm-demo/ai-benchmarks, json-benchmark](https://github.com/krm-demo/ai-benchmarks/tree/main/json-benchmark).*
+*История про одну маленькую утилиту на Java, девять рантаймов и benchmark, который должен был короновать Java, а в итоге поставил на место всех, включая саму Java. Все числа ниже взяты из [прогона benchmark'а №9](https://github.com/krm-demo/ai-benchmarks/releases/tag/json-table-bench-9) от 20 ноября 2026 года, кроме раздела 5 о th-tool (прогон №12); код лежит в [krm-demo/ai-benchmarks, json-benchmark](https://github.com/krm-demo/ai-benchmarks/tree/main/json-benchmark).*
 
-**Коротко.** [Jackson](https://github.com/FasterXML/jackson){: .tech}, библиотека, которой большинство программ на [Java](https://dev.java/){: .tech} читает и пишет JSON, работает в native image от [GraalVM](https://www.graalvm.org/){: .tech}, ничем не жертвуя, если заранее перечислить все классы, которые ей придётся читать. Собранная так маленькая утилита на Java стартует примерно в 40 раз быстрее того же кода на обычной JVM. С [jq](https://jqlang.org/){: .cmd} — маленькой утилитой командной строки для JSON, которая есть почти в любом Linux, — она идёт вровень на крошечных файлах и обгоняет его в 3–5 раз на больших. А потом пришёл [Go](https://go.dev/){: .tech} и оказался быстрее всех, на любом размере и на любой платформе.
+**Коротко.** [Jackson](https://github.com/FasterXML/jackson){: .tech}, библиотека, которой большинство программ на [Java](https://dev.java/){: .tech} читает и пишет JSON, работает в native image от [GraalVM](https://www.graalvm.org/){: .tech}, ничем не жертвуя, если заранее перечислить все классы, которые ей придётся читать. Собранная так маленькая утилита на Java стартует примерно в 40 раз быстрее того же кода на обычной JVM. С [jq](https://jqlang.org/){: .cmd} — маленькой утилитой командной строки для JSON, которая есть почти в любом Linux, — она идёт вровень на крошечных файлах и обгоняет его в 3–5 раз на больших. А потом пришёл [Go](https://go.dev/){: .tech} и оказался быстрее всех, на любом размере и на любой платформе. Позже к забегу присоединилась наша собственная утилита [th-tool](https://github.com/krm-demo/core-utils/tree/main/th-tool){: .cmd}, шаблонный движок: обычную Java на маленьких файлах она обгоняет в разы, а профилировщик помог сделать её вдвое быстрее.
 
 ## 1. Вопрос
 
@@ -79,7 +79,33 @@ Linux на Intel, среднее время одного запуска, сам�
 
 **А три JVM?** Corretto, Oracle JDK и Zulu неотличимы друг от друга. Берите ту, за которую ваша компания уже платит, или ту, которую проще поставить.
 
-## 5. Так зачем нужен GraalVM?
+## 5. Одиннадцатый участник: th-tool
+
+[th-tool](https://github.com/krm-demo/core-utils/tree/main/th-tool){: .cmd} — наша собственная утилита: шаблоны [Thymeleaf](https://www.thymeleaf.org/){: .tech} и выражения в командной строке, переменные из JSON, раскрашенный вывод. Таблицу для неё рисует шаблон [`alt/json-table.txt.th`](https://github.com/krm-demo/ai-benchmarks/blob/main/json-benchmark/json-table/alt/json-table.txt.th), байт в байт такую же, как у остальных. В забег th-tool вышел дважды: как [native-бинарник](https://github.com/krm-demo/th-tool-native), собранный тем же GraalVM, и на JVM через [JBang](https://www.jbang.dev/){: .cmd}.
+
+Это [прогон №12](https://github.com/krm-demo/ai-benchmarks/releases/tag/json-table-bench-12) от 7 декабря 2026 года, Linux на Intel. Машина у GitHub в этот раз другая, поэтому рядом ориентиры из того же прогона:
+
+| Участник | 10 объектов | 1 000 объектов | 100 000 объектов |
+| --- | ---: | ---: | ---: |
+| Go | **1,0 мс** | **9,2 мс** | **0,55 с** |
+| GraalVM 25 (native) | 6,1 мс | 58 мс | 2,7 с |
+| jq + bash | 6,9 мс | 171 мс | 13,1 с |
+| **th-tool (native)** | **52 мс** | **489 мс** | 30,5 с |
+| Corretto, Oracle JDK, Zulu | 332–345 мс | 796–812 мс | ~2,95 с |
+| GraalVM 25 (JIT) | 376 мс | 790 мс | 3,4 с |
+| th-tool (JBang) | 1,32 с | 3,0 с | 18,7 с |
+
+**Обгоняет обычную Java.** На маленьком и среднем файле native-бинарник th-tool быстрее всех четырёх JVM: в 6–7 раз на 10 объектах и в 1,6 раза на 1 000. JVM при этом выполняет скомпилированную программу на Java, а th-tool разбирает и выполняет шаблон. На Linux ARM картина та же: 44 мс против 240 мс и 0,44 с против 0,69 с. Десятки миллисекунд на JSON в несколько килобайт — для утилиты, которая ещё и раскрашивает и раскладывает вывод как угодно, это вполне достойно.
+
+**Вдвое быстрее за один вечер.** В первом прогоне th-tool проигрывал `jq` на 100 000 объектов почти в пять раз. Профилировщик ([JDK Flight Recorder](https://openjdk.org/jeps/328){: .tech}) показал, куда уходит время: перед каждым вызовом метода в выражении Thymeleaf проверяет, не запрещён ли он, и каждый раз заново перебирает все методы класса. Ответ зависит только от класса и имени метода, поэтому th-tool 21.41.1 запоминает разрешённые вызовы, а запрещённые по-прежнему каждый раз отдаёт на проверку Thymeleaf. Одна маленькая обёртка — и шаблон стал вдвое быстрее и на JVM, и в native: отставание от `jq` на большом файле сократилось с 4,9 до 2,3 раза.
+
+**Где он всё ещё отстаёт.** На 100 000 объектов th-tool медленнее всех, по той же причине, что и `jq`: таблицу рисует шаблон, и каждая ячейка — несколько вызовов через рефлексию. Здесь native-бинарник медленнее th-tool на JVM: за полминуты JIT разгоняет горячие вызовы, а native image остаётся таким, каким его собрали. Тот же урок, что и в разделе 4. И старт: около 50 мс против 6 у json-table, потому что при запуске th-tool поднимает движок шаблонов и всех своих помощников.
+
+**Охранник не дремлет.** Сначала шаблон выравнивал ячейки через `StringUtils.repeat`. На JVM всё работало, а native-бинарник упал при первом же запуске с `MissingReflectionRegistrationError`: этого метода не было в списке гостей. Ровно та ловушка, с которой началась статья, только в нашей собственной утилите. Шаблон перешёл на `String.repeat`, который в списке есть. И снова: тесты, запущенные как native-бинарник, — не роскошь.
+
+Вывод для th-tool: он для шаблонов — отчётов, страниц, README, раскрашенного вывода в терминале. Там его десятки миллисекунд незаметны, а гибкость шаблона дорогого стоит. Рисовать таблицы на сотню тысяч строк лучше программой.
+
+## 6. Так зачем нужен GraalVM?
 
 Для программ, которые часто запускаются и недолго живут: утилит командной строки, serverless-функций, маленьких помощников, которых скрипт дёргает тысячу раз в день. Там native image превращает полсекунды ожидания в мгновение и поставляется одним файлом, которому не нужна установленная Java.
 
@@ -87,14 +113,15 @@ Linux на Intel, среднее время одного запуска, сам�
 
 Если нужно просто превратить немного JSON в таблицу сегодня — напишите на Python или Node.js в пятьдесят строк и идите домой. Если отдаёте утилиту другим людям — Go трудно превзойти. А если ваш код и ваша команда уже говорят на Java, GraalVM позволяет делать такие же утилиты, не меняя языка.
 
-## 6. Как это делалось
+## 7. Как это делалось
 
 Всё это было построено за несколько вечеров в разговорах с [Claude](https://www.anthropic.com/claude){: .tech}, AI-ассистентом от Anthropic. Самая первая сессия была открыта в окне инкогнито и исчезла без следа, так что какое-то время ни человек, ни AI не могли вспомнить, зачем вообще нужен этот репозиторий. А репозиторий помнил: всё, что было запушено, осталось на месте. Урок старый и простой и годится как для людей, так и для роботов: чего нет в коммите, того не существует.
 
 ## Источники
 
-- Репозиторий: [krm-demo/ai-benchmarks, json-benchmark](https://github.com/krm-demo/ai-benchmarks/tree/main/json-benchmark) — утилита, пять других версий и workflow benchmark'а.
-- Отчёты benchmark'а: [последний](https://github.com/krm-demo/ai-benchmarks/releases/latest) и [прогон №9](https://github.com/krm-demo/ai-benchmarks/releases/tag/json-table-bench-9), использованный в этой статье.
+- Репозиторий: [krm-demo/ai-benchmarks, json-benchmark](https://github.com/krm-demo/ai-benchmarks/tree/main/json-benchmark) — утилита, шесть других версий и workflow benchmark'а.
+- Отчёты benchmark'а: [последний](https://github.com/krm-demo/ai-benchmarks/releases/latest), [прогон №9](https://github.com/krm-demo/ai-benchmarks/releases/tag/json-table-bench-9) (разделы 3 и 4) и [прогон №12](https://github.com/krm-demo/ai-benchmarks/releases/tag/json-table-bench-12) с th-tool (раздел 5).
+- [th-tool](https://github.com/krm-demo/core-utils/tree/main/th-tool) и его [native-бинарники](https://github.com/krm-demo/th-tool-native); [JBang](https://www.jbang.dev/), [Thymeleaf](https://www.thymeleaf.org/).
 - [Jackson in a GraalVM native image](https://github.com/krm-demo/ai-benchmarks/blob/main/json-benchmark/docs/jackson-native-image.md): что нужно регистрировать, с тестами (на английском).
 - Документация [GraalVM Native Image](https://www.graalvm.org/latest/reference-manual/native-image/).
 - [Jackson](https://github.com/FasterXML/jackson), [Picocli](https://picocli.info/), [jq](https://jqlang.org/), [hyperfine](https://github.com/sharkdp/hyperfine).
