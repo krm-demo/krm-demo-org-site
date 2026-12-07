@@ -1,6 +1,6 @@
 # The area under the bell curve, through the volume of a bell
 
-*Why the area under $e^{-x^2/2}$ is $\sqrt{2\pi}$ although the function has no elementary antiderivative: square the integral and compute the volume of a bell in two ways. Along the way: where de Moivre found the bell, who really evaluated the integral first, and why every country calls it by a different name. The rigorous bounds are hidden under "Proof".*
+*Why the area under $e^{-x^2/2}$ is $\sqrt{2\pi}$ although the function has no elementary antiderivative: square the integral and compute the volume of a bell in two ways. Along the way: where de Moivre found the bell, who really evaluated the integral first, why every country calls it by a different name, and what the Gaussian bell sounds like. The rigorous bounds are hidden under "Proof".*
 
 **In short.** Let $I = \int_{-\infty}^{\infty} e^{-x^2/2}\,dx$. Then $I^2$ is the volume under the surface $z = e^{-(x^2+y^2)/2}$. Cut the bell by planes $x = \mathrm{const}$, and the volume is $I \cdot I$. Cut it into thin cylindrical walls around the axis, and each wall gives $2\pi r\,e^{-r^2/2}\,dr$, which integrates in one line: the volume is $2\pi$. So $I = \sqrt{2\pi}$, and $\frac{1}{\sqrt{2\pi}}\,e^{-x^2/2}$ is a probability density: the area under it is one.
 
@@ -53,6 +53,16 @@ I^2 = \iint_{\mathbb{R}^2} e^{-(x^2+y^2)/2}\,dx\,dy = \int_0^{2\pi} d\varphi \in
 $$
 
 The volume of the bell explains where the $r$ comes from: the circumference of a circle of radius $r$ is proportional to $r$.
+
+![The same bell over a square with a cartesian grid and over a disc with rings and diameters](figures/gauss-bells.svg)
+
+Left: the bell over a square; right: over a disc of the same area. On the square bell the grid lines are the slices $x = \mathrm{const}$ and $y = \mathrm{const}$, and each slice is a Gaussian again, only lower: $e^{-x^2/2}\cdot e^{-y^2/2}$. On the round bell the rings are lines of equal height and the diameters are the lines of steepest descent. The first grid is good for splitting the integral into a product, the second for computing it. Both bells can be turned [on the interactive page](https://krm-demo.org/projects/gauss-integral/demo.html#en).
+
+**A square base and a round base.** The computation above silently replaces the square $[-R, R]^2$ by a disc. That is legitimate because the tails of the bell decay like $e^{-r^2/2}$, and everything farther than $R$ from the centre contributes less and less. The square is squeezed between the disc of radius $R$ and the disc of radius $R\sqrt2$, and the integrals over both discs tend to the same number $2\pi$. So as $R \to \infty$ the square base and the round base give the same volume, and going to polar coordinates loses nothing.
+
+![The disc of radius R inside the square, the square inside the disc of radius R√2, and the bounds of the integral](figures/gauss-tails.svg)
+
+The square (orange) lies between two discs (blue). The bell is positive, so the integrals are in the same order, and both bounds tend to $2\pi$.
 
 <details markdown="1">
 <summary>Proof: why the limits can be exchanged</summary>
@@ -127,6 +137,12 @@ Every formula in the figures of this article is drawn by [core-utils](https://gi
 
 The same derivation is an example in the core-utils gallery: every step is a LaTeX string in a JSON file, a template draws a card from them, and the [th-tool](https://github.com/krm-demo/core-utils/tree/main/th-tool){: .cmd} utility puts the card on the clipboard with one command, as an SVG image together with its source, ready to paste into a document or an editor with no file in between. The example, with the commands and how it works, is in the section ["The area under the bell curve"](https://github.com/krm-demo/core-utils/blob/main/examples/th-tool/gallery/rendered/README.md#the-area-under-the-bell-curve) of the core-utils gallery.
 
+## 7. What the Gaussian bell sounds like
+
+The "Gaussian bell" also has a meaning in sound, but there it is an envelope, not a shape. A pure tone that swells and fades like $e^{-t^2/(2\sigma^2)}$ was called a quantum of sound by Dennis Gabor in 1946: of all signals it has the smallest product of duration and spectral width, because the Fourier transform of a Gaussian is a Gaussian again. It sounds like a soft "boom" with no overtones.
+
+A real bell sounds quite different: a sharp strike and a long tail of many decaying frequencies, the partials. Their set is given by the profile of the bell, the thickness of its wall and the alloy. The [interactive page](https://krm-demo.org/projects/gauss-integral/demo.html#en) has both buttons: "Gabor quantum" and "Bell", synthesized from a few decaying partials with the frequency ratios of a classical bell. Compare them by ear.
+
 ## References
 
 - [Gaussian integral](https://en.wikipedia.org/wiki/Gaussian_integral) — Wikipedia: several proofs, including the rigorous one with squares and discs.
@@ -137,3 +153,4 @@ The same derivation is an example in the core-utils gallery: every step is a LaT
 - W. E. Deming. [De Moivre's "Miscellanea Analytica", and the Origin of the Normal Curve](https://www.nature.com/articles/132713a0). Nature 132, 713 (1933).
 - [Earliest Known Uses of Some of the Words of Mathematics: Normal](https://condor.depaul.edu/ntiourir/NormalOrigin.htm) — Galton, Pearson and the word "normal".
 - B. V. Gnedenko. The Theory of Probability. §22: the Poisson integral.
+- D. Gabor. Theory of communication. Journal of the IEE, 93 (26), 1946: the Gaussian "quantum" of a signal.

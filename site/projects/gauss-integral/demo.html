@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Колокол Гаусса</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-light-32x32.png">
+<style>
+/* Interactive page for docs/gauss-integral.*.md. Self-contained; language from #ru / #en (default: browser).
+   Two bells e^(-(x²+y²)/2): over a square with a cartesian grid and over a disc with rings and diameters.
+   Drawn on a canvas with the painter's algorithm; drag to turn, both bells turn together. Sound by Web Audio. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--mute:light-dark(#5d5a66,#a3a1b3);--rule:light-dark(#e3e3ea,#262838);--blue:light-dark(#1456b8,#8fc1ff);--panel:light-dark(#f6f7fa,#141625)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto;padding:16px max(4vw,16px) 32px}
+.top{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}
+h1{font-size:clamp(24px,3.4vw,34px);line-height:1.1;letter-spacing:-.02em;margin:0;font-weight:600}
+.top a{margin-left:auto;font-size:15px}
+.stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fig{position:relative;border:1px solid var(--rule);border-radius:12px;background:var(--panel);aspect-ratio:4/3;touch-action:none;cursor:grab}
+.fig:active{cursor:grabbing}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;left:14px;top:10px;font-size:14px;color:var(--mute);pointer-events:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px}
+.btn{font:inherit;font-size:15px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:9px;min-height:42px;padding:0 14px;cursor:pointer}
+.btn:hover{border-color:var(--blue)}
+.btn[aria-pressed=true]{border-color:var(--blue);color:var(--blue)}
+.btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.note{font-size:15px;color:var(--mute);margin:6px 0 0;max-width:820px}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><h1 data-t="title">Колокол Гаусса</h1><a id="back" href="../../gauss-integral.ru.html" data-t="back">← К статье</a></div>
+  <div class="stage">
+    <div class="fig" id="f0"><canvas id="c0"></canvas><span class="cap" data-t="sq">Квадрат: сетка x, y</span></div>
+    <div class="fig" id="f1"><canvas id="c1"></canvas><span class="cap" data-t="rd">Круг: кольца и диаметры</span></div>
+  </div>
+  <div class="bar">
+    <button class="btn" id="spin" aria-pressed="true" data-t="spin">Вращать</button>
+    <button class="btn" id="gabor" data-t="gabor">▶ Квант Габора</button>
+    <button class="btn" id="bell" data-t="bell">▶ Колокол</button>
+  </div>
+  <p class="note" data-t="n1">Тяните колокол мышью или пальцем: оба поворачиваются вместе. На квадратном колоколе линии сетки — срезы x = const и y = const, каждый из них снова гауссиана. На круглом кольца — линии равной высоты, а диаметры — линии самого крутого спуска.</p>
+  <p class="note" data-t="n2">«Квант Габора» — чистый тон с гауссовой огибающей, так звучит гауссиана во времени. «Колокол» — удар и несколько затухающих обертонов с соотношениями частот, как у классического колокола.</p>
+</div>
+<script>
+const LANGS={
+ ru:{title:'Колокол Гаусса',back:'← К статье',sq:'Квадрат: сетка x, y',rd:'Круг: кольца и диаметры',spin:'Вращать',gabor:'▶ Квант Габора',bell:'▶ Колокол',
+  n1:'Тяните колокол мышью или пальцем: оба поворачиваются вместе. На квадратном колоколе линии сетки — срезы x = const и y = const, каждый из них снова гауссиана. На круглом кольца — линии равной высоты, а диаметры — линии самого крутого спуска.',
+  n2:'«Квант Габора» — чистый тон с гауссовой огибающей, так звучит гауссиана во времени. «Колокол» — удар и несколько затухающих обертонов с соотношениями частот, как у классического колокола.'},
+ en:{title:'The Gaussian bell',back:'← Back to the article',sq:'Square: an x, y grid',rd:'Disc: rings and diameters',spin:'Turn',gabor:'▶ Gabor quantum',bell:'▶ Bell',
+  n1:'Drag a bell with the mouse or a finger: both turn together. On the square bell the grid lines are the slices x = const and y = const, each of them a Gaussian again. On the round bell the rings are lines of equal height and the diameters are the lines of steepest descent.',
+  n2:'"Gabor quantum" is a pure tone with a Gaussian envelope: this is how a Gaussian sounds in time. "Bell" is a strike and a few decaying partials with the frequency ratios of a classical bell.'}};
+let L10N=LANGS.ru;
+function setLang(){const h=location.hash.slice(1);const lang=LANGS[h]?h:((navigator.language||'').startsWith('ru')?'ru':'en');L10N=LANGS[lang];
+  document.documentElement.lang=lang;document.title=L10N.title;
+  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=L10N[e.dataset.t]});
+  document.getElementById('back').href='../../gauss-integral.'+lang+'.html';}
+
+const f=(x,y)=>Math.exp(-(x*x+y*y)/2), HZ=3.2;
+function mesh(kind){                     // cells (4 corners) and grid lines (polylines) in the plane
+  const cells=[],lines=[];
+  if(kind==='square'){const n=36,k=4,lim=3,g=[...Array(n+1)].map((_,i)=>-lim+2*lim*i/n);
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++)cells.push([[g[i],g[j]],[g[i+1],g[j]],[g[i+1],g[j+1]],[g[i],g[j+1]]]);
+    for(let i=0;i<=n;i+=k){const a=[],b=[];for(let t=0;t<=n;t++){a.push([g[i],g[t]]);b.push([g[t],g[i]])}lines.push(a,b)}
+    lines.push([[-lim,-lim],[lim,-lim],[lim,lim],[-lim,lim],[-lim,-lim]].flatMap(([x,y],i,arr)=>i?seg(arr[i-1],[x,y]):[[x,y]]));
+  }else{const R=6/Math.sqrt(Math.PI),nr=14,nt=64,pt=(r,t)=>[r*Math.cos(t),r*Math.sin(t)];
+    const rs=[...Array(nr+1)].map((_,i)=>R*i/nr),ts=[...Array(nt+1)].map((_,j)=>2*Math.PI*j/nt);
+    for(let i=0;i<nr;i++)for(let j=0;j<nt;j++)cells.push([pt(rs[i],ts[j]),pt(rs[i+1],ts[j]),pt(rs[i+1],ts[j+1]),pt(rs[i],ts[j+1])]);
+    for(let i=2;i<=nr;i+=2)lines.push(ts.map(t=>pt(rs[i],t)));
+    for(let j=0;j<nt;j+=8)lines.push(rs.map(r=>pt(r,ts[j])));}
+  return {cells,lines};
+}
+function seg(a,b){const out=[];for(let u=1;u<=12;u++)out.push([a[0]+(b[0]-a[0])*u/12,a[1]+(b[1]-a[1])*u/12]);return out}
+const M=[mesh('square'),mesh('round')];
+let az=0.61,el=0.49,spinning=true;
+function mix(a,b,t){return a.map((v,i)=>Math.round(v+(b[i]-v)*t))}
+function draw(ci){
+  const cv=document.getElementById('c'+ci),dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;
+  if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+  const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  const s=Math.min(w,h*1.33)/10.4,ox=w/2,oy=h*(0.47+0.17*Math.cos(el)),c=Math.cos(az),si=Math.sin(az),se=Math.sin(el),ce=Math.cos(el);
+  const P=(x,y)=>{const z=f(x,y),xr=c*x-si*y,yr=si*x+c*y;return [ox+s*xr,oy+s*(yr*se-HZ*z*ce),yr*ce+HZ*z*se]};
+  const lt=[-0.5,0.6,0.75],ln=Math.hypot(...lt),dark=matchMedia('(prefers-color-scheme: dark)').matches;
+  const base=dark?[22,33,58]:[255,255,255],blue=dark?[143,193,255]:[20,86,184];
+  const {cells,lines}=M[ci];
+  const pc=cells.map(q=>{const p=q.map(([x,y])=>P(x,y));const cx=(q[0][0]+q[2][0])/2,cy=(q[0][1]+q[2][1])/2,z=f(cx,cy);
+    // the normal turns with the bell: shade in the frame of the viewer
+    const nx=cx*z*HZ,ny=cy*z*HZ,nxr=c*nx-si*ny,nyr=si*nx+c*ny,nl=Math.hypot(nx,ny,1);
+    const sh=Math.max(0,(nxr*lt[0]+nyr*lt[1]+lt[2])/nl/ln);
+    return {p,d:(p[0][2]+p[1][2]+p[2][2]+p[3][2])/4,col:mix(base,blue,0.12+0.6*Math.pow(1-sh,1.2))}});
+  pc.sort((a,b)=>a.d-b.d);
+  // grid lines are drawn cell by cell: each grid segment goes with the nearest cell it touches, so nearer cells cover it
+  for(const q of pc){ctx.beginPath();q.p.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();
+    const col=`rgb(${q.col})`;ctx.fillStyle=col;ctx.strokeStyle=col;ctx.lineWidth=0.7;ctx.fill();ctx.stroke()}
+  ctx.strokeStyle=dark?'rgba(220,232,255,.85)':'rgba(29,58,102,.85)';ctx.lineWidth=1.1;ctx.lineJoin='round';
+  // hidden-line test: a point of a grid line is visible when no nearer cell covers it (sampled depth on a coarse grid)
+  const G=3,zb=new Map();
+  for(const q of pc){const xs=q.p.map(v=>v[0]),ys=q.p.map(v=>v[1]);
+    for(let gx=Math.floor(Math.min(...xs)/G);gx<=Math.floor(Math.max(...xs)/G);gx++)
+      for(let gy=Math.floor(Math.min(...ys)/G);gy<=Math.floor(Math.max(...ys)/G);gy++){
+        const k=gx*10000+gy,v=zb.get(k);if(v===undefined||q.d>v)zb.set(k,q.d)}}
+  for(const l of lines){let on=false;ctx.beginPath();
+    for(const [x,y] of l){const p=P(x,y),v=zb.get(Math.floor(p[0]/G)*10000+Math.floor(p[1]/G));
+      const vis=v===undefined||p[2]>=v-0.5;
+      if(vis){on?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);on=true}else on=false}
+    ctx.stroke()}
+}
+function drawAll(){draw(0);draw(1)}
+let last=0;function tick(t){if(spinning){az+=(t-last)*0.00035*(last?1:0)}last=t;drawAll();requestAnimationFrame(tick)}
+
+for(const id of ['f0','f1']){const el0=document.getElementById(id);let drag=null;
+  el0.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,az,el];el0.setPointerCapture(e.pointerId)});
+  el0.addEventListener('pointermove',e=>{if(!drag)return;az=drag[2]+(e.clientX-drag[0])*0.008;
+    el=Math.min(1.35,Math.max(0.12,drag[3]+(e.clientY-drag[1])*0.006))});
+  el0.addEventListener('pointerup',()=>drag=null);el0.addEventListener('pointercancel',()=>drag=null);}
+const spinBtn=document.getElementById('spin');
+spinBtn.onclick=()=>{spinning=!spinning;spinBtn.setAttribute('aria-pressed',spinning)};
+
+let ac=null;function audio(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();return ac}
+document.getElementById('gabor').onclick=()=>{        // a 440 Hz tone, envelope e^(-t²/(2σ²)), σ = 0.25 s
+  const a=audio(),t0=a.currentTime+0.05,sg=0.25,n=256,curve=new Float32Array(n);
+  for(let i=0;i<n;i++){const t=(i/(n-1)-0.5)*8*sg;curve[i]=0.35*Math.exp(-t*t/(2*sg*sg))}
+  const o=a.createOscillator(),g=a.createGain();o.frequency.value=440;g.gain.setValueAtTime(0,t0);
+  g.gain.setValueCurveAtTime(curve,t0,8*sg);o.connect(g).connect(a.destination);o.start(t0);o.stop(t0+8*sg+0.05)};
+document.getElementById('bell').onclick=()=>{         // hum, prime, tierce, quint, nominal ... with their decays
+  const a=audio(),t0=a.currentTime+0.05,f0=330,parts=[[0.5,0.30,4.5],[1,0.35,3.2],[1.2,0.22,2.4],[1.5,0.14,2.0],[2,0.20,1.6],[2.5,0.08,1.0],[2.67,0.07,0.9],[3,0.06,0.7],[4,0.04,0.5]];
+  for(const [r,amp,dec] of parts){const o=a.createOscillator(),g=a.createGain();o.frequency.value=f0*r;
+    g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(amp*0.5,t0+0.004);g.gain.exponentialRampToValueAtTime(0.0001,t0+dec*1.6);
+    o.connect(g).connect(a.destination);o.start(t0);o.stop(t0+dec*1.6+0.05)}};
+
+window.addEventListener('hashchange',setLang);
+setLang();requestAnimationFrame(tick);
+</script>
+</body>
+</html>
