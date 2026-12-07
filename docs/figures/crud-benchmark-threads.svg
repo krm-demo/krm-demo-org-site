@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 360" width="670" height="360" font-family="system-ui, sans-serif">
+<line x1="70.0" y1="320.0" x2="630.0" y2="320.0" style="stroke:var(--fig-grid,#ccc);stroke-width:1"/>
+<text x="62.0" y="325.0" text-anchor="end" style="fill:var(--fig-ink,#222);font-size:15px">10¹</text>
+<line x1="70.0" y1="220.0" x2="630.0" y2="220.0" style="stroke:var(--fig-grid,#ccc);stroke-width:1"/>
+<text x="62.0" y="225.0" text-anchor="end" style="fill:var(--fig-ink,#222);font-size:15px">10²</text>
+<line x1="70.0" y1="120.0" x2="630.0" y2="120.0" style="stroke:var(--fig-grid,#ccc);stroke-width:1"/>
+<text x="62.0" y="125.0" text-anchor="end" style="fill:var(--fig-ink,#222);font-size:15px">10³</text>
+<line x1="70.0" y1="20.0" x2="630.0" y2="20.0" style="stroke:var(--fig-grid,#ccc);stroke-width:1"/>
+<text x="62.0" y="25.0" text-anchor="end" style="fill:var(--fig-ink,#222);font-size:15px">10⁴</text>
+<line x1="70.0" y1="320.0" x2="70.0" y2="325.0" style="stroke:var(--fig-ink,#222);stroke-width:1"/>
+<text x="70.0" y="342.0" text-anchor="middle" style="fill:var(--fig-ink,#222);font-size:15px">1</text>
+<line x1="210.0" y1="320.0" x2="210.0" y2="325.0" style="stroke:var(--fig-ink,#222);stroke-width:1"/>
+<text x="210.0" y="342.0" text-anchor="middle" style="fill:var(--fig-ink,#222);font-size:15px">4</text>
+<line x1="350.0" y1="320.0" x2="350.0" y2="325.0" style="stroke:var(--fig-ink,#222);stroke-width:1"/>
+<text x="350.0" y="342.0" text-anchor="middle" style="fill:var(--fig-ink,#222);font-size:15px">16</text>
+<line x1="490.0" y1="320.0" x2="490.0" y2="325.0" style="stroke:var(--fig-ink,#222);stroke-width:1"/>
+<text x="490.0" y="342.0" text-anchor="middle" style="fill:var(--fig-ink,#222);font-size:15px">64</text>
+<line x1="630.0" y1="320.0" x2="630.0" y2="325.0" style="stroke:var(--fig-ink,#222);stroke-width:1"/>
+<text x="630.0" y="342.0" text-anchor="middle" style="fill:var(--fig-ink,#222);font-size:15px">256</text>
+<line x1="70.0" y1="320.0" x2="630.0" y2="320.0" style="stroke:var(--fig-ink,#222);stroke-width:1"/>
+<line x1="70.0" y1="20.0" x2="70.0" y2="320.0" style="stroke:var(--fig-ink,#222);stroke-width:1"/>
+<text x="644.0" y="325.0" text-anchor="start" style="fill:var(--fig-ink,#222);font-size:15px;font-style:italic">K</text>
+<polyline points="70.0,283.8 630.0,43.0" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:2;stroke-linejoin:round;stroke-dasharray:2 6"/>
+<polyline points="70.0,283.8 140.0,253.7 210.0,223.6 280.0,193.8 350.0,163.2 420.0,132.7 490.0,100.2 560.0,68.9 630.0,39.8" style="fill:none;stroke:var(--fig-b,#c2410c);stroke-width:2;stroke-linejoin:round"/>
+<circle cx="70.0" cy="283.8" r="3.6" style="fill:var(--fig-b,#c2410c);stroke:var(--fig-b,#c2410c);stroke-width:1.5"/>
+<circle cx="140.0" cy="253.7" r="3.6" style="fill:var(--fig-b,#c2410c);stroke:var(--fig-b,#c2410c);stroke-width:1.5"/>
+<circle cx="210.0" cy="223.6" r="3.6" style="fill:var(--fig-b,#c2410c);stroke:var(--fig-b,#c2410c);stroke-width:1.5"/>
+<circle cx="280.0" cy="193.8" r="3.6" style="fill:var(--fig-b,#c2410c);stroke:var(--fig-b,#c2410c);stroke-width:1.5"/>
+<circle cx="350.0" cy="163.2" r="3.6" style="fill:var(--fig-b,#c2410c);stroke:var(--fig-b,#c2410c);stroke-width:1.5"/>
+<circle cx="420.0" cy="132.7" r="3.6" style="fill:var(--fig-b,#c2410c);stroke:var(--fig-b,#c2410c);stroke-width:1.5"/>
+<circle cx="490.0" cy="100.2" r="3.6" style="fill:var(--fig-b,#c2410c);stroke:var(--fig-b,#c2410c);stroke-width:1.5"/>
+<circle cx="560.0" cy="68.9" r="3.6" style="fill:var(--fig-b,#c2410c);stroke:var(--fig-b,#c2410c);stroke-width:1.5"/>
+<circle cx="630.0" cy="39.8" r="3.6" style="fill:var(--fig-b,#c2410c);stroke:var(--fig-b,#c2410c);stroke-width:1.5"/>
+<polyline points="70.0,262.0 140.0,236.1 210.0,212.8 280.0,193.0 350.0,160.5 420.0,131.2 490.0,109.7 560.0,95.1" style="fill:none;stroke:var(--fig-a,#1456b8);stroke-width:2;stroke-linejoin:round"/>
+<circle cx="70.0" cy="262.0" r="3.6" style="fill:var(--fig-a,#1456b8);stroke:var(--fig-a,#1456b8);stroke-width:1.5"/>
+<circle cx="140.0" cy="236.1" r="3.6" style="fill:var(--fig-a,#1456b8);stroke:var(--fig-a,#1456b8);stroke-width:1.5"/>
+<circle cx="210.0" cy="212.8" r="3.6" style="fill:var(--fig-a,#1456b8);stroke:var(--fig-a,#1456b8);stroke-width:1.5"/>
+<circle cx="280.0" cy="193.0" r="3.6" style="fill:var(--fig-a,#1456b8);stroke:var(--fig-a,#1456b8);stroke-width:1.5"/>
+<circle cx="350.0" cy="160.5" r="3.6" style="fill:var(--fig-a,#1456b8);stroke:var(--fig-a,#1456b8);stroke-width:1.5"/>
+<circle cx="420.0" cy="131.2" r="3.6" style="fill:var(--fig-a,#1456b8);stroke:var(--fig-a,#1456b8);stroke-width:1.5"/>
+<circle cx="490.0" cy="109.7" r="3.6" style="fill:var(--fig-a,#1456b8);stroke:var(--fig-a,#1456b8);stroke-width:1.5"/>
+<circle cx="560.0" cy="95.1" r="3.6" style="fill:var(--fig-a,#1456b8);stroke:var(--fig-a,#1456b8);stroke-width:1.5"/>
+<polyline points="70.0,297.0 140.0,280.2 210.0,275.3 280.0,273.8 350.0,280.2 420.0,278.5 490.0,269.5 560.0,269.5" style="fill:none;stroke:var(--fig-a,#1456b8);stroke-width:2;stroke-linejoin:round;stroke-dasharray:6 5"/>
+<circle cx="70.0" cy="297.0" r="3.6" style="fill:none;stroke:var(--fig-a,#1456b8);stroke-width:1.5"/>
+<circle cx="140.0" cy="280.2" r="3.6" style="fill:none;stroke:var(--fig-a,#1456b8);stroke-width:1.5"/>
+<circle cx="210.0" cy="275.3" r="3.6" style="fill:none;stroke:var(--fig-a,#1456b8);stroke-width:1.5"/>
+<circle cx="280.0" cy="273.8" r="3.6" style="fill:none;stroke:var(--fig-a,#1456b8);stroke-width:1.5"/>
+<circle cx="350.0" cy="280.2" r="3.6" style="fill:none;stroke:var(--fig-a,#1456b8);stroke-width:1.5"/>
+<circle cx="420.0" cy="278.5" r="3.6" style="fill:none;stroke:var(--fig-a,#1456b8);stroke-width:1.5"/>
+<circle cx="490.0" cy="269.5" r="3.6" style="fill:none;stroke:var(--fig-a,#1456b8);stroke-width:1.5"/>
+<circle cx="560.0" cy="269.5" r="3.6" style="fill:none;stroke:var(--fig-a,#1456b8);stroke-width:1.5"/>
+</svg>
