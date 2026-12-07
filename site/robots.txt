@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://krm-demo.org/sitemap.xml

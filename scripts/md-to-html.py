@@ -39,6 +39,9 @@ from markdown.extensions.toc import slugify_unicode
 import publish_dates
 
 REPO_URL = "https://github.com/krm-demo/krm-demo-org-site"
+# Canonical and hreflang links are absolute and always name the live site, also in the preview build:
+# search engines then index krm-demo.org and treat the preview as a copy of it.
+SITE_URL = "https://krm-demo.org/"
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 LANG_NAMES = {"en": "English", "ru": "Русский"}
@@ -280,8 +283,11 @@ def main(src, dst):
             else:
                 items.append(f'<a class="lang-badge" href="{name}.{code}.html" hreflang="{code}" lang="{code}" '
                              f'title="{full}">{label}</a>')
-            alternates += f'    <link rel="alternate" hreflang="{code}" href="{name}.{code}.html">\n'
+            alternates += f'    <link rel="alternate" hreflang="{code}" href="{SITE_URL}{name}.{code}.html">\n'
+        default = "en" if "en" in langs else langs[0]
+        alternates += f'    <link rel="alternate" hreflang="x-default" href="{SITE_URL}{name}.{default}.html">\n'
         switcher = f'<span class="lang-switch" title="{ui["versions"]}">{"".join(items)}</span>'
+    alternates = f'    <link rel="canonical" href="{SITE_URL}{os.path.basename(dst)}">\n' + alternates
 
     toc_html = ""
     if toc:
