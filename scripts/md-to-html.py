@@ -224,6 +224,7 @@ def main(src, dst):
         text = f.read()
     title = re.search(r"^# (.+)$", text, re.M).group(1).strip()
     title = re.sub(r"\$([^$]+)\$", r"\1", title)
+    title = re.sub(r"`([^`]+)`", r"\1", title)
 
     text, formulas = protect_math(text)
     md = markdown.Markdown(
