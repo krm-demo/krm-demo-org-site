@@ -123,6 +123,8 @@ sudo dnf install th-tool     # или: sudo yum install th-tool
 | `release-internal` | вручную | один раз собирает и тестирует, подписывает и публикует следующую внутреннюю версию: GitHub Packages, GitHub pre-release с подписанным бандлом для Maven Central, документацию |
 | `release-public` | вручную, с подтверждением | выкладывает бандл внутреннего релиза на Maven Central без повторной сборки, проверяет его через JBang, запускает th-tool-native |
 
+Как устроена сама работа (задачи как GitHub issues, несколько сессий одновременно, решает CI, а выпускает владелец), описано в [How core-utils is built](https://github.com/krm-demo/core-utils/blob/main/docs/how-it-is-built.md).
+
 Что показывают [GitHub Pages core-utils](https://krm-demo.github.io/core-utils/):
 
 - [`/`](https://krm-demo.github.io/core-utils/): каталог релизов, отрендеренный самим th-tool;
@@ -140,7 +142,7 @@ sudo dnf install th-tool     # или: sudo yum install th-tool
 1. [krm-demo/th-tool-native](https://github.com/krm-demo/th-tool-native): сборщик, его README и [релизы](https://github.com/krm-demo/th-tool-native/releases).
 2. [krm-demo/homebrew-native](https://github.com/krm-demo/homebrew-native), [krm-demo/scoop-native](https://github.com/krm-demo/scoop-native), [krm-demo/linux-native](https://github.com/krm-demo/linux-native): каналы.
 3. [core-utils#42](https://github.com/krm-demo/core-utils/issues/42): GraalVM нет в core-utils; [core-utils#48](https://github.com/krm-demo/core-utils/issues/48): krm-demo-release-bot.
-4. [GitHub Pages core-utils](https://krm-demo.github.io/core-utils/) и [th-tool everywhere](https://github.com/krm-demo/core-utils/blob/main/docs/th-tool-everywhere.md).
+4. [How core-utils is built](https://github.com/krm-demo/core-utils/blob/main/docs/how-it-is-built.md), [GitHub Pages core-utils](https://krm-demo.github.io/core-utils/) и [th-tool everywhere](https://github.com/krm-demo/core-utils/blob/main/docs/th-tool-everywhere.md).
 5. [GraalVM Native Image](https://www.graalvm.org/latest/reference-manual/native-image/), [метаданные достижимости](https://www.graalvm.org/latest/reference-manual/native-image/metadata/) и [трассирующий агент](https://www.graalvm.org/latest/reference-manual/native-image/metadata/AutomaticMetadataCollection/).
 6. [JEP 483: Ahead-of-Time Class Loading & Linking](https://openjdk.org/jeps/483).
 7. [GitHub Apps: аутентификация в воркфлоу](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/making-authenticated-api-requests-with-a-github-app-in-a-github-actions-workflow).
