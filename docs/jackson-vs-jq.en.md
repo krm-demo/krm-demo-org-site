@@ -1,6 +1,6 @@
 # How Mr. Jackson beat Ms. jq once he moved to GraalVM (and then Go showed up)
 
-*A story about one small Java tool, nine runtimes and a benchmark that was meant to crown Java and ended up humbling everybody, Java included. Every number below comes from [benchmark run №9](https://github.com/krm-demo/ai-misc-graalvm/releases/tag/json-table-bench-9) of 2026-11-20; the code is in [krm-demo/ai-misc-graalvm](https://github.com/krm-demo/ai-misc-graalvm).*
+*A story about one small Java tool, nine runtimes and a benchmark that was meant to crown Java and ended up humbling everybody, Java included. Every number below comes from [benchmark run №9](https://github.com/krm-demo/ai-benchmarks/releases/tag/json-table-bench-9) of 2026-11-20; the code is in [krm-demo/ai-benchmarks, json-benchmark](https://github.com/krm-demo/ai-benchmarks/tree/main/json-benchmark).*
 
 **The short version.** [Jackson](https://github.com/FasterXML/jackson){: .tech}, the library most [Java](https://dev.java/){: .tech} programs use to read and write JSON, works in a [GraalVM](https://www.graalvm.org/){: .tech} native image without giving anything up, as long as you list in advance every class it has to read. Compiled that way, a small Java tool starts about 40 times faster than the same code on an ordinary JVM. It ties with [jq](https://jqlang.org/){: .cmd}, the small command-line JSON tool that most Linux systems already have, on tiny files and beats it 3 to 5 times on bigger ones. Then [Go](https://go.dev/){: .tech} walked in and was faster than everybody, at every size, on every platform.
 
@@ -10,11 +10,11 @@ It started with a doubt. [GraalVM](https://www.graalvm.org/){: .tech}, a JDK fro
 
 To find out, we wrote tests that run twice, once on an ordinary JVM and once as a native executable: records, nested records, builders, polymorphic types, generic lists, [Spring Boot](https://spring.io/projects/spring-boot){: .tech}.
 
-The answer is a guest list. A native image is a party with a strict bouncer: only the classes on the list get in. Write a class down and Jackson works exactly as on the JVM. Forget one, even a small nested type travelling as somebody's plus-one, and nothing complains while the image is built. It fails only when the program runs and meets that type for the first time. So the tests that run as a native executable are not optional. The details, with links to every test, are in [Jackson in a GraalVM native image](https://github.com/krm-demo/ai-misc-graalvm/blob/main/docs/jackson-native-image.md).
+The answer is a guest list. A native image is a party with a strict bouncer: only the classes on the list get in. Write a class down and Jackson works exactly as on the JVM. Forget one, even a small nested type travelling as somebody's plus-one, and nothing complains while the image is built. It fails only when the program runs and meets that type for the first time. So the tests that run as a native executable are not optional. The details, with links to every test, are in [Jackson in a GraalVM native image](https://github.com/krm-demo/ai-benchmarks/blob/main/json-benchmark/docs/jackson-native-image.md).
 
 ## 2. The tool
 
-Tests prove that something works, but not how fast it is. For that we needed a real program, small enough to rewrite in other languages. Meet [json-table](https://github.com/krm-demo/ai-misc-graalvm/tree/main/json-table){: .cmd}: it reads a JSON array of objects and prints it as a table.
+Tests prove that something works, but not how fast it is. For that we needed a real program, small enough to rewrite in other languages. Meet [json-table](https://github.com/krm-demo/ai-benchmarks/tree/main/json-benchmark/json-table){: .cmd}: it reads a JSON array of objects and prints it as a table.
 
 What goes in:
 
@@ -55,7 +55,7 @@ The races were held by [GitHub Actions](https://docs.github.com/actions){: .tech
 
 ## 4. The results
 
-Linux on Intel, mean time of one run, fastest first. The other platforms are in the [full report](https://github.com/krm-demo/ai-misc-graalvm/releases/tag/json-table-bench-9).
+Linux on Intel, mean time of one run, fastest first. The other platforms are in the [full report](https://github.com/krm-demo/ai-benchmarks/releases/tag/json-table-bench-9).
 
 | Runner | 10 objects | 1,000 objects | 100,000 objects |
 | --- | ---: | ---: | ---: |
@@ -93,8 +93,8 @@ The whole thing was built in conversations with [Claude](https://www.anthropic.c
 
 ## References
 
-- Repository: [krm-demo/ai-misc-graalvm](https://github.com/krm-demo/ai-misc-graalvm), with the tool, the five other versions and the benchmark workflow.
-- Benchmark reports: [the latest](https://github.com/krm-demo/ai-misc-graalvm/releases/latest) and [run №9](https://github.com/krm-demo/ai-misc-graalvm/releases/tag/json-table-bench-9) used in this article.
-- [Jackson in a GraalVM native image](https://github.com/krm-demo/ai-misc-graalvm/blob/main/docs/jackson-native-image.md): what has to be registered, with tests.
+- Repository: [krm-demo/ai-benchmarks, json-benchmark](https://github.com/krm-demo/ai-benchmarks/tree/main/json-benchmark), with the tool, the five other versions and the benchmark workflow.
+- Benchmark reports: [the latest](https://github.com/krm-demo/ai-benchmarks/releases/latest) and [run №9](https://github.com/krm-demo/ai-benchmarks/releases/tag/json-table-bench-9) used in this article.
+- [Jackson in a GraalVM native image](https://github.com/krm-demo/ai-benchmarks/blob/main/json-benchmark/docs/jackson-native-image.md): what has to be registered, with tests.
 - [GraalVM Native Image](https://www.graalvm.org/latest/reference-manual/native-image/) documentation.
 - [Jackson](https://github.com/FasterXML/jackson), [Picocli](https://picocli.info/), [jq](https://jqlang.org/), [hyperfine](https://github.com/sharkdp/hyperfine).
