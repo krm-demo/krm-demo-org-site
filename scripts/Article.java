@@ -49,7 +49,7 @@ import java.util.stream.Stream;
  *       [Jackson](https://github.com/FasterXML/jackson){: .tech} for libraries, platforms and products,
  *       [jq](https://jqlang.org/){: .cmd} for command-line tools. Links that leave the site open in a new tab.</li>
  *   <li>Figures: ![description](figures/name.svg) on its own line, followed by a caption paragraph. The SVG is drawn
- *       into the page, so that it takes the colours of the current skin (see scripts/make-figures.py).</li>
+ *       into the page, so that it takes the colours of the current skin (see scripts/Figures.java).</li>
  * </ul>
  */
 public final class Article {
