@@ -46,7 +46,8 @@ If KaTeX can't parse a formula, the build stops and KaTeX's message shows the fo
 These are not part of the build. Run them after changing what they draw, then commit the results:
 
 ```bash
-scripts/make-figures.py              # docs/figures/*.svg (needs NumPy and SciPy, and core-utils for the formulas)
+java -cp "$TH_TOOL_HOME/lib/*" scripts/Figures.java   # docs/figures/*.svg of gauss-integral (or name figures: gauss-bell ...)
+scripts/make-figures.py              # the other docs/figures/*.svg (NumPy and SciPy, and core-utils for the formulas)
 scripts/make-favicons.py             # site/icons/, site/favicon.ico (needs rsvg-convert and ImageMagick)
 ```
 
