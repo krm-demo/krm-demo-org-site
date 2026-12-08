@@ -49,7 +49,7 @@ Sources of https://krm-demo.org.
   in `data-ru-text` / `data-ru-placeholder` / `data-ru-label` attributes (written by hand in `index.html`, generated from
   the profiles by `scripts/Home.java`); articles only in English stay English. On an article the switch opens the
   translation, or is greyed out when there is none. The footer (`build-site-info.js`) speaks both languages.
-- `scripts/install-build-deps.sh` — installs what the build needs (Python: `markdown`, `pygments`; Node: `katex`). Run it once before a local build.
+- `scripts/install-build-deps.sh` — installs what the build needs (Node: `katex`, `highlight.js`). Run it once before a local build.
 - `site/visits.html` + `site/visits-page.js` — the visits page: one request to the shared visits API drawn as cards, a chart by day, a table by article (click one to see only its readers), a map, countries, cities, devices, systems, browsers, languages and site versions, and the request itself with a downloadable JSON snapshot.
 - `site/site-visits.js` — the footer's second line, "Site visits: N today · N last 7 days · N last 30 days · N all time", from the shared visits API ([ai-sites-visits](https://github.com/krm-demo/ai-sites-visits)); page views are sent by its `visits.js`. Empty on the preview, which is not counted.
 - `site/build-site-info.js` also shares its date wording as `window.krmTime` (`relative`, `natural`); `home.js` uses it for the
@@ -105,8 +105,8 @@ without it the page follows the system's light or dark setting. A skin is one bl
 
 ```bash
 # 0. Try it locally (no commit needed)
-scripts/install-build-deps.sh              # once: Python and Node packages for the article pages (see "Build")
-scripts/build.sh local && python3 -m http.server -d dist 8000     # open http://localhost:8000
+scripts/install-build-deps.sh              # once: the Node packages for the article pages (see "Build")
+scripts/build.sh local && jwebserver -d "$PWD/dist" -p 8000       # open http://localhost:8000
 
 # 1. Preview: commit and push to main, then check the GitHub Pages URL
 git commit -am "Rework header"
@@ -237,10 +237,9 @@ Python 3, Node.js, a JDK 25, and a clone of [core-utils](https://github.com/krm-
 ```bash
 git clone https://github.com/krm-demo/core-utils.git                # once: th-tool, next to the site
 git clone https://github.com/krm-demo/krm-demo-org-site.git && cd krm-demo-org-site
-python3 -m venv .venv && . .venv/bin/activate                       # once (and ". .venv/bin/activate" in a new shell)
-scripts/install-build-deps.sh                                       # once: markdown, pygments, katex
-scripts/build.sh local                                              # dist/: every page, about half a minute
-python3 -m http.server -d dist 8000                                 # open http://localhost:8000
+scripts/install-build-deps.sh                                       # once: katex, highlight.js into node_modules
+scripts/build.sh local                                              # dist/: every page, about 15 seconds
+jwebserver -d "$PWD/dist" -p 8000                                   # open http://localhost:8000 (comes with the JDK)
 ```
 
 More (what each part needs, targets, figures and icons, preview and release): [scripts/README.md](scripts/README.md).
