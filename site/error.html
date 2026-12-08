@@ -5,10 +5,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <!-- This page is served for any missing address, at any depth, so it carries its own few styles
-         instead of linking site.css by a relative path. -->
+         instead of linking site.css by a relative path, and takes the header kit by its full address. -->
+    <link rel="stylesheet" href="https://krm-demo.org/kit/v1/head.css">
+    <script src="https://krm-demo.org/kit/v1/head.js"></script>
     <style>
         body { margin: 0; font: 1.0625rem/1.6 "Avenir Next", "Segoe UI", system-ui, sans-serif; background: #fbfcfe; color: #18212c; }
-        header { background: #8a1c1c; color: #fff; padding: 0.7rem 1.25rem; font-size: 1.5rem; font-weight: 650; }
         main { max-width: 40rem; margin: 3rem auto; padding: 0 1.25rem; }
         a { color: #1456b8; text-decoration: none; }
         a:hover { color: #0a3476; }
@@ -17,7 +18,7 @@
 </head>
 <body>
 
-<header>krm-demo</header>
+<header class="krm-head"><div class="krm-head-row"><span class="krm-brand"><a class="krm-br" href="https://krm-demo.org/" aria-label="krm-demo.org">[(</a><a class="krm-name" href="/">krm-demo</a><span class="krm-sep" aria-hidden="true">/</span><a class="krm-page" href="/">page not found</a><a class="krm-br" href="https://krm-demo.org/" aria-hidden="true" tabindex="-1">)]</a></span></div></header>
 
 <main>
     <h1>This page does not exist</h1>
