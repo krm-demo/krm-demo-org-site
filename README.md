@@ -175,6 +175,8 @@ browser ──https──▶ CloudFront E3QPJMC44SZLZV ──http──▶ S3 we
 - CloudFront distribution `E3QPJMC44SZLZV` (`d32q0v8m1f1zsx.cloudfront.net`): aliases `krm-demo.org`, `www.krm-demo.org`;
   viewer HTTP → HTTPS redirect; cache policy *CachingOptimized* (respects the files' `max-age`); price class 100 (NA + EU edges).
 - CloudFront function `krm-demo-org-www-redirect` (viewer request): 301 from `www.krm-demo.org/...` to `https://krm-demo.org/...`.
+- Cache behavior `/kit/v1/fonts/*`: the default settings plus the response headers policy *Managed-SimpleCORS*
+  (`Access-Control-Allow-Origin: *`), so pages on other domains can use the header kit's fonts.
 - ACM certificate (must be in **us-east-1** for CloudFront) for `krm-demo.org` + `www.krm-demo.org`, validated by DNS;
   the two `_….krm-demo.org` CNAME records in Route 53 keep it auto-renewing — **do not delete them**.
 - Route 53 zone `krm-demo.org`: A + AAAA alias records for `krm-demo.org` and `www.krm-demo.org` → the CloudFront distribution.
