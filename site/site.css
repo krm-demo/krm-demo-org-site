@@ -472,11 +472,12 @@ article code { font-size: 0.875em; background: var(--surface); padding: 0.1em 0.
 article pre { margin: 1rem 0 1.25rem; padding: 0.9rem 1rem; overflow-x: auto; background: var(--surface); border-radius: 0.4rem; font-size: 0.8125rem; line-height: 1.55; tab-size: 4; }
 article pre code { background: none; padding: 0; font-size: inherit; }
 html[data-skin="pulp"] article pre, html[data-skin="scientific"] article pre { border: 1px solid var(--rule); border-radius: 0; }
-.code .k, .code .kd, .code .kn, .code .kr, .code .kt, .code .kc, .code .ow { color: var(--tok-kw); font-weight: 600; }
-.code .s, .code .s1, .code .s2, .code .sa, .code .sb, .code .se, .code .si { color: var(--tok-str); }
-.code .c, .code .c1, .code .cm, .code .sd, .code .cp { color: var(--tok-com); font-style: italic; }
-.code .m, .code .mi, .code .mf, .code .mh, .code .il { color: var(--tok-num); }
-.code .nf, .code .nc, .code .fm { color: var(--tok-fn); font-weight: 600; }
+/* Highlighting by highlight.js at build time (scripts/node-render.js): five kinds of token, coloured by the skin. */
+.code .hljs-keyword, .code .hljs-literal, .code .hljs-type { color: var(--tok-kw); font-weight: 600; }
+.code .hljs-string, .code .hljs-regexp { color: var(--tok-str); }
+.code .hljs-comment, .code .hljs-meta { color: var(--tok-com); font-style: italic; }
+.code .hljs-number { color: var(--tok-num); }
+.code .hljs-title { color: var(--tok-fn); font-weight: 600; }
 
 /* Statements (definitions, theorems) and collapsible proofs */
 article blockquote { margin: 1.25rem 0; padding: 0.7rem 1.1rem; border-left: 3px solid var(--accent); background: var(--statement-bg); }
@@ -499,7 +500,7 @@ article .katex { font-size: 1.05em; }
 article .katex-display { margin: 1rem 0; padding: 0.15rem 0; overflow-x: auto; overflow-y: hidden; }
 
 /* Figures: SVG drawn into the page, so the lines take the skin's colours. The caption is the next paragraph. */
-/* Technologies named in an article (see scripts/md-to-html.py): a library, platform or product, and a command-line tool. */
+/* Technologies named in an article (see scripts/Article.java): a library, platform or product, and a command-line tool. */
 article a.tech { color: var(--accent); font-weight: 600; }
 article a.cmd { font-family: var(--font-mono); font-size: 0.9em; color: var(--accent); background: var(--surface); padding: 0.05em 0.3em; border-radius: 0.25em; }
 article a.tech:hover, article a.cmd:hover { color: var(--link-hover); }   /* no underline: it breaks the line of the text */

@@ -9,9 +9,11 @@ without publishing it.
 ## What you need
 
 - **Python 3** with `markdown` and `pygments`, which turn the articles `docs/*.md` into pages.
-- **Node.js** with `katex`, which renders the formulas at build time and supplies its stylesheet and fonts.
+- **Node.js** with `katex` and `highlight.js`, which draw the formulas and highlight the code at build time
+  ([`node-render.js`](node-render.js)); `katex` also supplies its stylesheet and fonts.
 - **A JDK 25 and th-tool**, which render the home page (`site/index.html`, a template, with
-  [`Home.java`](Home.java)). [`th-tool.sh`](th-tool.sh) takes th-tool from `$TH_TOOL_HOME` (an installed
+  [`Home.java`](Home.java)), the article pages (`site/article.html`, with [`Article.java`](Article.java)) and
+  the sitemap. [`th-tool.sh`](th-tool.sh) takes th-tool from `$TH_TOOL_HOME` (an installed
   distribution, with `lib/*.jar`), or builds it with Gradle from a clone of
   [krm-demo/core-utils](https://github.com/krm-demo/core-utils) next to this one (`../core-utils`, or wherever
   `$CORE_UTILS_DIR` points).

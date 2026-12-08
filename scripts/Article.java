@@ -1,0 +1,424 @@
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import org.apache.commons.text.StringEscapeUtils;
+import org.krmdemo.thtool.helpers.MarkdownHelper;
+import org.krmdemo.thtool.helpers.PathHistory;
+
+import java.io.File;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.OffsetDateTime;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.TreeSet;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.stream.Stream;
+
+/**
+ * An article page of the site, for the template site/article.html (th-tool, as {@code cu.article}).
+ *
+ * <p>scripts/build.sh writes a stub {@code build/pages/<name>[.<lang>].html.th} for every docs/*.md, which includes
+ * site/article.html; the template asks {@link #page} for the pieces of the page by the stub's name. The Markdown is
+ * turned into HTML by th-tool's own {@link MarkdownHelper}; the formulas (KaTeX) and the code (highlight.js) are drawn
+ * by scripts/node-render.js, one Node process per page.
+ *
+ * <p>What the Markdown may contain, beyond the usual:
+ * <ul>
+ *   <li>Language: taken from the file name (chebyshev.ru.md: "ru"); without a suffix the article is English. The other
+ *       docs/&lt;name&gt;.&lt;lang&gt;.md files are its translations; each page gets a switcher for them.</li>
+ *   <li>Sections: a heading that starts with a number ("## 3. Title", "### 1.4 Title") gets the id "s3" / "s1-4",
+ *       the same in every language. Link to it from any article as [§1.4](chebyshev.en.md#s1-4); the ".md" becomes
+ *       ".html" on the site, and on GitHub the same link opens the Markdown file.</li>
+ *   <li>Math: $...$ (inline) and $$...$$ (display), drawn here with KaTeX, so the page needs only its stylesheet. A
+ *       formula KaTeX cannot parse stops the build. Without Node or KaTeX the browser draws the formulas.</li>
+ *   <li>Code: fenced blocks with a language (```python) are highlighted with highlight.js, if it is installed.</li>
+ *   <li>Proofs and long listings: &lt;details markdown="1"&gt;&lt;summary&gt;Proof&lt;/summary&gt; (a blank line)
+ *       ... &lt;/details&gt;.</li>
+ *   <li>Technologies: link the first mention of every library, tool or platform to its official page and mark it:
+ *       [Jackson](https://github.com/FasterXML/jackson){: .tech} for libraries, platforms and products,
+ *       [jq](https://jqlang.org/){: .cmd} for command-line tools. Links that leave the site open in a new tab.</li>
+ *   <li>Figures: ![description](figures/name.svg) on its own line, followed by a caption paragraph. The SVG is drawn
+ *       into the page, so that it takes the colours of the current skin (see scripts/make-figures.py).</li>
+ * </ul>
+ */
+public final class Article {
+
+    static final String REPO_URL = "https://github.com/krm-demo/krm-demo-org-site";
+    /** Canonical and hreflang links name the live site, also in the preview: search engines index krm-demo.org. */
+    static final String SITE_URL = "https://krm-demo.org/";
+    static final Path DOCS = Path.of("docs");
+    static final Map<String, String> LANG_NAMES = Map.of("en", "English", "ru", "Русский");
+    static final Map<String, Map<String, String>> UI = Map.of(
+        "en", Map.of("home", "Home", "section", "The Collection", "versions", "Read in", "contents", "Contents",
+            "anchor", "Link to this section"),
+        "ru", Map.of("home", "Главная", "section", "Запасники", "versions", "Читать на", "contents", "Содержание",
+            "anchor", "Ссылка на этот раздел"));
+    static final List<String> REFERENCE_HEADINGS = List.of("references", "литература", "источники");
+
+    /** Math already drawn: only the stylesheet (copied into dist/vendor/katex by scripts/build.sh). */
+    static final String MATH_HEAD_STATIC = "    <link rel=\"stylesheet\" href=\"vendor/katex/katex.min.css\">\n";
+    /** Without KaTeX where the site is built: the browser draws the formulas. */
+    static final String MATH_HEAD_BROWSER = """
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css">
+            <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js"></script>
+            <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/contrib/auto-render.min.js"
+                    onload="renderMathInElement(document.querySelector('main'), {delimiters: [
+                        {left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}],
+                        throwOnError: false});"></script>
+        """.indent(4).replace("\n    \n", "\n");
+
+    private static final ObjectMapper JSON = new ObjectMapper();
+    private static final Pattern MATH = Pattern.compile(
+        "<div class=\"math display\">(.*?)</div>|<span class=\"math (inline|display)\">(.*?)</span>", Pattern.DOTALL);
+    private static final Pattern CODE = Pattern.compile(
+        "<pre><code(?: class=\"language-([\\w+-]+)\")?>(.*?)</code></pre>", Pattern.DOTALL);
+    private static final Pattern HEADING = Pattern.compile("<h([1-6])(?: id=\"[^\"]*\")?>(.*?)</h\\1>", Pattern.DOTALL);
+
+    private Article() {
+    }
+
+    /**
+     * @param stub the stub being rendered: build/pages/&lt;name&gt;[.&lt;lang&gt;].html.th
+     * @return the pieces of the page, ready to print: lang, title, description, head (canonical, alternates, math),
+     *     source, section, home, switcher, dates, body, toc, layoutClass
+     */
+    public static Map<String, Object> page(File stub) {
+        String base = stub.getName().replaceFirst("\\.html(\\.th)?$", "");
+        Path src = DOCS.resolve(base + ".md");
+        Matcher nl = Pattern.compile("(.*)\\.([a-z]{2})").matcher(base);
+        String name = nl.matches() ? nl.group(1) : base;
+        String lang = nl.matches() ? nl.group(2) : "en";
+        Map<String, String> ui = UI.getOrDefault(lang, UI.get("en"));
+        String text = read(src);
+
+        Matcher t = Pattern.compile("^# (.+)$", Pattern.MULTILINE).matcher(text);
+        if (!t.find()) {
+            throw new IllegalStateException(src + ": no title (# ...)");
+        }
+        String title = t.group(1).strip().replaceAll("\\$([^$]+)\\$", "$1").replaceAll("`([^`]+)`", "$1");
+
+        // th-tool's md turns every link to a .md file into .html; only the articles (docs/<name>.md, no folder) are
+        // pages, a link into a folder (projects/x/summary.md) is a file of the site and stays as it is
+        text = Pattern.compile("\\]\\(([^)\\s]*/[^)\\s/]+)\\.md([)#])").matcher(text).replaceAll("]($1.MDFILE$2");
+        String body = new MarkdownHelper().html(text).replace(".MDFILE", ".md")
+            .replace("<details markdown=\"1\">", "<details>")
+            .replaceAll("<(th|td) align=\"(\\w+)\"", "<$1 style=\"text-align: $2;\"")
+            .replaceAll("<a href=\"([^\"]*)\" class=\"([^\"]*)\"", "<a class=\"$2\" href=\"$1\"");
+        // quotes in text as they are (&quot; only inside attributes)
+        body = Pattern.compile(">([^<]*)<").matcher(body)
+            .replaceAll(m -> Matcher.quoteReplacement(">" + m.group(1).replace("&quot;", "\"") + "<"));
+        Rendered r = render(body, src);
+        body = r.html;
+
+        // headings: ids as before (numbered "s3", "references", else a slug), a "#" link, the contents of h2 and h3
+        List<String[]> toc = new ArrayList<>();          // {level, id, inner HTML}
+        TreeSet<String> used = new TreeSet<>();
+        body = HEADING.matcher(body).replaceAll(m -> {
+            int level = Integer.parseInt(m.group(1));
+            String inner = m.group(2);
+            if (level == 1) {
+                return Matcher.quoteReplacement("<h1>" + inner + "</h1>");
+            }
+            String id = unique(sectionId(StringEscapeUtils.unescapeHtml4(inner.replaceAll("<[^>]+>", ""))), used);
+            if (level <= 3) {
+                toc.add(new String[]{String.valueOf(level), id, inner});
+            }
+            return Matcher.quoteReplacement("<h" + level + " id=\"" + id + "\">" + inner + "<a class=\"anchor\" href=\"#"
+                + id + "\" title=\"" + ui.get("anchor") + "\">#</a></h" + level + ">");
+        });
+        String tocList = tocList(toc);
+
+        body = inlineFigures(body);
+        body = body.replace("<table>", "<div class=\"table-wrap\"><table>").replace("</table>", "</table></div>");
+        // links to the site's own pages are written as https://krm-demo.org/<path> (they work on GitHub too);
+        // on the site they are relative, so the preview stays in the preview
+        body = body.replaceAll("href=\"https://krm-demo\\.org/([^\"#][^\"]*)\"", "href=\"$1\"");
+        body = Pattern.compile("<a\\s[^>]*>").matcher(body).replaceAll(m -> Matcher.quoteReplacement(external(m.group())));
+
+        // the first paragraph, without markup, as the description
+        Matcher first = Pattern.compile("<p>(.*?)</p>", Pattern.DOTALL).matcher(body);
+        String plain = first.find() ? first.group(1).replaceAll("<[^>]+>", "") : "";
+        plain = StringEscapeUtils.unescapeHtml4(plain).replaceAll("\\s+", " ").strip();
+        if (plain.length() > 200) {
+            plain = plain.substring(0, 200);
+            plain = plain.substring(0, Math.max(0, plain.lastIndexOf(' ')));
+        }
+        String description = escape(plain);
+
+        // translations: docs/<name>.<lang>.md next to this one
+        List<String> langs = new ArrayList<>();
+        try (Stream<Path> files = Files.list(DOCS)) {
+            files.map(p -> p.getFileName().toString()).filter(f -> f.matches(Pattern.quote(name) + "\\.[a-z]{2}\\.md"))
+                .map(f -> f.substring(name.length() + 1, name.length() + 3)).sorted().forEach(langs::add);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+        StringBuilder switcher = new StringBuilder();
+        StringBuilder alternates = new StringBuilder();
+        if (langs.size() > 1) {
+            StringBuilder items = new StringBuilder();
+            for (String code : langs) {
+                String label = code.toUpperCase(Locale.ROOT);
+                String full = LANG_NAMES.getOrDefault(code, code);
+                items.append(code.equals(lang)
+                    ? "<span class=\"lang-badge active\" lang=\"" + code + "\" title=\"" + full + "\">" + label + "</span>"
+                    : "<a class=\"lang-badge\" href=\"" + name + "." + code + ".html\" hreflang=\"" + code + "\" lang=\""
+                        + code + "\" title=\"" + full + "\">" + label + "</a>");
+                alternates.append("    <link rel=\"alternate\" hreflang=\"").append(code).append("\" href=\"")
+                    .append(SITE_URL).append(name).append('.').append(code).append(".html\">\n");
+            }
+            String def = langs.contains("en") ? "en" : langs.get(0);
+            alternates.append("    <link rel=\"alternate\" hreflang=\"x-default\" href=\"").append(SITE_URL).append(name)
+                .append('.').append(def).append(".html\">\n");
+            switcher.append("<span class=\"lang-switch\" title=\"").append(ui.get("versions")).append("\">")
+                .append(items).append("</span>");
+        }
+        String head = "    <link rel=\"canonical\" href=\"" + SITE_URL + base + ".html\">\n" + alternates
+            + (r.formulas == 0 ? "" : r.mathInBrowser ? MATH_HEAD_BROWSER : MATH_HEAD_STATIC);
+
+        String tocHtml = "";
+        if (!tocList.isEmpty()) {
+            // narrow screens: a collapsed copy after the title and its note; wide screens: the side column
+            String inline = "<details class=\"toc-inline\"><summary>" + ui.get("contents") + "</summary>" + tocList
+                + "</details>";
+            body = Pattern.compile("(<h1>.*?</h1>\\s*<p>.*?</p>)", Pattern.DOTALL).matcher(body)
+                .replaceFirst(m -> Matcher.quoteReplacement(m.group(1) + "\n" + inline));
+            tocHtml = "    <nav class=\"toc\" aria-label=\"" + ui.get("contents") + "\">\n"
+                + "        <details open><summary>" + ui.get("contents") + "</summary>" + tocList + "</details>\n"
+                + "    </nav>\n";
+        }
+
+        Map<String, Object> page = new LinkedHashMap<>();
+        page.put("lang", lang);
+        page.put("title", escape(title));
+        page.put("description", description);
+        page.put("head", head);
+        page.put("source", "docs/" + base + ".md");
+        page.put("section", ui.get("section"));
+        page.put("home", ui.get("home"));
+        page.put("switcher", switcher.toString());
+        page.put("dates", dates(name, lang, REPO_URL + "/blob/main/docs/" + base + ".md"));
+        page.put("body", body);
+        page.put("toc", tocHtml);
+        page.put("layoutClass", tocList.isEmpty() ? " no-toc" : "");
+        return page;
+    }
+
+    // ----------------------------------------------------------------------------------- math and code (Node) ---
+
+    record Rendered(String html, int formulas, boolean mathInBrowser) {
+    }
+
+    /** The formulas and the code blocks of a page drawn by scripts/node-render.js, in one Node process. */
+    static Rendered render(String html, Path src) {
+        ObjectNode input = JSON.createObjectNode();
+        ArrayNode math = input.putArray("math");
+        ArrayNode code = input.putArray("code");
+        Matcher mm = MATH.matcher(html);
+        while (mm.find()) {
+            boolean display = mm.group(1) != null || "display".equals(mm.group(2));
+            math.addObject().put("tex", StringEscapeUtils.unescapeHtml4(display && mm.group(1) != null ? mm.group(1)
+                : mm.group(3))).put("display", display);
+        }
+        Matcher cm = CODE.matcher(html);
+        while (cm.find()) {
+            code.addObject().put("lang", cm.group(1)).put("text", StringEscapeUtils.unescapeHtml4(cm.group(2)));
+        }
+        JsonNode out = node(input, src);
+        boolean inBrowser = math.size() > 0 && !out.path("math").isArray();
+        int[] i = {0, 0};
+        String withMath = MATH.matcher(html).replaceAll(m -> {
+            int k = i[0]++;
+            if (inBrowser) {
+                String tex = m.group(1) != null ? m.group(1) : m.group(3);
+                boolean display = m.group(1) != null || "display".equals(m.group(2));
+                boolean alone = m.group(1) != null && html.lastIndexOf("<p>", m.start()) <= html.lastIndexOf("</p>", m.start());
+                return Matcher.quoteReplacement(display ? (alone ? "<p>$$" + tex + "$$</p>" : "$$" + tex + "$$")
+                    : "$" + tex + "$");
+            }
+            String k2 = out.path("math").path(k).asText();
+            // a display formula alone in its paragraph stands in a <p> of its own, as Python-Markdown had it
+            boolean alone = m.group(1) != null && html.lastIndexOf("<p>", m.start()) <= html.lastIndexOf("</p>", m.start());
+            return Matcher.quoteReplacement(alone ? "<p>" + k2 + "</p>" : k2);
+        });
+        String withCode = CODE.matcher(withMath).replaceAll(m -> {
+            int k = i[1]++;
+            JsonNode h = out.path("code").path(k);
+            String inner = h.isTextual() ? h.asText() : m.group(2);
+            return Matcher.quoteReplacement("<div class=\"code\"><pre><code"
+                + (m.group(1) != null ? " class=\"language-" + m.group(1) + "\"" : "") + ">" + inner + "</code></pre></div>");
+        });
+        return new Rendered(withCode, math.size(), inBrowser);
+    }
+
+    /** Runs scripts/node-render.js: {math: [html] or null (no KaTeX), code: [html or null]}; {} without Node. */
+    static JsonNode node(JsonNode input, Path src) {
+        if (input.path("math").isEmpty() && input.path("code").isEmpty()) {
+            return JSON.createObjectNode();
+        }
+        try {
+            Process p = new ProcessBuilder("node", "scripts/node-render.js").redirectError(ProcessBuilder.Redirect.PIPE)
+                .start();
+            try (var in = p.getOutputStream()) {
+                in.write(JSON.writeValueAsBytes(input));
+            }
+            byte[] out = p.getInputStream().readAllBytes();
+            String err = new String(p.getErrorStream().readAllBytes(), StandardCharsets.UTF_8);
+            int exit = p.waitFor();
+            if (exit != 0) {
+                throw new IllegalStateException(src + ": KaTeX could not draw a formula:\n" + err);
+            }
+            return JSON.readTree(out);
+        } catch (IOException e) {
+            return JSON.createObjectNode();          // no Node: the browser draws the formulas, the code stays plain
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException(e);
+        }
+    }
+
+    // ---------------------------------------------------------------------------------------------- pieces ---
+
+    /** Heading text to id: "1.4 Title" to "s1-4", "3. Title" to "s3", "References" / "Литература" to "references". */
+    static String sectionId(String text) {
+        Matcher m = Pattern.compile("\\s*(\\d+(?:\\.\\d+)*)[.\\s]").matcher(text);
+        if (m.lookingAt()) {
+            return "s" + m.group(1).replace('.', '-');
+        }
+        if (REFERENCE_HEADINGS.contains(text.strip().toLowerCase(Locale.ROOT))) {
+            return "references";
+        }
+        String slug = Pattern.compile("[^\\w\\s-]", Pattern.UNICODE_CHARACTER_CLASS).matcher(text).replaceAll("")
+            .strip().toLowerCase(Locale.ROOT);
+        return Pattern.compile("[-\\s]+", Pattern.UNICODE_CHARACTER_CLASS).matcher(slug).replaceAll("-");
+    }
+
+    static String unique(String id, TreeSet<String> used) {
+        String u = id;
+        for (int n = 1; !used.add(u); n++) {
+            u = id + "_" + n;
+        }
+        return u;
+    }
+
+    /** The contents: h2 entries, each with its h3 entries, as nested lists. */
+    static String tocList(List<String[]> toc) {
+        if (toc.isEmpty()) {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder("<ol>");
+        boolean open = false;
+        int top = toc.stream().mapToInt(e -> Integer.parseInt(e[0])).min().orElse(2);
+        for (int i = 0; i < toc.size(); i++) {
+            String[] e = toc.get(i);
+            boolean sub = Integer.parseInt(e[0]) > top;
+            if (sub && !open) {
+                sb.setLength(sb.length() - "</li>".length());
+                sb.append("<ol>");
+                open = true;
+            } else if (!sub && open) {
+                sb.append("</ol></li>");
+                open = false;
+            }
+            sb.append("<li><a href=\"#").append(e[1]).append("\">").append(e[2]).append("</a></li>");
+        }
+        if (open) {
+            sb.append("</ol></li>");
+        }
+        return sb.append("</ol>").toString();
+    }
+
+    /** A figure alone in a paragraph, &lt;img src="figures/x.svg"&gt;, becomes a &lt;figure&gt; with the SVG in it. */
+    static String inlineFigures(String body) {
+        return Pattern.compile("<p>(<img [^>]*src=\"figures/[^\"]+\\.svg\"[^>]*/?>)</p>").matcher(body).replaceAll(m -> {
+            String tag = m.group(1);
+            Matcher src = Pattern.compile("src=\"([^\"]+)\"").matcher(tag);
+            src.find();
+            Matcher alt = Pattern.compile("alt=\"([^\"]*)\"").matcher(tag);
+            String svg = read(DOCS.resolve(src.group(1))).replaceAll("<\\?xml.*?\\?>", "").strip();
+            svg = svg.replaceFirst("\\s(width|height)=\"\\d+\"", "").replaceFirst("\\s(width|height)=\"\\d+\"", "");
+            String label = alt.find() && !alt.group(1).isEmpty() ? " aria-label=\"" + alt.group(1) + "\"" : "";
+            return Matcher.quoteReplacement("<figure role=\"img\"" + label + ">\n" + svg + "\n</figure>");
+        });
+    }
+
+    /** External links open in a new tab; links within this site (relative, or to krm-demo.org) stay in the same one. */
+    static String external(String tag) {
+        Matcher h = Pattern.compile("href=\"([^\"]+)\"").matcher(tag);
+        if (!h.find() || tag.contains("target=") || !h.group(1).matches("https?://.*")
+            || h.group(1).matches("https?://(www\\.)?krm-demo\\.org(/.*|$)")) {
+            return tag;
+        }
+        return tag.substring(0, tag.length() - 1) + " target=\"_blank\" rel=\"noopener\">";
+    }
+
+    // ---------------------------------------------------------------------------------------------- dates ---
+
+    /**
+     * The quiet line under the navigation: when the article reached krm-demo.org (the exact times and the preview in
+     * the tooltip), the release, the Markdown source and the visit badge. The dates come from git: the first commit of
+     * the article's files and the first v* tag that contains it.
+     */
+    static String dates(String name, String lang, String sourceHref) {
+        PathHistory git = PathHistory.of(new File("."), "v", "docs/" + name + "{.json,.md,.*.md}");
+        boolean ru = lang.equals("ru");
+        List<String> items = new ArrayList<>();
+        if (git.isKnown()) {
+            String preview = (ru ? "Превью" : "Preview") + ": " + dayTime(git.first(), lang);
+            if (git.tag() != null) {
+                String tip = "krm-demo.org: " + dayTime(git.tagged(), lang) + " · " + preview;
+                items.add(item("<time datetime=\"" + iso(git.tagged()) + "\" title=\"" + tip + "\">" + Home.day(git.tagged(), lang)
+                    + "</time>", ""));
+                items.add(item(git.tag(), "meta-tag"));
+            } else {
+                items.add(item("<time datetime=\"" + iso(git.first()) + "\" title=\"" + preview + "\">"
+                    + (ru ? "превью" : "preview") + " " + Home.day(git.first(), lang) + "</time>", ""));
+                items.add(item(ru ? "на krm-demo.org ещё нет" : "not on krm-demo.org yet", ""));
+            }
+        }
+        items.add(item("<a href=\"" + sourceHref + "\" target=\"_blank\" rel=\"noopener\">Markdown</a>", ""));
+        items.add("<span id=\"visit-badge\" class=\"meta-item\"></span>");
+        return "        <p class=\"article-meta\">" + String.join("", items) + "</p>\n";
+    }
+
+    private static String item(String inner, String cls) {
+        return "<span class=\"meta-item" + (cls.isEmpty() ? "" : " " + cls) + "\">" + inner + "</span>";
+    }
+
+    /** 2026-Nov-19 23:05 EST / 19 ноя 2026, 23:05 EST, in the site's time zone. */
+    static String dayTime(OffsetDateTime moment, String lang) {
+        ZonedDateTime d = moment.atZoneSameInstant(Home.ZONE);
+        String zone = DateTimeFormatter.ofPattern("zzz", Locale.US).format(d);
+        return Home.day(moment, lang) + (lang.equals("ru") ? ", " : " ")
+            + String.format("%02d:%02d", d.getHour(), d.getMinute()) + " " + zone;
+    }
+
+    /** As Python's html.escape: only &amp; &lt; &gt; " and ', the rest of the text as it is. */
+    static String escape(String s) {
+        return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;")
+            .replace("'", "&#x27;");
+    }
+
+    static String iso(OffsetDateTime t) {
+        return DateTimeFormatter.ofPattern("uuuu-MM-dd'T'HH:mm:ssxxx").format(t);
+    }
+
+    private static String read(Path file) {
+        try {
+            return Files.readString(file, StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            throw new UncheckedIOException("cannot read " + file, e);
+        }
+    }
+}

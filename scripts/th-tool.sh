@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Runs th-tool (https://github.com/krm-demo/core-utils) with the site's own template utilities:
-#   scripts/Home.java -> cu.home (the lists of the home page)
+#   scripts/Home.java -> cu.home (the lists of the home page, the sitemap)
+#   scripts/Article.java -> cu.article (the article pages, site/article.html)
 #
 #   usage: scripts/th-tool.sh <th-tool arguments>      e.g. process site/index.html --output dist/index.html
 #
@@ -20,5 +21,5 @@ if [ -z "${TH_TOOL_HOME:-}" ]; then
 fi
 
 mkdir -p build/cu
-javac -nowarn -d build/cu -cp "$TH_TOOL_HOME/lib/*" scripts/Home.java
-exec java -cp "build/cu:$TH_TOOL_HOME/lib/*" org.krmdemo.thtool.ThymeleafTool --cu home=Home "$@"
+javac -nowarn -d build/cu -cp "$TH_TOOL_HOME/lib/*" scripts/Home.java scripts/Article.java
+exec java -cp "build/cu:$TH_TOOL_HOME/lib/*" org.krmdemo.thtool.ThymeleafTool --cu home=Home --cu article=Article "$@"
