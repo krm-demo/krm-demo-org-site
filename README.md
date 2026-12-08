@@ -41,7 +41,7 @@ Sources of https://krm-demo.org.
   to basic Latin (~11 KB each), for the wordmark `[(krm-demo)]` in the header. Its colours are `--wordmark-name` and
   `--wordmark-bracket` in each skin of `site.css`.
 - `site/icons/`, `site/favicon.ico`, `site/manifest.json` — the site icon `[(-)]` in every skin and size (the size is in each file name).
-  Drawn by `scripts/make-favicons.py` (needs `rsvg-convert` and ImageMagick; run by hand, results committed).
+  Drawn by `scripts/Favicons.java` (Java and core-utils: `java -cp "$TH_TOOL_HOME/lib/*" scripts/Favicons.java`; run by hand, results committed).
   `site.js` swaps the tab icon, the touch icon and `theme-color` (the phone's address bar) when the skin changes.
 - Cookies (all for a year, no tracking): `skin`, `lang` (en / ru; without it, the browser's language) and `cats-off`
   (the category chips switched off, so a new category shows up switched on).

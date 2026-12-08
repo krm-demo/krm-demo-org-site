@@ -48,7 +48,7 @@ These are not part of the build. Run them after changing what they draw, then co
 ```bash
 java -cp "$TH_TOOL_HOME/lib/*" scripts/Figures.java   # docs/figures/*.svg of gauss-integral, crud-benchmark, th-tool-native, torricelli
 scripts/make-figures.py              # the other docs/figures/*.svg (NumPy and SciPy, and core-utils for the formulas)
-scripts/make-favicons.py             # site/icons/, site/favicon.ico (needs rsvg-convert and ImageMagick)
+java -cp "$TH_TOOL_HOME/lib/*" scripts/Favicons.java  # site/icons/, site/favicon.ico
 ```
 
 ## Preview and release
