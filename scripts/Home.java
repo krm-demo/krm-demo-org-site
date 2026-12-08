@@ -38,6 +38,7 @@ public final class Home {
 
     private static final ObjectMapper JSON = new ObjectMapper();
     private static final Path DOCS = Path.of("docs");
+    static final String SITE_URL = "https://krm-demo.org/";
 
     private static List<Map<String, Object>> categories;
     private static List<Map<String, Object>> items;
@@ -94,6 +95,57 @@ public final class Home {
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
+    }
+
+    /**
+     * The entries of sitemap.xml (the template site/sitemap.xml): the home page, then every page built from
+     * docs/*.md, by name and language. Each: "loc", "lastmod" (the UTC day of updatedAt of docs/&lt;name&gt;.json; the
+     * home page: the latest of them; null without one) and "alternates" ([{"hreflang", "href"}], the translations and
+     * x-default, empty for a page in one language).
+     */
+    public static List<Map<String, Object>> sitemap() {
+        Map<String, Map<String, String>> pages = new java.util.TreeMap<>();   // name -> {lang or "": url}
+        try (Stream<Path> files = Files.list(DOCS)) {
+            for (Path md : files.filter(f -> f.toString().endsWith(".md")).sorted().toList()) {
+                String base = md.getFileName().toString().replaceFirst("\\.md$", "");
+                java.util.regex.Matcher m = java.util.regex.Pattern.compile("(.*)\\.([a-z]{2})").matcher(base);
+                String name = m.matches() ? m.group(1) : base;
+                String lang = m.matches() ? m.group(2) : "";
+                pages.computeIfAbsent(name, n -> new java.util.TreeMap<>()).put(lang, SITE_URL + base + ".html");
+            }
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+        Map<String, String> updated = new LinkedHashMap<>();
+        for (String name : pages.keySet()) {
+            Path profile = DOCS.resolve(name + ".json");
+            if (Files.isRegularFile(profile)) {
+                String stamp = read(profile).path("updatedAt").asText("");
+                if (!stamp.isEmpty()) {
+                    updated.put(name, OffsetDateTime.parse(stamp).atZoneSameInstant(ZoneId.of("UTC")).toLocalDate().toString());
+                }
+            }
+        }
+        List<Map<String, Object>> entries = new ArrayList<>();
+        entries.add(entry(SITE_URL, updated.values().stream().max(Comparator.naturalOrder()).orElse(null), List.of()));
+        pages.forEach((name, versions) -> {
+            List<Map<String, String>> alternates = new ArrayList<>();
+            if (versions.size() > 1) {
+                versions.forEach((code, url) -> alternates.add(Map.of("hreflang", code, "href", url)));
+                alternates.add(Map.of("hreflang", "x-default", "href",
+                    versions.getOrDefault("en", versions.values().iterator().next())));
+            }
+            versions.values().forEach(url -> entries.add(entry(url, updated.get(name), alternates)));
+        });
+        return entries;
+    }
+
+    private static Map<String, Object> entry(String loc, String lastmod, List<Map<String, String>> alternates) {
+        Map<String, Object> e = new LinkedHashMap<>();
+        e.put("loc", loc);
+        e.put("lastmod", lastmod);
+        e.put("alternates", alternates);
+        return e;
     }
 
     private static void load() {
