@@ -57,3 +57,14 @@ Google Pay в США больше не умеет переводы между л
 - Уровень 3: JS SDK + Orders API → Lambda (Function URL) → GitHub Issue с пожеланием (без email и имени плательщика, метка `needs-triage`).
 - Альтернатива с готовым вебхуком: Ko-fi (POST с JSON: `type`, `message`, `is_public`, `verification_token`; при `is_public=false` сообщение не показывать).
 - Прозрачность: страница «собрано / потрачено на AWS» или Open Collective.
+
+## Чаевые в кредитах Claude
+
+Перевести токены или кредиты Claude другому человеку напрямую нельзя. Что есть:
+
+- **Деньги → кредиты (основной путь).** Чаевые приходят через PayPal, владелец сам покупает usage bundles (на планах Pro, Max, Ultra, Team, скидка до 30%; баланс общий для Claude, Claude Code, Cowork и сторонних продуктов). На странице `tips`: «идёт на AWS и Claude». https://support.claude.com/en/articles/14246112-buy-usage-bundles
+- **Подарочная подписка Claude** (Pro/Max вместо $5) — сейчас купить нельзя, срок возобновления не объявлен. https://support.claude.com/en/articles/12938627-how-to-gift-a-claude-subscription
+- **Linked billing** (Claude Platform OAuth) — единственный способ платить именно кредитами. Друг один раз привязывает свою организацию Claude Console к OAuth-приложению сайта; дальше в каждом запросе к Claude API сайт решает, кто платит — сайт или друг (заголовок `anthropic-user-profile-id` + тело запроса). Ограничения: подписки (Pro, Max, Ultra, Team, Enterprise) привязать нельзя, только Console-организации с предоплатой и без оплаты через маркетплейсы AWS/Google Cloud/Azure; нужны своё OAuth-приложение, бэкенд и условия Anthropic. Идея на потом: кнопка «потратить мои кредиты на статью/ответ». Подходит и как тема для статьи.
+  https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing ,
+  https://support.claude.com/en/articles/18467148-use-your-claude-platform-account-in-a-third-party-app
+- **Не делать:** просить у друзей API-ключи. Это передача учётных данных, а не чаевые.
