@@ -16,7 +16,7 @@ The usual road through an antiderivative is closed here. Liouville proved that t
 
 > **Answer.**
 > $$\int_{-\infty}^{\infty} e^{-x^2/2}\,dx = \sqrt{2\pi}, \qquad \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} e^{-x^2/2}\,dx = 1 .$$
-> An equivalent form: $\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}$. In Russia it is called the Euler–Poisson integral (§5).
+> An equivalent form: $\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}$. In Russia it is called the Euler–Poisson integral (§6).
 
 ## 1. The volume of the bell, two ways
 
@@ -92,7 +92,7 @@ Hence the factor in the density of the normal distribution: $\frac{1}{\sigma\sqr
 
 **Without the half in the exponent.** The substitution $x = \sqrt2\,t$ gives $\int_{-\infty}^{\infty} e^{-t^2}\,dt = \sqrt{\pi}$. Physicists and analysts meet the integral more often in this form.
 
-**The gamma function.** The substitution $u = t^2$ turns half of this integral into $\frac12\Gamma(\frac12)$, where $\Gamma(s) = \int_0^\infty u^{s-1}e^{-u}\,du$. So $\Gamma(\frac12) = \sqrt{\pi}$ and $\Gamma(\frac32) = \frac12\sqrt{\pi}$. This is the form in which the answer first appeared, in Euler's work (§4).
+**The gamma function.** The substitution $u = t^2$ turns half of this integral into $\frac12\Gamma(\frac12)$, where $\Gamma(s) = \int_0^\infty u^{s-1}e^{-u}\,du$. So $\Gamma(\frac12) = \sqrt{\pi}$ and $\Gamma(\frac32) = \frac12\sqrt{\pi}$. This is the form in which the answer first appeared, in Euler's work (§4, §5).
 
 ## 3. Where the bell came from: de Moivre's coins
 
@@ -124,7 +124,35 @@ The factor $\sqrt{2\pi}$ is there for a reason: all the probabilities add up to 
 
 The irony is that none of the three famous candidates was first. Gauss himself referred to Laplace. Laplace referred to Euler. Poisson owns the beautiful method, not the result: the trick with the square and polar coordinates went into every textbook, which is why the Russian tradition often calls the integral "the Poisson integral".
 
-## 5. What it is called in different countries
+## 5. Euler's way: the gamma function
+
+**Why Euler took it up.** In Russian a musical scale is called a *gamma*, so a Russian reader is tempted to imagine Euler practising the C-major scale on a harpsichord until the function came to him, the way the apple came to Newton. Euler did write a book on the theory of music, the *Tentamen novae theoriae musicae* (1739), but the gamma function came from elsewhere. In the late 1720s Daniel Bernoulli and Christian Goldbach were turning over a question that sounds like a puzzle: the factorials $1, 2, 6, 24, 120, \dots$ are defined only at whole numbers; what is a smooth curve through them, and what is, say, $(\frac12)!$? And the letter $\Gamma$ is not Euler's at all: Legendre gave the function its name and its letter in the early nineteenth century.
+
+**Euler's answer.** In letters to Goldbach of 1729–1730 Euler first wrote an infinite product, then an integral, $n! = \int_0^1 (-\ln x)^n\,dx$. With $x = e^{-t}$ it becomes today's [gamma function](https://en.wikipedia.org/wiki/Gamma_function):
+
+$$
+\Gamma(s) = \int_0^\infty t^{s-1}e^{-t}\,dt, \qquad \Gamma(s+1) = s\,\Gamma(s), \qquad \Gamma(n+1) = n! .
+$$
+
+The middle identity is one integration by parts, and with $\Gamma(1) = 1$ it gives the factorial at every non-negative integer.
+
+**A half factorial and a semicircle.** To find $(\frac12)!$, Euler used the integral that is now called the [beta function](https://en.wikipedia.org/wiki/Beta_function), $B(x, y) = \int_0^1 t^{x-1}(1-t)^{y-1}\,dt = \frac{\Gamma(x)\Gamma(y)}{\Gamma(x+y)}$. At $x = y = \frac32$ the integrand is $\sqrt{t - t^2}$, the upper half of the circle of diameter 1 around $t = \frac12$, so the integral is the area of that half-disc:
+
+$$
+\frac{\Gamma(\frac32)^2}{\Gamma(3)} = \int_0^1 \sqrt{t - t^2}\,dt = \frac{\pi}{8}, \qquad \Gamma(\tfrac32) = \sqrt{\frac{2\pi}{8}} = \frac{\sqrt{\pi}}{2} .
+$$
+
+So $(\frac12)! = \frac{\sqrt\pi}{2}$, and by §2 that is our integral: $\int_{-\infty}^{\infty} e^{-x^2}\,dx = 2\int_0^\infty e^{-x^2}\,dx = \Gamma(\frac12) = 2\,\Gamma(\frac32) = \sqrt{\pi}$. The circle appears again, this time as a half-disc instead of polar coordinates. (The identity between $B$ and $\Gamma$ is itself proved with a double integral: the idea of §1 in a different suit.) Euler's [reflection formula](https://en.wikipedia.org/wiki/Reflection_formula) $\Gamma(s)\,\Gamma(1-s) = \frac{\pi}{\sin \pi s}$ gives the same at once: at $s = \frac12$ it says $\Gamma(\frac12)^2 = \pi$.
+
+**At the negative integers.** The rule $\Gamma(s) = \Gamma(s+1)/s$ carries the function to the whole complex plane except $0, -1, -2, \dots$, where it has simple poles. Near $s = -n$, $\Gamma(s) = \frac{\Gamma(s+n+1)}{s(s+1)\cdots(s+n)}$, and the [residue](https://en.wikipedia.org/wiki/Residue_(complex_analysis)) is
+
+$$
+\operatorname{Res}_{s=-n}\Gamma(s) = \frac{1}{2\pi i}\oint_{|s+n| = \varepsilon} \Gamma(s)\,ds = \frac{(-1)^n}{n!} , \qquad n = 0, 1, 2, \dots
+$$
+
+The factorials come back, this time upside down: the same numbers that $\Gamma$ takes at the positive integers stand, inverted and with alternating signs, at the poles on the negative side.
+
+## 6. What it is called in different countries
 
 The same formula travels under different names, and almost none of them points at the discoverer.
 
@@ -135,13 +163,13 @@ The same formula travels under different names, and almost none of them points a
 
 All of this is a case of **Stigler's law**: no scientific discovery is named after its original discoverer. Stephen Stigler stated it in 1980 and at once credited it to the sociologist Robert Merton, so the law became an example of itself. The normal distribution, named after Gauss and discovered by de Moivre, is a textbook example of the law.
 
-## 6. A formula as a picture: core-utils and the clipboard
+## 7. A formula as a picture: core-utils and the clipboard
 
 Every formula in the figures of this article is drawn by [core-utils](https://github.com/krm-demo/core-utils){: .tech}: each letter becomes an SVG outline laid out by LaTeX's rules, so a figure needs neither fonts nor [KaTeX](https://katex.org/){: .tech}. The formulas in the text are typeset by KaTeX when the site is built.
 
 The same derivation is an example in the core-utils gallery: every step is a LaTeX string in a JSON file, a template draws a card from them, and the [th-tool](https://github.com/krm-demo/core-utils/tree/main/th-tool){: .cmd} utility puts the card on the clipboard with one command, as an SVG image together with its source, ready to paste into a document or an editor with no file in between. The example, with the commands and how it works, is in the section ["The area under the bell curve"](https://github.com/krm-demo/core-utils/blob/main/examples/th-tool/gallery/rendered/README.md#the-area-under-the-bell-curve) of the core-utils gallery.
 
-## 7. What the Gaussian bell sounds like
+## 8. What the Gaussian bell sounds like
 
 The "Gaussian bell" also has a meaning in sound, but there it is an envelope, not a shape. A pure tone that swells and fades like $e^{-t^2/(2\sigma^2)}$ was called a quantum of sound by Dennis Gabor in 1946: of all signals it has the smallest product of duration and spectral width, because the Fourier transform of a Gaussian is a Gaussian again. It sounds like a soft "boom" with no overtones.
 
@@ -150,6 +178,8 @@ A real bell sounds quite different: a sharp strike and a long tail of many decay
 ## References
 
 - [Gaussian integral](https://en.wikipedia.org/wiki/Gaussian_integral) — Wikipedia: several proofs, including the rigorous one with squares and discs.
+- [Gamma function](https://en.wikipedia.org/wiki/Gamma_function), [Beta function](https://en.wikipedia.org/wiki/Beta_function) — Wikipedia: Euler's integrals, the reflection formula, the poles and residues.
+- P. J. Davis. Leonhard Euler's Integral: A Historical Profile of the Gamma Function. The American Mathematical Monthly 66 (10), 1959.
 - [The probability integral](https://www.york.ac.uk/depts/maths/histstat/normal_history.pdf) — the history of the integral from de Moivre to Poisson and Sturm; from the history of statistics collection of the University of York.
 - [A correction of the historiographical record on the probability integral](https://arxiv.org/abs/1910.08791) — arXiv:1910.08791; Euler in 1772, Laplace in 1774 and Gauss's note.
 - S. M. Stigler. [Laplace's 1774 Memoir on Inverse Probability](https://projecteuclid.org/euclid.ss/1177013620). Statistical Science 1 (3), 1986.
