@@ -18,6 +18,7 @@
   var LANG_NAMES = { en: 'English', ru: 'Русский' };
   var ONLY_IN = { en: 'This article is only in English', ru: 'Эта статья есть только на русском' };
   var root = document.documentElement;
+  root.classList.add('js');   // scripts run: the header has its switchers, so site.css hides their static copies
   var inPlace = root.hasAttribute('data-i18n');
 
   // ---------- skin: cookie "skin", kept for a year; without it, follow the system's light/dark setting ----------
