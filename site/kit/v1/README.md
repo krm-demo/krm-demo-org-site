@@ -34,6 +34,14 @@ setting (CSS only).
 - The shared libraries go under the umbrella of core-utils: `core-utils` as the name, `th-tool` as the page.
 - Without a page: leave out `krm-sep` and `krm-page`.
 - Whatever follows the `krm-brand` inside `krm-head-row` sits on the same row (krm-demo.org puts its switchers there).
+- **`krm-aside`**, after the `krm-brand`: at the right end of the row, smaller and lighter, for the rest of what
+  identifies the page (a version, a build, a date) or the way back to it:
+  `<a class="krm-aside" href="../article.html">← Back to the article</a>` or `<span class="krm-aside">21.45.1 · 2026-12-08</span>`.
+  On a narrow screen the page name in the wordmark is cut first.
+
+**The page does not repeat its header.** Right under the header, the page starts with its content: no heading with the
+same name as the page in the wordmark, no second project name or version line, no second copy of a switch the header
+already has. What the wordmark cannot hold goes into `krm-aside`.
 - The row is as wide as krm-demo.org's (72rem); a page sets `--krm-head-width` on `.krm-head` for another width.
 - A forced skin: `<header class="krm-head" data-skin="pulp">`.
 
