@@ -161,7 +161,7 @@ The throughput stands still, and the wait grows to seconds: the queries just que
     - its very first step asks for an Atlas cluster through the [Atlas Administration API](https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2){: .tech}, while the rest gets ready. The database user and the IP access are made for the run and expire by themselves. The cluster is always deleted at the end, even when the run fails;
     - after the run it puts `summary.md` and `results.json` into the [archive on GitHub Pages](https://krm-demo.github.io/ai-benchmarks/).
 - **From a laptop against the same AWS** — the script `scripts/bench-aws.sh`: it opens the ports for its own IP and closes them at the end. Your home internet then goes into the numbers, and writes under load hit your upload bandwidth.
-- **Cost.** The run on this page took an hour and a half and cost about $0.52: $0.36 for AWS and $0.16 for two hours of an M10 in Atlas. While the AWS resources exist they cost ~$8 a month: the public addresses and the passwords of the two Aurora clusters. Atlas costs nothing between runs. A run is worth repeating when something has changed: the code, the region, the capacity, a cloud release.
+- **Cost.** The run on this page took an hour and a half and cost about \$0.52: \$0.36 for AWS and \$0.16 for two hours of an M10 in Atlas. While the AWS resources exist they cost ~\$8 a month: the public addresses and the passwords of the two Aurora clusters. Atlas costs nothing between runs. A run is worth repeating when something has changed: the code, the region, the capacity, a cloud release.
 
 ## 9. What follows
 
