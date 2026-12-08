@@ -9,8 +9,6 @@
 
 :root,
 html[data-skin="light"] {
-    --wordmark-name: #eef4fd;     /* [(krm-demo)]: the name ... */
-    --wordmark-bracket: #5f86c4;  /* ... and its brackets */
     color-scheme: light;
     --bg: #fbfcfe;
     --surface: #eff3f8;          /* code, proofs, placeholders */
@@ -21,9 +19,6 @@ html[data-skin="light"] {
     --link: #1456b8;
     --link-hover: #0a3476;
     --mark: #fff1b8;             /* flash on the heading a link jumped to */
-    --head-bg: #123a73;
-    --head-ink: #ffffff;
-    --head-rule: transparent;
     --statement-bg: #e8f0fb;
     --font-body: "Avenir Next", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
     --font-head: var(--font-body);
@@ -37,8 +32,6 @@ html[data-skin="light"] {
 }
 
 html[data-skin="dark"] {
-    --wordmark-name: #e6ebf3;     /* [(krm-demo)]: the name ... */
-    --wordmark-bracket: #56627a;  /* ... and its brackets */
     color-scheme: dark;
     --bg: #14181f;
     --surface: #1e242e;
@@ -49,9 +42,6 @@ html[data-skin="dark"] {
     --link: #8fc1ff;
     --link-hover: #cfe4ff;
     --mark: #4a4216;
-    --head-bg: #0e1116;
-    --head-ink: #dfe5ee;
-    --head-rule: #303a49;
     --statement-bg: #1b2a40;
     --fig-ink: #dfe5ee; --fig-grid: #303a49; --fig-a: #8fc1ff; --fig-b: #ffb27a;
     --tok-kw: #d7a6ff; --tok-str: #9fe0b4; --tok-com: #8492a6; --tok-num: #ffb27a; --tok-fn: #8fc1ff;
@@ -59,8 +49,6 @@ html[data-skin="dark"] {
 
 /* Scientific: a typeset journal page — serif, justified, black on white, booktabs tables. */
 html[data-skin="scientific"] {
-    --wordmark-name: #111111;     /* [(krm-demo)]: the name ... */
-    --wordmark-bracket: #9a9a9a;  /* ... and its brackets */
     color-scheme: light;
     --bg: #ffffff;
     --surface: #f5f5f2;
@@ -71,9 +59,6 @@ html[data-skin="scientific"] {
     --link: #7a1f2b;
     --link-hover: #3d0f15;
     --mark: #f6e7b0;
-    --head-bg: #ffffff;
-    --head-ink: #111111;
-    --head-rule: #111111;
     --statement-bg: transparent;
     --font-body: "Latin Modern Roman", "CMU Serif", "STIX Two Text", "Cambria", "PT Serif", "Times New Roman", serif;
     --font-head: var(--font-body);
@@ -87,8 +72,6 @@ html[data-skin="scientific"] {
 
 /* Pulp: a cheap paperback — newsprint, heavy condensed titles, black rules, one loud red. */
 html[data-skin="pulp"] {
-    --wordmark-name: #1c1814;     /* [(krm-demo)]: the name ... */
-    --wordmark-bracket: #8f6a0c;  /* ... and its brackets */
     color-scheme: light;
     --bg: #f1e7cf;
     --surface: #e6d9b8;
@@ -99,9 +82,6 @@ html[data-skin="pulp"] {
     --link: #a51f15;
     --link-hover: #1c1814;
     --mark: #f3c63a;
-    --head-bg: #efb81f;
-    --head-ink: #1c1814;
-    --head-rule: #1c1814;
     --statement-bg: #ead9a6;
     --font-body: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
     --font-head: Impact, Haettenschweiler, "Franklin Gothic Bold", "Arial Narrow Bold", "Arial Narrow", sans-serif;
@@ -142,23 +122,10 @@ code, pre, kbd { font-family: var(--font-mono); }
 
 /* ---------- header ---------- */
 
-.site-head { background: var(--head-bg); color: var(--head-ink); border-bottom: 1px solid var(--head-rule); }
-.site-head .wrap { display: flex; align-items: center; gap: 1.25rem; padding-top: 0.7rem; padding-bottom: 0.7rem; }   /* always one row */
-/* The wordmark [(krm-demo)]: JetBrains Mono (SIL OFL, site/fonts/, Latin only), the name in medium italic,
-   the brackets extra bold, a shade darker and slightly blurred. Colours per skin: --wordmark-name / --wordmark-bracket. */
-@font-face { font-family: "KRM Mark"; src: url("fonts/JetBrainsMono-ExtraBold-latin.woff") format("woff"); font-weight: 800; font-style: normal; font-display: swap; }
-@font-face { font-family: "KRM Mark"; src: url("fonts/JetBrainsMono-MediumItalic-latin.woff") format("woff"); font-weight: 500; font-style: italic; font-display: swap; }
-.brand {
-    font-family: "KRM Mark", "JetBrains Mono", ui-monospace, monospace; font-size: 2.1rem; line-height: 1;
-    color: var(--wordmark-name); white-space: nowrap; text-decoration: none;
-}
-.brand:hover { color: var(--wordmark-name); opacity: 0.85; text-decoration: none; }
-.wm-name { font-style: italic; font-weight: 500; margin: 0 0.1em; }
-.wm-br { font-style: normal; font-weight: 800; color: var(--wordmark-bracket); -webkit-text-stroke: 0.03em var(--wordmark-bracket); filter: blur(0.7px); }
-.brand-section { font-style: italic; opacity: 0.85; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.brand-section::before { content: "/"; margin-right: 0.6rem; font-style: normal; opacity: 0.5; }
-a.brand-section { color: inherit; text-decoration: none; }
-a.brand-section:hover { text-decoration: underline; }
+/* The band and the wordmark come from the header kit (kit/v1/head.css, linked before this file), the same header
+   as on every page of krm-demo's projects. Here: only what krm-demo.org adds after the wordmark. */
+
+.site-head { font: var(--text-size)/var(--leading) var(--font-body); }   /* the section and the switchers: the skin's text */
 
 /* Skin switcher (built by site.js): one swatch per skin, the current one shows its name. */
 .skin-switch { margin-left: auto; flex: none; display: flex; align-items: center; gap: 0.35rem; }
@@ -188,16 +155,10 @@ a.brand-section:hover { text-decoration: underline; }
 .lang-switch-head button[aria-checked="true"] { border-color: currentColor; opacity: 1; }
 .lang-switch-head button:disabled { opacity: 0.3; cursor: not-allowed; }
 
-html[data-skin="scientific"] .site-head { border-bottom: 3px double var(--head-rule); }
-html[data-skin="pulp"] .site-head { border-bottom: 4px solid var(--head-rule); }
 
-/* Phones: smaller name, swatches without the skin's name, tighter spacing. */
+/* Phones: swatches without the skin's name, tighter spacing (the kit shrinks the wordmark). */
 @media (max-width: 40rem) {
     .wrap { padding: 0 1rem; }
-    .site-head .wrap { gap: 0.6rem; padding-top: 0.5rem; padding-bottom: 0.5rem; }
-    .brand { font-size: min(1.45rem, 5.6vw); }   /* shrinks on the narrowest phones so the header stays one row */
-    .brand-section { display: none; }   /* no room next to the larger wordmark; the page has its own "← Home" link */
-    .brand-section::before { margin-right: 0.35rem; }
     .skin-switch { gap: 0.1rem; }
     .lang-switch-head + .skin-switch { margin-left: 0.4rem; }
     .lang-switch-head button { padding: 0.15rem 0.3rem; font-size: 0.75rem; }
@@ -206,10 +167,8 @@ html[data-skin="pulp"] .site-head { border-bottom: 4px solid var(--head-rule); }
     .skin-switch .swatch { width: 1.05rem; height: 1.05rem; }
 }
 
-/* The narrowest phones (320 px): a smaller wordmark and tighter header. */
+/* The narrowest phones (320 px): a tighter header. */
 @media (max-width: 22.5rem) {
-    .brand { font-size: 1.05rem; }
-    .site-head .wrap { gap: 0.4rem; }
     .lang-switch-head + .skin-switch { margin-left: 0.2rem; }
     .lang-switch-head button { padding: 0.1rem 0.2rem; }
 }

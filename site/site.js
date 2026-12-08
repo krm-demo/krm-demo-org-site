@@ -27,13 +27,22 @@
     return m ? decodeURIComponent(m[1]) : null;
   }
 
+  // On krm-demo.org the cookie belongs to the whole domain, so the pages of the projects on its subdomains
+  // (private.krm-demo.org, ...) see the reader's skin too (the header kit, kit/v1/head.js). An older cookie of this
+  // host alone would hide the shared one, so it is removed.
+  var SHARED = /(^|\.)krm-demo\.org$/.test(location.hostname) ? '; Domain=krm-demo.org' : '';
+
   function writeCookie(name, value) {
-    document.cookie = name + '=' + encodeURIComponent(value) + '; Max-Age=31536000; Path=/; SameSite=Lax';
+    if (SHARED) document.cookie = name + '=; Max-Age=0; Path=/; SameSite=Lax';
+    document.cookie = name + '=' + encodeURIComponent(value) + '; Max-Age=31536000; Path=/; SameSite=Lax' + SHARED;
   }
 
   function initialSkin() {
     var saved = readCookie('skin');
-    if (SKINS.indexOf(saved) >= 0) return saved;
+    if (SKINS.indexOf(saved) >= 0) {
+      if (SHARED) writeCookie('skin', saved);   // a cookie of this host alone becomes the shared one
+      return saved;
+    }
     return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
 
