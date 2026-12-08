@@ -108,12 +108,10 @@ public final class Article {
         }
         String title = t.group(1).strip().replaceAll("\\$([^$]+)\\$", "$1").replaceAll("`([^`]+)`", "$1");
 
-        // th-tool's md turns every link to a .md file into .html; only the articles (docs/<name>.md, no folder) are
-        // pages, a link into a folder (projects/x/summary.md) is a file of the site and stays as it is
-        text = Pattern.compile("\\]\\(([^)\\s]*/[^)\\s/]+)\\.md([)#])").matcher(text).replaceAll("]($1.MDFILE$2");
-        String body = new MarkdownHelper().html(text).replace(".MDFILE", ".md")
+        // th-tool's md turns a link to an article (x.md, no folder) into x.html; a link into a folder
+        // (projects/x/summary.md) is a file of the site and stays as it is
+        String body = new MarkdownHelper().html(text)
             .replace("<details markdown=\"1\">", "<details>")
-            .replaceAll("<(th|td) align=\"(\\w+)\"", "<$1 style=\"text-align: $2;\"")
             .replaceAll("<a href=\"([^\"]*)\" class=\"([^\"]*)\"", "<a class=\"$2\" href=\"$1\"");
         // quotes in text as they are (&quot; only inside attributes)
         body = Pattern.compile(">([^<]*)<").matcher(body)
