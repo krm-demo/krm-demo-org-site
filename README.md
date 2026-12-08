@@ -37,9 +37,13 @@ Sources of https://krm-demo.org.
 - `scripts/Home.java` — the home page's lists: the profiles, sorted by their last change, with the dates from git
   (first and last change of the article's files, first `v*` tag containing it) already formatted in English and Russian;
   also the entries of `sitemap.xml`.
-- `site/fonts/` — JetBrains Mono (SIL Open Font License, `JetBrainsMono-OFL.txt`), extra bold and medium italic, cut down
-  to basic Latin (~11 KB each), for the wordmark `[(krm-demo)]` in the header. Its colours are `--wordmark-name` and
-  `--wordmark-bracket` in each skin of `site.css`.
+- `site/kit/v1/` — the header kit: the header of krm-demo.org (the wordmark `[(krm-demo)]` on the band of the skin) for
+  every page of krm-demo's projects, published at https://krm-demo.org/kit/v1/ (`head.css`, the optional `head.js`, a
+  demo page and a [README](site/kit/v1/README.md) with the markup to copy). The site's own pages use it too, so the
+  headers stay identical; `site.css` adds only the section and the switchers. `fonts/` holds JetBrains Mono (SIL Open
+  Font License, `JetBrainsMono-OFL.txt`), extra bold and medium italic, cut down to basic Latin (~11 KB each), for the
+  wordmark. The workflow `check` tests that `head.css` is self-contained and that the header shows without JavaScript
+  (`scripts/CheckKit.java`). A change that would break the markup of other pages goes into `kit/v2/`.
 - `site/icons/`, `site/favicon.ico`, `site/manifest.json` — the site icon `[(-)]` in every skin and size (the size is in each file name).
   Drawn by `scripts/Favicons.java` (Java and core-utils: `java -cp "$TH_TOOL_HOME/lib/*" scripts/Favicons.java`; run by hand, results committed).
   `site.js` swaps the tab icon, the touch icon and `theme-color` (the phone's address bar) when the skin changes.
@@ -97,9 +101,11 @@ To get it on another page: add the span and `<script src="build-site-info.js"></
 
 ## Skins
 
-The switch in the header chooses the look: Light, Dark, Scientific or Pulp. The choice is stored in the cookie `skin` for a year;
+The switch in the header chooses the look: Light, Dark, Scientific or Pulp. The choice is stored in the cookie `skin` for a year,
+for the whole domain `krm-demo.org`, so the project pages on its subdomains follow it too (the header kit's `head.js`);
 without it the page follows the system's light or dark setting. A skin is one block of CSS variables in `site/site.css`
-(`html[data-skin="…"]`); to add one, add a block, a swatch rule next to the others, and its name in `site/site.js`.
+(`html[data-skin="…"]`) and one in `site/kit/v1/head.css` (the header); to add one, add both blocks, a swatch rule next
+to the others, and its name in `site/site.js` and `head.js`.
 
 ## Everyday workflow
 

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The krm-demo header kit, v1</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-light-32x32.png">
+    <!-- The kit itself: the look, and (optional) the skin chosen on krm-demo.org. -->
+    <link rel="stylesheet" href="head.css">
+    <script src="head.js"></script>
+    <style>
+        body { margin: 0; font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: #18212c; background: #fbfcfe; }
+        @media (prefers-color-scheme: dark) { body { color: #dfe5ee; background: #14181f; } a { color: #8fc1ff; } }
+        main { max-width: 72rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; }
+        h2 { font-size: 1.1rem; margin: 2.2rem 0 0.6rem; }
+        .demo { margin: 0.8rem 0; }
+        .demo p { margin: 0 0 0.3rem; font-size: 0.9rem; opacity: 0.75; }
+        code { font: 0.9em ui-monospace, Menlo, Consolas, monospace; }
+    </style>
+</head>
+<body>
+
+<!-- The header of this page: no data-skin, so the skin of krm-demo.org (head.js) or the system's light/dark. -->
+<header class="krm-head">
+    <div class="krm-head-row">
+        <span class="krm-brand">
+            <a class="krm-br" href="https://krm-demo.org/" aria-label="krm-demo.org">[(</a>
+            <a class="krm-name" href="../../">krm-demo</a>
+            <span class="krm-sep" aria-hidden="true">/</span>
+            <a class="krm-page" href="./">header kit</a>
+            <a class="krm-br" href="https://krm-demo.org/" aria-hidden="true" tabindex="-1">)]</a>
+        </span>
+    </div>
+</header>
+
+<main>
+    <p>The header of krm-demo.org for every page of krm-demo's projects. The header above follows the skin chosen on
+        krm-demo.org, or the system's light or dark setting; it is static HTML and needs no JavaScript. The markup to
+        copy and the two ways to use the kit are in <a href="README.md">README.md</a>
+        (<code>head.css</code>, <code>head.js</code>, <code>fonts/</code>).</p>
+
+    <h2>Every skin</h2>
+    <div class="demo"><p><code>data-skin="light"</code></p>
+        <header class="krm-head" data-skin="light"><div class="krm-head-row"><span class="krm-brand">
+            <a class="krm-br" href="https://krm-demo.org/" aria-label="krm-demo.org">[(</a><a class="krm-name" href="https://krm-demo.github.io/ai-plans-instr/">plans-instr</a><span class="krm-sep" aria-hidden="true">/</span><a class="krm-page" href="./">functional tests</a><a class="krm-br" href="https://krm-demo.org/" aria-hidden="true" tabindex="-1">)]</a>
+        </span></div></header></div>
+    <div class="demo"><p><code>data-skin="dark"</code></p>
+        <header class="krm-head" data-skin="dark"><div class="krm-head-row"><span class="krm-brand">
+            <a class="krm-br" href="https://krm-demo.org/" aria-label="krm-demo.org">[(</a><a class="krm-name" href="https://krm-demo.github.io/ai-plans-instr/">plans-instr</a><span class="krm-sep" aria-hidden="true">/</span><a class="krm-page" href="./">the demo</a><a class="krm-br" href="https://krm-demo.org/" aria-hidden="true" tabindex="-1">)]</a>
+        </span></div></header></div>
+    <div class="demo"><p><code>data-skin="scientific"</code></p>
+        <header class="krm-head" data-skin="scientific"><div class="krm-head-row"><span class="krm-brand">
+            <a class="krm-br" href="https://krm-demo.org/" aria-label="krm-demo.org">[(</a><a class="krm-name" href="https://github.com/krm-demo/core-utils">core-utils</a><span class="krm-sep" aria-hidden="true">/</span><a class="krm-page" href="./">th-tool</a><a class="krm-br" href="https://krm-demo.org/" aria-hidden="true" tabindex="-1">)]</a>
+        </span></div></header></div>
+    <div class="demo"><p><code>data-skin="pulp"</code></p>
+        <header class="krm-head" data-skin="pulp"><div class="krm-head-row"><span class="krm-brand">
+            <a class="krm-br" href="https://krm-demo.org/" aria-label="krm-demo.org">[(</a><a class="krm-name" href="https://github.com/krm-demo/core-utils">core-utils</a><span class="krm-sep" aria-hidden="true">/</span><a class="krm-page" href="./">release catalog</a><a class="krm-br" href="https://krm-demo.org/" aria-hidden="true" tabindex="-1">)]</a>
+        </span></div></header></div>
+
+    <h2>A long page name</h2>
+    <div class="demo"><p>Cut with an ellipsis when the row is too narrow; the brackets always stay.</p>
+        <header class="krm-head"><div class="krm-head-row"><span class="krm-brand">
+            <a class="krm-br" href="https://krm-demo.org/" aria-label="krm-demo.org">[(</a><a class="krm-name" href="https://github.com/krm-demo/core-utils">core-utils</a><span class="krm-sep" aria-hidden="true">/</span><a class="krm-page" href="./">open test reporting: every test of the last build, by class and by tag</a><a class="krm-br" href="https://krm-demo.org/" aria-hidden="true" tabindex="-1">)]</a>
+        </span></div></header></div>
+
+    <h2>Without a page</h2>
+    <div class="demo"><p>Only the project.</p>
+        <header class="krm-head"><div class="krm-head-row"><span class="krm-brand">
+            <a class="krm-br" href="https://krm-demo.org/" aria-label="krm-demo.org">[(</a><a class="krm-name" href="https://github.com/krm-demo/core-utils">core-utils</a><a class="krm-br" href="https://krm-demo.org/" aria-hidden="true" tabindex="-1">)]</a>
+        </span></div></header></div>
+</main>
+
+</body>
+</html>

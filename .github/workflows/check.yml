@@ -27,6 +27,16 @@ jobs:
       - name: Build
         run: scripts/build.sh gh-pages
 
+      # The header kit (site/kit/v1/): head.css self-contained, and the header shown without JavaScript (the demo
+      # page with its scripts removed, in a headless Chrome; see scripts/CheckKit.java).
+      - name: Header kit
+        run: |
+          sed '/<script/d' dist/kit/v1/index.html > "$RUNNER_TEMP/kit-nojs.html"
+          cp -R dist/kit/v1/. "$RUNNER_TEMP/"
+          google-chrome --headless=new --disable-gpu --hide-scrollbars --window-size=900,700 \
+            --screenshot="$RUNNER_TEMP/kit-nojs.png" "file://$RUNNER_TEMP/kit-nojs.html"
+          java scripts/CheckKit.java dist/kit/v1 "$RUNNER_TEMP/kit-nojs.png"
+
       - name: Home page text, preview vs. this build
         run: |
           text() { node -e '
