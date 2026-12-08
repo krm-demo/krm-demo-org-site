@@ -17,9 +17,7 @@ jobs:
         with:
           fetch-depth: 0   # history and tags: versions and publish dates
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
+      # Node packages that draw the formulas and the code (see scripts/install-build-deps.sh).
       - name: Install build dependencies
         run: scripts/install-build-deps.sh
 
@@ -31,7 +29,13 @@ jobs:
 
       - name: Home page text, preview vs. this build
         run: |
-          text() { python3 -c 'import html,re,sys; t=sys.stdin.read(); t=re.sub(r"(?s)<(script|style|svg)\b.*?</\1>","",t); t=re.sub(r"<[^>]+>"," ",t); print("\n".join(l for l in (" ".join(x.split()) for x in html.unescape(t).splitlines()) if l))'; }
+          text() { node -e '
+            const ent = {amp: "&", lt: "<", gt: ">", quot: "\"", apos: "\x27", nbsp: " ", larr: "←", rarr: "→",
+              mdash: "—", ndash: "–", hellip: "…", middot: "·", laquo: "«", raquo: "»", copy: "©"};
+            let t = require("fs").readFileSync(0, "utf8").replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/g, "")
+              .replace(/<[^>]+>/g, " ").replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (m, e) => e[0] !== "#" ? (ent[e] ?? m)
+                : String.fromCodePoint(e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : +e.slice(1)));
+            console.log(t.split("\n").map(l => l.split(/\s+/).filter(Boolean).join(" ")).filter(Boolean).join("\n"));'; }
           curl -fsSL https://krm-demo.github.io/krm-demo-org-site/index.html | text > preview.txt
           text < dist/index.html > build.txt
           diff -u preview.txt build.txt || true
