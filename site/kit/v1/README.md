@@ -66,7 +66,7 @@ and links it by a relative path, without `head.js`.
 - No `@import` and no address of another origin in `head.css`.
 - Every class starts with `krm-`, and the rules set what a host page might change on links and headers, so the header
   looks the same inside JavaDoc, a test report or any page.
-- The font is optional. On another domain the browser fetches it only if krm-demo.org allows that origin (CORS);
-  otherwise, and under a strict Content-Security-Policy, a system monospace font takes its place.
+- The font is optional. krm-demo.org serves `fonts/` with `Access-Control-Allow-Origin: *`, so pages on other domains
+  get it too; under a strict Content-Security-Policy that does not allow krm-demo.org, a system monospace font takes its place.
 - The skin cookie `skin` is written by krm-demo.org for the domain `krm-demo.org`, so `*.krm-demo.org` see it;
   `krm-demo.github.io` is another domain and follows the system's light or dark setting.
