@@ -23,7 +23,7 @@ Sources of https://krm-demo.org.
     Link to it as `[§1.4](chebyshev.en.md#s1-4)`: on the site that opens the section, on GitHub the file.
   - Math in `$...$` / `$$...$$` is rendered with KaTeX during the build; a formula that does not parse fails the build.
   - Proofs and long listings go in `<details markdown="1"><summary>Proof</summary> … </details>`; code blocks are highlighted.
-  - `docs/figures/*.svg` are drawn by hand-run scripts, results committed: `scripts/Figures.java` (Java and core-utils: `java -cp "$TH_TOOL_HOME/lib/*" scripts/Figures.java [name ...]`; the gauss-integral figures) and `scripts/make-figures.py` (NumPy and SciPy; the other articles, moving to `Figures.java` article by article). Formulas in figures are SVG paths drawn by core-utils (`LaTeX`; from Python through `scripts/LatexPaths.java`, with `CU_CLASSPATH` or `TH_TOOL_HOME`).
+  - `docs/figures/*.svg` are drawn by hand-run scripts, results committed: `scripts/Figures.java` (Java and core-utils: `java -cp "$TH_TOOL_HOME/lib/*" scripts/Figures.java [name ...]`; the gauss-integral, crud-benchmark and th-tool-native figures) and `scripts/make-figures.py` (NumPy and SciPy; the other articles, moving to `Figures.java` article by article). Formulas in figures are SVG paths drawn by core-utils (`LaTeX`; from Python through `scripts/LatexPaths.java`, with `CU_CLASSPATH` or `TH_TOOL_HOME`).
   - The full list of what an article may contain is at the top of `scripts/Article.java`.
 - `scripts/build.sh <target>` — the build used by both workflows: copies `site/` to `dist/`, generates the article pages,
   copies KaTeX's stylesheet and fonts to `dist/vendor/katex/`, and writes `dist/build-site.json`.
