@@ -476,8 +476,8 @@
 <polygon points="758.6,113.0 768.5,119.4 758.6,122.2 748.7,114.8" style="fill:var(--fig-a,#1456b8);fill-opacity:0.16;stroke:var(--fig-a,#1456b8);stroke-width:0.4;stroke-linejoin:round"/>
 <polygon points="541.7,115.1 551.5,119.4 541.7,125.8 531.8,121.1" style="fill:var(--fig-a,#1456b8);fill-opacity:0.16;stroke:var(--fig-a,#1456b8);stroke-width:0.4;stroke-linejoin:round"/>
 <polygon points="778.3,115.1 788.2,121.1 778.3,125.8 768.5,119.4" style="fill:var(--fig-a,#1456b8);fill-opacity:0.16;stroke:var(--fig-a,#1456b8);stroke-width:0.4;stroke-linejoin:round"/>
-<polygon points="660.0,123.6 664.0,123.7 664.0,52.7 660.0,52.6" style="fill:var(--fig-b,#c2410c);fill-opacity:0.45;stroke:var(--fig-b,#c2410c);stroke-width:1.2;stroke-linejoin:round"/>
 <polygon points="656.0,123.7 660.0,123.6 660.0,52.6 656.0,52.7" style="fill:var(--fig-b,#c2410c);fill-opacity:0.45;stroke:var(--fig-b,#c2410c);stroke-width:1.2;stroke-linejoin:round"/>
+<polygon points="660.0,123.6 664.0,123.7 664.0,52.7 660.0,52.6" style="fill:var(--fig-b,#c2410c);fill-opacity:0.45;stroke:var(--fig-b,#c2410c);stroke-width:1.2;stroke-linejoin:round"/>
 <polygon points="652.0,124.0 656.0,123.7 656.0,52.7 652.0,53.0" style="fill:var(--fig-b,#c2410c);fill-opacity:0.45;stroke:var(--fig-b,#c2410c);stroke-width:1.2;stroke-linejoin:round"/>
 <polygon points="664.0,123.7 668.0,124.0 668.0,53.0 664.0,52.7" style="fill:var(--fig-b,#c2410c);fill-opacity:0.45;stroke:var(--fig-b,#c2410c);stroke-width:1.2;stroke-linejoin:round"/>
 <polygon points="668.0,124.0 671.9,124.5 671.9,53.5 668.0,53.0" style="fill:var(--fig-b,#c2410c);fill-opacity:0.45;stroke:var(--fig-b,#c2410c);stroke-width:1.2;stroke-linejoin:round"/>

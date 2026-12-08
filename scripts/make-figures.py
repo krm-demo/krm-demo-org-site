@@ -7,6 +7,9 @@ The SVG files are committed; the site build does not run this script. Colours ar
 fallbacks (var(--fig-a, #1456b8)): on GitHub the fallbacks are used, on the site scripts/Article.java
 draws the SVG into the page and the current skin supplies the colours. Figures carry no words, only
 numbers and symbols, so one file serves every language; the caption is in the article.
+
+The figures move to scripts/Figures.java article by article (krm-demo/krm-demo-org-site#46); the gauss-integral
+figures are there already.
 """
 import os
 import subprocess
@@ -850,155 +853,6 @@ def crud_threads():
     save("crud-benchmark-threads.svg", x0 + w + 40, y0 + h + 40, parts)
 
 
-def _bell_quads(n=18, lim=3.0, hz=130.0):
-    """The bell surface z = e^(-(x² + y²)/2) as quads (x, y, corners in 3D), for the painter's algorithm."""
-    g = np.linspace(-lim, lim, n + 1)
-    f = lambda x, y: hz * np.exp(-(x * x + y * y) / 2)
-    quads = []
-    for i in range(n):
-        for j in range(n):
-            xs, ys = (g[i], g[i + 1], g[i + 1], g[i]), (g[j], g[j], g[j + 1], g[j + 1])
-            quads.append(((g[i] + g[i + 1]) / 2 + (g[j] + g[j + 1]) / 2,
-                          [(x, y, f(x, y)) for x, y in zip(xs, ys)]))
-    return quads, f
-
-
-def _bell_panel(o, s, extra):
-    """One view of the bell: the base square, then the surface and the extra pieces, from the back to the front.
-    extra: (depth, 3D polygon, stroke, fill, opacity) of a slice or a shell."""
-    P = lambda x, y, z: _iso(x, y, z / s, o, s)
-    quads, f = _bell_quads()
-    base = [P(-3, -3, 0), P(3, -3, 0), P(3, 3, 0), P(-3, 3, 0)]
-    parts = [_poly(base, GRID, 1, "none", 1, "4 3")]
-    items = [(d, q, A, A, 0.16, 0.4) for d, q in quads] + [(d, q, st, fi, op, 1.2) for d, q, st, fi, op in extra]
-    for _, q, st, fi, op, w in sorted(items, key=lambda t: t[0]):
-        parts.append(_poly([P(*c) for c in q], st, w, fi, op))
-    return parts, P, f
-
-
-def gauss_bell():
-    """The volume under the bell e^(-(x² + y²)/2), two ways: a slice x = const (left) and a cylindrical shell (right)."""
-    s, hz = 34.0, 130.0
-    f = lambda x, y: hz * np.exp(-(x * x + y * y) / 2)
-    x0, ys = 0.6, np.linspace(-3, 3, 61)
-    slice_ = [(x0 + (a + b) / 2 + 0.01, [(x0, a, 0), (x0, b, 0), (x0, b, f(x0, b)), (x0, a, f(x0, a))], B, B, 0.55)
-              for a, b in zip(ys[:-1], ys[1:])]
-    r0, ts = 1.1, np.linspace(0, 2 * np.pi, 73)
-    h0 = hz * np.exp(-r0 * r0 / 2)
-    shell = [(r0 * (np.cos(a) + np.sin(a) + np.cos(b) + np.sin(b)) / 2 + 0.01,
-              [(r0 * np.cos(a), r0 * np.sin(a), 0), (r0 * np.cos(b), r0 * np.sin(b), 0),
-               (r0 * np.cos(b), r0 * np.sin(b), h0), (r0 * np.cos(a), r0 * np.sin(a), h0)], B, B, 0.45)
-             for a, b in zip(ts[:-1], ts[1:])]
-    left, P1, _ = _bell_panel((220., 150.), s, slice_)
-    right, P2, _ = _bell_panel((660., 150.), s, shell)
-    parts = left + right
-    tex = [(220, 312, r"I^2 = \int_{-\infty}^{\infty} \Big(\int_{-\infty}^{\infty} e^{-(x^2+y^2)/2}\,dy\Big)\,dx = I \cdot I", 21, "middle", INK),
-           (660, 312, r"\int_0^{\infty} 2\pi r \cdot e^{-r^2/2}\,dr = 2\pi", 21, "middle", INK)]
-    a = P1(x0, 3, 0)
-    tex.append((a[0] - 10, a[1] + 10, r"x = \mathrm{const}", 19, "end", B))
-    c, b = P2(0, 0, 0), P2(r0 / np.sqrt(2), -r0 / np.sqrt(2), 0)
-    parts.append(seg(*c, *b, B, 1.6))
-    tex.append((b[0] + 10, b[1] + 7, r"r", 21, "start", B))
-    parts += latex(tex)
-    save("gauss-bell.svg", 880, 335, parts)
-
-
-def gauss_binomial():
-    """De Moivre's discovery: the binomial distribution for n = 20 coin tosses and the bell that fits it."""
-    n = 20
-    k = np.arange(n + 1)
-    from math import comb
-    pk = np.array([comb(n, int(i)) for i in k]) / 2 ** n
-    m, sd = n / 2, np.sqrt(n) / 2
-    p = Plot(60, 20, 560, 260, (-0.5, n + 0.5), (0, 0.19))
-    parts = p.frame([0, 5, 10, 15, 20], [0, 0.05, 0.1, 0.15], "k", xfmt=lambda v: str(int(v)),
-                    yfmt=lambda v: f"{v:.2f}")
-    for i, v in zip(k, pk):
-        x0, x1 = p.px(i - 0.42), p.px(i + 0.42)
-        parts.append(f'<rect x="{x0:.1f}" y="{p.py(v):.1f}" width="{x1 - x0:.1f}" height="{p.py(0) - p.py(v):.1f}" '
-                     f'style="fill:{A};fill-opacity:0.35;stroke:{A};stroke-width:1"/>')
-    xs = np.linspace(-0.5, n + 0.5, 300)
-    parts += p.line(xs, np.exp(-(xs - m) ** 2 / (2 * sd * sd)) / (sd * np.sqrt(2 * np.pi)), B, 2.2)
-    parts += latex([(p.px(14.2), p.py(0.15), r"\frac{1}{\sigma\sqrt{2\pi}}\, e^{-(k-n/2)^2/(2\sigma^2)}", 19, "start", B),
-                    (p.px(14.2), p.py(0.112), r"\sigma = \sqrt{n}/2", 19, "start", B),
-                    (p.px(0.3), p.py(0.16), r"\frac{n!}{k!\,(n-k)!\,2^n}, \quad n = 20", 19, "start", A)])
-    save("gauss-binomial.svg", 680, 330, parts)
-
-
-def surfaces(items):
-    """Shaded surfaces drawn by core-utils (CuSurface, scripts/SurfacePaths.java): the cells in 12 shades (classes
-    s0..s11), the grid lines with their hidden parts removed (class ln), the frames of a turn (f0, f1, ...).
-    items: (x, y, frames or 0, f, base, base arguments, width, height, scale). Same Java as latex()."""
-    cp = os.environ.get("CU_CLASSPATH") or os.path.join(os.environ.get("TH_TOOL_HOME", ""), "lib", "*")
-    src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "SurfacePaths.java")
-    tsv = "".join("\t".join(str(v) for v in it) + "\n" for it in items)
-    res = subprocess.run(["java", "-cp", cp, src], input=tsv, capture_output=True, text=True, check=True)
-    return res.stdout.splitlines()
-
-
-def surface_style(scope, frames=0, seconds=12):
-    """The CSS of surfaces(), every rule under the class scope (the SVG is drawn into the page, its <style> holds for
-    the whole page). Fixed colours, a light porcelain blue: the bell stays opaque in every skin."""
-    def mix(t):
-        return "#" + "".join(f"{round(255 + (b - 255) * t):02x}" for b in (0x14, 0x56, 0xb8))
-    css = [f".{scope} .s{k}{{fill:{mix(0.12 + 0.6 * k / 11)};stroke:{mix(0.12 + 0.6 * k / 11)};stroke-width:.6;"
-           f"stroke-linejoin:round}}" for k in range(12)]
-    css.append(f".{scope} .ln{{fill:none;stroke:#1d3a66;stroke-opacity:.85;stroke-width:1;stroke-linejoin:round;"
-               f"stroke-linecap:round}}")
-    if frames:
-        step = seconds / frames
-        css.append(f".{scope} .f{{opacity:0;animation:{scope}-turn {seconds}s step-end infinite}}"
-                   f".{scope} .f0{{opacity:1}}"
-                   f"@keyframes {scope}-turn{{0%{{opacity:1}}{100 / frames:g}%{{opacity:0}}100%{{opacity:0}}}}")
-        css += [f".{scope} .f{i}{{animation-delay:{i * step:g}s}}" for i in range(1, frames)]
-        css.append(f"@media (prefers-reduced-motion: reduce){{.{scope} .f{{animation:none}}.{scope} .f0{{opacity:1}}}}")
-    return "<style>" + "".join(css) + "</style>"
-
-
-BELL = "e^(-(x^2 + y^2)/2)"
-BELL_SQUARE = ("square", -3, 3, 40, 5)                  # a cartesian grid: slices x = const and y = const
-BELL_DISC = ("disc", 3.385, 7, 8)                       # the disc of the same area as the square: R = 6/sqrt(pi)
-
-
-def gauss_bells():
-    """The same bell over a square (a cartesian grid: slices x = const) and over a disc (rings of equal height and
-    radii, the lines of steepest descent)."""
-    square, disc = surfaces([(5, 0, 0, BELL, *BELL_SQUARE, 470, 380, 54), (485, 0, 0, BELL, *BELL_DISC, 470, 380, 54)])
-    save("gauss-bells.svg", 960, 385, [surface_style("gauss-bells"), f'<g class="gauss-bells">{square}{disc}</g>'])
-
-
-def gauss_bells_spin():
-    """The bell over the disc, turning: 24 frames shown in turn by CSS, no script; the first frame only for readers
-    who ask for reduced motion. The turning square weighs a megabyte; the round one a tenth of it."""
-    frames = 24
-    disc, = surfaces([(5, 0, frames, BELL, *BELL_DISC, 470, 380, 54)])
-    save("gauss-bells-spin.svg", 480, 385, [surface_style("gauss-bells-spin", frames), f'<g class="gauss-bells-spin">{disc}</g>'])
-
-
-def gauss_tails():
-    """Top view: the disc of radius R inside the square [-R, R]² inside the disc of radius R√2. The bell is positive,
-    so the integrals over them are in the same order, and both discs give 2π in the limit."""
-    w, h, cx, cy, u = 620, 330, 165, 165, 95
-    parts = []
-    big, sq, small = u * np.sqrt(2), u, u
-    parts.append(f'<circle cx="{cx}" cy="{cy}" r="{big:.1f}" style="fill:{A};fill-opacity:0.10;stroke:{A};stroke-width:1.5;stroke-dasharray:5 4"/>')
-    parts.append(f'<rect x="{cx - sq}" y="{cy - sq}" width="{2 * sq}" height="{2 * sq}" style="fill:{B};fill-opacity:0.18;stroke:{B};stroke-width:2"/>')
-    parts.append(f'<circle cx="{cx}" cy="{cy}" r="{small}" style="fill:{A};fill-opacity:0.22;stroke:{A};stroke-width:1.5"/>')
-    for r in (0.6, 1.2, 1.8):                                   # level lines of the bell, faint
-        parts.append(f'<circle cx="{cx}" cy="{cy}" r="{r * u / 2:.1f}" style="fill:none;stroke:{INK};stroke-opacity:0.25;stroke-width:1"/>')
-    parts.append(seg(cx, cy, cx + small, cy, A, 1.5))
-    parts.append(seg(cx, cy, cx + big / np.sqrt(2), cy - big / np.sqrt(2), A, 1.5, "4 3"))
-    parts.append(dot(cx, cy, INK, 2.5))
-    tex = [(cx + small / 2, cy + 20, "R", 18, "middle", A),
-           (cx + u + 8, cy - u - 8, r"R\sqrt{2}", 18, "start", A),
-           (450, 95, r"2\pi\,(1 - e^{-R^2/2})", 20, "middle", A),
-           (450, 135, r"\le \; I(R)^2 \; \le", 20, "middle", B),
-           (450, 175, r"2\pi\,(1 - e^{-R^2})", 20, "middle", A),
-           (450, 245, r"R \to \infty: \quad I^2 = 2\pi", 22, "middle", INK)]
-    parts += latex(tex)
-    save("gauss-tails.svg", w, h, parts)
-
-
 # ---- Native th-tool (docs/th-tool-native.*.md) ------------------------------------------------------------------
 # Figures without words: the boxes carry numbers, the captions say what they are.
 
@@ -1107,11 +961,6 @@ if __name__ == "__main__":
     native_chain()
     native_startup()
     core_utils_workflows()
-    gauss_bells()
-    gauss_bells_spin()
-    gauss_tails()
-    gauss_bell()
-    gauss_binomial()
     crud_threads()
     torricelli_table()
     torricelli_projection()
