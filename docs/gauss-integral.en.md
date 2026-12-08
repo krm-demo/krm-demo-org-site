@@ -58,6 +58,10 @@ The volume of the bell explains where the $r$ comes from: the circumference of a
 
 Left: the bell over a square; right: over a disc of the same area. On the square bell the grid lines are the slices $x = \mathrm{const}$ and $y = \mathrm{const}$, and each slice is a Gaussian again, only lower: $e^{-x^2/2}\cdot e^{-y^2/2}$. On the round bell the rings are lines of equal height and the diameters are the lines of steepest descent. The first grid is good for splitting the integral into a product, the second for computing it. Both bells can be turned [on the interactive page](https://krm-demo.org/projects/gauss-integral/demo.html#en).
 
+![The bell over the disc, turning: only the radii move](figures/gauss-bells-spin.svg)
+
+The round bell turning. Only the radii move: the bell itself looks the same from every side, because its height $e^{-r^2/2}$ depends on $r$ alone. That is the symmetry the polar coordinates use: nothing depends on $\varphi$, so the integral over $\varphi$ is simply $2\pi$.
+
 **A square base and a round base.** The computation above silently replaces the square $[-R, R]^2$ by a disc. That is legitimate because the tails of the bell decay like $e^{-r^2/2}$, and everything farther than $R$ from the centre contributes less and less. The square is squeezed between the disc of radius $R$ and the disc of radius $R\sqrt2$, and the integrals over both discs tend to the same number $2\pi$. So as $R \to \infty$ the square base and the round base give the same volume, and going to polar coordinates loses nothing.
 
 ![The disc of radius R inside the square, the square inside the disc of radius R√2, and the bounds of the integral](figures/gauss-tails.svg)
