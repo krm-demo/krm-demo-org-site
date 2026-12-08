@@ -925,93 +925,54 @@ def gauss_binomial():
     save("gauss-binomial.svg", 680, 330, parts)
 
 
-def _mix(c1, c2, t):
-    a = [int(c1[i:i + 2], 16) for i in (1, 3, 5)]
-    b = [int(c2[i:i + 2], 16) for i in (1, 3, 5)]
-    return "#" + "".join(f"{round(x + (y - x) * t):02x}" for x, y in zip(a, b))
+def surfaces(items):
+    """Shaded surfaces drawn by core-utils (CuSurface, scripts/SurfacePaths.java): the cells in 12 shades (classes
+    s0..s11), the grid lines with their hidden parts removed (class ln), the frames of a turn (f0, f1, ...).
+    items: (x, y, frames or 0, f, base, base arguments, width, height, scale). Same Java as latex()."""
+    cp = os.environ.get("CU_CLASSPATH") or os.path.join(os.environ.get("TH_TOOL_HOME", ""), "lib", "*")
+    src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "SurfacePaths.java")
+    tsv = "".join("\t".join(str(v) for v in it) + "\n" for it in items)
+    res = subprocess.run(["java", "-cp", cp, src], input=tsv, capture_output=True, text=True, check=True)
+    return res.stdout.splitlines()
 
 
-def _bell3d(kind, o, s=58.0, az=np.radians(35), el=np.radians(28), hz=3.2):
-    """A shaded Gaussian bell e^(-(x² + y²)/2) over a square (a cartesian grid on it) or a disc (rings and diameters).
-    Painter's algorithm for the surface; the grid lines go on top, cut where a depth buffer says they are hidden.
-    The shading is fixed colours (a light porcelain blue), not CSS variables: it must stay opaque in both skins."""
-    from scipy.ndimage import maximum_filter
-    f = lambda x, y: np.exp(-(x * x + y * y) / 2)
-    c, si = np.cos(az), np.sin(az)
+def surface_style(scope, frames=0, seconds=12):
+    """The CSS of surfaces(), every rule under the class scope (the SVG is drawn into the page, its <style> holds for
+    the whole page). Fixed colours, a light porcelain blue: the bell stays opaque in every skin."""
+    def mix(t):
+        return "#" + "".join(f"{round(255 + (b - 255) * t):02x}" for b in (0x14, 0x56, 0xb8))
+    css = [f".{scope} .s{k}{{fill:{mix(0.12 + 0.6 * k / 11)};stroke:{mix(0.12 + 0.6 * k / 11)};stroke-width:.6;"
+           f"stroke-linejoin:round}}" for k in range(12)]
+    css.append(f".{scope} .ln{{fill:none;stroke:#1d3a66;stroke-opacity:.85;stroke-width:1;stroke-linejoin:round;"
+               f"stroke-linecap:round}}")
+    if frames:
+        step = seconds / frames
+        css.append(f".{scope} .f{{opacity:0;animation:{scope}-turn {seconds}s step-end infinite}}"
+                   f".{scope} .f0{{opacity:1}}"
+                   f"@keyframes {scope}-turn{{0%{{opacity:1}}{100 / frames:g}%{{opacity:0}}100%{{opacity:0}}}}")
+        css += [f".{scope} .f{i}{{animation-delay:{i * step:g}s}}" for i in range(1, frames)]
+        css.append(f"@media (prefers-reduced-motion: reduce){{.{scope} .f{{animation:none}}.{scope} .f0{{opacity:1}}}}")
+    return "<style>" + "".join(css) + "</style>"
 
-    def P(x, y, z):
-        xr, yr = c * x - si * y, si * x + c * y
-        return (o[0] + s * xr, o[1] + s * (yr * np.sin(el) - hz * z * np.cos(el))), yr * np.cos(el) + hz * z * np.sin(el)
 
-    def shade(x, y):
-        n = np.array([x * f(x, y) * hz, y * f(x, y) * hz, 1.0])
-        lt = np.array([-0.5, 0.6, 0.75])
-        return max(0.0, float(n @ lt) / np.linalg.norm(n) / np.linalg.norm(lt))
-
-    cells, lines = [], []
-    if kind == "square":
-        n, k, lim = 40, 5, 3.0
-        g = np.linspace(-lim, lim, n + 1)
-        for i in range(n):
-            for j in range(n):
-                cells.append([(g[i], g[j]), (g[i + 1], g[j]), (g[i + 1], g[j + 1]), (g[i], g[j + 1])])
-        for v in g[::k]:
-            ts = np.linspace(-lim, lim, 121)
-            lines += [[(v, t) for t in ts], [(t, v) for t in ts]]
-        rim = [(-lim, -lim), (lim, -lim), (lim, lim), (-lim, lim), (-lim, -lim)]
-        X, Y = np.meshgrid(np.linspace(-lim, lim, 900), np.linspace(-lim, lim, 900))
-    else:
-        R, nr, nt = 3.0 * 2 / np.sqrt(np.pi), 14, 64           # the disc of the same area as the square
-        rs, ts = np.linspace(0, R, nr + 1), np.linspace(0, 2 * np.pi, nt + 1)
-        pt = lambda r, t: (r * np.cos(t), r * np.sin(t))
-        for i in range(nr):
-            for j in range(nt):
-                cells.append([pt(rs[i], ts[j]), pt(rs[i + 1], ts[j]), pt(rs[i + 1], ts[j + 1]), pt(rs[i], ts[j + 1])])
-        for r in rs[2::2]:
-            lines.append([pt(r, t) for t in np.linspace(0, 2 * np.pi, 181)])
-        for t in ts[:-1:8]:
-            lines.append([pt(r, t) for r in np.linspace(0, R, 61)])
-        rim = [pt(R, t) for t in np.linspace(0, 2 * np.pi, 121)]
-        rr, tt = np.meshgrid(np.linspace(0, R, 500), np.linspace(0, 2 * np.pi, 1800))
-        X, Y = rr * np.cos(tt), rr * np.sin(tt)
-    parts = []
-    depth = lambda q: np.mean([P(x, y, f(x, y))[1] for x, y in q])
-    for q in sorted(cells, key=depth):
-        cx, cy = np.mean([a for a, _ in q]), np.mean([b for _, b in q])
-        col = _mix("#ffffff", "#1456b8", 0.12 + 0.6 * (1 - shade(cx, cy)) ** 1.2)
-        pts = " ".join(f"{a:.1f},{b:.1f}" for a, b in (P(x, y, f(x, y))[0] for x, y in q))
-        parts.append(f'<polygon points="{pts}" style="fill:{col};stroke:{col};stroke-width:0.6"/>')
-    W, H, SC = 1000, 500, 2                                   # depth buffer, half-pixel cells
-    zb = np.full((H * SC, W * SC), -1e9)
-    (px, py), dd = P(X, Y, f(X, Y))
-    np.maximum.at(zb, (np.clip((py * SC).astype(int), 0, H * SC - 1), np.clip((px * SC).astype(int), 0, W * SC - 1)), dd)
-    zb = maximum_filter(zb, size=5)
-    ink = "#1d3a66"
-
-    def polyline(run, width=1.0, opacity=0.85):
-        pts = " ".join(f"{a:.1f},{b:.1f}" for a, b in run)
-        return (f'<polyline points="{pts}" style="fill:none;stroke:{ink};stroke-width:{width};stroke-opacity:{opacity};'
-                f'stroke-linejoin:round;stroke-linecap:round"/>')
-
-    for ln in lines + [rim]:
-        run = []
-        for x, y in ln:
-            (sx, sy), d = P(x, y, f(x, y))
-            if d >= zb[min(int(sy * SC), H * SC - 1), min(int(sx * SC), W * SC - 1)] - 0.12:
-                run.append((sx, sy))
-            else:
-                if len(run) > 1:
-                    parts.append(polyline(run))
-                run = []
-        if len(run) > 1:
-            parts.append(polyline(run))
-    return parts
+BELL = "e^(-(x^2 + y^2)/2)"
+BELL_SQUARE = ("square", -3, 3, 40, 5)                  # a cartesian grid: slices x = const and y = const
+BELL_DISC = ("disc", 3.385, 7, 8)                       # the disc of the same area as the square: R = 6/sqrt(pi)
 
 
 def gauss_bells():
     """The same bell over a square (a cartesian grid: slices x = const) and over a disc (rings of equal height and
-    diameters, the lines of steepest descent)."""
-    save("gauss-bells.svg", 970, 400, _bell3d("square", (250, 240)) + _bell3d("round", (720, 240)))
+    radii, the lines of steepest descent)."""
+    square, disc = surfaces([(5, 0, 0, BELL, *BELL_SQUARE, 470, 380, 54), (485, 0, 0, BELL, *BELL_DISC, 470, 380, 54)])
+    save("gauss-bells.svg", 960, 385, [surface_style("gauss-bells"), f'<g class="gauss-bells">{square}{disc}</g>'])
+
+
+def gauss_bells_spin():
+    """The bell over the disc, turning: 24 frames shown in turn by CSS, no script; the first frame only for readers
+    who ask for reduced motion. The turning square weighs a megabyte; the round one a tenth of it."""
+    frames = 24
+    disc, = surfaces([(5, 0, frames, BELL, *BELL_DISC, 470, 380, 54)])
+    save("gauss-bells-spin.svg", 480, 385, [surface_style("gauss-bells-spin", frames), f'<g class="gauss-bells-spin">{disc}</g>'])
 
 
 def gauss_tails():
@@ -1147,6 +1108,7 @@ if __name__ == "__main__":
     native_startup()
     core_utils_workflows()
     gauss_bells()
+    gauss_bells_spin()
     gauss_tails()
     gauss_bell()
     gauss_binomial()
