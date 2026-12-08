@@ -351,6 +351,8 @@ article { min-width: 0; }
 .article-nav { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin: 0 0 0.5rem; font-size: 0.875rem; }
 .lang-switch { display: inline-flex; gap: 0.3rem; }
 .lang-switch .lang-badge { margin: 0; }
+/* With scripts the header's EN / RU switch does the same: the static copy above the title is only for pages without them. */
+.js .article-nav .lang-switch { display: none; }
 .article-meta { display: flex; flex-wrap: wrap; align-items: baseline; margin: 0 0 1.75rem; font-size: 0.8rem; line-height: 1.6; color: var(--ink-soft); }
 .meta-item { white-space: nowrap; }
 .meta-item + .meta-item::before { content: "·"; margin: 0 0.55em; opacity: 0.6; }
