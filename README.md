@@ -24,7 +24,7 @@ Sources of https://krm-demo.org.
   - Math in `$...$` / `$$...$$` is rendered with KaTeX during the build; a formula that does not parse fails the build.
   - Proofs and long listings go in `<details markdown="1"><summary>Proof</summary> … </details>`; code blocks are highlighted.
   - `docs/figures/*.svg` are drawn by `scripts/make-figures.py` (needs NumPy and SciPy; run by hand, results committed). Formulas in figures are SVG paths drawn by core-utils through `scripts/LatexPaths.java` (Java; set `CU_CLASSPATH` or `TH_TOOL_HOME`).
-  - The full list of what an article may contain is at the top of `scripts/md-to-html.py`.
+  - The full list of what an article may contain is at the top of `scripts/Article.java`.
 - `scripts/build.sh <target>` — the build used by both workflows: copies `site/` to `dist/`, generates the article pages,
   copies KaTeX's stylesheet and fonts to `dist/vendor/katex/`, and writes `dist/build-site.json`.
 - Search engines: `site/robots.txt` points to `sitemap.xml`, which the th-tool template `site/sitemap.xml` becomes during the build
@@ -221,7 +221,7 @@ Projects have a profile and a `link` instead of Markdown. A bad profile stops th
 - `title.full` is shown in Current Exhibition, `title.medium` in The Collection; `short` is for tight places (tabs, chips).
 - `icon.large` is drawn about 120×68, `icon.small` about 56×32; both may point to the same file until a simpler small drawing is worth making.
 - Current Exhibition = `featured` plus everything updated in the last 45 days, newest first, at most 4 (constants in `scripts/Home.java`).
-- Publish dates: each article page shows, in small type under the navigation, when it first reached the preview and krm-demo.org (first commit of its files, first `v*` tag containing it; `scripts/publish_dates.py`); The Collection shows the date of the last change and when it went live ("preview only" before the first release containing it). Both builds therefore check out the full history with tags.
+- Publish dates: each article page shows, in small type under the navigation, when it first reached the preview and krm-demo.org (first commit of its files, first `v*` tag containing it; `scripts/Article.java`); The Collection shows the date of the last change and when it went live ("preview only" before the first release containing it). Both builds therefore check out the full history with tags.
 - `docs/categories.json` lists the category chips in order; each has `title.en`/`title.ru` and an `icon` (not used yet).
   Chips for empty categories are shown greyed out. The square button in the top right corner (Bootstrap Icons "check-all", MIT) switches all of them; the chips flow around it.
 - `stats` is reserved. The live numbers are in `stats.json` (hourly, from the CloudFront logs) and are not committed:

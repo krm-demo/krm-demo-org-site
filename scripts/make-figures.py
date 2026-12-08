@@ -4,7 +4,7 @@
     usage: scripts/make-figures.py          (needs numpy and scipy; formulas need Java and core-utils, see latex())
 
 The SVG files are committed; the site build does not run this script. Colours are CSS variables with
-fallbacks (var(--fig-a, #1456b8)): on GitHub the fallbacks are used, on the site scripts/md-to-html.py
+fallbacks (var(--fig-a, #1456b8)): on GitHub the fallbacks are used, on the site scripts/Article.java
 draws the SVG into the page and the current skin supplies the colours. Figures carry no words, only
 numbers and symbols, so one file serves every language; the caption is in the article.
 """

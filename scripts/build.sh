@@ -14,17 +14,21 @@ cd "$(dirname "$0")/.."
 rm -rf dist
 cp -R site dist
 
-# Articles: every docs/*.md becomes dist/<same name>.html (see scripts/md-to-html.py).
-# Formulas are rendered here with KaTeX, so the pages need only its stylesheet and fonts, copied from the package.
+# Articles: every docs/*.md becomes dist/<same name>.html, from the th-tool template site/article.html and
+# scripts/Article.java (cu.article): a stub per article in build/pages/ names it, one th-tool run renders them all.
+# Formulas are drawn here with KaTeX (scripts/node-render.js), so the pages need only its stylesheet and fonts.
 KATEX_DIR="$(node -e "console.log(require('path').dirname(require.resolve('katex/package.json')))" 2>/dev/null || true)"
 if [ -n "$KATEX_DIR" ]; then
   mkdir -p dist/vendor/katex/fonts
   cp "$KATEX_DIR/dist/katex.min.css" dist/vendor/katex/
   cp "$KATEX_DIR"/dist/fonts/*.woff2 dist/vendor/katex/fonts/
 fi
+rm -rf build/pages dist/article.html
+mkdir -p build/pages
 for md in docs/*.md; do
-  scripts/md-to-html.py "$md" "dist/$(basename "${md%.md}").html"
+  echo '<th:block th:replace="~{site/article.html}"></th:block>' > "build/pages/$(basename "${md%.md}").html.th"
 done
+scripts/th-tool.sh process build/pages/*.html.th --output dist/
 
 # Sitemap for search engines (site/robots.txt points to it): the th-tool template site/sitemap.xml, the entries from
 # scripts/Home.java (cu.home.sitemap()). It lists krm-demo.org, so the preview has none.
