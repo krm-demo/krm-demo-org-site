@@ -48,6 +48,17 @@ public class Figures {
         figures.put("th-tool-native-chain", Figures::nativeChain);
         figures.put("th-tool-native-startup", Figures::nativeStartup);
         figures.put("core-utils-workflows", Figures::coreUtilsWorkflows);
+        figures.put("torricelli-table", Figures::torricelliTable);
+        figures.put("torricelli-projection", Figures::torricelliProjection);
+        figures.put("torricelli-pulleys", Figures::torricelliPulleys);
+        figures.put("torricelli-obtuse", Figures::torricelliObtuse);
+        figures.put("torricelli-centers", Figures::torricelliCenters);
+        figures.put("torricelli-square", Figures::torricelliSquare);
+        figures.put("torricelli-construction", Figures::torricelliConstruction);
+        figures.put("torricelli-forces", Figures::torricelliForces);
+        figures.put("torricelli-areas", Figures::torricelliAreas);
+        figures.put("torricelli-rotation", Figures::torricelliRotation);
+        figures.put("torricelli-napoleon", Figures::torricelliNapoleon);
         List<String> names = args.length > 0 ? Arrays.asList(args) : List.copyOf(figures.keySet());
         for (String name : names) {
             Runnable r = figures.get(name);
@@ -424,6 +435,629 @@ public class Figures {
             seg(cx, cy, cx, cy - r * 0.62, B, 1.6, null), seg(cx, cy, cx + r * 0.5, cy, B, 1.6, null));
     }
 
+    // ---- Torricelli point (docs/torricelli.*.md) ----------------------------------------------------------------
+
+    /** A point or a vector of the plane; the operations go component by component, as NumPy's. */
+    record V(double x, double y) {
+        V plus(V o) { return new V(x + o.x, y + o.y); }
+        V minus(V o) { return new V(x - o.x, y - o.y); }
+        V times(double k) { return new V(x * k, y * k); }
+        V div(double k) { return new V(x / k, y / k); }
+        V neg() { return new V(-x, -y); }
+        double dot(V o) { return x * o.x + y * o.y; }
+        double norm() { return Figures.norm(x, y); }
+        double[] xy() { return new double[] {x, y}; }
+        static V min(List<V> vs) { return new V(vs.stream().mapToDouble(V::x).min().orElseThrow(), vs.stream().mapToDouble(V::y).min().orElseThrow()); }
+        static V max(List<V> vs) { return new V(vs.stream().mapToDouble(V::x).max().orElseThrow(), vs.stream().mapToDouble(V::y).max().orElseThrow()); }
+    }
+
+    static V v(double x, double y) {
+        return new V(x, y);
+    }
+
+    static final V TA = v(130, 330), TB = v(450, 330), TC = v(220, 130);
+    static final String ABC = "ABC";
+
+    /** Apex of the equilateral triangle on pq, on the side away from r. */
+    static V apex(V p, V q, V r) {
+        V m = p.plus(q).div(2), d = q.minus(p);
+        V n = new V(-d.y() * Math.sqrt(3) / 2, d.x() * Math.sqrt(3) / 2);
+        return m.plus(n).minus(r).norm() > m.minus(n).minus(r).norm() ? m.plus(n) : m.minus(n);
+    }
+
+    /** The meeting point of the lines p1p2 and p3p4 (a 2 × 2 system, LU with partial pivoting as LAPACK). */
+    static V meet(V p1, V p2, V p3, V p4) {
+        V c1 = p2.minus(p1), c2 = p3.minus(p4), rhs = p3.minus(p1);
+        double a = c1.x(), b = c2.x(), c = c1.y(), d = c2.y(), e = rhs.x(), f = rhs.y();
+        if (Math.abs(c) > Math.abs(a)) {
+            double t;
+            t = a; a = c; c = t;
+            t = b; b = d; d = t;
+            t = e; e = f; f = t;
+        }
+        double l = c / a, s = (f - l * e) / (d - l * b), t = (e - b * s) / a;
+        return p1.plus(p2.minus(p1).times(t));
+    }
+
+    /** Torricelli point, or the vertex with an angle of 120° or more. */
+    static V torricelliOf(V a, V b, V c) {
+        V[] p = {a, b, c};
+        for (int i = 0; i < 3; i++) {
+            V u = p[(i + 1) % 3].minus(p[i]), w = p[(i + 2) % 3].minus(p[i]);
+            if (u.dot(w) / (u.norm() * w.norm()) <= -0.5) {
+                return p[i];
+            }
+        }
+        return meet(a, apex(b, c, a), b, apex(c, a, b));
+    }
+
+    static List<double[]> pts(V... vs) {
+        return Arrays.stream(vs).map(V::xy).toList();
+    }
+
+    static String seg(V p, V q, String color, Number width, String dash) {
+        return seg(p.x(), p.y(), q.x(), q.y(), color, width, dash);
+    }
+
+    static String dot(V p, String color, Number r, boolean hollow) {
+        return dot(p.x(), p.y(), color, r, hollow);
+    }
+
+    static String arrow(V p, V q, String color, double size) {
+        return arrow(p.x(), p.y(), q.x(), q.y(), color, size);
+    }
+
+    static String label(V p, String s, V awayFrom, String color, double gap) {
+        V w = p.minus(awayFrom);
+        double len = w.norm();
+        w = w.div(len != 0 ? len : 1);
+        return text(p.x() + gap * w.x(), p.y() + gap * w.y() + 6, s, "middle", color, 17, true);
+    }
+
+    static List<String> angles120(V t, List<V> ps, int r) {
+        List<String> out = new ArrayList<>();
+        double[] a = ps.stream().mapToDouble(p -> Math.atan2(p.y() - t.y(), p.x() - t.x())).sorted().toArray();
+        for (int i = 0; i < 3; i++) {
+            double a1 = a[i], a2 = i < 2 ? a[i + 1] : a[0] + 2 * Math.PI;
+            out.add("<path d=\"M" + f1(t.x() + r * Math.cos(a1)) + " " + f1(t.y() + r * Math.sin(a1)) + " A" + r + " " + r + " 0 0 1 "
+                + f1(t.x() + r * Math.cos(a2)) + " " + f1(t.y() + r * Math.sin(a2)) + "\" style=\"fill:none;stroke:" + B
+                + ";stroke-width:1.3\"/>");
+            double m = (a1 + a2) / 2;
+            out.add(text(t.x() + (r + 24) * Math.cos(m), t.y() + (r + 24) * Math.sin(m) + 5, "120°", "middle", B, 13, false));
+        }
+        return out;
+    }
+
+    /** Tall drawings are centred on a wider canvas, so that at full column width they do not fill the screen. */
+    static void saveWide(String name, int w, int h, List<String> parts) {
+        double ratio = 1.45;
+        if (w < ratio * h) {
+            double pad = (ratio * h - w) / 2;
+            List<String> wrapped = new ArrayList<>();
+            wrapped.add("<g transform=\"translate(" + f1(pad) + ",0)\">");
+            wrapped.addAll(parts);
+            wrapped.add("</g>");
+            parts = wrapped;
+            w = (int) (ratio * h);
+        }
+        save(name, w, h, parts);
+    }
+
+    /** Equilateral triangles on the sides, Simpson lines and the Torricelli point with its three 120° angles. */
+    static void torricelliConstruction() {
+        V a = TA, b = TB, c = TC;
+        List<V> ap = List.of(apex(b, c, a), apex(c, a, b), apex(a, b, c));
+        V t = meet(a, ap.get(0), b, ap.get(1));
+        List<V> all = List.of(a, b, c, ap.get(0), ap.get(1), ap.get(2));
+        V lo = V.min(all), hi = V.max(all), shift = v(30, 30).minus(lo);
+        a = a.plus(shift); b = b.plus(shift); c = c.plus(shift); t = t.plus(shift);
+        ap = ap.stream().map(p -> p.plus(shift)).toList();
+        int w = (int) (hi.x() - lo.x() + 60), h = (int) (hi.y() - lo.y() + 60);
+        List<V> vs = List.of(a, b, c);
+        V[][] sides = {{b, c}, {c, a}, {a, b}};
+        List<String> parts = new ArrayList<>();
+        for (int i = 0; i < 3; i++) {
+            parts.add(poly(pts(sides[i][0], sides[i][1], ap.get(i)), A, 1, A, 0.08, null));
+        }
+        for (int i = 0; i < 3; i++) {
+            parts.add(seg(vs.get(i), ap.get(i), A, 1.2, "6 5"));
+        }
+        parts.add(poly(pts(a, b, c), INK, 2.2, "none", 1.0, null));
+        for (V p : vs) {
+            parts.add(seg(t, p, B, 3.5, null));
+        }
+        parts.addAll(angles120(t, vs, 30));
+        V g = a.plus(b).plus(c).div(3);
+        for (int i = 0; i < 3; i++) {
+            parts.add(dot(vs.get(i), INK, 4, false));
+            parts.add(label(vs.get(i), ABC.substring(i, i + 1), g, INK, 20));
+        }
+        String[] primes = {"A′", "B′", "C′"};
+        for (int i = 0; i < 3; i++) {
+            parts.add(dot(ap.get(i), A, 3.5, false));
+            parts.add(label(ap.get(i), primes[i], vs.get(i), A, 20));
+        }
+        parts.add(dot(t, B, 5, false));
+        parts.add(text(t.x() + 14, t.y() + 22, "T", "middle", B, 18, true));
+        saveWide("torricelli-construction.svg", w, h, parts);
+    }
+
+    /** Three equal forces at 120° and, beside them, the same vectors head to tail: a closed equilateral triangle. */
+    static void torricelliForces() {
+        int w = 600, h = 260, len = 100;
+        V t = v(150, 140);
+        List<V> dirs = new ArrayList<>();
+        for (double deg : new double[] {-90, 30, 150}) {
+            double rad = deg * (Math.PI / 180);
+            dirs.add(v(Math.cos(rad), Math.sin(rad)));
+        }
+        List<String> parts = new ArrayList<>();
+        for (V d : dirs) {
+            V e = t.plus(d.times(len));
+            parts.add(seg(t, e, B, 3, null));
+            parts.add(arrow(t, e, B, 11));
+            V at = t.plus(d.times(len + 22)).plus(v(0, 5));
+            parts.add(text(at.x(), at.y(), "mg", "middle", B, 15, true));
+        }
+        parts.addAll(angles120(t, dirs.stream().map(d -> t.plus(d.times(len))).toList(), 26));
+        parts.add(dot(t, INK, 4.5, false));
+        V p = v(380, 200);
+        for (V d : dirs) {
+            V q = p.plus(d.times(len));
+            parts.add(seg(p, q, A, 3, null));
+            parts.add(arrow(p, q, A, 11));
+            p = q;
+        }
+        parts.add(text(430, 245, "Σ = 0", "middle", A, 16, true));
+        save("torricelli-forces.svg", w, h, parts);
+    }
+
+    /** Lines through A, B, C perpendicular to TA, TB, TC form an equilateral triangle; distances from P to its sides. */
+    static void torricelliAreas() {
+        V a = TA, b = TB, c = TC;
+        V t = meet(a, apex(b, c, a), b, apex(c, a, b));
+        List<V[]> lines = new ArrayList<>();
+        for (V p : List.of(a, b, c)) {
+            V d = p.minus(t).div(p.minus(t).norm());
+            lines.add(new V[] {p, v(-d.y(), d.x())});
+        }
+        int[][] ij = {{0, 1}, {1, 2}, {2, 0}};
+        List<V> big = new ArrayList<>();
+        for (int[] k : ij) {
+            V[] li = lines.get(k[0]), lj = lines.get(k[1]);
+            big.add(meet(li[0], li[0].plus(li[1]), lj[0], lj[0].plus(lj[1])));
+        }
+        V lo = V.min(big), hi = V.max(big), shift = v(30, 30).minus(lo);
+        a = a.plus(shift); b = b.plus(shift); c = c.plus(shift); t = t.plus(shift);
+        big = big.stream().map(p -> p.plus(shift)).toList();
+        int w = (int) (hi.x() - lo.x() + 60), h = (int) (hi.y() - lo.y() + 60);
+        V pp = t.plus(v(70, 40));
+        List<V> vs = List.of(a, b, c);
+        List<String> parts = new ArrayList<>();
+        parts.add(poly(pts(big.toArray(V[]::new)), A, 1.5, A, 0.07, null));
+        parts.add(poly(pts(a, b, c), INK, 2, "none", 1.0, null));
+        for (V p : vs) {
+            parts.add(seg(t, p, B, 3, null));
+        }
+        for (int[] k : ij) {
+            V p = big.get(k[0]), q = big.get(k[1]);
+            V d = q.minus(p).div(q.minus(p).norm());
+            V foot = p.plus(d.times(pp.minus(p).dot(d)));
+            parts.add(seg(pp, foot, A, 1.5, "5 4"));
+        }
+        for (V p : vs) {
+            parts.add(seg(pp, p, GRID, 1.2, null));
+        }
+        for (int i = 0; i < 3; i++) {
+            parts.add(dot(vs.get(i), INK, 4, false));
+            parts.add(label(vs.get(i), ABC.substring(i, i + 1), t, INK, 18));
+        }
+        parts.add(dot(t, B, 5, false));
+        parts.add(text(t.x() - 18, t.y() - 8, "T", "middle", B, 18, true));
+        parts.add(dot(pp, A, 4.5, false));
+        parts.add(text(pp.x() + 10, pp.y() + 22, "P", "middle", A, 18, true));
+        saveWide("torricelli-areas.svg", w, h, parts);
+    }
+
+    /** Rotation by 60° about B: PA + PB + PC becomes the broken line A′P′PC, never shorter than A′C. */
+    static void torricelliRotation() {
+        V a0 = TA, b0 = TB, c0 = TC;
+        java.util.function.BiFunction<V, Integer, V> rot = (x, s) -> {
+            V d = x.minus(b0);
+            double co = Math.cos(s * Math.PI / 3), sn = Math.sin(s * Math.PI / 3);
+            return b0.plus(v(d.x() * co - d.y() * sn, d.x() * sn + d.y() * co));
+        };
+        int sgn = rot.apply(a0, 1).minus(c0).norm() > rot.apply(a0, -1).minus(c0).norm() ? 1 : -1;
+        V a2 = rot.apply(a0, sgn), p = v(300, 290), p2 = rot.apply(p, sgn);
+        List<V> all = List.of(a0, b0, c0, a2);
+        V lo = V.min(all), hi = V.max(all), shift = v(30, 30).minus(lo);
+        V a = a0.plus(shift), b = b0.plus(shift), c = c0.plus(shift);
+        a2 = a2.plus(shift); p = p.plus(shift); p2 = p2.plus(shift);
+        int w = (int) (hi.x() - lo.x() + 60), h = (int) (hi.y() - lo.y() + 60);
+        List<String> parts = new ArrayList<>();
+        parts.add(poly(pts(a, b, a2), A, 1, A, 0.07, "5 4"));
+        parts.add(poly(pts(a, b, c), INK, 2, "none", 1.0, null));
+        parts.add(poly(pts(b, p, p2), A, 1.2, "none", 1.0, null));
+        parts.add(seg(a2, c, GRID, 1.5, "4 4"));
+        parts.add("<polyline points=\"" + f1(a2.x()) + "," + f1(a2.y()) + " " + f1(p2.x()) + "," + f1(p2.y()) + " " + f1(p.x()) + ","
+            + f1(p.y()) + " " + f1(c.x()) + "," + f1(c.y()) + "\" style=\"fill:none;stroke:" + B
+            + ";stroke-width:3;stroke-linejoin:round\"/>");
+        V g = a.plus(b).plus(c).div(3);
+        List<V> vs = List.of(a, b, c);
+        for (int i = 0; i < 3; i++) {
+            parts.add(dot(vs.get(i), INK, 4, false));
+            parts.add(label(vs.get(i), ABC.substring(i, i + 1), g, INK, 20));
+        }
+        parts.add(dot(a2, A, 4, false));
+        parts.add(label(a2, "A′", b, A, 20));
+        parts.add(dot(p, B, 4.5, false));
+        parts.add(text(p.x() + 10, p.y() + 20, "P", "middle", B, 17, true));
+        parts.add(dot(p2, B, 4.5, false));
+        parts.add(text(p2.x() - 26, p2.y() + 4, "P′", "middle", B, 17, true));
+        saveWide("torricelli-rotation.svg", w, h, parts);
+    }
+
+    /** Centres of the outer equilateral triangles form an equilateral triangle; their circles meet at T. */
+    static void torricelliNapoleon() {
+        V a = TA, b = TB, c = TC;
+        V[][] sides = {{b, c}, {c, a}, {a, b}};
+        V[] opp = {a, b, c};
+        List<V> ap = new ArrayList<>(), cen = new ArrayList<>();
+        double[] rad = new double[3];
+        for (int i = 0; i < 3; i++) {
+            ap.add(apex(sides[i][0], sides[i][1], opp[i]));
+            cen.add(sides[i][0].plus(sides[i][1]).plus(ap.get(i)).div(3));
+            rad[i] = cen.get(i).minus(sides[i][0]).norm();
+        }
+        V t = meet(a, ap.get(0), b, ap.get(1));
+        List<V> lows = new ArrayList<>(), highs = new ArrayList<>();
+        for (int i = 0; i < 3; i++) {
+            lows.add(cen.get(i).minus(v(rad[i], rad[i])));
+            highs.add(cen.get(i).plus(v(rad[i], rad[i])));
+        }
+        V lo = V.min(lows), hi = V.max(highs), shift = v(20, 20).minus(lo);
+        a = a.plus(shift); b = b.plus(shift); c = c.plus(shift); t = t.plus(shift);
+        List<V> aps = ap.stream().map(p -> p.plus(shift)).toList(), cens = cen.stream().map(p -> p.plus(shift)).toList();
+        int w = (int) (hi.x() - lo.x() + 40), h = (int) (hi.y() - lo.y() + 40);
+        List<String> parts = new ArrayList<>();
+        for (int i = 0; i < 3; i++) {
+            parts.add("<circle cx=\"" + f1(cens.get(i).x()) + "\" cy=\"" + f1(cens.get(i).y()) + "\" r=\"" + f1(rad[i])
+                + "\" style=\"fill:none;stroke:" + GRID + ";stroke-width:1.3\"/>");
+        }
+        V[][] sides2 = {{b, c}, {c, a}, {a, b}};
+        for (int i = 0; i < 3; i++) {
+            parts.add(poly(pts(sides2[i][0], sides2[i][1], aps.get(i)), A, 1, A, 0.06, null));
+        }
+        parts.add(poly(pts(a, b, c), INK, 2, "none", 1.0, null));
+        for (V p : List.of(a, b, c)) {
+            parts.add(seg(t, p, B, 2.5, null));
+        }
+        parts.add(poly(pts(cens.toArray(V[]::new)), A, 2.6, "none", 1.0, null));
+        for (V p : cens) {
+            parts.add(dot(p, A, 4, false));
+        }
+        V g = a.plus(b).plus(c).div(3);
+        List<V> vs = List.of(a, b, c);
+        for (int i = 0; i < 3; i++) {
+            parts.add(dot(vs.get(i), INK, 4, false));
+            parts.add(label(vs.get(i), ABC.substring(i, i + 1), g, INK, 16));
+        }
+        parts.add(dot(t, B, 5, false));
+        parts.add(text(t.x() - 16, t.y() - 10, "T", "middle", B, 18, true));
+        saveWide("torricelli-napoleon.svg", w, h, parts);
+    }
+
+    /** The physicist's experiment in 3D: a glass table with three holes, strings tied in a knot P, equal weights below.
+     *  The knot is drawn away from its rest point T, so that the lengths r and h of the energy formula can be read off. */
+    static void torricelliTable() {
+        int w = 660, h = 640;
+        Iso p = new Iso(320, 150, 1.0);
+        int len = 300, depth = 220, th = 14, legh = 270;
+        List<V> holes = List.of(v(70, 150), v(215, 180), v(175, 40));
+        V t2 = torricelliOf(holes.get(0), holes.get(1), holes.get(2));
+        V k2 = t2.plus(v(-38, 22));                                       // the knot, pulled away from T
+        double[] r = holes.stream().mapToDouble(q -> k2.minus(q).norm()).toArray();
+        double ell = Arrays.stream(r).max().orElseThrow() + 150;          // the length of one string, in table units
+        double[] hang = Arrays.stream(r).map(ri -> ell - ri).toArray();
+        List<String> parts = new ArrayList<>();
+        for (int[] xy : new int[][] {{14, 14}, {len - 14, 14}, {len - 14, depth - 14}, {14, depth - 14}}) {   // legs
+            double[] u = p.at(xy[0], xy[1], -th), d = p.at(xy[0], xy[1], -th - legh);
+            String leg = seg(u[0], u[1], d[0], d[1], INK, 5, null);
+            parts.add(xy[0] == xy[1] ? leg.replace("stroke-width:5", "stroke-width:4;stroke-opacity:0.3") : leg);
+        }
+        for (int i = 0; i < 3; i++) {                                     // hanging strings, weights
+            V q = holes.get(i);
+            double[] u = p.at(q.x(), q.y(), 0), d = p.at(q.x(), q.y(), -hang[i]);
+            parts.add(seg(u[0], u[1], d[0], d[1], INK, 1.3, null));
+        }
+        for (int i = 0; i < 3; i++) {
+            V q = holes.get(i);
+            double[] c = p.at(q.x(), q.y(), -hang[i] - 16);
+            parts.add("<rect x=\"" + f1(c[0] - 13) + "\" y=\"" + f1(c[1] - 16) + "\" width=\"26\" height=\"32\" rx=\"4\" "
+                + "style=\"fill:" + A + ";stroke:" + INK + ";stroke-width:1\"/>");
+            parts.add(seg(c[0], c[1] + 18, c[0], c[1] + 42, B, 2, null));
+            parts.add(arrow(c[0], c[1] + 30, c[0], c[1] + 46, B, 9));
+        }
+        List<double[]> front = List.of(p.at(0, depth, 0), p.at(len, depth, 0), p.at(len, depth, -th), p.at(0, depth, -th));
+        List<double[]> side = List.of(p.at(len, 0, 0), p.at(len, depth, 0), p.at(len, depth, -th), p.at(len, 0, -th));
+        List<double[]> top = List.of(p.at(0, 0, 0), p.at(len, 0, 0), p.at(len, depth, 0), p.at(0, depth, 0));
+        parts.add(poly(front, INK, 1.2, A, 0.45, null));
+        parts.add(poly(side, INK, 1.2, A, 0.55, null));
+        parts.add(poly(top, INK, 1.5, A, 0.22, null));
+        double[] kn = p.at(k2.x(), k2.y(), 0), rest = p.at(t2.x(), t2.y(), 0);
+        V knot = v(kn[0], kn[1]);
+        for (V q : holes) {
+            double[] c = p.at(q.x(), q.y(), 0);
+            parts.add("<ellipse cx=\"" + f1(c[0]) + "\" cy=\"" + f1(c[1]) + "\" rx=\"7\" ry=\"4\" style=\"fill:" + INK + "\"/>");
+        }
+        for (V q : holes) {
+            double[] c = p.at(q.x(), q.y(), 0);
+            parts.add(seg(kn[0], kn[1], c[0], c[1], B, 3, null));
+        }
+        parts.add(dot(rest[0], rest[1], B, 5, true));
+        parts.add(dot(kn[0], kn[1], B, 5, false));
+        List<Tex> tex = new ArrayList<>();
+        int[][] offs = {{-16, -10}, {12, -10}, {12, -10}};
+        for (int i = 0; i < 3; i++) {
+            double[] c = p.at(holes.get(i).x(), holes.get(i).y(), 0);
+            tex.add(tex(c[0] + offs[i][0], c[1] + offs[i][1], ABC.substring(i, i + 1), 19, "middle", INK));
+        }
+        tex.add(tex(kn[0] - 4, kn[1] + 24, "P", 19, "middle", B));
+        tex.add(tex(rest[0] + 16, rest[1] + 20, "T", 19, "middle", B));
+        for (int i = 0; i < 3; i++) {                                     // r on the table, along each string
+            double[] c = p.at(holes.get(i).x(), holes.get(i).y(), 0);
+            V hole = v(c[0], c[1]);
+            V m = knot.plus(hole).div(2), d = hole.minus(knot);
+            V n = v(d.y(), -d.x()).div(d.norm());
+            if (n.y() > 0) {
+                n = n.neg();
+            }
+            tex.add(tex(m.x() + 16 * n.x(), m.y() + 16 * n.y() + 6, "r_" + ABC.charAt(i), 17, "middle", B));
+        }
+        for (int i = 0; i < 3; i++) {                                     // h under the table, beside each string
+            double[] c = p.at(holes.get(i).x(), holes.get(i).y(), -hang[i] * 0.55);
+            tex.add(i == 1 ? tex(c[0] + 8, c[1], "h_B", 17, "start", INK) : tex(c[0] - 8, c[1], "h_" + ABC.charAt(i), 17, "end", INK));
+        }
+        for (int i = 0; i < 3; i++) {
+            double[] c = p.at(holes.get(i).x(), holes.get(i).y(), -hang[i] - 16);
+            tex.add(tex(c[0], c[1] + 6, "m", 15, "middle", "#fff"));
+            tex.add(tex(c[0] + 9, c[1] + 46, "mg", 15, "start", B));
+        }
+        tex.add(tex(w / 2.0, 36, "h_A = L - r_A, \\quad h_B = L - r_B, \\quad h_C = L - r_C", 19, "middle", INK));
+        tex.add(tex(w / 2.0, 76, "U = -mg\\,(h_A + h_B + h_C) = \\mathrm{const} + mg\\,(r_A + r_B + r_C)", 19, "middle", INK));
+        parts.addAll(latex(tex));
+        save("torricelli-table.svg", w, h, parts);
+    }
+
+    /** Top view: the unit vectors of the strings at T add up to zero, and each |PX| is at least its projection. */
+    static void torricelliProjection() {
+        int w = 640;
+        V a = v(70, 250), b = v(360, 262), c = v(215, 40);
+        V t = torricelliOf(a, b, c), pp = t.plus(v(62, -58));
+        List<String> parts = new ArrayList<>();
+        parts.add(poly(pts(a, b, c), GRID, 1, "none", 1.0, "4 4"));
+        List<Tex> tex = new ArrayList<>();
+        List<V> vs = List.of(a, b, c);
+        for (int i = 0; i < 3; i++) {
+            V x = vs.get(i);
+            V e = x.minus(t).div(x.minus(t).norm());
+            V f = t.plus(e.times(pp.minus(t).dot(e)));                     // the foot of the perpendicular from P to TX
+            parts.add(seg(t, x, B, 1.5, null));
+            if (f.minus(t).dot(e) < 0) {
+                parts.add(seg(f, t, GRID, 1.5, "4 4"));
+            }
+            parts.add(seg(f, x, A, 6, null).replace("stroke-width:6", "stroke-width:6;stroke-opacity:0.25"));
+            parts.add(seg(pp, f, INK, 1, "2 3"));
+            double l = pp.minus(f).norm();
+            V n = pp.minus(f).div(l != 0 ? l : 1);
+            V q1 = f.plus(e.times(8)), q2 = f.plus(e.times(8)).plus(n.times(8));
+            parts.add("<polyline points=\"" + f1(q1.x()) + "," + f1(q1.y()) + " " + f1(q2.x()) + "," + f1(q2.y()) + " "
+                + f1(f.x() + 8 * n.x()) + "," + f1(f.y() + 8 * n.y()) + "\" style=\"fill:none;stroke:" + INK + ";stroke-width:1\"/>");
+            parts.add(seg(pp, x, A, 1.6, "6 4"));
+            V tip = t.plus(e.times(52));
+            parts.add(seg(t, tip.minus(e.times(6)), B, 3, null));
+            parts.add(arrow(t, tip, B, 12));
+            V side = v(-e.y(), e.x());
+            if (side.dot(pp.minus(t)) > 0) {
+                side = side.neg();
+            }
+            V lab = t.plus(e.times(40)).plus(side.times(18));
+            tex.add(tex(lab.x(), lab.y() + 6, "\\mathbf{e}_" + ABC.charAt(i), 18, "middle", B));
+        }
+        V g = a.plus(b).plus(c).div(3);
+        for (int i = 0; i < 3; i++) {
+            V x = vs.get(i);
+            parts.add(dot(x, INK, 4, false));
+            V u = x.minus(g).div(x.minus(g).norm());
+            tex.add(tex(x.x() + 20 * u.x(), x.y() + 20 * u.y() + 7, ABC.substring(i, i + 1), 19, "middle", INK));
+        }
+        parts.add(dot(t, B, 5, false));
+        parts.add(dot(pp, A, 5, false));
+        tex.add(tex(t.x() - 6, t.y() + 26, "T", 19, "middle", B));
+        tex.add(tex(pp.x() + 14, pp.y() - 8, "P", 19, "middle", A));
+        int y0 = 320;
+        tex.add(tex(w / 2.0, y0, "|PA| \\ge \\mathbf{e}_A\\cdot(A - P), \\quad |PB| \\ge \\mathbf{e}_B\\cdot(B - P), \\quad "
+            + "|PC| \\ge \\mathbf{e}_C\\cdot(C - P)", 18, "middle", INK));
+        tex.add(tex(w / 2.0, y0 + 40, "\\mathbf{e}_A + \\mathbf{e}_B + \\mathbf{e}_C = \\mathbf{0}", 18, "middle", B));
+        tex.add(tex(w / 2.0, y0 + 80, "|PA| + |PB| + |PC| \\;\\ge\\; \\mathbf{e}_A\\cdot(A - T) + \\mathbf{e}_B\\cdot(B - T) + "
+            + "\\mathbf{e}_C\\cdot(C - T)", 18, "middle", INK));
+        tex.add(tex(w / 2.0, y0 + 120, "= |TA| + |TB| + |TC|", 18, "middle", INK));
+        parts.addAll(latex(tex));
+        saveWide("torricelli-projection.svg", w, y0 + 140, parts);
+    }
+
+    /** Three rollers at A, B, C, one elastic band wound round them and threaded through a small ring at T. */
+    static void torricelliPulleys() {
+        V a = v(90, 300), b = v(470, 300), c = v(230, 60);
+        V t = torricelliOf(a, b, c);
+        int r = 22;
+        List<V> vs = List.of(a, b, c);
+        List<String> parts = new ArrayList<>();
+        for (V x : vs) {
+            V d = x.minus(t).div(x.minus(t).norm()), n = v(-d.y(), d.x());
+            V p1 = x.plus(n.times(r)), p2 = x.minus(n.times(r)), q1 = t.plus(n.times(5)), q2 = t.minus(n.times(5));
+            parts.add(seg(q1, p1, B, 2.4, null));
+            parts.add(seg(q2, p2, B, 2.4, null));
+            V far = x.plus(d.times(r));
+            V u = p1.minus(x), w = far.minus(x);
+            int sw = u.x() * w.y() - u.y() * w.x() > 0 ? 1 : 0;
+            parts.add("<path d=\"M" + f1(p1.x()) + " " + f1(p1.y()) + " A" + r + " " + r + " 0 0 " + sw + " " + f1(far.x()) + " "
+                + f1(far.y()) + " A" + r + " " + r + " 0 0 " + sw + " " + f1(p2.x()) + " " + f1(p2.y()) + "\" style=\"fill:none;stroke:"
+                + B + ";stroke-width:2.4\"/>");
+        }
+        V g = a.plus(b).plus(c).div(3);
+        for (int i = 0; i < 3; i++) {
+            V x = vs.get(i);
+            parts.add("<circle cx=\"" + f1(x.x()) + "\" cy=\"" + f1(x.y()) + "\" r=\"" + (r - 2) + "\" style=\"fill:" + A
+                + ";fill-opacity:.18;stroke:" + INK + ";stroke-width:1.5\"/>");
+            parts.add(dot(x, INK, 3, false));
+            parts.add(label(x, ABC.substring(i, i + 1), g, INK, 40));
+        }
+        parts.add("<circle cx=\"" + f1(t.x()) + "\" cy=\"" + f1(t.y()) + "\" r=\"9\" style=\"fill:none;stroke:" + INK + ";stroke-width:3\"/>");
+        parts.add(text(t.x() - 26, t.y() + 6, "T", "middle", INK, 18, true));
+        parts.addAll(angles120(t, vs, 34));
+        save("torricelli-pulleys.svg", 560, 370, parts);
+    }
+
+    /** An angle of 120° or more at C: no inner point sees the sides at 120°, the best network is CA + CB. */
+    static void torricelliObtuse() {
+        V a = v(40, 220), b = v(500, 220), c = v(300, 130);
+        List<String> parts = new ArrayList<>();
+        parts.add(poly(pts(a, b, c), INK, 2, "none", 1.0, null));
+        parts.add(seg(a, b, GRID, 1.2, "5 4"));
+        parts.add(seg(c, a, B, 3.5, null));
+        parts.add(seg(c, b, B, 3.5, null));
+        V u = a.minus(c), w = b.minus(c);
+        double a1 = Math.atan2(u.y(), u.x()), a2 = Math.atan2(w.y(), w.x());
+        int r = 30;
+        parts.add("<path d=\"M" + f1(c.x() + r * Math.cos(a1)) + " " + f1(c.y() + r * Math.sin(a1)) + " A" + r + " " + r + " 0 0 0 "
+            + f1(c.x() + r * Math.cos(a2)) + " " + f1(c.y() + r * Math.sin(a2)) + "\" style=\"fill:none;stroke:" + B + ";stroke-width:1.3\"/>");
+        double ang = Math.acos(u.dot(w) / u.norm() / w.norm()) * (180 / Math.PI);
+        parts.add(text(c.x() - 4, c.y() + 54, fixed(ang, 0) + "° ≥ 120°", "middle", B, 14, false));
+        V g = a.plus(b).plus(c).div(3);
+        List<V> vs = List.of(a, b, c);
+        for (int i = 0; i < 3; i++) {
+            parts.add(dot(vs.get(i), INK, 4, false));
+            parts.add(label(vs.get(i), ABC.substring(i, i + 1), g, INK, 18));
+        }
+        parts.add(text(c.x() + 14, c.y() - 14, "= T", "start", B, 16, true));
+        save("torricelli-obtuse.svg", 540, 260, parts);
+    }
+
+    /** The centroid G, the incentre I, the orthocentre H and the circumcentre O. */
+    static Map<String, V> centers(V a, V b, V c) {
+        double la = b.minus(c).norm(), lb = c.minus(a).norm(), lc = a.minus(b).norm();
+        V g = a.plus(b).plus(c).div(3);
+        V i = a.times(la).plus(b.times(lb)).plus(c.times(lc)).div(la + lb + lc);
+        double d = 2 * (a.x() * (b.y() - c.y()) + b.x() * (c.y() - a.y()) + c.x() * (a.y() - b.y()));
+        double sa = a.dot(a), sb = b.dot(b), sc = c.dot(c);
+        V o = v(sa * (b.y() - c.y()) + sb * (c.y() - a.y()) + sc * (a.y() - b.y()),
+            sa * (c.x() - b.x()) + sb * (a.x() - c.x()) + sc * (b.x() - a.x())).div(d);
+        V h = a.plus(b).plus(c).minus(o.times(2));
+        Map<String, V> out = new LinkedHashMap<>();
+        out.put("G", g);
+        out.put("I", i);
+        out.put("H", h);
+        out.put("O", o);
+        return out;
+    }
+
+    /** Torricelli point among the classical centres: scalene obtuse, isosceles, equilateral. */
+    static void torricelliCenters() {
+        List<V[]> tris = List.of(new V[] {v(0, 230), v(300, 230), v(95, 120)}, new V[] {v(370, 230), v(510, 230), v(440, 20)},
+            new V[] {v(570, 230), v(760, 230), v(665, 230 - 190 * Math.sqrt(3) / 2)});
+        Map<String, double[]> dv = Map.of("G", new double[] {-1, 0.4}, "I", new double[] {0.2, -1}, "H", new double[] {1, 0},
+            "O", new double[] {1, 0});
+        List<String> parts = new ArrayList<>();
+        List<V> all = new ArrayList<>();
+        for (int k = 0; k < tris.size(); k++) {
+            V a = tris.get(k)[0], b = tris.get(k)[1], c = tris.get(k)[2];
+            V t = torricelliOf(a, b, c);
+            Map<String, V> cs = centers(a, b, c);
+            all.addAll(List.of(a, b, c));
+            all.addAll(cs.values());
+            parts.add(poly(pts(a, b, c), INK, 1.8, "none", 1.0, null));
+            if (k == 0) {
+                parts.add(seg(cs.get("H"), cs.get("O"), GRID, 1, "4 4"));
+            }
+            if (k == 1) {
+                parts.add(seg(440, 10, 440, 242, GRID, 1, "4 4"));
+            }
+            for (V x : List.of(a, b, c)) {
+                parts.add(seg(t, x, B, 1.6, null));
+            }
+            for (var e : cs.entrySet()) {
+                V p = e.getValue();
+                parts.add(switch (e.getKey()) {
+                    case "G" -> dot(p, A, 3.5, false);
+                    case "I" -> dot(p, A, 4, true);
+                    case "H" -> "<rect x=\"" + f1(p.x() - 3.5) + "\" y=\"" + f1(p.y() - 3.5) + "\" width=\"7\" height=\"7\" style=\"fill:" + A + "\"/>";
+                    default -> seg(p.x() - 4, p.y() - 4, p.x() + 4, p.y() + 4, A, 2, null) + seg(p.x() - 4, p.y() + 4, p.x() + 4, p.y() - 4, A, 2, null);
+                });
+                if (k == 0) {
+                    double[] d = dv.get(e.getKey());
+                    parts.add(text(p.x() + 14 * d[0], p.y() + 14 * d[1] + 5, e.getKey(), "middle", A, 14, true));
+                }
+            }
+            parts.add(dot(t, B, 4.5, false));
+            if (k == 0) {
+                parts.add(text(t.x() - 4, t.y() + 22, "T", "middle", B, 15, true));
+            }
+        }
+        V lo = V.min(all).minus(v(25, 25)), hi = V.max(all).plus(v(25, 25));
+        List<String> wrapped = new ArrayList<>();
+        wrapped.add("<g transform=\"translate(" + f1(-lo.x()) + "," + f1(-lo.y()) + ")\">");
+        wrapped.addAll(parts);
+        wrapped.add("</g>");
+        save("torricelli-centers.svg", (int) (hi.x() - lo.x()), (int) (hi.y() - lo.y()), wrapped);
+    }
+
+    /** Four networks for the corners of a square: three sides, the cross, and the two Steiner trees. */
+    static void torricelliSquare() {
+        int s = 150, gap = 40, y0 = 25;
+        double h = s / (2 * Math.sqrt(3));
+        String[] labels = {"3", "2√2", "1 + √3", "1 + √3"};
+        List<String> parts = new ArrayList<>();
+        for (int k = 0; k < 4; k++) {
+            int x0 = 20 + k * (s + gap);
+            List<V> q = List.of(v(x0, y0 + s), v(x0 + s, y0 + s), v(x0 + s, y0), v(x0, y0));
+            V c = q.get(0).plus(q.get(2)).div(2);
+            parts.add(poly(pts(q.toArray(V[]::new)), GRID, 1, "none", 1, "4 4"));
+            List<V[]> edges = new ArrayList<>();
+            V s1 = null, s2 = null;
+            if (k == 0) {
+                edges = List.of(new V[] {q.get(0), q.get(1)}, new V[] {q.get(1), q.get(2)}, new V[] {q.get(2), q.get(3)});
+            } else if (k == 1) {
+                for (V x : q) {
+                    edges.add(new V[] {c, x});
+                }
+            } else {
+                if (k == 2) {
+                    s1 = v(x0 + h, c.y());
+                    s2 = v(x0 + s - h, c.y());
+                    edges = List.of(new V[] {s1, q.get(0)}, new V[] {s1, q.get(3)}, new V[] {s1, s2}, new V[] {s2, q.get(1)}, new V[] {s2, q.get(2)});
+                } else {
+                    s1 = v(c.x(), y0 + s - h);
+                    s2 = v(c.x(), y0 + h);
+                    edges = List.of(new V[] {s1, q.get(0)}, new V[] {s1, q.get(1)}, new V[] {s1, s2}, new V[] {s2, q.get(2)}, new V[] {s2, q.get(3)});
+                }
+            }
+            String col = k >= 2 ? B : INK;
+            for (V[] e : edges) {
+                parts.add(seg(e[0], e[1], col, 3, null));
+            }
+            for (V x : q) {
+                parts.add(dot(x, INK, 4, false));
+            }
+            if (k >= 2) {
+                parts.add(dot(s1, B, 4, false));
+                parts.add(dot(s2, B, 4, false));
+            }
+            parts.add(text(x0 + s / 2.0, y0 + s + 30, labels[k], "middle", col, 16, false));
+        }
+        save("torricelli-square.svg", 20 + 4 * s + 3 * gap + 20, y0 + s + 45, parts);
+    }
+
     // ---- Shaded surfaces ----------------------------------------------------------------------------------------
 
     /** The CSS of CuSurface paths, every rule under the class scope (the SVG is drawn into the page, its <style>
@@ -536,23 +1170,23 @@ public class Figures {
             + ";font-size:" + n(size) + "px" + (italic ? ";font-style:italic" : "") + "\">" + s + "</text>";
     }
 
-    static String seg(double x1, double y1, double x2, double y2, String color, double width, String dash) {
+    static String seg(double x1, double y1, double x2, double y2, String color, Number width, String dash) {
         return "<line x1=\"" + f1(x1) + "\" y1=\"" + f1(y1) + "\" x2=\"" + f1(x2) + "\" y2=\"" + f1(y2) + "\" style=\"stroke:"
-            + color + ";stroke-width:" + n(width) + (dash != null ? ";stroke-dasharray:" + dash : "") + "\"/>";
+            + color + ";stroke-width:" + py(width) + (dash != null ? ";stroke-dasharray:" + dash : "") + "\"/>";
     }
 
-    static String dot(double x, double y, String color, double r, boolean hollow) {
-        return "<circle cx=\"" + f1(x) + "\" cy=\"" + f1(y) + "\" r=\"" + n(r) + "\" style=\"fill:" + (hollow ? "none" : color)
+    static String dot(double x, double y, String color, Number r, boolean hollow) {
+        return "<circle cx=\"" + f1(x) + "\" cy=\"" + f1(y) + "\" r=\"" + py(r) + "\" style=\"fill:" + (hollow ? "none" : color)
             + ";stroke:" + color + ";stroke-width:1.5\"/>";
     }
 
-    static String poly(List<double[]> pts, String stroke, double width, String fill, double opacity, String dash) {
+    static String poly(List<double[]> pts, String stroke, Number width, String fill, Number opacity, String dash) {
         StringBuilder p = new StringBuilder();
         for (double[] q : pts) {
             p.append(p.isEmpty() ? "" : " ").append(f1(q[0])).append(',').append(f1(q[1]));
         }
-        return "<polygon points=\"" + p + "\" style=\"fill:" + fill + ";fill-opacity:" + n(opacity) + ";stroke:" + stroke
-            + ";stroke-width:" + n(width) + ";stroke-linejoin:round" + (dash != null ? ";stroke-dasharray:" + dash : "") + "\"/>";
+        return "<polygon points=\"" + p + "\" style=\"fill:" + fill + ";fill-opacity:" + py(opacity) + ";stroke:" + stroke
+            + ";stroke-width:" + py(width) + ";stroke-linejoin:round" + (dash != null ? ";stroke-dasharray:" + dash : "") + "\"/>";
     }
 
     static void save(String name, int w, int h, List<String> parts) {
@@ -610,6 +1244,11 @@ public class Figures {
     static String fixed(double v, int digits) {
         String s = new BigDecimal(v).setScale(digits, RoundingMode.HALF_EVEN).toPlainString();
         return v < 0 && new BigDecimal(s).signum() == 0 ? "-" + s : s;
+    }
+
+    /** A number as Python prints it: an Integer as 1, a Double as 1.0 or 1.5 (the figures keep Python's int and float). */
+    static String py(Number v) {
+        return v instanceof Double d ? String.valueOf(d) : String.valueOf(v.longValue());
     }
 
     /** The shortest form of a number, without a trailing ".0": 1, 1.5, 0.16. */
