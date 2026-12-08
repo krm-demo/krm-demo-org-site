@@ -8,4 +8,4 @@ cd "$(dirname "$0")/.."
 
 python3 -m pip install --quiet "markdown>=3.6" pygments
 # Installed into ./node_modules (git-ignored); no package.json is kept in the repository.
-npm install --no-save --no-package-lock --no-audit --no-fund --silent katex@0.16.47
+npm install --no-save --no-package-lock --no-audit --no-fund --silent katex@0.16.47 highlight.js@11.11.1
