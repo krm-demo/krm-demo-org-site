@@ -8,7 +8,6 @@ without publishing it.
 
 ## What you need
 
-- **Python 3** with `markdown` and `pygments`, which turn the articles `docs/*.md` into pages.
 - **Node.js** with `katex` and `highlight.js`, which draw the formulas and highlight the code at build time
   ([`node-render.js`](node-render.js)); `katex` also supplies its stylesheet and fonts.
 - **A JDK 25 and th-tool**, which render the home page (`site/index.html`, a template, with
@@ -25,18 +24,14 @@ without publishing it.
 ```bash
 git clone https://github.com/krm-demo/core-utils.git                # th-tool, next to the site
 git clone https://github.com/krm-demo/krm-demo-org-site.git && cd krm-demo-org-site
-python3 -m venv .venv && . .venv/bin/activate                       # the Python packages go into .venv (git-ignored)
-scripts/install-build-deps.sh                                       # markdown, pygments; katex into node_modules
+scripts/install-build-deps.sh                                       # katex, highlight.js into node_modules
 ```
-
-Use the virtual environment where `pip` refuses to install into the system's Python ("externally-managed-environment",
-for example the Python of Homebrew); in a new shell, `. .venv/bin/activate` again before building.
 
 ## Every time
 
 ```bash
-scripts/build.sh local                                  # dist/: every page, about half a minute
-python3 -m http.server -d dist 8000                     # open http://localhost:8000
+scripts/build.sh local                                  # dist/: every page, about 15 seconds
+jwebserver -d "$PWD/dist" -p 8000                       # open http://localhost:8000 (comes with the JDK)
 ```
 
 `build.sh` takes a target: `local`, `gh-pages` (the preview) or `aws-s3` (the release). The target changes the
