@@ -46,8 +46,7 @@ If KaTeX can't parse a formula, the build stops and KaTeX's message shows the fo
 These are not part of the build. Run them after changing what they draw, then commit the results:
 
 ```bash
-java -cp "$TH_TOOL_HOME/lib/*" scripts/Figures.java   # docs/figures/*.svg of gauss-integral, crud-benchmark, th-tool-native, torricelli
-scripts/make-figures.py              # the other docs/figures/*.svg (NumPy and SciPy, and core-utils for the formulas)
+java -cp "$TH_TOOL_HOME/lib/*" scripts/Figures.java   # docs/figures/*.svg; "home-glyphs" prints the drawings of docs/icons/chebyshev.svg and fft.svg
 java -cp "$TH_TOOL_HOME/lib/*" scripts/Favicons.java  # site/icons/, site/favicon.ico
 ```
 

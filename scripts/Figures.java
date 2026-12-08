@@ -7,9 +7,9 @@
 // The SVG files are committed; the site build does not run this. Colours are CSS variables with fallbacks
 // (var(--fig-a, #1456b8)): on GitHub the fallbacks are used, on the site scripts/Article.java draws the SVG into the
 // page and the current skin supplies the colours. Figures carry no words, only numbers and symbols, so one file
-// serves every language; the caption is in the article. The figures not yet moved here are drawn by
-// scripts/make-figures.py.
+// serves every language; the caption is in the article.
 import java.io.IOException;
+import java.math.BigInteger;
 import java.math.BigDecimal;
 import java.math.MathContext;
 import java.math.RoundingMode;
@@ -59,6 +59,19 @@ public class Figures {
         figures.put("torricelli-areas", Figures::torricelliAreas);
         figures.put("torricelli-rotation", Figures::torricelliRotation);
         figures.put("torricelli-napoleon", Figures::torricelliNapoleon);
+        figures.put("chebyshev-nodes", Figures::chebyshevNodes);
+        figures.put("gibbs", Figures::gibbs);
+        figures.put("chebyshev-decay", Figures::chebyshevDecay);
+        figures.put("fft-spectrum", Figures::fftSpectrum);
+        figures.put("dct-vs-dft", Figures::dctVsDft);
+        figures.put("fft-gaussians", Figures::fftGaussians);
+        figures.put("fft-bell-16", Figures::fftBell16);
+        figures.put("fft-dice", Figures::fftDice);
+        figures.put("sampling-humps", Figures::samplingHumps);
+        figures.put("sampling-lattices", Figures::samplingLattices);
+        figures.put("sampling-sphere", Figures::samplingSphere);
+        figures.put("sampling-random", Figures::samplingRandom);
+        figures.put("home-glyphs", Figures::homeGlyphs);
         List<String> names = args.length > 0 ? Arrays.asList(args) : List.copyOf(figures.keySet());
         for (String name : names) {
             Runnable r = figures.get(name);
@@ -1058,6 +1071,441 @@ public class Figures {
         save("torricelli-square.svg", 20 + 4 * s + 3 * gap + 20, y0 + s + 45, parts);
     }
 
+    // ---- Chebyshev polynomials (docs/chebyshev.*.md) --------------------------------------------------------------
+
+    /** Equally spaced points on a half circle and their shadows on the diameter: the Chebyshev nodes. */
+    static void chebyshevNodes() {
+        int w = 640, h = 300, cx = 320, cy = 250, r = 230, n = 12;
+        StringBuilder arc = new StringBuilder();
+        for (double t : linspace(0, Math.PI, 121)) {
+            arc.append(arc.isEmpty() ? "" : " ").append(f1(cx + r * Math.cos(t))).append(',').append(f1(cy - r * Math.sin(t)));
+        }
+        List<String> parts = new ArrayList<>(List.of(
+            "<polyline points=\"" + arc + "\" style=\"fill:none;stroke:" + INK + ";stroke-width:1.5\"/>",
+            seg(cx - r - 20, cy, cx + r + 20, cy, INK, 1, null)));
+        for (int i = 0; i < n; i++) {
+            double t = (2 * i + 1) * Math.PI / (2 * n);
+            double x = cx + r * Math.cos(t), y = cy - r * Math.sin(t);
+            parts.add(seg(x, y, x, cy, GRID, 1, "4 4"));
+            parts.add(dot(x, y, INK, 3, true));
+            parts.add(dot(x, cy, A, 4.2, false));
+        }
+        parts.add(text(cx - r, cy + 24, "−1", "middle", INK, 15, false));
+        parts.add(text(cx, cy + 24, "0", "middle", INK, 15, false));
+        parts.add(text(cx + r, cy + 24, "1", "middle", INK, 15, false));
+        parts.add(text(cx + r + 30, cy + 5, "x", "start", INK, 15, true));
+        save("chebyshev-nodes.svg", w, h, parts);
+    }
+
+    /** f(x) = x on [-1, 1] and the sum of the first 20 terms of its Fourier series. */
+    static void gibbs() {
+        Plot p = new Plot(50, 15, 550, 290, -1, 1, -1.35, 1.35);
+        double[] x = linspace(-1, 1, 1201), s = new double[x.length];
+        for (int k = 1; k <= 20; k++) {
+            double c = 2 * (k % 2 == 1 ? 1 : -1) / (k * Math.PI);
+            for (int i = 0; i < x.length; i++) {
+                s[i] += c * Math.sin(k * Math.PI * x[i]);
+            }
+        }
+        List<String> parts = new ArrayList<>(p.frame(new double[] {-1, -0.5, 0, 0.5, 1}, new double[] {-1, 0, 1}, "x",
+            Figures::num, Figures::num));
+        parts.add(seg(p.px(-1), p.py(1.179), p.px(1), p.py(1.179), B, 1, "5 4"));
+        parts.add(seg(p.px(-1), p.py(-1.179), p.px(1), p.py(-1.179), B, 1, "5 4"));
+        parts.add(text(p.px(-1) + 8, p.py(1.179) - 6, "1.179", "start", B, 15, false));
+        parts.add(p.line(x, x, INK, 1.3));
+        parts.add(p.line(x, s, A, 2));
+        save("gibbs.svg", 640, 340, parts);
+    }
+
+    /** Size of the Chebyshev coefficients of exp(x) and of Runge's function, on a log scale. */
+    static void chebyshevDecay() {
+        Plot p = Plot.log(62, 15, 530, 290, 0, 60, 1e-16, 10);
+        List<String> parts = new ArrayList<>(p.frame(new double[] {0, 10, 20, 30, 40, 50, 60},
+            new double[] {1, 1e-4, 1e-8, 1e-12, 1e-16}, "k", Figures::num, e -> pow10((int) e)));
+        double[] ke = new double[17], ce = new double[17];
+        for (int k = 0; k <= 16; k++) {
+            ke[k] = k;
+            ce[k] = k == 0 ? besselI(0, 1) : 2 * besselI(k, 1);
+        }
+        double[] cr = chebInterpolate(t -> 1 / (1 + 25 * t * t), 200);
+        double[] kr = new double[31], crk = new double[31];
+        for (int i = 0; i < 31; i++) {
+            kr[i] = 2 * i;
+            crk[i] = Math.abs(cr[2 * i]);
+        }
+        double rho = 0.2 + Math.sqrt(1.04);
+        parts.add(p.line(new double[] {0, 60}, new double[] {1, Math.pow(rho, -60.0)}, INK, 1, "5 4"));
+        parts.add(p.line(ke, ce, A, 1.2));
+        parts.addAll(p.dots(ke, ce, A, 3.2, false));
+        parts.addAll(p.dots(kr, crk, B, 3, false));
+        parts.add(text(p.px(13.5), p.py(1e-9), "eˣ", "start", A, 18, true));
+        parts.add(text(p.px(36), p.py(2e-2), "1/(1 + 25x²)", "start", B, 18, true));
+        save("chebyshev-decay.svg", 640, 340, parts);
+    }
+
+    // ---- The fast Fourier transform (docs/fft.*.md) ---------------------------------------------------------------
+
+    /** A noisy signal (top) and the size of its DFT coefficients (bottom): two tones stand out. The noise is NumPy's
+     *  default_rng(1), as in the article's listing, so the figure shows the numbers its caption quotes. */
+    static void fftSpectrum() {
+        int fs = 1000, size = 1000;
+        NumpyRng rng = new NumpyRng(1);
+        double[] t = new double[size], x = new double[size];
+        for (int i = 0; i < size; i++) {
+            t[i] = i / (double) fs;
+            x[i] = Math.sin(2 * Math.PI * 50 * t[i]) + 0.5 * Math.sin(2 * Math.PI * 120 * t[i]) + rng.normal(0, 1);
+        }
+        double[][] X = dft(x, new double[size], false);
+        Plot top = new Plot(50, 12, 550, 130, 0, 0.25, -4, 4);
+        List<String> parts = new ArrayList<>(top.frame(new double[] {0, 0.05, 0.1, 0.15, 0.2, 0.25},
+            new double[] {-3, 0, 3}, "s", v -> fixed(v, 2), Figures::num));
+        parts.add(top.line(Arrays.copyOf(t, 251), Arrays.copyOf(x, 251), INK, 1.1));
+        Plot bot = new Plot(50, 195, 550, 130, 0, 250, 0, 1.2);
+        parts.addAll(bot.frame(new double[] {0, 50, 100, 120, 150, 200, 250}, new double[] {0, 0.5, 1}, "Hz",
+            v -> String.valueOf((long) v), Figures::num));
+        for (int k = 0; k < 251; k++) {
+            double f = k * 1.0, a = 2 * Math.hypot(X[0][k], X[1][k]) / size;
+            parts.add(seg(bot.px(f), bot.py(0), bot.px(f), bot.py(a), A, 1.6, null));
+        }
+        save("fft-spectrum.svg", 640, 360, parts);
+    }
+
+    /** Coefficients of a smooth signal that does not return to its starting value: DFT and DCT. */
+    static void dctVsDft() {
+        int n = 64;
+        double[] x = new double[n];
+        for (int i = 0; i < n; i++) {
+            x[i] = Math.exp(i / (double) n);
+        }
+        double[][] X = dft(x, new double[n], false);
+        double[] c = dct2(x), k = new double[31], xf = new double[31], xc = new double[31];
+        double[] l1 = new double[31], l2 = new double[31];
+        for (int i = 0; i < 31; i++) {
+            int kk = i + 1;
+            k[i] = kk;
+            xf[i] = Math.hypot(X[0][kk], X[1][kk]) / n;
+            xc[i] = Math.abs(c[kk]) / (2 * n);
+            l1[i] = 0.27 / kk;
+            l2[i] = 0.17 / (kk * kk);
+        }
+        Plot p = Plot.log(62, 15, 530, 290, 0, 32, 1e-4, 1);
+        List<String> parts = new ArrayList<>(p.frame(new double[] {1, 4, 8, 12, 16, 20, 24, 28, 31},
+            new double[] {1, 1e-1, 1e-2, 1e-3, 1e-4}, "k", Figures::num, e -> pow10((int) e)));
+        parts.add(p.line(k, l1, B, 1, "5 4"));
+        parts.add(p.line(k, l2, A, 1, "5 4"));
+        parts.addAll(p.dots(k, xf, B, 3.2, false));
+        parts.addAll(p.dots(k, xc, A, 3.2, false));
+        parts.add(text(p.px(24), p.py(2.2e-2), "DFT", "start", B, 18, false));
+        parts.add(text(p.px(24), p.py(1.1e-3), "DCT", "start", A, 18, false));
+        save("dct-vs-dft.svg", 640, 340, parts);
+    }
+
+    /** Σₘ e^(-π s (n + mN)² / N) for m = -reach..reach: the bell of width s, wrapped around N points. */
+    static double[] wrappedBell(double[] t, double s, int nPts, int reach, double shift) {
+        double[] out = new double[t.length];
+        for (int m = -reach; m <= reach; m++) {
+            for (int i = 0; i < t.length; i++) {
+                double u = t[i] - shift + m * nPts;
+                out[i] += Math.exp(-Math.PI * s * (u * u) / nPts);
+            }
+        }
+        return out;
+    }
+
+    /** A narrow bell (s = 4), its DFT (a wide bell, s = 1/4), and the bell that is its own DFT (s = 1). */
+    static void fftGaussians() {
+        int nPts = 64;
+        double[] n = new double[nPts];
+        for (int i = 0; i < nPts; i++) {
+            n[i] = i - nPts / 2;
+        }
+        double[] narrow = wrappedBell(n, 4.0, nPts, 6, 0), wrapped = new double[nPts];
+        for (int i = 0; i < nPts; i++) {
+            wrapped[Math.floorMod(i - nPts / 2, nPts)] = narrow[i];
+        }
+        double[][] W = dft(wrapped, new double[nPts], false);
+        double[] wide = new double[nPts];
+        for (int i = 0; i < nPts; i++) {
+            wide[i] = W[0][Math.floorMod(i - nPts / 2, nPts)] / Math.sqrt(nPts);
+        }
+        Plot p = new Plot(50, 15, 550, 290, -32, 32, 0, 1.08);
+        List<String> parts = new ArrayList<>(p.frame(new double[] {-32, -16, 0, 16, 32}, new double[] {0, 0.5, 1}, "n",
+            v -> String.valueOf((long) v), Figures::num));
+        parts.add(p.line(n, wrappedBell(n, 1.0, nPts, 6, 0), INK, 1.4, "5 4"));
+        parts.add(p.line(n, wide, B, 1.6));
+        parts.addAll(p.dots(n, wide, B, 2.2, false));
+        parts.add(p.line(n, narrow, A, 1.6));
+        parts.addAll(p.dots(n, narrow, A, 2.2, false));
+        parts.add(text(p.px(3.5), p.py(0.93), "s = 4", "start", A, 18, true));
+        parts.add(text(p.px(13), p.py(0.37), "s = ¼", "start", B, 18, true));
+        parts.add(text(p.px(-15.5), p.py(0.72), "s = 1", "end", INK, 18, true));
+        save("fft-gaussians.svg", 640, 340, parts);
+    }
+
+    /** N = 16 on [0, 2π): the bell and its DFT coincide (top); the bell moved to π gets alternating signs (bottom). */
+    static void fftBell16() {
+        int nPts = 16;
+        double[] n = new double[nPts], x = new double[nPts];
+        for (int i = 0; i < nPts; i++) {
+            n[i] = i;
+            x[i] = 2 * Math.PI * i / nPts;
+        }
+        double[] g = wrappedBell(n, 1, nPts, 3, 0);
+        double[] fine = linspace(0, 2 * Math.PI, 401), t = new double[fine.length];
+        for (int i = 0; i < fine.length; i++) {
+            t[i] = fine[i] * nPts / (2 * Math.PI);
+        }
+        double[] curve = wrappedBell(t, 1, nPts, 3, 0);
+        double[] ticks = {0, Math.PI / 2, Math.PI, 3 * Math.PI / 2, 2 * Math.PI};
+        String[] labels = {"0", "π/2", "π", "3π/2", "2π"};
+        DoubleFunctionToString fmt = v -> labels[(int) Math.rint(v / (Math.PI / 2))];
+        Plot top = new Plot(50, 12, 550, 130, 0, 2 * Math.PI, 0, 1.1);
+        List<String> parts = new ArrayList<>(top.frame(ticks, new double[] {0, 0.5, 1}, "x", fmt, Figures::num));
+        double[] G = dft(g, new double[nPts], false)[0].clone();
+        for (int i = 0; i < nPts; i++) {
+            G[i] /= Math.sqrt(nPts);
+        }
+        parts.add(top.line(fine, curve, GRID, 1.2));
+        parts.addAll(top.dots(x, G, B, 6, true));
+        parts.addAll(top.dots(x, g, A, 3, false));
+        double[] moved = new double[nPts];
+        for (int i = 0; i < nPts; i++) {
+            moved[i] = g[Math.floorMod(i - nPts / 2, nPts)];
+        }
+        double[] H = dft(moved, new double[nPts], false)[0].clone();
+        for (int i = 0; i < nPts; i++) {
+            H[i] /= Math.sqrt(nPts);
+        }
+        Plot bot = new Plot(50, 195, 550, 130, 0, 2 * Math.PI, -1.1, 1.1);
+        parts.addAll(bot.frame(ticks, new double[] {-1, 0, 1}, "x", fmt, Figures::num));
+        parts.add(bot.line(fine, wrappedBell(t, 1, nPts, 3, nPts / 2.0), GRID, 1.2));
+        for (int i = 0; i < nPts; i++) {
+            parts.add(seg(bot.px(x[i]), bot.py(0), bot.px(x[i]), bot.py(H[i]), B, 1.4, null));
+        }
+        parts.addAll(bot.dots(x, H, B, 6, true));
+        parts.addAll(bot.dots(x, moved, A, 3, false));
+        save("fft-bell-16.svg", 640, 360, parts);
+    }
+
+    /** The sum of ten dice, computed by multiplying spectra, against the bell with the same mean and variance. */
+    static void fftDice() {
+        int d = 10, nPts = 64;
+        double[] die = new double[nPts];
+        for (int i = 1; i <= 6; i++) {
+            die[i] = 1 / 6.0;
+        }
+        double[][] F = dft(die, new double[nPts], false);
+        double[] re = new double[nPts], im = new double[nPts];
+        for (int i = 0; i < nPts; i++) {                     // F^d by repeated multiplication
+            double a = 1, b = 0;
+            for (int j = 0; j < d; j++) {
+                double na = a * F[0][i] - b * F[1][i], nb = a * F[1][i] + b * F[0][i];
+                a = na;
+                b = nb;
+            }
+            re[i] = a;
+            im[i] = b;
+        }
+        double[] pSum = dft(re, im, true)[0];
+        double mean = 3.5 * d, var = d * 35 / 12.0;
+        double[] fine = linspace(10, 60, 501), bell = new double[fine.length];
+        for (int i = 0; i < fine.length; i++) {
+            bell[i] = Math.exp(-(fine[i] - mean) * (fine[i] - mean) / (2 * var)) / Math.sqrt(2 * Math.PI * var);
+        }
+        Plot p = new Plot(62, 15, 530, 290, 10, 60, 0, 0.08);
+        List<String> parts = new ArrayList<>(p.frame(new double[] {10, 20, 30, 35, 40, 50, 60},
+            new double[] {0, 0.02, 0.04, 0.06, 0.08}, "k", v -> String.valueOf((long) v), v -> fixed(v, 2)));
+        double half = 0.36 * (p.px(1) - p.px(0));
+        for (int k = 10; k <= 60; k++) {
+            parts.add("<rect x=\"" + f1(p.px(k) - half) + "\" y=\"" + f1(p.py(pSum[k])) + "\" width=\"" + f1(2 * half)
+                + "\" height=\"" + f1(p.py(0) - p.py(pSum[k])) + "\" style=\"fill:" + A + ";opacity:0.75\"/>");
+        }
+        parts.add(p.line(fine, bell, B, 2));
+        save("fft-dice.svg", 640, 340, parts);
+    }
+
+    // ---- How many dots does it take to draw the Earth? (docs/sampling.*.md) ------------------------------------------
+
+    static double samplingSignal(double t) {
+        return 0.6 * Math.sin(2 * Math.PI * 0.13 * t + 0.4) + 0.35 * Math.cos(2 * Math.PI * 0.31 * t);
+    }
+
+    /** sin(πu)/(πu), 1 at u = 0 (as NumPy's sinc). */
+    static double sinc(double u) {
+        double y = Math.PI * (u == 0 ? 1.0e-20 : u);
+        return Math.sin(y) / y;
+    }
+
+    /** Seven samples of a band-limited signal, one sin(x)/x hump per sample, and their sum through every sample. */
+    static void samplingHumps() {
+        double[] t = linspace(-4.5, 4.5, 901), total = new double[t.length], ns = new double[7], ys = new double[7];
+        Plot p = new Plot(50, 15, 550, 290, -4.5, 4.5, -1.0, 1.0);
+        List<String> parts = new ArrayList<>(p.frame(new double[] {-4, -3, -2, -1, 0, 1, 2, 3, 4},
+            new double[] {-1, -0.5, 0, 0.5, 1}, "t/Δ", v -> String.valueOf((long) v), Figures::num));
+        for (int k = -3; k <= 3; k++) {
+            double[] hump = new double[t.length];
+            for (int i = 0; i < t.length; i++) {
+                hump[i] = samplingSignal(k) * sinc(t[i] - k);
+            }
+            parts.add(p.line(t, hump, A, 1, "4 3"));
+        }
+        for (int k = -3; k <= 3; k++) {
+            for (int i = 0; i < t.length; i++) {
+                total[i] += samplingSignal(k) * sinc(t[i] - k);
+            }
+            ns[k + 3] = k;
+            ys[k + 3] = samplingSignal(k);
+        }
+        parts.add(p.line(t, total, INK, 2.2));
+        parts.addAll(p.dots(ns, ys, B, 4, false));
+        save("sampling-humps.svg", 640, 340, parts);
+    }
+
+    /** Copies of a round spectrum in two equal squares: on a square lattice (left) and packed hexagonally (right). */
+    static void samplingLattices() {
+        int r = 24, w = 640, h = 300, box = 260;
+        List<String> parts = new ArrayList<>();
+        int[] oxs = {30, 350};
+        for (int k = 0; k < 2; k++) {
+            int ox = oxs[k];
+            boolean hexa = k == 1;
+            parts.add("<clipPath id=\"lat" + k + "\"><rect x=\"" + ox + "\" y=\"20\" width=\"" + box + "\" height=\"" + box
+                + "\"/></clipPath>");
+            StringBuilder g = new StringBuilder();
+            for (int i = -6; i < 9; i++) {
+                for (int j = -2; j < 9; j++) {
+                    double x = ox + r + (i + (hexa ? 0.5 * j : 0)) * 2 * r;
+                    double y = 20 + r + j * (hexa ? Math.sqrt(3) : 2) * r;
+                    if (ox - r <= x && x <= ox + box + r && 20 - r <= y && y <= 20 + box + r) {
+                        g.append("<circle cx=\"").append(f1(x)).append("\" cy=\"").append(f1(y)).append("\" r=\"").append(r)
+                            .append("\" style=\"fill:").append(A).append(";fill-opacity:.12;stroke:").append(A)
+                            .append(";stroke-width:1.4\"/>").append(dot(x, y, INK, 2.2, false));
+                    }
+                }
+            }
+            parts.add("<g clip-path=\"url(#lat" + k + ")\">" + g + "</g>");
+            parts.add("<rect x=\"" + ox + "\" y=\"20\" width=\"" + box + "\" height=\"" + box + "\" style=\"fill:none;stroke:"
+                + INK + ";stroke-width:1.2\"/>");
+        }
+        save("sampling-lattices.svg", w, h, parts);
+    }
+
+    static final int GLOBE_X = 320, GLOBE_Y = 170, GLOBE_R = 150;
+    static final double TILT = Math.toRadians(20);
+
+    /** A point of the unit sphere on the tilted globe: screen x, screen y, depth (≤ 0 on the front half). */
+    static double[] globe(double theta, double phi) {
+        double x = Math.sin(theta) * Math.cos(phi), y = Math.sin(theta) * Math.sin(phi), z = Math.cos(theta);
+        double y2 = y * Math.cos(TILT) - z * Math.sin(TILT), z2 = y * Math.sin(TILT) + z * Math.cos(TILT);
+        return new double[] {GLOBE_X + GLOBE_R * x, GLOBE_Y - GLOBE_R * z2, y2};
+    }
+
+    /** The front parts of a curve on the globe, as polylines. */
+    static List<String> globeCurve(List<double[]> pts) {
+        List<String> out = new ArrayList<>();
+        List<String> run = new ArrayList<>();
+        for (double[] q : pts) {
+            if (q[2] <= 0) {
+                run.add(f1(q[0]) + "," + f1(q[1]));
+            } else if (!run.isEmpty()) {
+                if (run.size() > 1) {
+                    out.add(globePolyline(run));
+                }
+                run = new ArrayList<>();
+            }
+        }
+        if (run.size() > 1) {
+            out.add(globePolyline(run));
+        }
+        return out;
+    }
+
+    static String globePolyline(List<String> run) {
+        return "<polyline points=\"" + String.join(" ", run) + "\" style=\"fill:none;stroke:" + GRID + ";stroke-width:1.2\"/>";
+    }
+
+    static String globeOutline() {
+        return "<circle cx=\"" + GLOBE_X + "\" cy=\"" + GLOBE_Y + "\" r=\"" + GLOBE_R + "\" style=\"fill:none;stroke:" + INK
+            + ";stroke-width:1.5\"/>";
+    }
+
+    /** A globe with L = 8 Gauss-Legendre latitudes and 2L - 1 = 15 meridians: the 120 sampling points. */
+    static void samplingSphere() {
+        int l = 8;
+        double[] z = legendreNodes(l), thetas = new double[l], phis = new double[2 * l - 1];
+        for (int i = 0; i < l; i++) {
+            thetas[i] = Math.acos(z[i]);
+        }
+        for (int i = 0; i < phis.length; i++) {
+            phis[i] = 2 * Math.PI * i / (2 * l - 1);
+        }
+        List<String> parts = new ArrayList<>(List.of(globeOutline()));
+        for (double th : thetas) {
+            List<double[]> pts = new ArrayList<>();
+            for (double ph : linspace(0, 2 * Math.PI, 241)) {
+                pts.add(globe(th, ph));
+            }
+            parts.addAll(globeCurve(pts));
+        }
+        for (double ph : phis) {
+            List<double[]> pts = new ArrayList<>();
+            for (double th : linspace(0, Math.PI, 121)) {
+                pts.add(globe(th, ph));
+            }
+            parts.addAll(globeCurve(pts));
+        }
+        for (double th : thetas) {
+            for (double ph : phis) {
+                double[] q = globe(th, ph);
+                if (q[2] <= 0) {
+                    parts.add(dot(q[0], q[1], A, 3.4, false));
+                }
+            }
+        }
+        save("sampling-sphere.svg", 640, 340, parts);
+    }
+
+    /** The same globe with 120 points thrown uniformly at random (NumPy's default_rng(5)): no crowding at the poles,
+     *  but gaps and clusters. */
+    static void samplingRandom() {
+        NumpyRng rng = new NumpyRng(5);
+        double[] theta = new double[120], phi = new double[120];
+        for (int i = 0; i < 120; i++) {
+            theta[i] = Math.acos(rng.uniform(-1, 1));
+        }
+        for (int i = 0; i < 120; i++) {
+            phi[i] = rng.uniform(0, 2 * Math.PI);
+        }
+        List<String> parts = new ArrayList<>(List.of(globeOutline()));
+        for (int i = 0; i < 120; i++) {
+            double[] q = globe(theta[i], phi[i]);
+            if (q[2] <= 0) {
+                parts.add(dot(q[0], q[1], B, 3.4, false));
+            }
+        }
+        save("sampling-random.svg", 640, 340, parts);
+    }
+
+    // ---- The home page -------------------------------------------------------------------------------------------
+
+    /** Prints the small drawings beside the article titles on the home page (pasted into docs/icons/chebyshev.svg and
+     *  docs/icons/fft.svg by hand). */
+    static void homeGlyphs() {
+        double[] x = linspace(-1, 1, 81);
+        StringBuilder pts = new StringBuilder();
+        for (double v : x) {
+            double t7 = chebT(7, v);
+            pts.append(pts.isEmpty() ? "" : " ").append(f1(6 + (v + 1) * 54)).append(',').append(f1(34 - 26 * t7));
+        }
+        System.out.println("chebyshev glyph points: " + pts);
+        int[] heights = {8, 14, 52, 16, 10, 9, 30, 11, 8, 7, 6, 6, 5, 5, 4, 4};
+        StringBuilder bars = new StringBuilder();
+        for (int i = 0; i < heights.length; i++) {
+            bars.append(i > 0 ? " " : "").append("M").append(9 + 7 * i).append(" 62V").append(62 - heights[i]);
+        }
+        System.out.println("fft glyph bars: " + bars);
+    }
+
     // ---- Shaded surfaces ----------------------------------------------------------------------------------------
 
     /** The CSS of CuSurface paths, every rule under the class scope (the SVG is drawn into the page, its <style>
@@ -1121,22 +1569,34 @@ public class Figures {
     // ---- Plots and primitives -----------------------------------------------------------------------------------
 
     /** A rectangular plotting area inside the SVG, with linear axes. */
-    record Plot(double x0, double y0, double w, double h, double xMin, double xMax, double yMin, double yMax) {
+    /** A rectangular plotting area inside the SVG, with linear x and linear or log₁₀ y (for a log axis, yMin and
+     *  yMax are the exponents; use {@link #log}). */
+    record Plot(double x0, double y0, double w, double h, double xMin, double xMax, double yMin, double yMax, boolean ylog) {
+        Plot(double x0, double y0, double w, double h, double xMin, double xMax, double yMin, double yMax) {
+            this(x0, y0, w, h, xMin, xMax, yMin, yMax, false);
+        }
+
+        static Plot log(double x0, double y0, double w, double h, double xMin, double xMax, double yMin, double yMax) {
+            return new Plot(x0, y0, w, h, xMin, xMax, Math.log10(yMin), Math.log10(yMax), true);
+        }
+
         double px(double x) {
             return x0 + (x - xMin) / (xMax - xMin) * w;
         }
 
         double py(double y) {
-            return y0 + h - (y - yMin) / (yMax - yMin) * h;
+            double v = ylog ? Math.log10(y) : y;
+            return y0 + h - (v - yMin) / (yMax - yMin) * h;
         }
 
+        /** Grid lines at the y ticks, marks at the x ticks, the axes; on a log axis yfmt gets the exponent. */
         List<String> frame(double[] xticks, double[] yticks, String xlabel, DoubleFunctionToString xfmt,
                            DoubleFunctionToString yfmt) {
             List<String> out = new ArrayList<>();
             for (double t : yticks) {
                 double y = py(t);
                 out.add(seg(x0, y, x0 + w, y, GRID, 1, null));
-                out.add(text(x0 - 8, y + 5, yfmt.apply(t), "end", INK, 15, false));
+                out.add(text(x0 - 8, y + 5, yfmt.apply(ylog ? Math.rint(Math.log10(t)) : t), "end", INK, 15, false));
             }
             for (double t : xticks) {
                 double x = px(t);
@@ -1152,12 +1612,24 @@ public class Figures {
         }
 
         String line(double[] xs, double[] ys, String color, double width) {
+            return line(xs, ys, color, width, null);
+        }
+
+        String line(double[] xs, double[] ys, String color, double width, String dash) {
             StringBuilder pts = new StringBuilder();
             for (int i = 0; i < xs.length; i++) {
                 pts.append(i > 0 ? " " : "").append(f1(px(xs[i]))).append(',').append(f1(py(ys[i])));
             }
             return "<polyline points=\"" + pts + "\" style=\"fill:none;stroke:" + color + ";stroke-width:" + n(width)
-                + ";stroke-linejoin:round\"/>";
+                + ";stroke-linejoin:round" + (dash != null ? ";stroke-dasharray:" + dash : "") + "\"/>";
+        }
+
+        List<String> dots(double[] xs, double[] ys, String color, Number r, boolean hollow) {
+            List<String> out = new ArrayList<>();
+            for (int i = 0; i < xs.length; i++) {
+                out.add(dot(px(xs[i]), py(ys[i]), color, r, hollow));
+            }
+            return out;
         }
     }
 
@@ -1201,6 +1673,133 @@ public class Figures {
     }
 
     // ---- Numbers ------------------------------------------------------------------------------------------------
+
+    /** A number with one decimal and no trailing zeros: 1, -0.5, 1.2. */
+    static String num(double v) {
+        String s = f1(v);
+        s = s.replaceAll("0+$", "");
+        return s.endsWith(".") ? s.substring(0, s.length() - 1) : s;
+    }
+
+    /** The discrete Fourier transform, term by term ({re, im}); inverse: e^(+i…) and divided by N. */
+    static double[][] dft(double[] re, double[] im, boolean inverse) {
+        int n = re.length;
+        double[] cos = new double[n], sin = new double[n], outRe = new double[n], outIm = new double[n];
+        for (int j = 0; j < n; j++) {
+            cos[j] = Math.cos(2 * Math.PI * j / n);
+            sin[j] = Math.sin(2 * Math.PI * j / n) * (inverse ? 1 : -1);
+        }
+        for (int k = 0; k < n; k++) {
+            double sr = 0, si = 0;
+            for (int j = 0; j < n; j++) {
+                int w = (int) ((long) k * j % n);
+                sr += re[j] * cos[w] - im[j] * sin[w];
+                si += re[j] * sin[w] + im[j] * cos[w];
+            }
+            outRe[k] = inverse ? sr / n : sr;
+            outIm[k] = inverse ? si / n : si;
+        }
+        return new double[][] {outRe, outIm};
+    }
+
+    /** The DCT-II without normalisation (as SciPy's dct): y_k = 2 Σ x_n cos(π k (2n + 1) / 2N). */
+    static double[] dct2(double[] x) {
+        int n = x.length;
+        double[] y = new double[n];
+        for (int k = 0; k < n; k++) {
+            double s = 0;
+            for (int j = 0; j < n; j++) {
+                s += x[j] * Math.cos(Math.PI * k * (2 * j + 1) / (2 * n));
+            }
+            y[k] = 2 * s;
+        }
+        return y;
+    }
+
+    /** The modified Bessel function I_k(x), by its series Σ (x/2)^(2m+k) / (m! (m+k)!). */
+    static double besselI(int k, double x) {
+        double term = 1;
+        for (int i = 1; i <= k; i++) {
+            term *= x / 2 / i;
+        }
+        double sum = 0;
+        for (int m = 0; term > 1e-300 && m < 200; m++) {
+            sum += term;
+            term *= (x / 2) * (x / 2) / ((m + 1.0) * (m + 1 + k));
+        }
+        return sum;
+    }
+
+    /** The Chebyshev polynomial T_k(x), by its recurrence. */
+    static double chebT(int k, double x) {
+        double a = 1, b = x;
+        if (k == 0) {
+            return a;
+        }
+        for (int i = 2; i <= k; i++) {
+            double c = 2 * x * b - a;
+            a = b;
+            b = c;
+        }
+        return b;
+    }
+
+    /** Chebyshev coefficients of the polynomial of degree deg through f at the Chebyshev points of the first kind
+     *  (as NumPy's chebinterpolate). */
+    static double[] chebInterpolate(DoubleUnaryOperator f, int deg) {
+        int order = deg + 1;
+        double[] x = new double[order], y = new double[order], c = new double[order];
+        for (int i = 0; i < order; i++) {
+            x[i] = Math.sin(0.5 * Math.PI / order * (-order + 1 + 2 * i));
+            y[i] = f.applyAsDouble(x[i]);
+        }
+        for (int i = 0; i < order; i++) {
+            double tPrev = 1, t = x[i];
+            c[0] += y[i];
+            if (deg >= 1) {
+                c[1] += t * y[i];
+            }
+            for (int k = 2; k <= deg; k++) {
+                double tNext = 2 * x[i] * t - tPrev;
+                tPrev = t;
+                t = tNext;
+                c[k] += t * y[i];
+            }
+        }
+        c[0] /= order;
+        for (int k = 1; k < order; k++) {
+            c[k] /= 0.5 * order;
+        }
+        return c;
+    }
+
+    /** The nodes of n-point Gauss-Legendre quadrature, in increasing order: Newton's method on P_n. */
+    static double[] legendreNodes(int n) {
+        double[] x = new double[n];
+        for (int i = 0; i < n; i++) {
+            double z = Math.cos(Math.PI * (i + 0.75) / (n + 0.5));
+            for (int it = 0; it < 100; it++) {
+                double p0 = 1, p1 = z;
+                for (int k = 2; k <= n; k++) {
+                    double p2 = ((2 * k - 1) * z * p1 - (k - 1) * p0) / k;
+                    p0 = p1;
+                    p1 = p2;
+                }
+                double dp = n * (z * p1 - p0) / (z * z - 1), dz = p1 / dp;
+                z -= dz;
+                if (Math.abs(dz) < 1e-16) {
+                    break;
+                }
+            }
+            x[n - 1 - i] = z;
+        }
+        for (int i = 0; i < n / 2; i++) {                    // symmetric, as NumPy's leggauss
+            double s = (x[n - 1 - i] - x[i]) / 2;
+            x[i] = -s;
+            x[n - 1 - i] = s;
+        }
+        return x;
+    }
 
     /** num points from start to stop, the last one exactly stop (as NumPy's linspace). */
     static double[] linspace(double start, double stop, int num) {
@@ -1259,5 +1858,138 @@ public class Figures {
     /** Six significant digits without trailing zeros (as Python's format "{:g}" for moderate numbers). */
     static String g(double v) {
         return new BigDecimal(v).round(new MathContext(6, RoundingMode.HALF_EVEN)).stripTrailingZeros().toPlainString();
+    }
+
+    /** NumPy's default_rng(seed) (SeedSequence, PCG64, uniform, the ziggurat normal), so the figures whose articles quote
+     *  NumPy's seeded numbers show exactly those numbers. The ziggurat tables are computed here in double precision;
+     *  NumPy's agree with them to about twelve digits. */
+    static final class NumpyRng {
+        static final BigInteger MASK128 = BigInteger.ONE.shiftLeft(128).subtract(BigInteger.ONE);
+        static final BigInteger MULT = new BigInteger("2360ED051FC65DA44385DF649FCCF645", 16);
+        BigInteger state, inc;
+
+        NumpyRng(long seed) {
+            int[] pool = new int[4];
+            int[] hc = {0x43b0d7e5};
+            int[] entropy = {(int) seed};
+            for (int i = 0; i < 4; i++) {
+                pool[i] = hashmix(i < entropy.length ? entropy[i] : 0, hc);
+            }
+            for (int src = 0; src < 4; src++) {
+                for (int dst = 0; dst < 4; dst++) {
+                    if (src != dst) {
+                        pool[dst] = mix(pool[dst], hashmix(pool[src], hc));
+                    }
+                }
+            }
+            int hb = 0x8b51f9dd;
+            int[] words = new int[8];
+            for (int i = 0; i < 8; i++) {
+                int v = pool[i % 4];
+                v ^= hb;
+                hb *= 0x58f38ded;
+                v *= hb;
+                v ^= v >>> 16;
+                words[i] = v;
+            }
+            BigInteger[] val = new BigInteger[4];
+            for (int k = 0; k < 4; k++) {
+                val[k] = BigInteger.valueOf(Integer.toUnsignedLong(words[2 * k]))
+                    .or(BigInteger.valueOf(Integer.toUnsignedLong(words[2 * k + 1])).shiftLeft(32));
+            }
+            BigInteger initState = val[0].shiftLeft(64).or(val[1]), initSeq = val[2].shiftLeft(64).or(val[3]);
+            state = BigInteger.ZERO;
+            inc = initSeq.shiftLeft(1).or(BigInteger.ONE).and(MASK128);
+            step();
+            state = state.add(initState).and(MASK128);
+            step();
+        }
+
+        static int hashmix(int value, int[] hc) {
+            value ^= hc[0];
+            hc[0] *= 0x931e8875;
+            value *= hc[0];
+            value ^= value >>> 16;
+            return value;
+        }
+
+        static int mix(int x, int y) {
+            int r = 0xca01f9dd * x - 0x4973f715 * y;
+            return r ^ (r >>> 16);
+        }
+
+        void step() {
+            state = state.multiply(MULT).add(inc).and(MASK128);
+        }
+
+        long next64() {
+            step();
+            long hi = state.shiftRight(64).longValue(), lo = state.longValue();
+            int rot = state.shiftRight(122).intValue();
+            return Long.rotateRight(hi ^ lo, rot);
+        }
+
+        double nextDouble() {
+            return (next64() >>> 11) * (1.0 / 9007199254740992.0);
+        }
+
+        double uniform(double low, double high) {
+            return low + (high - low) * nextDouble();
+        }
+
+        // The ziggurat of Marsaglia and Tsang with 256 strips, as in NumPy's random_standard_normal.
+        static final double R = 3.6541528853610088, V = 0.00492867323399, M = 4503599627370496.0;   // 2^52
+        static final long[] KI = new long[256];
+        static final double[] WI = new double[256], FI = new double[256];
+
+        static {
+            double dn = R, tn = dn, q = V / Math.exp(-0.5 * dn * dn);
+            KI[0] = (long) ((dn / q) * M);
+            KI[1] = 0;
+            WI[0] = q / M;
+            WI[255] = dn / M;
+            FI[0] = 1.0;
+            FI[255] = Math.exp(-0.5 * dn * dn);
+            for (int i = 254; i >= 1; i--) {
+                dn = Math.sqrt(-2.0 * Math.log(V / dn + Math.exp(-0.5 * dn * dn)));
+                KI[i + 1] = (long) ((dn / tn) * M);
+                tn = dn;
+                FI[i] = Math.exp(-0.5 * dn * dn);
+                WI[i] = dn / M;
+            }
+        }
+
+        double standardNormal() {
+            while (true) {
+                long r = next64();
+                int idx = (int) (r & 0xff);
+                r >>>= 8;
+                long sign = r & 1;
+                long rabs = (r >>> 1) & 0x000fffffffffffffL;
+                double x = rabs * WI[idx];
+                if (sign == 1) {
+                    x = -x;
+                }
+                if (rabs < KI[idx]) {
+                    return x;
+                }
+                if (idx == 0) {
+                    while (true) {
+                        double xx = -(1 / R) * Math.log1p(-nextDouble());
+                        double yy = -Math.log1p(-nextDouble());
+                        if (yy + yy > xx * xx) {
+                            return ((rabs >>> 8) & 1) == 1 ? -(R + xx) : R + xx;
+                        }
+                    }
+                }
+                if ((FI[idx - 1] - FI[idx]) * nextDouble() + FI[idx] < Math.exp(-0.5 * x * x)) {
+                    return x;
+                }
+            }
+        }
+
+        double normal(double loc, double scale) {
+            return loc + scale * standardNormal();
+        }
     }
 }
