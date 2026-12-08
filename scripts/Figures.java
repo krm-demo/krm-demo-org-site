@@ -23,6 +23,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.DoubleBinaryOperator;
+import java.util.function.DoubleUnaryOperator;
 
 import org.krmdemo.core.plot.CuSurface;
 import org.krmdemo.core.plot.LaTeX;
@@ -43,6 +44,10 @@ public class Figures {
         figures.put("gauss-tails", Figures::gaussTails);
         figures.put("gauss-bell", Figures::gaussBell);
         figures.put("gauss-binomial", Figures::gaussBinomial);
+        figures.put("crud-benchmark-threads", Figures::crudThreads);
+        figures.put("th-tool-native-chain", Figures::nativeChain);
+        figures.put("th-tool-native-startup", Figures::nativeStartup);
+        figures.put("core-utils-workflows", Figures::coreUtilsWorkflows);
         List<String> names = args.length > 0 ? Arrays.asList(args) : List.copyOf(figures.keySet());
         for (String name : names) {
             Runnable r = figures.get(name);
@@ -224,6 +229,201 @@ public class Figures {
         }
     }
 
+    // ---- Что тебе снится, крейсер Аврора? (docs/crud-benchmark.*.md) --------------------------------------------
+    // Run 47753846452 of krm-demo/ai-benchmarks (2026-12-07), a table of 10 000 orders, ops/s by threads K
+    // (each target up to its own most: Aurora PostgreSQL 128, MongoDB Atlas 100, DynamoDB 256).
+
+    static final double[] CRUD_K = {1, 4, 16, 64};
+    static final double[] CRUD_DDB_UPDATE = {16.4, 65.4, 261.5, 1022.7, 3882.3};
+    static final double[] CRUD_PG_UPDATE = {16.9, 65.8, 266.2, 845.8, 1424.5};
+    static final double[] CRUD_PG_NEWEST = {8.5, 19.2, 24.6, 25.9, 26.5};
+    static final double[] CRUD_ATLAS_UPDATE = {16.8, 67.1, 257.7, 898.0, 1280.9};
+    static final double[] CRUD_ATLAS_NEWEST = {6.6, 19.8, 26.9, 38.4, 38.2};
+
+    /** ops/s against threads, both axes logarithmic: the dotted line is K times one thread (Little's law), DynamoDB
+     *  update (b) follows it to 256, Aurora PostgreSQL (a) and MongoDB Atlas (ink) updates bend after 64, their query
+     *  over the whole table (dashed, hollow) stays flat. */
+    static void crudThreads() {
+        double x0 = 70, y0 = 20, w = 560, h = 300;
+        DoubleUnaryOperator lx = k -> x0 + log2(k) / 8 * w;
+        DoubleUnaryOperator ly = v -> y0 + h - Math.log10(v) / 4 * h;
+        List<String> parts = new ArrayList<>();
+        for (int e = 0; e <= 4; e++) {
+            double y = ly.applyAsDouble(Math.pow(10, e));
+            parts.add(seg(x0, y, x0 + w, y, GRID, 1, null));
+            parts.add(text(x0 - 8, y + 5, pow10(e), "end", INK, 15, false));
+        }
+        for (int k : new int[] {1, 4, 16, 64, 256}) {
+            double x = lx.applyAsDouble(k);
+            parts.add(seg(x, y0 + h, x, y0 + h + 5, INK, 1, null));
+            parts.add(text(x, y0 + h + 22, String.valueOf(k), "middle", INK, 15, false));
+        }
+        parts.add(seg(x0, y0 + h, x0 + w, y0 + h, INK, 1, null));
+        parts.add(seg(x0, y0, x0, y0 + h, INK, 1, null));
+        parts.add(text(x0 + w + 14, y0 + h + 5, "K", "start", INK, 15, true));
+        record Series(double[] ks, double[] vs, String color, String dash, boolean hollow, boolean dots) {}
+        List<Series> all = List.of(
+            new Series(new double[] {1, 256}, new double[] {16.4, 16.4 * 256}, INK, "2 6", false, false),
+            new Series(withLast(CRUD_K, 256), CRUD_DDB_UPDATE, B, null, false, true),
+            new Series(withLast(CRUD_K, 128), CRUD_PG_UPDATE, A, null, false, true),
+            new Series(withLast(CRUD_K, 100), CRUD_ATLAS_UPDATE, INK, null, false, true),
+            new Series(withLast(CRUD_K, 128), CRUD_PG_NEWEST, A, "6 5", true, true),
+            new Series(withLast(CRUD_K, 100), CRUD_ATLAS_NEWEST, INK, "6 5", true, true));
+        for (Series s : all) {
+            StringBuilder pts = new StringBuilder();
+            for (int i = 0; i < s.ks().length; i++) {
+                pts.append(i > 0 ? " " : "").append(f1(lx.applyAsDouble(s.ks()[i]))).append(',')
+                    .append(f1(ly.applyAsDouble(s.vs()[i])));
+            }
+            parts.add("<polyline points=\"" + pts + "\" style=\"fill:none;stroke:" + s.color()
+                + ";stroke-width:2;stroke-linejoin:round" + (s.dash() != null ? ";stroke-dasharray:" + s.dash() : "") + "\"/>");
+            if (s.dots()) {
+                for (int i = 0; i < s.ks().length; i++) {
+                    parts.add(dot(lx.applyAsDouble(s.ks()[i]), ly.applyAsDouble(s.vs()[i]), s.color(), 3.6, s.hollow()));
+                }
+            }
+        }
+        save("crud-benchmark-threads.svg", (int) (x0 + w + 40), (int) (y0 + h + 40), parts);
+    }
+
+    static double[] withLast(double[] xs, double last) {
+        double[] out = Arrays.copyOf(xs, xs.length + 1);
+        out[xs.length] = last;
+        return out;
+    }
+
+    // ---- Native th-tool (docs/th-tool-native.*.md) ----------------------------------------------------------------
+    // Figures without words: the boxes carry numbers, the captions say what they are.
+
+    /** The repositories from a release of core-utils to brew, scoop, apt and dnf.
+     *  1 core-utils, 2 Maven Central, 3 th-tool-native (five builds), 4 homebrew-native, 5 scoop-native,
+     *  6 linux-native, 7-9 the user's brew, scoop, apt/dnf. Ink: what moves (jars, binaries, packages);
+     *  a (curved): krm-demo-release-bot starts the next stage at once; b (clocks): each stage also polls every 30 min. */
+    static void nativeChain() {
+        List<String> parts = new ArrayList<>();
+        parts.addAll(box(20, 120, 90, 70, "1", INK, 17, 1.6));
+        parts.addAll(box(170, 120, 90, 70, "2", INK, 17, 1.6));
+        parts.addAll(box(330, 70, 130, 170, null, INK, 17, 1.6));
+        parts.add(text(395, 97, "3", "middle", INK, 17, false));
+        for (int i = 0; i < 5; i++) {
+            parts.addAll(box(345, 110 + i * 24, 100, 17, null, INK, 17, 1.2));
+        }
+        int[][] chans = {{530, 40}, {530, 125}, {530, 210}};
+        for (int i = 0; i < chans.length; i++) {
+            int x = chans[i][0], y = chans[i][1];
+            parts.addAll(box(x, y, 90, 60, String.valueOf(4 + i), INK, 17, 1.6));
+            parts.addAll(box(690, y + 8, 60, 44, String.valueOf(7 + i), A, 17, 1.6));
+            parts.addAll(link(x + 90, y + 30, 688, y + 30, INK, null, 0));
+            parts.addAll(link(460, 155, x - 2, y + 30, INK, null, 0));
+            parts.addAll(clock(x + 90, y));
+        }
+        parts.addAll(link(110, 155, 168, 155, INK, null, 0));
+        parts.addAll(link(260, 155, 328, 155, INK, null, 0));
+        parts.addAll(link(65, 118, 395, 68, A, null, 60));
+        parts.addAll(link(430, 68, 575, 38, A, null, 25));
+        parts.addAll(clock(460, 70));
+        save("th-tool-native-chain.svg", 770, 290, parts);
+    }
+
+    /** th-tool eval '1 + 2' on an M-series Mac, ms (2026-12-05), top to bottom: JDK 25, GraalVM 25 as a JVM,
+     *  JDK 25 with an AOT cache, the native binary; for scale a native hello world and /bin/echo. */
+    static void nativeStartup() {
+        int[] ms = {570, 590, 290, 41, 10, 7};
+        String[] colors = {INK, INK, A, B, GRID, GRID};
+        int x0 = 20, y0 = 20, step = 38;
+        double scale = 0.8;
+        List<String> parts = new ArrayList<>();
+        for (int i = 0; i < ms.length; i++) {
+            int y = y0 + i * step;
+            parts.add("<rect x=\"" + x0 + "\" y=\"" + y + "\" width=\"" + f1(ms[i] * scale) + "\" height=\"24\" rx=\"3\" style=\"fill:"
+                + colors[i] + "\"/>");
+            parts.add(text(x0 + ms[i] * scale + 8, y + 18, String.valueOf(ms[i]), "start", INK, 15, false));
+        }
+        parts.add(seg(x0, y0 - 6, x0, y0 + ms.length * step - 6, INK, 1, null));
+        save("th-tool-native-startup.svg", 560, y0 + ms.length * step + 4, parts);
+    }
+
+    /** The workflows of core-utils (left) and what they make (right).
+     *  Workflows: 1 build, 2 dependabot-merge, 3 os-matrix (with os-test, os-matrix-macos), 4 main-pages, 5 pages,
+     *  6 release-internal, 7 release-public. Filled dot: every push (and pull request); hollow dot: by hand.
+     *  Right: a /os-matrix/, b /main/, c the release catalog /, d /<version>/ and /latest/ on GitHub Pages,
+     *  e the GitHub pre-release, f Maven Central, g th-tool-native (Fig. 1). */
+    static void coreUtilsWorkflows() {
+        double wx = 50, tx = 430, w = 120, h = 30, step = 44, y0 = 16;
+        DoubleUnaryOperator wy = i -> y0 + (i - 1) * step;
+        DoubleUnaryOperator mid = y -> y + h / 2;
+        List<String> parts = new ArrayList<>();
+        for (int i = 1; i <= 7; i++) {
+            parts.addAll(box(wx, wy.applyAsDouble(i), w, h, String.valueOf(i), INK, 15, 1.6));
+            parts.add(i != 2 ? dot(wx - 18, wy.applyAsDouble(i) + h / 2, INK, 5, i == 6 || i == 7) : "");
+        }
+        Map<String, Double> ty = new LinkedHashMap<>();
+        String[] keys = {"a", "b", "c", "d", "e", "f", "g"};
+        double[] rows = {3, 4, 5, 6, 6.9, 7.8, 8.7};
+        for (int i = 0; i < keys.length; i++) {
+            ty.put(keys[i], y0 + (rows[i] - 1) * step);
+        }
+        for (String k : keys) {
+            parts.addAll(box(tx, ty.get(k), w, h, k, "abcd".contains(k) ? A : INK, 15, 1.6));
+        }
+        parts.addAll(link(wx + 60, wy.applyAsDouble(1) + h, wx + 60, wy.applyAsDouble(2) - 2, INK, null, 0));
+        parts.addAll(link(wx + w, mid.applyAsDouble(wy.applyAsDouble(3)), tx - 2, mid.applyAsDouble(ty.get("a")), INK, null, 0));
+        parts.addAll(link(wx + w, mid.applyAsDouble(wy.applyAsDouble(4)), tx - 2, mid.applyAsDouble(ty.get("b")), INK, null, 0));
+        parts.addAll(link(wx + w, mid.applyAsDouble(wy.applyAsDouble(5)), tx - 2, mid.applyAsDouble(ty.get("c")), INK, null, 0));
+        parts.addAll(link(wx + w, mid.applyAsDouble(wy.applyAsDouble(5)) + 6, tx - 2, mid.applyAsDouble(ty.get("d")), INK, null, 0));
+        parts.addAll(link(wx + 30, wy.applyAsDouble(6), wx + 30, wy.applyAsDouble(5) + h + 2, INK, "5 4", 0));
+        parts.addAll(link(wx + w, mid.applyAsDouble(wy.applyAsDouble(6)), tx - 2, mid.applyAsDouble(ty.get("e")), INK, null, 0));
+        parts.addAll(link(tx, mid.applyAsDouble(ty.get("e")) + 6, wx + w + 2, mid.applyAsDouble(wy.applyAsDouble(7)), INK, "5 4", 0));
+        parts.addAll(link(wx + w, mid.applyAsDouble(wy.applyAsDouble(7)) + 6, tx - 2, mid.applyAsDouble(ty.get("f")), INK, null, 0));
+        parts.addAll(link(wx + w - 20, wy.applyAsDouble(7) + h, tx - 2, mid.applyAsDouble(ty.get("g")), A, null, -30));
+        save("core-utils-workflows.svg", (int) (tx + w + 20), (int) (ty.get("g") + h + 16), parts);
+    }
+
+    /** A rounded box, with a number or a letter in the middle. */
+    static List<String> box(double x, double y, double w, double h, String label, String color, double size, double width) {
+        List<String> out = new ArrayList<>();
+        out.add("<rect x=\"" + f1(x) + "\" y=\"" + f1(y) + "\" width=\"" + f1(w) + "\" height=\"" + f1(h) + "\" rx=\"7\" "
+            + "style=\"fill:none;stroke:" + color + ";stroke-width:" + n(width) + "\"/>");
+        if (label != null) {
+            out.add(text(x + w / 2, y + h / 2 + size * 0.35, label, "middle", color, size, false));
+        }
+        return out;
+    }
+
+    /** An arrow from p to q; bend > 0 curves it to the left of the direction of travel. */
+    static List<String> link(double px, double py, double qx, double qy, String color, String dash, double bend) {
+        String d = dash != null ? ";stroke-dasharray:" + dash : "";
+        String path, tip;
+        if (bend != 0) {
+            double mx = (px + qx) / 2, my = (py + qy) / 2, len = norm(qx - px, qy - py);
+            double tx = (qx - px) / len, ty = (qy - py) / len;
+            double cx = mx + bend * ty, cy = my + bend * -tx;
+            path = "<path d=\"M" + f1(px) + "," + f1(py) + " Q" + f1(cx) + "," + f1(cy) + " " + f1(qx) + "," + f1(qy) + "\" ";
+            tip = arrow(cx, cy, qx, qy, color, 10);
+        } else {
+            path = "<path d=\"M" + f1(px) + "," + f1(py) + " L" + f1(qx) + "," + f1(qy) + "\" ";
+            tip = arrow(px, py, qx, qy, color, 10);
+        }
+        return List.of(path + "style=\"fill:none;stroke:" + color + ";stroke-width:1.6" + d + "\"/>", tip);
+    }
+
+    /** The head of an arrow from p to q, at q. */
+    static String arrow(double px, double py, double qx, double qy, String color, double size) {
+        double len = norm(qx - px, qy - py), dx = (qx - px) / len, dy = (qy - py) / len, nx = -dy, ny = dx;
+        double ax = qx - size * dx + size * 0.45 * nx, ay = qy - size * dy + size * 0.45 * ny;
+        double bx = qx - size * dx - size * 0.45 * nx, by = qy - size * dy - size * 0.45 * ny;
+        return "<polygon points=\"" + f1(qx) + "," + f1(qy) + " " + f1(ax) + "," + f1(ay) + " " + f1(bx) + "," + f1(by)
+            + "\" style=\"fill:" + color + "\"/>";
+    }
+
+    /** A small clock: this stage also polls on a schedule. */
+    static List<String> clock(double cx, double cy) {
+        int r = 9;
+        return List.of("<circle cx=\"" + f1(cx) + "\" cy=\"" + f1(cy) + "\" r=\"" + r + "\" style=\"fill:var(--fig-bg,#fff);stroke:"
+                + B + ";stroke-width:1.6\"/>",
+            seg(cx, cy, cx, cy - r * 0.62, B, 1.6, null), seg(cx, cy, cx + r * 0.5, cy, B, 1.6, null));
+    }
+
     // ---- Shaded surfaces ----------------------------------------------------------------------------------------
 
     /** The CSS of CuSurface paths, every rule under the class scope (the SVG is drawn into the page, its <style>
@@ -377,6 +577,29 @@ public class Figures {
         }
         out[num - 1] = stop;
         return out;
+    }
+
+    /** The length of a vector, as NumPy's norm: √(x² + y²) without the scaling of Math.hypot. */
+    static double norm(double x, double y) {
+        return Math.sqrt(x * x + y * y);
+    }
+
+    /** log₂, exact at the powers of two. */
+    static double log2(double v) {
+        long k = (long) v;
+        return k == v && k > 0 && Long.bitCount(k) == 1 ? Long.numberOfTrailingZeros(k) : Math.log(v) / Math.log(2);
+    }
+
+    /** 1, 10¹, 10², ... as on a logarithmic axis. */
+    static String pow10(int e) {
+        if (e == 0) {
+            return "1";
+        }
+        StringBuilder sb = new StringBuilder("10");
+        for (char c : String.valueOf(e).toCharArray()) {
+            sb.append("⁻⁰¹²³⁴⁵⁶⁷⁸⁹".charAt(c == '-' ? 0 : c - '0' + 1));
+        }
+        return sb.toString();
     }
 
     /** One decimal, rounded half to even on the exact binary value (as Python's format "{:.1f}"). */
