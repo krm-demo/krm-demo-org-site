@@ -27,7 +27,7 @@ Sources of https://krm-demo.org.
   - The full list of what an article may contain is at the top of `scripts/md-to-html.py`.
 - `scripts/build.sh <target>` — the build used by both workflows: copies `site/` to `dist/`, generates the article pages,
   copies KaTeX's stylesheet and fonts to `dist/vendor/katex/`, and writes `dist/build-site.json`.
-- Search engines: `site/robots.txt` points to `sitemap.xml`, which `scripts/make-sitemap.py` writes during the build
+- Search engines: `site/robots.txt` points to `sitemap.xml`, which the th-tool template `site/sitemap.xml` becomes during the build
   (the home page and every page from `docs/*.md`, `<lastmod>` from the profile's `updatedAt`; not in the preview, whose
   robots.txt is not at the root of its host). Every article page has a canonical link and `hreflang` links to its
   translations, all absolute on `https://krm-demo.org/`, so the preview counts as a copy of the live site.
@@ -35,7 +35,8 @@ Sources of https://krm-demo.org.
 - `scripts/th-tool.sh` — runs th-tool with `scripts/Home.java`; th-tool comes from `$TH_TOOL_HOME`, or is built from a clone
   of krm-demo/core-utils in `../core-utils` (Java 25). The workflows build it with `.github/actions/th-tool`.
 - `scripts/Home.java` — the home page's lists: the profiles, sorted by their last change, with the dates from git
-  (first and last change of the article's files, first `v*` tag containing it) already formatted in English and Russian.
+  (first and last change of the article's files, first `v*` tag containing it) already formatted in English and Russian;
+  also the entries of `sitemap.xml`.
 - `site/fonts/` — JetBrains Mono (SIL Open Font License, `JetBrainsMono-OFL.txt`), extra bold and medium italic, cut down
   to basic Latin (~11 KB each), for the wordmark `[(krm-demo)]` in the header. Its colours are `--wordmark-name` and
   `--wordmark-bracket` in each skin of `site.css`.

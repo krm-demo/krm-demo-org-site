@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--/* A th-tool template (scripts/build.sh; the preview has no sitemap): the home page and every page built from
+       docs/*.md, <lastmod> from updatedAt of docs/<name>.json, translations as xhtml:link (scripts/Home.java, sitemap()).
+*/--><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"><th:block th:each="u : ${cu.home.sitemap()}">
+  <url>
+    <loc th:text="${u.loc}">https://krm-demo.org/</loc><th:block th:if="${u.lastmod != null}">
+    <lastmod th:text="${u.lastmod}">2026-01-01</lastmod></th:block><th:block th:each="a : ${u.alternates}">
+    <xhtml:link rel="alternate" th:hreflang="${a.hreflang}" th:href="${a.href}"/></th:block>
+  </url></th:block>
+</urlset>
