@@ -16,9 +16,6 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 a{color:var(--blue)}
 .wrap{max-width:1180px;margin:0 auto;padding:16px max(4vw,16px) 32px}
-.top{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}
-h1{font-size:clamp(24px,3.4vw,34px);line-height:1.1;letter-spacing:-.02em;margin:0;font-weight:600}
-.top a{margin-left:auto;font-size:15px}
 .stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .fig{position:relative;border:1px solid var(--rule);border-radius:12px;background:var(--panel);aspect-ratio:4/3;touch-action:none;cursor:grab}
 .fig:active{cursor:grabbing}
@@ -34,9 +31,8 @@ h1{font-size:clamp(24px,3.4vw,34px);line-height:1.1;letter-spacing:-.02em;margin
 </style>
 </head>
 <body>
-<header class="krm-head"><div class="krm-head-row"><span class="krm-brand"><a class="krm-br" href="https://krm-demo.org/" aria-label="krm-demo.org">[(</a><a class="krm-name" href="../../">krm-demo</a><span class="krm-sep" aria-hidden="true">/</span><a class="krm-page" href="./" data-t="title">Колокол Гаусса</a><a class="krm-br" href="https://krm-demo.org/" aria-hidden="true" tabindex="-1">)]</a></span></div></header>
+<header class="krm-head"><div class="krm-head-row"><span class="krm-brand"><a class="krm-br" href="https://krm-demo.org/" aria-label="krm-demo.org">[(</a><a class="krm-name" href="../../">krm-demo</a><span class="krm-sep" aria-hidden="true">/</span><a class="krm-page" href="./" data-t="title">Колокол Гаусса</a><a class="krm-br" href="https://krm-demo.org/" aria-hidden="true" tabindex="-1">)]</a></span><a class="krm-aside" id="back" href="../../gauss-integral.ru.html" data-t="back">← К статье</a></div></header>
 <div class="wrap">
-  <div class="top"><h1 data-t="title">Колокол Гаусса</h1><a id="back" href="../../gauss-integral.ru.html" data-t="back">← К статье</a></div>
   <div class="stage">
     <div class="fig" id="f0"><canvas id="c0"></canvas><span class="cap" data-t="sq">Квадрат: сетка x, y</span></div>
     <div class="fig" id="f1"><canvas id="c1"></canvas><span class="cap" data-t="rd">Круг: кольца и диаметры</span></div>
