@@ -26,6 +26,12 @@
     "large": "icons/swept-amount-math.svg",
     "small": "icons/swept-amount-math-small.svg"
   },
+  "tip": {
+    "wish": {
+      "en": "My balances started singing too",
+      "ru": "Мои балансы тоже запели романсы"
+    }
+  },
   "createdAt": "2026-11-20T15:30:00-05:00",
   "updatedAt": "2026-11-21T23:50:00-05:00",
   "stats": {

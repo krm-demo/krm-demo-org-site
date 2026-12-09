@@ -26,6 +26,12 @@
     "large": "icons/chebyshev.svg",
     "small": "icons/chebyshev.svg"
   },
+  "tip": {
+    "wish": {
+      "en": "Cosines unmasked — coffee's on me",
+      "ru": "Переодетые косинусы раскрыты — держи на кофе"
+    }
+  },
   "createdAt": "2026-11-18T02:03:15-05:00",
   "updatedAt": "2026-11-18T17:37:16-05:00",
   "stats": {

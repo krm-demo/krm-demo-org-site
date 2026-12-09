@@ -27,6 +27,12 @@
     "small": "icons/mallorca-2026.svg"
   },
   "featured": true,
+  "tip": {
+    "wish": {
+      "en": "I want a catamaran too; here's a start",
+      "ru": "Хочу на катамаран, а пока — вот"
+    }
+  },
   "createdAt": "2026-12-05T00:00:00-05:00",
   "updatedAt": "2026-12-05T00:00:00-05:00",
   "stats": {
