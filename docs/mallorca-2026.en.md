@@ -284,7 +284,6 @@ Then a long search for the pink line 8 at Nuevos Ministerios, and in the afterno
 - **Photos from five phones** came together in [Google Drive](https://drive.google.com/){: .tech}. The ones sent "as files" kept their time and place; the ones sent as photos lost both. The phone's auto-upload, set up at the Lisbon gate, first sent the whole camera history since 2024.
 - **Smiles, touched up.** We retouched the smiles a little; how, and what came of it, is [for invited readers →](https://private.krm-demo.org/photo-retouch/)
 - **Who reads this.** The [visits page](https://krm-demo.org/visits.html) of this site was built at the gates and on the planes of this trip.
-- **PG.** At work PG is PostgreSQL; on Mallorca it was the best black tea of the trip, PG tips, since 1930 (British, by the way).
 
 ## References
 
