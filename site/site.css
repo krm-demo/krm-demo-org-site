@@ -354,6 +354,9 @@ article { min-width: 0; }
 /* With scripts the header's EN / RU switch does the same: the static copy above the title is only for pages without them. */
 .js .article-nav .lang-switch { display: none; }
 .article-meta { display: flex; flex-wrap: wrap; align-items: baseline; margin: 0 0 1.75rem; font-size: 0.8rem; line-height: 1.6; color: var(--ink-soft); }
+/* The note above an article in one language when the reader's language is another (site/site.js, markLangNote()) */
+.lang-note { margin: -0.75rem 0 1.75rem; padding: 0.45rem 0.8rem; border-left: 3px solid var(--accent); background: var(--surface); font-size: 0.9rem; color: var(--ink-soft); }
+.lang-note[hidden] { display: none; }
 .meta-item { white-space: nowrap; }
 .meta-item + .meta-item::before { content: "·"; margin: 0 0.55em; opacity: 0.6; }
 .meta-item:empty { display: none; }

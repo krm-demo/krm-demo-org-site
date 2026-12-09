@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html th:lang="${a.lang}" th:inline="none" th:with="a=${cu.article.page(tth.inputFile)}">
+<!--/* The page is in the reader's language (site/site.js: the cookie "lang", the site's texts switch in place);
+     the article itself keeps its own language, lang on .article-body. */-->
+<html th:lang="${a.lang}" data-i18n th:attr="data-article-lang=${a.lang}" th:inline="none" th:with="a=${cu.article.page(tth.inputFile)}">
 <head>
     <title th:utext="${a.title + ' — krm-demo'}">krm-demo</title>
     <meta charset="utf-8">
@@ -21,7 +23,7 @@
 <header class="krm-head site-head">
     <div class="krm-head-row">
         <a class="krm-brand" href="./" aria-label="krm-demo"><span class="krm-br" aria-hidden="true">[(</span><span class="krm-name" aria-hidden="true">krm-demo</span><span class="krm-br" aria-hidden="true">)]</span></a>
-        <a class="krm-section" href="./#collection" th:utext="${a.section}">The Collection</a>
+        <a class="krm-section" href="./#collection" th:attr="data-en-text=${a.sectionEn},data-ru-text=${a.sectionRu}" th:utext="${a.section}">The Collection</a>
         <div id="lang-switch"></div>
         <div id="skin-switch"></div>
     </div>
@@ -30,10 +32,11 @@
 <main th:class="${'wrap article-layout' + a.layoutClass}">
     <article>
         <nav class="article-nav">
-            <a href="./">&larr; <th:block th:utext="${a.home}">Home</th:block></a>
+            <a href="./">&larr; <span th:attr="data-en-text=${a.homeEn},data-ru-text=${a.homeRu}" th:utext="${a.home}">Home</span></a>
             <th:block th:utext="${a.switcher}"></th:block>
         </nav>
-<th:block th:utext="${a.dates}"></th:block><th:block th:utext="${a.body}"></th:block>
+<th:block th:utext="${a.dates}"></th:block><th:block th:utext="${a.onlyIn}"></th:block>        <div class="article-body" th:lang="${a.lang}">
+<th:block th:utext="${a.body}"></th:block>        </div>
     </article>
 <th:block th:utext="${a.toc}"></th:block></main>
 
