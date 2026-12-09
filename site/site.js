@@ -111,7 +111,10 @@
     var alt = document.querySelector('link[rel="alternate"][hreflang="' + next + '"]');
     if (!alt) return;
     writeCookie('lang', next);
-    location.href = alt.getAttribute('href') + location.hash;
+    // the alternate links name krm-demo.org (for search engines): open the translation next to this page instead, so
+    // the preview stays in the preview; keep the query (the tips page's ?from=) and the section
+    var file = alt.getAttribute('href').split('#')[0].split('?')[0].split('/').pop();
+    location.href = file + location.search + location.hash;
   }
 
   // Put <div id="lang-switch"></div> in the header.
@@ -209,7 +212,7 @@
     var badges = document.querySelectorAll('.article-nav a.lang-badge');
     for (var i = 0; i < badges.length; i++) {
       badges[i].addEventListener('click', function () {
-        if (location.hash) this.href = this.getAttribute('href').split('#')[0] + location.hash;
+        this.href = this.getAttribute('href').split('#')[0].split('?')[0] + location.search + location.hash;
       });
     }
 
