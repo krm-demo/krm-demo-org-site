@@ -26,6 +26,12 @@
     "large": "icons/torricelli.svg",
     "small": "icons/torricelli.svg"
   },
+  "tip": {
+    "wish": {
+      "en": "The shortest road leads to this button",
+      "ru": "Самая короткая дорога ведёт к этой кнопке"
+    }
+  },
   "createdAt": "2026-11-30T00:45:00+01:00",
   "updatedAt": "2026-12-04T07:50:00+01:00",
   "stats": {

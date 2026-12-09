@@ -19,6 +19,12 @@
     "large": "icons/visit-counter.svg",
     "small": "icons/visit-counter.svg"
   },
+  "tip": {
+    "wish": {
+      "en": "Count me in",
+      "ru": "Посчитай и меня"
+    }
+  },
   "createdAt": "2026-11-18T20:58:57-05:00",
   "updatedAt": "2026-12-03T08:30:00-05:00",
   "stats": {

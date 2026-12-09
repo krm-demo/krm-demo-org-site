@@ -26,6 +26,12 @@
     "large": "icons/visitors.svg",
     "small": "icons/visitors.svg"
   },
+  "tip": {
+    "wish": {
+      "en": "It was me dropping by while you were out",
+      "ru": "Это я заходил, пока вас не было дома"
+    }
+  },
   "createdAt": "2026-11-19T01:30:00-05:00",
   "updatedAt": "2026-11-19T01:30:00-05:00",
   "stats": {

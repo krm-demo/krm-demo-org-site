@@ -545,30 +545,34 @@ article .qr-row { display: flex; flex-wrap: wrap; gap: 1.25rem; justify-content:
 article .qr-row figure { margin: 0; text-align: center; font-size: 0.8rem; color: var(--ink-soft); }
 article .qr-row img { display: block; width: 150px; height: 150px; margin: 0 auto 0.4rem; border-radius: 4px; }
 
-/* Tips: the block under every article (scripts/Article.java, tip()); a plain form that opens PayPal in a new tab */
-article .tip { margin: 3rem 0 0; padding: 1.1rem 1.25rem 0.9rem; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
-article h2.tip-title { margin: 0 0 0.35rem; font-size: 1.25rem; }
-html[data-skin="pulp"] article h2.tip-title { font-size: 1.45rem; text-transform: uppercase; }
-html[data-skin="pulp"] article .tip { border: 2px solid var(--rule); border-radius: 0; }
-html[data-skin="scientific"] article .tip { border-radius: 0; }
-article .tip-note { margin: 0 0 0.9rem; font-size: 0.9rem; line-height: 1.5; color: var(--ink-soft); }
-.tip-form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+/* Tips: a quiet line at the end of every article and a link in the footer lead to the tips page, which has the form
+   (scripts/Article.java: tipLink(), tipFoot(), tipForm()); the form opens PayPal in a new tab */
+article .tip-link { margin: 2.5rem 0 0; font-size: 0.85rem; color: var(--ink-soft); }
+article .tip-link a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 0.2em; }
+article .tip-link a:hover { color: var(--link); text-decoration-color: currentColor; }
+.site-foot .foot-tips { color: inherit; }
+.site-foot .foot-tips:hover { color: var(--link); }
+article .tip-form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin: 1.5rem 0 2rem; padding: 1.1rem 1.25rem 0.9rem;
+    border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
+html[data-skin="pulp"] article .tip-form { border: 2px solid var(--rule); border-radius: 0; }
+html[data-skin="scientific"] article .tip-form { border-radius: 0; }
 .tip-amounts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0; padding: 0; border: 0; }
-.tip-other { display: none; width: 5.5rem; padding: 0.3rem 0.5rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--ink); font: inherit; font-size: 0.95rem; }
-.tip-amounts:has(input[value=""]:checked) .tip-other { display: inline-block; }
-.tip-other:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .tip-amounts legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .tip-amounts label { position: relative; }
 .tip-amounts input[type="radio"] { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
 .tip-amounts span { display: inline-block; min-width: 2.6rem; padding: 0.3rem 0.7rem; border: 1px solid var(--rule); border-radius: 999px; text-align: center; font-variant-numeric: tabular-nums; }
 .tip-amounts input[type="radio"]:checked + span { background: var(--link); border-color: var(--link); color: var(--bg); font-weight: 600; }
-.tip-amounts input[type="radio"]:focus-visible + span, .tip-wish select:focus-visible, .tip-form button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-.tip-wish { display: flex; align-items: center; gap: 0.4rem; flex: 1 1 18rem; min-width: 0; max-width: 28rem; }
-.tip-wish span { font-size: 0.9rem; color: var(--ink-soft); }
-.tip-wish span { flex: none; }
-.tip-wish select { flex: 1 1 auto; width: 100%; min-width: 0; text-overflow: ellipsis; padding: 0.3rem 0.5rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--ink); font: inherit; font-size: 0.95rem; }
+.tip-other { display: none; width: 5.5rem; }
+.tip-amounts:has(input[value=""]:checked) .tip-other { display: inline-block; }
+.tip-wish { display: flex; align-items: center; gap: 0.5rem; flex: 1 1 100%; min-width: 0; }
+.tip-wish span { flex: none; font-size: 0.9rem; color: var(--ink-soft); }
+.tip-wish input { flex: 1 1 auto; width: 100%; min-width: 0; }
+.tip-other, .tip-wish input { padding: 0.35rem 0.55rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--ink); font: inherit; font-size: 0.95rem; }
 .tip-form button { padding: 0.45rem 1.1rem; border: 0; border-radius: 999px; background: var(--link); color: var(--bg); font: inherit; font-weight: 600; cursor: pointer; }
 .tip-form button:hover { background: var(--link-hover); }
-html[data-skin="pulp"] .tip-amounts span, html[data-skin="pulp"] .tip-form button, html[data-skin="pulp"] .tip-wish select, html[data-skin="pulp"] .tip-other { border-radius: 0; }
+.tip-amounts input[type="radio"]:focus-visible + span, .tip-other:focus-visible, .tip-wish input:focus-visible, .tip-form button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+html[data-skin="pulp"] .tip-amounts span, html[data-skin="pulp"] .tip-form button, html[data-skin="pulp"] .tip-wish input, html[data-skin="pulp"] .tip-other { border-radius: 0; }
 html[data-skin="scientific"] .tip-amounts span, html[data-skin="scientific"] .tip-form button { border-radius: 2px; }
-article .tip-opens { margin: 0.6rem 0 0; font-size: 0.8rem; color: var(--ink-soft); }
+article .tip-opens { flex: 1 1 100%; margin: 0; font-size: 0.8rem; color: var(--ink-soft); }
+.tip-wrap { container-type: inline-size; }
+@container (max-width: 420px) { .tip-wish { flex-wrap: wrap; } .tip-wish span { flex-basis: 100%; } }

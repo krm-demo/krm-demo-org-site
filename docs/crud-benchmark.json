@@ -26,6 +26,12 @@
     "large": "icons/crud-benchmark.svg",
     "small": "icons/crud-benchmark.svg"
   },
+  "tip": {
+    "wish": {
+      "en": "Cruiser Aurora rules",
+      "ru": "Крейсер Аврора — самый зачётный"
+    }
+  },
   "createdAt": "2026-12-04T23:21:00-05:00",
   "updatedAt": "2026-12-07T11:30:00-05:00",
   "stats": {
