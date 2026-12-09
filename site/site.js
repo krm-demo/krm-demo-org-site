@@ -38,6 +38,25 @@
   // host alone would hide the shared one, so it is removed.
   var SHARED = /(^|\.)krm-demo\.org$/.test(location.hostname) ? '; Domain=krm-demo.org' : '';
 
+  // ---------- sign-in hint: is the reader signed in to private.krm-demo.org? ----------
+  // On sign-in the private site sets krm_user=<login> for the whole domain krm-demo.org and removes it on sign-out. It is
+  // only a hint for the words of links (the private site checks its own signed session), so a forged one opens nothing.
+  // "View as guest" (sessionStorage "krm-as-guest") ignores it in this tab.
+  var user = readCookie('krm_user');
+  try { if (sessionStorage.getItem('krm-as-guest')) user = null; } catch (e) { /* storage blocked: keep the hint */ }
+  if (user) root.setAttribute('data-signed-in', user);
+
+  // Tooltips of the links to the private site (.private-link) for a signed-in reader.
+  function markPrivateLinks() {
+    if (!user) return;
+    var links = document.querySelectorAll('a.private-link');
+    for (var i = 0; i < links.length; i++) {
+      links[i].setAttribute('data-en-title', 'Signed in as ' + user);
+      links[i].setAttribute('data-ru-title', 'Вы вошли как ' + user);
+      links[i].title = (root.lang || 'en').slice(0, 2) === 'ru' ? 'Вы вошли как ' + user : 'Signed in as ' + user;
+    }
+  }
+
   function writeCookie(name, value) {
     if (SHARED) document.cookie = name + '=; Max-Age=0; Path=/; SameSite=Lax';
     document.cookie = name + '=' + encodeURIComponent(value) + '; Max-Age=31536000; Path=/; SameSite=Lax' + SHARED;
@@ -222,6 +241,7 @@
   function onReady() {
     buildLangSwitch();
     buildSwitcher();
+    markPrivateLinks();
     if (inPlace) translatePage();
     markLangNote();
 

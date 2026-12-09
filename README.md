@@ -65,9 +65,7 @@ Sources of https://krm-demo.org.
   `aws cloudformation deploy --region us-east-1 --stack-name krm-demo-org-visit-counter --template-file infra/visit-counter.yaml --capabilities CAPABILITY_IAM`
 - `site/projects/<name>/` — scripts, styles and pictures of an interactive project page `site/<name>.<lang>.html` (hand-written, listed through
   its profile `docs/<name>.json` like an article). None at the moment; `site/projects/torricelli/demo.html` is not a project
-  of its own but the interactive drawing of the article `docs/torricelli.<lang>.md` (language from `#ru` / `#en`), linked from its text. "the demo" (the demo) lives on the GitHub Pages of
-  krm-demo/ai-plans-instr (`plans-math/`: the demo page and the demo tests); here it is the article
-  `docs/swept-amount-math.<lang>.md` about it, and `site/swept-amount-math.html` redirects to its English page.
+  of its own but the interactive drawing of the article `docs/torricelli.<lang>.md` (language from `#ru` / `#en`), linked from its text.
 - `drafts/` — material being prepared; not part of the site.
 - `.github/workflows/pages.yml` — preview: every push to `main` → GitHub Pages.
 - `.github/workflows/release-aws-s3.yml` — release: every `v*` tag → AWS S3 bucket `krm-demo.org`, then clears the CloudFront cache.
@@ -235,6 +233,7 @@ Projects have a profile and a `link` instead of Markdown. A bad profile stops th
   "linkLabel": "GitHub Pages",       // the badge of a linked entry (default "GitHub")
   "featured": true,                  // optional: keep in Current Exhibition however old
   "tip": { "wish": { "en": "…", "ru": "…" } },   // optional: the wish the tips form suggests for this article; "tip": false: no tip link
+  "private": { "url": "https://private.krm-demo.org/<repo>/…", "repo": "<repo>" },   // optional: a private article, see below
   "title": { "en": { "full": "…", "medium": "…", "short": "…" }, "ru": { … } },
   "summary": { "en": "…", "ru": "…" },
   "icon": { "large": "icons/fft.svg", "small": "icons/fft.svg" },   // SVG in docs/icons/, stroke="currentColor"
@@ -260,6 +259,26 @@ Projects have a profile and a `link` instead of Markdown. A bad profile stops th
   writing counters into git every hour would fill the history with noise and rebuild the preview each time.
   The Collection shows `total` from `stats.json` where it exists. `lastSeenAt` and `uniqueVisitors` need a change to the
   counter function (and, for unique visitors, a field in the logs that tells visitors apart), so they stay `null` for now.
+
+## Private articles
+
+Some articles are only for invited readers. Their full text is a page of the private site
+`https://private.krm-demo.org/<repo>/…`, which shows it only to people who sign in with GitHub and are invited to the
+repository `krm-demo/<repo>` (the private site is described in krm-demo/ai-plans-instr, `docs/private-site.md`). Here and
+on krm-demo.org there is only a public teaser; the full text never comes into this repository or the public bucket.
+
+- The profile gets `"private": { "url": …, "repo": … }`; `url` may also be `{ "en": …, "ru": … }`.
+- `docs/<id>.<lang>.md` is the teaser: two or three paragraphs without the details, and the summary of the profile
+  says nothing more. The guest and the signed-in reader see the same public page, so it shows exactly what a guest sees.
+- The build adds the same block at the end of every private article, "The rest of the story is for invited readers.
+  Sign in with GitHub to read →", linking to `url` (`scripts/Article.java`, `privateMore()`). The home page puts a lock
+  after its title.
+- Any Markdown link to `https://private.krm-demo.org/…`, in any article, is a private link: a lock in front, a tooltip
+  "For invited readers: sign in with GitHub", and it opens in the same tab (`privateLinks()`). So a private part inside a
+  public article is just such a link.
+- The words follow the sign-in hint: on sign-in the private site sets the cookie `krm_user=<login>` for the domain
+  `krm-demo.org` (not secret, 8 hours) and removes it on sign-out. `site/site.js` marks `<html data-signed-in>`, and the
+  block says "Open →" instead. The hint opens nothing: the private site checks only its own signed session.
 
 ## Build
 

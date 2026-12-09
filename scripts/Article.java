@@ -142,6 +142,8 @@ public final class Article {
         // links to the site's own pages are written as https://krm-demo.org/<path> (they work on GitHub too);
         // on the site they are relative, so the preview stays in the preview
         body = body.replaceAll("href=\"https://krm-demo\\.org/([^\"#][^\"]*)\"", "href=\"$1\"");
+        body += privateMore(name, lang);
+        body = privateLinks(body, lang);
         body = Pattern.compile("<a\\s[^>]*>").matcher(body).replaceAll(m -> Matcher.quoteReplacement(external(m.group())));
 
         // the first paragraph, without markup, as the description
@@ -467,10 +469,55 @@ public final class Article {
     static String external(String tag) {
         Matcher h = Pattern.compile("href=\"([^\"]+)\"").matcher(tag);
         if (!h.find() || tag.contains("target=") || !h.group(1).matches("https?://.*")
-            || h.group(1).matches("https?://(www\\.)?krm-demo\\.org(/.*|$)")) {
+            || h.group(1).matches("https?://(www\\.)?krm-demo\\.org(/.*|$)") || h.group(1).startsWith(PRIVATE_SITE)) {
             return tag;
         }
         return tag.substring(0, tag.length() - 1) + " target=\"_blank\" rel=\"noopener\">";
+    }
+
+    // ----------------------------------------------------------------------------------------- private links ---
+    // The private site private.krm-demo.org shows a page only to readers who sign in with GitHub and are invited to
+    // its repository. A link to it opens in the same tab (the private site sends a guest to sign in and back).
+
+    static final String PRIVATE_SITE = "https://private.krm-demo.org/";
+
+    /** Bootstrap Icons "lock-fill" (MIT). */
+    static final String LOCK = "<svg class=\"lock\" aria-hidden=\"true\" viewBox=\"0 0 16 16\" fill=\"currentColor\"><path d=\"M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2m3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2\"/></svg>";
+
+    /**
+     * Every link to the private site, written in Markdown as an ordinary link: the class "private-link", a lock in front
+     * and a tooltip saying who can read it. The tooltip follows the sign-in hint (site/site.js).
+     */
+    static String privateLinks(String body, String lang) {
+        String guestEn = "For invited readers: sign in with GitHub", guestRu = "Для приглашённых читателей: вход через GitHub";
+        return Pattern.compile("<a href=\"(" + Pattern.quote(PRIVATE_SITE) + "[^\"]*)\"([^>]*)>").matcher(body).replaceAll(m ->
+            Matcher.quoteReplacement("<a class=\"private-link\" href=\"" + m.group(1) + "\"" + m.group(2)
+                + pair("title", lang, guestEn, guestRu) + ">" + LOCK));
+    }
+
+    /**
+     * The end of a private article: "private": {"url": "https://private.krm-demo.org/<repo>/…"} in its profile (the url
+     * may also be {"en": …, "ru": …}). The page itself is only a teaser; this block, the same for every private
+     * article, links to the full text. Its words follow the sign-in hint: "Sign in with GitHub to read" or "Open".
+     */
+    static String privateMore(String name, String lang) {
+        Path profilePath = DOCS.resolve(name + ".json");
+        JsonNode priv = Files.isRegularFile(profilePath) ? readJson(profilePath).path("private") : JSON.missingNode();
+        if (priv.isMissingNode()) {
+            return "";
+        }
+        JsonNode u = priv.path("url");
+        String url = u.isObject() ? u.path(lang).asText(u.path("en").asText()) : u.asText();
+        if (!url.startsWith(PRIVATE_SITE)) {
+            throw new IllegalStateException(profilePath + ": private.url must start with " + PRIVATE_SITE);
+        }
+        String noteEn = "The rest of the story is for invited readers.", noteRu = "Продолжение — для приглашённых читателей.";
+        String guestEn = "Sign in with GitHub to read →", guestRu = "Войти через GitHub, чтобы прочитать →";
+        String userEn = "Open →", userRu = "Открыть →";
+        return "\n<p class=\"private-more\"><span" + pair("text", lang, noteEn, noteRu) + ">" + pick(lang, noteEn, noteRu)
+            + "</span> <a href=\"" + escape(url) + "\"><span class=\"private-guest\"" + pair("text", lang, guestEn, guestRu) + ">"
+            + pick(lang, guestEn, guestRu) + "</span><span class=\"private-user\"" + pair("text", lang, userEn, userRu) + ">"
+            + pick(lang, userEn, userRu) + "</span></a></p>\n";
     }
 
     // ---------------------------------------------------------------------------------------------- dates ---

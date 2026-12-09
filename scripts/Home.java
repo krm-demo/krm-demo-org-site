@@ -219,6 +219,9 @@ public final class Home {
         m.put("categoryEn", catTitle.path("en").asText());
         m.put("categoryRu", ru(catTitle.path("ru").asText(null), catTitle.path("en").asText()));
         m.put("featured", p.path("featured").asBoolean(false));
+        // a private article (its full text on private.krm-demo.org, see Article.privateMore): a lock after the title
+        m.put("lock", p.has("private") ? "<span class=\"private-mark\" title=\"For invited readers\" data-en-title=\"For invited readers\""
+            + " data-ru-title=\"Для приглашённых читателей\">" + Article.LOCK + "</span>" : "");
         m.put("external", link != null);
         m.put("linkLabel", p.path("linkLabel").asText("GitHub"));
         m.put("urlEn", url(id, link, languages, "en"));
