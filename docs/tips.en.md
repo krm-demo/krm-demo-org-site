@@ -1,6 +1,6 @@
 # Tips
 
-*Every article of krm-demo.org ends with a quiet "Tip the author" link, and every page has a "Tips" link in its footer. They lead here: the form is just below, and the rest of the page says where the money goes and what happens when you press the button.*
+*Every page of krm-demo.org has a quiet "Liked it? Tip the author" link just above its footer. It leads here: the form is just below, and the rest of the page says where the money goes and what happens when you press the button.*
 
 ## Where the money goes
 
