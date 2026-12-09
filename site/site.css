@@ -470,7 +470,7 @@ article figure svg { display: block; width: 100%; height: auto; max-width: 40rem
 article figure + p { margin-bottom: 1.75rem; font-size: 0.875em; line-height: 1.5; color: var(--ink-soft); text-align: left; }
 
 @media print {
-    .skin-switch, .toc, .toc-inline, .site-foot, .article-nav, .article-meta, .new-version { display: none; }
+    .skin-switch, .toc, .toc-inline, .site-foot, .tip-line, .article-nav, .article-meta, .new-version { display: none; }
     .article-layout { display: block; }
     article details { border: 0; background: none; padding: 0; }
 }
@@ -545,13 +545,12 @@ article .qr-row { display: flex; flex-wrap: wrap; gap: 1.25rem; justify-content:
 article .qr-row figure { margin: 0; text-align: center; font-size: 0.8rem; color: var(--ink-soft); }
 article .qr-row img { display: block; width: 150px; height: 150px; margin: 0 auto 0.4rem; border-radius: 4px; }
 
-/* Tips: a quiet line at the end of every article and a link in the footer lead to the tips page, which has the form
-   (scripts/Article.java: tipLink(), tipFoot(), tipForm()); the form opens PayPal in a new tab */
-article .tip-link { margin: 2.5rem 0 0; font-size: 0.85rem; color: var(--ink-soft); }
-article .tip-link a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 0.2em; }
-article .tip-link a:hover { color: var(--link); text-decoration-color: currentColor; }
-.site-foot .foot-tips { color: inherit; }
-.site-foot .foot-tips:hover { color: var(--link); }
+/* Tips: the same quiet line just above the footer of every page leads to the tips page, which has the form
+   (scripts/Article.java: tipLink(), tipForm(); site/index.html, site/visits.html); the form opens PayPal in a new tab */
+.tip-line { max-width: 72rem; margin: 2.5rem auto 0; padding: 0 1.25rem; text-align: center; font-size: 0.8125rem; color: var(--ink-soft); }
+.tip-line a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 0.2em; }
+.tip-line a:hover { color: var(--link); text-decoration-color: currentColor; }
+.tip-line + .site-foot { margin-top: 1.5rem; }
 article .tip-form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin: 1.5rem 0 2rem; padding: 1.1rem 1.25rem 0.9rem;
     border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
 html[data-skin="pulp"] article .tip-form { border: 2px solid var(--rule); border-radius: 0; }
