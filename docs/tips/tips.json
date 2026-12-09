@@ -1,0 +1,15 @@
+{
+  "paypal": {
+    "action": "https://www.paypal.com/donate",
+    "business": "S42LZ3R2Z4W4W",
+    "currency": "USD"
+  },
+  "amounts": [3, 5, 10],
+  "amount": 5,
+  "wish": "wow",
+  "wishes": [
+    {"id": "wow", "en": "Blown away — take my money", "ru": "Я охренел от увиденного и хочу забашлять"},
+    {"id": "bells", "en": "Your bells hit me hard, awesome!", "ru": "Твои колокола накрыли меня, ваще круто!"},
+    {"id": "aurora", "en": "Cruiser Aurora rules", "ru": "Крейсер Аврора — самый зачётный"}
+  ]
+}

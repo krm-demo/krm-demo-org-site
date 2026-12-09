@@ -218,6 +218,7 @@ Projects have a profile and a `link` instead of Markdown. A bad profile stops th
   "link": "https://…",               // projects only: where the entry opens
   "linkLabel": "GitHub Pages",       // the badge of a linked entry (default "GitHub")
   "featured": true,                  // optional: keep in Current Exhibition however old
+  "tip": { "wish": "bells" },        // optional: the wish preselected in the tip block; "tip": false hides the block
   "title": { "en": { "full": "…", "medium": "…", "short": "…" }, "ru": { … } },
   "summary": { "en": "…", "ru": "…" },
   "icon": { "large": "icons/fft.svg", "small": "icons/fft.svg" },   // SVG in docs/icons/, stroke="currentColor"
@@ -231,6 +232,9 @@ Projects have a profile and a `link` instead of Markdown. A bad profile stops th
 - `icon.large` is drawn about 120×68, `icon.small` about 56×32; both may point to the same file until a simpler small drawing is worth making.
 - Current Exhibition = `featured` plus everything updated in the last 45 days, newest first, at most 4 (constants in `scripts/Home.java`).
 - Publish dates: each article page shows, in small type under the navigation, when it first reached the preview and krm-demo.org (first commit of its files, first `v*` tag containing it; `scripts/Article.java`); The Collection shows the date of the last change and when it went live ("preview only" before the first release containing it). Both builds therefore check out the full history with tags.
+- Tips: every article page ends with the tip block (`scripts/Article.java`, `tip()`): a plain form that opens PayPal in a new tab
+  with the amount and the wish (PayPal's `item_name`: "<wish> — <page>"). The PayPal account (its public Merchant ID, not an email),
+  the amounts and the wishes in English and Russian are in `docs/tips/tips.json`; `docs/tips.<lang>.md` is the page that explains the tips.
 - `docs/categories.json` lists the category chips in order; each has `title.en`/`title.ru` and an `icon` (not used yet).
   Chips for empty categories are shown greyed out. The square button in the top right corner (Bootstrap Icons "check-all", MIT) switches all of them; the chips flow around it.
 - `stats` is reserved. The live numbers are in `stats.json` (hourly, from the CloudFront logs) and are not committed:

@@ -26,6 +26,9 @@
     "large": "icons/gauss-integral.svg",
     "small": "icons/gauss-integral.svg"
   },
+  "tip": {
+    "wish": "bells"
+  },
   "createdAt": "2026-12-07T11:30:00-05:00",
   "updatedAt": "2026-12-07T21:30:00-05:00",
   "stats": {
