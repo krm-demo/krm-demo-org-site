@@ -26,6 +26,12 @@
     "large": "icons/sampling.svg",
     "small": "icons/sampling.svg"
   },
+  "tip": {
+    "wish": {
+      "en": "Enough dots — the Earth is drawn",
+      "ru": "Точек хватило — Земля нарисована"
+    }
+  },
   "createdAt": "2026-11-22T01:30:00-05:00",
   "updatedAt": "2026-11-22T11:20:00-05:00",
   "stats": {

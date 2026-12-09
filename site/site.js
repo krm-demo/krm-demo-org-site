@@ -220,7 +220,19 @@
     }
   }
 
-  // Tip block, "More…" (scripts/Article.java, tip()): the reader's own amount goes to PayPal; without one PayPal asks.
+  // The tip form of the tips page (scripts/Article.java, tipForm()). ?from=<page> names the page the reader came from:
+  // its wish becomes the suggestion and the page goes to PayPal as item_number.
+  function initTipForm() {
+    var form = document.querySelector('.tip-form');
+    if (!form) return;
+    var from = new URLSearchParams(location.search).get('from') || '';
+    if (!/^[a-z0-9-]{1,40}$/.test(from)) return;
+    form.elements.item_number.value = from;
+    var wishes = JSON.parse(form.getAttribute('data-wishes') || '{}');
+    if (wishes[from]) form.elements.item_name.placeholder = wishes[from];
+  }
+
+  // Tip form, "More…": the reader's own amount goes to PayPal; without one PayPal asks.
   document.addEventListener('change', function (e) {
     var t = e.target;
     if (t.name === 'amount' && t.value === '' && t.closest('.tip-form')) {
@@ -231,6 +243,10 @@
   document.addEventListener('submit', function (e) {
     var form = e.target;
     if (!form.classList || !form.classList.contains('tip-form')) return;
+    var wish = form.elements.item_name;
+    var typed = wish.value;
+    if (!typed.trim()) wish.value = wish.placeholder;      // no text of their own: the suggested wish
+    setTimeout(function () { wish.value = typed; }, 0);
     var more = form.querySelector('input[name="amount"]:checked');
     if (!more || more.value !== '') return;
     var own = Math.round(Number(form.querySelector('.tip-other').value));
@@ -242,4 +258,6 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', onReady);
   else onReady();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initTipForm);
+  else initTipForm();
 })();

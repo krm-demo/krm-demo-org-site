@@ -19,6 +19,12 @@
     "large": "icons/page-refresh.svg",
     "small": "icons/page-refresh.svg"
   },
+  "tip": {
+    "wish": {
+      "en": "Are we there yet? Refreshed and tipping",
+      "ru": "Уже приехали? Обновился и башляю"
+    }
+  },
   "createdAt": "2026-11-17T22:56:17-05:00",
   "updatedAt": "2026-12-03T08:30:00-05:00",
   "stats": {
