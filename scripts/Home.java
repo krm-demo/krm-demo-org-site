@@ -201,7 +201,17 @@ public final class Home {
         p.path("languages").forEach(l -> languages.add(l.asText()));
 
         PathHistory git = PathHistory.of(new File("."), "v", "docs/" + id + "{.json,.md,.*.md}");
-        OffsetDateTime changed = git.isKnown() ? git.last() : OffsetDateTime.parse(p.path("updatedAt").asText());
+        // "updated": the last change of the text (docs/<id>.md, docs/<id>.<lang>.md); the profile counts only for a project
+        // without Markdown, so editing a profile detail (a tip wish, a summary) does not make an article look new
+        boolean hasText;
+        try (Stream<Path> files = Files.list(DOCS)) {
+            hasText = files.map(f -> f.getFileName().toString()).anyMatch(f -> f.matches(java.util.regex.Pattern.quote(id)
+                + "(\\.[a-z]{2})?\\.md"));
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+        PathHistory text = hasText ? PathHistory.of(new File("."), "v", "docs/" + id + "{.md,.*.md}") : git;
+        OffsetDateTime changed = text.isKnown() ? text.last() : OffsetDateTime.parse(p.path("updatedAt").asText());
 
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("id", id);
