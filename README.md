@@ -107,6 +107,22 @@ without it the page follows the system's light or dark setting. A skin is one bl
 (`html[data-skin="…"]`) and one in `site/kit/v1/head.css` (the header); to add one, add both blocks, a swatch rule next
 to the others, and its name in `site/site.js` and `head.js`.
 
+## Languages
+
+There are two languages, and they are kept apart:
+
+- **The reader's language** (English or Russian) is the cookie `lang`; without it, the browser's language. All the site's own
+  texts follow it on every page: the header, the date line and the contents of an article, the tip line, the footer. The
+  switch in the header changes it. Opening an article that exists in both languages also sets it (reading the Russian
+  version means choosing Russian); an article in one language never changes it.
+- **The article's language** is its file (`x.ru.md` → `x.ru.html`) and never changes; its text carries it (`lang` on
+  `.article-body`). In the header, the switch opens the translation when there is one. Without one, the site's texts
+  switch and a note above the article says that it exists only in English (or only in Russian).
+
+The site's texts carry both languages (`data-en-text` / `data-ru-text`, also `-title`, `-label`, and `data-en` /
+`data-ru` for links) and `site/site.js` shows the reader's; without JavaScript a page shows the article's language. Search
+engines see one page per language, with canonical and `hreflang` links, as before.
+
 ## Everyday workflow
 
 ```bash

@@ -1,13 +1,17 @@
 // site.js — the skin and language switchers and a few small page behaviours.
 // Loaded in <head> (not deferred) so the skin and the language are applied before the page is painted.
 //
-// Language: cookie "lang"; without it, the browser's language (Russian if it is set to Russian, English otherwise).
-// - Pages marked <html data-i18n> (the home page) switch in place: every element with data-ru-text gets that text
+// Language: the reader's language is the cookie "lang"; without it, the browser's language (Russian if it is set to
+// Russian, English otherwise). Only the reader changes it: with the switch, or by opening an article that exists in both
+// languages (reading its Russian version means choosing Russian). An article in one language never changes it.
+// - Pages marked <html data-i18n> (all of them) show the site's texts in the reader's language, switching in place:
+//   every element with data-ru-text gets that text
 //   in Russian (the English is kept in data-en-text), data-ru-placeholder / data-ru-label / data-ru-title do the same
 //   for the placeholder, aria-label and title, and a link's data-ru replaces its href. Other scripts hear the change through
 //   the "krm:lang" event on document and read the language from <html lang>.
-// - Article pages are written in one language: the switch opens the translation when there is one
-//   (<link rel="alternate" hreflang>), and the other languages are shown greyed out when there is none.
+// - An article keeps its own language (<html data-article-lang>, lang on .article-body). The switch means the same as on
+//   the home page, "my language": it opens the translation when there is one (<link rel="alternate" hreflang>);
+//   without one, the site's texts switch and a note above the article says which language it is in (.lang-note).
 (function () {
   var SKINS = ['light', 'dark', 'scientific', 'pulp'];
   var NAMES = {
@@ -16,10 +20,11 @@
   };
   var LANGS = ['en', 'ru'];
   var LANG_NAMES = { en: 'English', ru: 'Русский' };
-  var ONLY_IN = { en: 'This article is only in English', ru: 'Эта статья есть только на русском' };
   var root = document.documentElement;
   root.classList.add('js');   // scripts run: the header has its switchers, so site.css hides their static copies
   var inPlace = root.hasAttribute('data-i18n');
+  var articleLang = root.getAttribute('data-article-lang');
+  var translated = !!document.querySelector('link[rel="alternate"][hreflang="en"], link[rel="alternate"][hreflang="ru"]');
 
   // ---------- skin: cookie "skin", kept for a year; without it, follow the system's light/dark setting ----------
 
@@ -62,6 +67,10 @@
   // ---------- language: cookie "lang" ----------
 
   function initialLang() {
+    if (articleLang && translated && LANGS.indexOf(articleLang) >= 0) {   // reading a version is choosing its language
+      writeCookie('lang', articleLang);
+      return articleLang;
+    }
     var saved = readCookie('lang');
     if (LANGS.indexOf(saved) >= 0) return saved;
     return (navigator.language || '').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en';
@@ -98,17 +107,18 @@
   }
 
   function setLang(next) {
-    if (inPlace) {
+    var alt = next !== articleLang && document.querySelector('link[rel="alternate"][hreflang="' + next + '"]');
+    if (inPlace && !alt) {
       lang = next;
       writeCookie('lang', next);
       root.lang = next;
       translatePage();
       labelSkins();
       markLangs();
+      markLangNote();
       document.dispatchEvent(new CustomEvent('krm:lang', { detail: next }));
       return;
     }
-    var alt = document.querySelector('link[rel="alternate"][hreflang="' + next + '"]');
     if (!alt) return;
     writeCookie('lang', next);
     // the alternate links name krm-demo.org (for search engines): open the translation next to this page instead, so
@@ -137,6 +147,12 @@
     markLangs();
   }
 
+  // The note above an article in one language: shown when the reader's language is another one.
+  function markLangNote() {
+    var note = document.querySelector('.lang-note');
+    if (note) note.hidden = !articleLang || pageLang() === articleLang;
+  }
+
   function markLangs() {
     var current = inPlace ? lang : pageLang();
     var buttons = document.querySelectorAll('.lang-switch-head button');
@@ -146,7 +162,7 @@
         !!document.querySelector('link[rel="alternate"][hreflang="' + code + '"]');
       buttons[i].setAttribute('aria-checked', String(code === current));
       buttons[i].disabled = !available;
-      buttons[i].title = available ? LANG_NAMES[code] : ONLY_IN[current] || '';
+      buttons[i].title = LANG_NAMES[code];
     }
   }
 
@@ -207,6 +223,7 @@
     buildLangSwitch();
     buildSwitcher();
     if (inPlace) translatePage();
+    markLangNote();
 
     // Section ids are the same in every language, so switching language can stay at the same section.
     var badges = document.querySelectorAll('.article-nav a.lang-badge');
