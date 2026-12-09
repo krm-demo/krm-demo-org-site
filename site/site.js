@@ -220,6 +220,26 @@
     }
   }
 
+  // Tip block, "More…" (scripts/Article.java, tip()): the reader's own amount goes to PayPal; without one PayPal asks.
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.name === 'amount' && t.value === '' && t.closest('.tip-form')) {
+      var other = t.closest('.tip-amounts').querySelector('.tip-other');
+      if (other) other.focus();
+    }
+  });
+  document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (!form.classList || !form.classList.contains('tip-form')) return;
+    var more = form.querySelector('input[name="amount"]:checked');
+    if (!more || more.value !== '') return;
+    var own = Math.round(Number(form.querySelector('.tip-other').value));
+    if (own >= 1) more.value = String(own);
+    else more.disabled = true;                            // no amount at all: PayPal asks for one
+    // the form opens PayPal in a new tab and this page stays: put the choice back once the form data is taken
+    setTimeout(function () { more.value = ''; more.disabled = false; }, 0);
+  });
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', onReady);
   else onReady();
 })();

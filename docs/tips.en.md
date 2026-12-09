@@ -10,7 +10,7 @@ Nothing is for sale: there are no paid articles and no articles to order. A tip 
 
 ## How it works
 
-1. Pick an amount: $3, $5 or $10.
+1. Pick an amount: $3, $5, $10, or "More…" with your own amount (left empty, PayPal asks for it).
 2. Pick a wish. Every article suggests one; the list is the same everywhere.
 3. Press "Tip with PayPal". [PayPal](https://www.paypal.com/){: .tech} opens in a new tab; pay with a PayPal account or a card there.
 
