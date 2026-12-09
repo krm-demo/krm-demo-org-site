@@ -578,3 +578,13 @@ html[data-skin="scientific"] .tip-amounts span, html[data-skin="scientific"] .ti
 article .tip-opens { flex: 1 1 100%; margin: 0; font-size: 0.8rem; color: var(--ink-soft); }
 .tip-wrap { container-type: inline-size; }
 @container (max-width: 420px) { .tip-wish { flex-wrap: wrap; } .tip-wish span { flex-basis: 100%; } }
+
+/* Private links: pages of private.krm-demo.org, readable after signing in with GitHub (scripts/Article.java,
+   privateLinks / privateMore). html[data-signed-in] is set by site/site.js from the sign-in hint. */
+svg.lock { display: inline-block; width: 0.75em; height: 0.75em; margin-right: 0.25em; vertical-align: -0.05em; opacity: 0.8; }
+.private-mark svg.lock { margin: 0 0 0 0.4em; color: var(--ink-soft); }
+.private-more { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.private-more a { font-weight: 600; }
+.private-user { display: none; }
+html[data-signed-in] .private-user { display: inline; }
+html[data-signed-in] .private-guest { display: none; }
