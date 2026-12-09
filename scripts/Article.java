@@ -91,7 +91,7 @@ public final class Article {
     /**
      * @param stub the stub being rendered: build/pages/&lt;name&gt;[.&lt;lang&gt;].html.th
      * @return the pieces of the page, ready to print: lang, title, description, head (canonical, alternates, math),
-     *     source, section, home, switcher, dates, body, toc, layoutClass
+     *     source, section, home, switcher, dates, body, toc, layoutClass, tip (the tip block, see {@link #tip})
      */
     public static Map<String, Object> page(File stub) {
         String base = stub.getName().replaceFirst("\\.html(\\.th)?$", "");
@@ -210,7 +210,79 @@ public final class Article {
         page.put("body", body);
         page.put("toc", tocHtml);
         page.put("layoutClass", tocList.isEmpty() ? " no-toc" : "");
+        page.put("tip", tip(name, lang));
         return page;
+    }
+
+    // ------------------------------------------------------------------------------------------------ tips ---
+
+    static final Map<String, Map<String, String>> TIP_UI = Map.of(
+        "en", Map.of("title", "Tip the author", "note", "Tips pay for the site's hosting on AWS. Nothing is sold: the author"
+                + " gets your tip and your wish.", "more", "About tips", "amount", "Amount", "wish", "Your wish",
+            "button", "Tip with PayPal", "opens", "PayPal opens in a new tab."),
+        "ru", Map.of("title", "Забашлять автору", "note", "Чаевые идут на оплату хостинга сайта в AWS. Ничего не продаётся:"
+                + " автор получит ваши чаевые и пожелание.", "more", "Подробнее", "amount", "Сумма", "wish", "Пожелание",
+            "button", "Забашлять через PayPal", "opens", "PayPal откроется в новой вкладке."));
+
+    /**
+     * The tip block under the article: a plain form that opens PayPal (no script, no PayPal code on the page). The
+     * amounts, the wishes and the PayPal account are in docs/tips/tips.json; the profile docs/&lt;name&gt;.json may pick
+     * the preselected wish ("tip": {"wish": "bells"}) or turn the block off ("tip": false). The wish and the page go to
+     * PayPal as item_name, which the author sees with the payment.
+     */
+    static String tip(String name, String lang) {
+        JsonNode cfg = readJson(DOCS.resolve("tips/tips.json"));
+        Path profilePath = DOCS.resolve(name + ".json");
+        JsonNode profileTip = Files.isRegularFile(profilePath) ? readJson(profilePath).path("tip") : JSON.missingNode();
+        if (profileTip.isBoolean() && !profileTip.asBoolean()) {
+            return "";
+        }
+        String l = TIP_UI.containsKey(lang) ? lang : "en";
+        Map<String, String> ui = TIP_UI.get(l);
+        String chosen = profileTip.path("wish").asText(cfg.path("wish").asText());
+        JsonNode paypal = cfg.path("paypal");
+        StringBuilder amounts = new StringBuilder();
+        for (JsonNode a : cfg.path("amounts")) {
+            amounts.append("<label><input type=\"radio\" name=\"amount\" value=\"").append(a.asText()).append('"')
+                .append(a.asInt() == cfg.path("amount").asInt() ? " checked" : "").append("><span>$").append(a.asText())
+                .append("</span></label>");
+        }
+        StringBuilder wishes = new StringBuilder();
+        boolean found = false;
+        for (JsonNode w : cfg.path("wishes")) {
+            String text = w.path(l).asText(w.path("en").asText());
+            boolean selected = w.path("id").asText().equals(chosen);
+            found |= selected;
+            wishes.append("<option value=\"").append(escape(text + " — " + name)).append('"')
+                .append(selected ? " selected" : "").append('>').append(escape(text)).append("</option>");
+        }
+        if (!found) {
+            throw new IllegalStateException(name + ": unknown tip wish '" + chosen + "' (see docs/tips/tips.json)");
+        }
+        String page = "tips." + l + ".html";
+        return "        <section class=\"tip\" aria-labelledby=\"tip-title\">\n"
+            + "            <h2 id=\"tip-title\" class=\"tip-title\">" + ui.get("title") + "</h2>\n"
+            + "            <p class=\"tip-note\">" + ui.get("note") + " <a href=\"" + page + "\">" + ui.get("more") + "</a></p>\n"
+            + "            <form class=\"tip-form\" action=\"" + escape(paypal.path("action").asText()) + "\" method=\"get\""
+            + " target=\"_blank\">\n"
+            + "                <input type=\"hidden\" name=\"business\" value=\"" + escape(paypal.path("business").asText()) + "\">\n"
+            + "                <input type=\"hidden\" name=\"currency_code\" value=\"" + escape(paypal.path("currency").asText()) + "\">\n"
+            + "                <input type=\"hidden\" name=\"no_recurring\" value=\"1\">\n"
+            + "                <fieldset class=\"tip-amounts\"><legend>" + ui.get("amount") + "</legend>" + amounts + "</fieldset>\n"
+            + "                <label class=\"tip-wish\"><span>" + ui.get("wish") + "</span> <select name=\"item_name\">" + wishes
+            + "</select></label>\n"
+            + "                <button type=\"submit\">" + ui.get("button") + "</button>\n"
+            + "            </form>\n"
+            + "            <p class=\"tip-opens\">" + ui.get("opens") + "</p>\n"
+            + "        </section>\n";
+    }
+
+    private static JsonNode readJson(Path file) {
+        try {
+            return JSON.readTree(read(file));
+        } catch (IOException e) {
+            throw new UncheckedIOException("cannot read " + file, e);
+        }
     }
 
     // ----------------------------------------------------------------------------------- math and code (Node) ---
