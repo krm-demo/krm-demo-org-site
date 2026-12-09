@@ -232,8 +232,9 @@ Projects have a profile and a `link` instead of Markdown. A bad profile stops th
 - `icon.large` is drawn about 120×68, `icon.small` about 56×32; both may point to the same file until a simpler small drawing is worth making.
 - Current Exhibition = `featured` plus everything updated in the last 45 days, newest first, at most 4 (constants in `scripts/Home.java`).
 - Publish dates: each article page shows, in small type under the navigation, when it first reached the preview and krm-demo.org (first commit of its files, first `v*` tag containing it; `scripts/Article.java`); The Collection shows the date of the last change and when it went live ("preview only" before the first release containing it). Both builds therefore check out the full history with tags.
-- Tips: every article ends with a quiet link to the tips page `docs/tips.<lang>.md` (`?from=<article>`), and every footer
-  has a "Tips" link; the form is only on the tips page (`scripts/Article.java`: `tipLink()`, `tipFoot()`, `tipForm()`). It is a
+- Tips: every page (articles, home, visits) has the same quiet line just above the footer, "Liked it? Tip the author →",
+  a link to the tips page `docs/tips.<lang>.md` with `?from=<page>`; the form is only on the tips page (`scripts/Article.java`:
+  `tipLink()`, `tipForm()`; `site/index.html`, `site/visits.html`). It is a
   plain form that opens PayPal in a new tab: the amount, the reader's wish as `item_name` (left empty: the suggested wish of
   the article, or the general one) and the page the reader came from as `item_number`. The PayPal account (its public
   Merchant ID, not an email), the amounts and the general wish are in `docs/tips/tips.json`.

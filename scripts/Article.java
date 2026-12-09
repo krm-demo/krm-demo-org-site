@@ -91,7 +91,7 @@ public final class Article {
     /**
      * @param stub the stub being rendered: build/pages/&lt;name&gt;[.&lt;lang&gt;].html.th
      * @return the pieces of the page, ready to print: lang, title, description, head (canonical, alternates, math),
-     *     source, section, home, switcher, dates, body, toc, layoutClass, tip (the link to the tips page, {@link #tipLink}), tipFoot
+     *     source, section, home, switcher, dates, body, toc, layoutClass, tip (the link to the tips page, {@link #tipLink})
      */
     public static Map<String, Object> page(File stub) {
         String base = stub.getName().replaceFirst("\\.html(\\.th)?$", "");
@@ -216,7 +216,6 @@ public final class Article {
         page.put("toc", tocHtml);
         page.put("layoutClass", tocList.isEmpty() ? " no-toc" : "");
         page.put("tip", tipLink(name, lang));
-        page.put("tipFoot", tipFoot(name, lang));
         return page;
     }
 
@@ -224,10 +223,10 @@ public final class Article {
 
     static final String TIPS_PAGE = "tips";
     static final Map<String, Map<String, String>> TIP_UI = Map.of(
-        "en", Map.of("link", "Liked it? Tip the author →", "foot", "Tips", "amount", "Amount", "other", "More…",
+        "en", Map.of("link", "Liked it? Tip the author →", "amount", "Amount", "other", "More…",
             "otherLabel", "Your amount in US dollars", "wish", "Your wish", "button", "Tip with PayPal",
             "opens", "PayPal opens in a new tab."),
-        "ru", Map.of("link", "Понравилось? Забашлять автору →", "foot", "Чаевые", "amount", "Сумма", "other", "От души…",
+        "ru", Map.of("link", "Понравилось? Забашлять автору →", "amount", "Сумма", "other", "От души…",
             "otherLabel", "Своя сумма в долларах США", "wish", "Пожелание", "button", "Забашлять через PayPal",
             "opens", "PayPal откроется в новой вкладке."));
 
@@ -236,7 +235,7 @@ public final class Article {
     }
 
     /**
-     * The quiet line at the end of an article: a link to the tips page that names the article (?from=name), so the
+     * The quiet line just above the footer (the same on the home and visits pages): a link to the tips page that names the article (?from=name), so the
      * form there suggests the article's own wish and reports the article to PayPal. "tip": false in the profile
      * docs/&lt;name&gt;.json leaves it out.
      */
@@ -250,15 +249,8 @@ public final class Article {
             return "";
         }
         String l = tipLang(lang);
-        return "        <p class=\"tip-link\"><a href=\"" + TIPS_PAGE + "." + l + ".html?from=" + name + "\">"
+        return "<p class=\"tip-line\"><a href=\"" + TIPS_PAGE + "." + l + ".html?from=" + name + "\">"
             + TIP_UI.get(l).get("link") + "</a></p>\n";
-    }
-
-    /** The small link to the tips page in the footer of an article. */
-    static String tipFoot(String name, String lang) {
-        String l = tipLang(lang);
-        return "<a class=\"foot-tips\" href=\"" + TIPS_PAGE + "." + l + ".html?from=" + name + "\">" + TIP_UI.get(l).get("foot")
-            + "</a>";
     }
 
     /**
