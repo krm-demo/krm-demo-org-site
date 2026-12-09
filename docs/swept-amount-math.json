@@ -19,12 +19,19 @@
     }
   },
   "summary": {
-    "en": "Cash sweep math as a demo page, and a Java library that draws it as one SVG: an icon on a phone, the full graph on a laptop. Tested by pictures you scroll through, with links to the lines that do it.",
-    "ru": "Математика cash sweep: демо-страница и Java-библиотека, которая рисует её одним SVG — иконкой на телефоне и полным графиком на ноутбуке. Проверено картинками, которые просто листаешь, со ссылками на те самые строки кода."
+    "en": "Numbers that hum to themselves and sometimes sing, and one picture that fits every screen, from an icon to a full graph. The rest of the story is for invited readers.",
+    "ru": "Числа, которые мурлычут себе под нос и иногда поют, и одна картинка на любой экран, от иконки до полного графика. Продолжение — для приглашённых читателей."
   },
   "icon": {
     "large": "icons/swept-amount-math.svg",
     "small": "icons/swept-amount-math-small.svg"
+  },
+  "private": {
+    "url": {
+      "en": "https://private.krm-demo.org/ai-plans-instr/plans-math/article.en.html",
+      "ru": "https://private.krm-demo.org/ai-plans-instr/plans-math/article.ru.html"
+    },
+    "repo": "ai-plans-instr"
   },
   "tip": {
     "wish": {
@@ -33,7 +40,7 @@
     }
   },
   "createdAt": "2026-11-20T15:30:00-05:00",
-  "updatedAt": "2026-11-21T23:50:00-05:00",
+  "updatedAt": "2026-12-09T15:00:00-05:00",
   "stats": {
     "lastSeenAt": null,
     "visitors": null,

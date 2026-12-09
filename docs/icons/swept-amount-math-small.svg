@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 68" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-    <!-- The small Balances Equilibrium icon: the same graph, bolder and with fewer details. -->
-    <text x="54" y="51" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="800" fill="currentColor" opacity="0.7">$</text>
+    <!-- The small icon: the same picture, bolder and with fewer details. -->
+    <text x="54" y="51" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="800" fill="currentColor" opacity="0.7">♪</text>
     <path d="M80 34V60M73 34H4" stroke="#8B5CF6" stroke-width="3.5" stroke-dasharray="4 4"/>
     <path d="M6 18H18" stroke="#8A5418"/>
     <path d="M18 18L38 38" stroke="#BA7517"/>

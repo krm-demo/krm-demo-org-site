@@ -52,7 +52,7 @@
                 <th:block th:utext="${p.glyph}"/>
                 <div>
                     <h3><a th:href="${p.urlEn}" th:attr="data-ru=${p.urlRu},data-ru-text=${p.titleFullRu},rel=${p.external ? 'external' : null}"
-                        th:text="${p.titleFullEn}">Title</a></h3>
+                        th:text="${p.titleFullEn}">Title</a><th:block th:utext="${p.lock}"/></h3>
                     <p class="entry-meta"><span class="item-cat" th:attr="data-ru-text=${p.categoryRu}" th:text="${p.categoryEn}">Math</span>
                         · <time th:datetime="${p.changedIso}" th:attr="data-ru-text=${p.updatedRu}" th:text="${p.updatedEn}">updated</time>
                         · <span class="rel-time" th:attr="data-at=${p.changedIso}"></span></p>
@@ -82,7 +82,7 @@
                 <th:block th:utext="${p.itemIcon}"/>
                 <div class="item-main">
                     <span class="item-title"><a th:href="${p.urlEn}" th:attr="data-ru=${p.urlRu},data-ru-text=${p.titleMediumRu},rel=${p.external ? 'external' : null}"
-                        th:text="${p.titleMediumEn}">Title</a></span>
+                        th:text="${p.titleMediumEn}">Title</a><th:block th:utext="${p.lock}"/></span>
                     <span class="item-meta"><span class="item-cat" th:attr="data-ru-text=${p.categoryRu}" th:text="${p.categoryEn}">Math</span>
                         · <time th:datetime="${p.changedIso}" th:attr="data-ru-text=${p.updatedRu}" th:text="${p.updatedEn}">updated</time><th:block
                         th:if="${p.liveEn}"> · <span class="item-live" th:attr="title=${p.liveTag},data-ru-text=${p.liveRu}" th:text="${p.liveEn}">live</span></th:block><span

@@ -282,7 +282,7 @@ Then a long search for the pink line 8 at Nuevos Ministerios, and in the afterno
 ## Small things
 
 - **Photos from five phones** came together in [Google Drive](https://drive.google.com/){: .tech}. The ones sent "as files" kept their time and place; the ones sent as photos lost both. The phone's auto-upload, set up at the Lisbon gate, first sent the whole camera history since 2024.
-- **Smiles, touched up.** [Gemini](https://ai.google.dev/){: .tech} retouches a face, and [MediaPipe](https://ai.google.dev/edge/mediapipe){: .tech} puts back only the mouth, so the rest stays the original ([krm-demo/photo-retouch](https://github.com/krm-demo/photo-retouch)). On group photos Gemini first whitened Yarik's teeth instead of mine.
+- **Smiles, touched up.** We retouched the smiles a little; how, and what came of it, is [for invited readers →](https://private.krm-demo.org/photo-retouch/)
 - **Who reads this.** The [visits page](https://krm-demo.org/visits.html) of this site was built at the gates and on the planes of this trip.
 - **PG.** At work PG is PostgreSQL; on Mallorca it was the best black tea of the trip, PG tips, since 1930 (British, by the way).
 

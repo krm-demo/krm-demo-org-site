@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 68" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Balances Equilibrium: the graph in the colours of its zones, the purple probe 30% into Swept out, a $ in the pan. -->
+    <!-- A singing graph: a few coloured lines, a purple probe and a note. -->
     <path d="M6 54H116M8 62V4" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
-    <text x="54" y="49" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="currentColor" opacity="0.75">$</text>
+    <text x="54" y="49" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="currentColor" opacity="0.75">♪</text>
     <path d="M79 33V54M75 33H8" stroke="#8B5CF6" stroke-width="2" stroke-dasharray="3 3"/>
     <path d="M10 24H22" stroke="#8A5418"/>
     <path d="M22 24L40 42" stroke="#BA7517"/>
