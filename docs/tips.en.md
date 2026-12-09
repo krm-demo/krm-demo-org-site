@@ -1,6 +1,6 @@
 # Tips
 
-*Under every article of krm-demo.org there is a small "Tip the author" block. This page says where the money goes and what happens when you press the button.*
+*Every article of krm-demo.org ends with a quiet "Tip the author" link, and every page has a "Tips" link in its footer. They lead here: the form is just below, and the rest of the page says where the money goes and what happens when you press the button.*
 
 ## Where the money goes
 
@@ -11,10 +11,10 @@ Nothing is for sale: there are no paid articles and no articles to order. A tip 
 ## How it works
 
 1. Pick an amount: $3, $5, $10, or "More…" with your own amount (left empty, PayPal asks for it).
-2. Pick a wish. Every article suggests one; the list is the same everywhere.
+2. Write a wish, or leave the field empty and the suggested one goes along. Every article suggests its own.
 3. Press "Tip with PayPal". [PayPal](https://www.paypal.com/){: .tech} opens in a new tab; pay with a PayPal account or a card there.
 
-The site itself never sees the payment: the button is a plain link to PayPal, without any PayPal code on the page. PayPal passes the wish and the name of the page to the author with the payment. As with any PayPal payment, the author also sees the name and email address that PayPal shows to a recipient.
+The site itself never sees the payment: the button is a plain link to PayPal, without any PayPal code on the page. PayPal passes the wish and the article you came from to the author with the payment. As with any PayPal payment, the author also sees the name and email address that PayPal shows to a recipient.
 
 ## What a tip is not
 

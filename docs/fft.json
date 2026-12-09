@@ -26,6 +26,12 @@
     "large": "icons/fft.svg",
     "small": "icons/fft.svg"
   },
+  "tip": {
+    "wish": {
+      "en": "You decomposed me into frequencies — take it",
+      "ru": "Разложил меня по частотам — забирай"
+    }
+  },
   "createdAt": "2026-11-18T15:43:15-05:00",
   "updatedAt": "2026-11-22T00:30:00-05:00",
   "stats": {

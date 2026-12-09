@@ -26,6 +26,12 @@
     "large": "icons/th-tool-native.svg",
     "small": "icons/th-tool-native.svg"
   },
+  "tip": {
+    "wish": {
+      "en": "Grail found — coffee for the knights",
+      "ru": "Грааль найден — рыцарям на кофе"
+    }
+  },
   "createdAt": "2026-12-07T16:59:00-05:00",
   "updatedAt": "2026-12-07T16:59:00-05:00",
   "stats": {
