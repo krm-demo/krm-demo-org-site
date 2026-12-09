@@ -133,7 +133,7 @@ public final class Article {
                 toc.add(new String[]{String.valueOf(level), id, inner});
             }
             return Matcher.quoteReplacement("<h" + level + " id=\"" + id + "\">" + inner + "<a class=\"anchor\" href=\"#"
-                + id + "\" title=\"" + ui.get("anchor") + "\">#</a></h" + level + ">");
+                + id + "\"" + both(lang, "title", "anchor") + ">#</a></h" + level + ">");
         });
         String tocList = tocList(toc);
 
@@ -193,12 +193,14 @@ public final class Article {
         String tocHtml = "";
         if (!tocList.isEmpty()) {
             // narrow screens: a collapsed copy after the title and its note; wide screens: the side column
-            String inline = "<details class=\"toc-inline\"><summary>" + ui.get("contents") + "</summary>" + tocList
+            String inline = "<details class=\"toc-inline\"><summary" + both(lang, "text", "contents") + ">" + ui.get("contents")
+                + "</summary>" + tocList
                 + "</details>";
             body = Pattern.compile("(<h1>.*?</h1>\\s*<p>.*?</p>)", Pattern.DOTALL).matcher(body)
                 .replaceFirst(m -> Matcher.quoteReplacement(m.group(1) + "\n" + inline));
-            tocHtml = "    <nav class=\"toc\" aria-label=\"" + ui.get("contents") + "\">\n"
-                + "        <details open><summary>" + ui.get("contents") + "</summary>" + tocList + "</details>\n"
+            tocHtml = "    <nav class=\"toc\"" + both(lang, "label", "contents") + ">\n"
+                + "        <details open><summary" + both(lang, "text", "contents") + ">" + ui.get("contents") + "</summary>"
+                + tocList + "</details>\n"
                 + "    </nav>\n";
         }
 
@@ -209,7 +211,12 @@ public final class Article {
         page.put("head", head);
         page.put("source", "docs/" + base + ".md");
         page.put("section", ui.get("section"));
+        page.put("sectionEn", UI.get("en").get("section"));
+        page.put("sectionRu", UI.get("ru").get("section"));
         page.put("home", ui.get("home"));
+        page.put("homeEn", UI.get("en").get("home"));
+        page.put("homeRu", UI.get("ru").get("home"));
+        page.put("onlyIn", langs.size() > 1 ? "" : onlyIn(lang));
         page.put("switcher", switcher.toString());
         page.put("dates", dates(name, lang, REPO_URL + "/blob/main/docs/" + base + ".md"));
         page.put("body", body);
@@ -249,8 +256,10 @@ public final class Article {
             return "";
         }
         String l = tipLang(lang);
-        return "<p class=\"tip-line\"><a href=\"" + TIPS_PAGE + "." + l + ".html?from=" + name + "\">"
-            + TIP_UI.get(l).get("link") + "</a></p>\n";
+        String en = TIPS_PAGE + ".en.html?from=" + name, ru = TIPS_PAGE + ".ru.html?from=" + name;
+        return "<p class=\"tip-line\"><a href=\"" + pick(l, en, ru) + "\" data-en=\"" + en + "\" data-ru=\"" + ru + "\""
+            + pair("text", l, TIP_UI.get("en").get("link"), TIP_UI.get("ru").get("link")) + ">" + TIP_UI.get(l).get("link")
+            + "</a></p>\n";
     }
 
     /**
@@ -473,24 +482,58 @@ public final class Article {
      */
     static String dates(String name, String lang, String sourceHref) {
         PathHistory git = PathHistory.of(new File("."), "v", "docs/" + name + "{.json,.md,.*.md}");
-        boolean ru = lang.equals("ru");
         List<String> items = new ArrayList<>();
         if (git.isKnown()) {
-            String preview = (ru ? "Превью" : "Preview") + ": " + dayTime(git.first(), lang);
+            String previewEn = "Preview: " + dayTime(git.first(), "en"), previewRu = "Превью: " + dayTime(git.first(), "ru");
             if (git.tag() != null) {
-                String tip = "krm-demo.org: " + dayTime(git.tagged(), lang) + " · " + preview;
-                items.add(item("<time datetime=\"" + iso(git.tagged()) + "\" title=\"" + tip + "\">" + Home.day(git.tagged(), lang)
-                    + "</time>", ""));
+                String tipEn = "krm-demo.org: " + dayTime(git.tagged(), "en") + " · " + previewEn;
+                String tipRu = "krm-demo.org: " + dayTime(git.tagged(), "ru") + " · " + previewRu;
+                items.add(item("<time datetime=\"" + iso(git.tagged()) + "\"" + pair("title", lang, tipEn, tipRu)
+                    + pair("text", lang, Home.day(git.tagged(), "en"), Home.day(git.tagged(), "ru")) + ">"
+                    + pick(lang, Home.day(git.tagged(), "en"), Home.day(git.tagged(), "ru")) + "</time>", ""));
                 items.add(item(git.tag(), "meta-tag"));
             } else {
-                items.add(item("<time datetime=\"" + iso(git.first()) + "\" title=\"" + preview + "\">"
-                    + (ru ? "превью" : "preview") + " " + Home.day(git.first(), lang) + "</time>", ""));
-                items.add(item(ru ? "на krm-demo.org ещё нет" : "not on krm-demo.org yet", ""));
+                String en = "preview " + Home.day(git.first(), "en"), ru = "превью " + Home.day(git.first(), "ru");
+                items.add(item("<time datetime=\"" + iso(git.first()) + "\"" + pair("title", lang, previewEn, previewRu)
+                    + pair("text", lang, en, ru) + ">" + pick(lang, en, ru) + "</time>", ""));
+                items.add(item("<span" + pair("text", lang, "not on krm-demo.org yet", "на krm-demo.org ещё нет") + ">"
+                    + pick(lang, "not on krm-demo.org yet", "на krm-demo.org ещё нет") + "</span>", ""));
             }
         }
         items.add(item("<a href=\"" + sourceHref + "\" target=\"_blank\" rel=\"noopener\">Markdown</a>", ""));
         items.add("<span id=\"visit-badge\" class=\"meta-item\"></span>");
         return "        <p class=\"article-meta\">" + String.join("", items) + "</p>\n";
+    }
+
+    // ------------------------------------------------------------------------- the site's texts, both languages ---
+    // An article is written in one language; the site's texts around it (header, date line, contents, notes) follow
+    // the reader's language. Each carries both, data-en-* and data-ru-*, and site/site.js shows the reader's
+    // (the same mechanism as the home page); without JavaScript the article's language is shown.
+
+    static String pick(String lang, String en, String ru) {
+        return lang.equals("ru") ? ru : en;
+    }
+
+    /** data-en-&lt;what&gt;="…" data-ru-&lt;what&gt;="…", and for a title or label the attribute itself in the page's language. */
+    static String pair(String what, String lang, String en, String ru) {
+        String own = switch (what) {
+            case "title" -> " title=\"" + escape(pick(lang, en, ru)) + "\"";
+            case "label" -> " aria-label=\"" + escape(pick(lang, en, ru)) + "\"";
+            default -> "";
+        };
+        return own + " data-en-" + what + "=\"" + escape(en) + "\" data-ru-" + what + "=\"" + escape(ru) + "\"";
+    }
+
+    /** pair() for a text of UI. */
+    static String both(String lang, String what, String key) {
+        return pair(what, lang, UI.get("en").get(key), UI.get("ru").get(key));
+    }
+
+    /** The note above an article that exists in one language, shown when the reader's language is another one. */
+    static String onlyIn(String lang) {
+        String en = lang.equals("ru") ? "This article is only in Russian." : "This article is only in English.";
+        String ru = lang.equals("ru") ? "Эта статья есть только на русском." : "Эта статья есть только на английском.";
+        return "        <p class=\"lang-note\" hidden" + pair("text", lang, en, ru) + ">" + pick(lang, en, ru) + "</p>\n";
     }
 
     private static String item(String inner, String cls) {
