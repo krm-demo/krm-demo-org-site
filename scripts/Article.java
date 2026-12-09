@@ -218,10 +218,10 @@ public final class Article {
 
     static final Map<String, Map<String, String>> TIP_UI = Map.of(
         "en", Map.of("title", "Tip the author", "note", "Tips pay for the site's hosting on AWS. Nothing is sold: the author"
-                + " gets your tip and your wish.", "more", "About tips", "amount", "Amount", "wish", "Your wish",
+                + " gets your tip and your wish.", "more", "About tips", "amount", "Amount", "other", "More…", "otherLabel", "Your amount in US dollars", "wish", "Your wish",
             "button", "Tip with PayPal", "opens", "PayPal opens in a new tab."),
         "ru", Map.of("title", "Забашлять автору", "note", "Чаевые идут на оплату хостинга сайта в AWS. Ничего не продаётся:"
-                + " автор получит ваши чаевые и пожелание.", "more", "Подробнее", "amount", "Сумма", "wish", "Пожелание",
+                + " автор получит ваши чаевые и пожелание.", "more", "Подробнее", "amount", "Сумма", "other", "От души…", "otherLabel", "Своя сумма в долларах США", "wish", "Пожелание",
             "button", "Забашлять через PayPal", "opens", "PayPal откроется в новой вкладке."));
 
     /**
@@ -247,6 +247,11 @@ public final class Article {
                 .append(a.asInt() == cfg.path("amount").asInt() ? " checked" : "").append("><span>$").append(a.asText())
                 .append("</span></label>");
         }
+        // "More…": an empty amount, so PayPal asks for one; with JavaScript, the reader's own amount from the field
+        // next to it (site/site.js)
+        amounts.append("<label><input type=\"radio\" name=\"amount\" value=\"\"><span>").append(ui.get("other"))
+            .append("</span></label><input class=\"tip-other\" type=\"number\" min=\"1\" max=\"10000\" step=\"1\"")
+            .append(" inputmode=\"numeric\" placeholder=\"20\" aria-label=\"").append(ui.get("otherLabel")).append("\">");
         StringBuilder wishes = new StringBuilder();
         boolean found = false;
         for (JsonNode w : cfg.path("wishes")) {

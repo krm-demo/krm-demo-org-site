@@ -553,19 +553,22 @@ html[data-skin="pulp"] article .tip { border: 2px solid var(--rule); border-radi
 html[data-skin="scientific"] article .tip { border-radius: 0; }
 article .tip-note { margin: 0 0 0.9rem; font-size: 0.9rem; line-height: 1.5; color: var(--ink-soft); }
 .tip-form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
-.tip-amounts { display: flex; gap: 0.4rem; margin: 0; padding: 0; border: 0; }
+.tip-amounts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0; padding: 0; border: 0; }
+.tip-other { display: none; width: 5.5rem; padding: 0.3rem 0.5rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--ink); font: inherit; font-size: 0.95rem; }
+.tip-amounts:has(input[value=""]:checked) .tip-other { display: inline-block; }
+.tip-other:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .tip-amounts legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .tip-amounts label { position: relative; }
-.tip-amounts input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.tip-amounts input[type="radio"] { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
 .tip-amounts span { display: inline-block; min-width: 2.6rem; padding: 0.3rem 0.7rem; border: 1px solid var(--rule); border-radius: 999px; text-align: center; font-variant-numeric: tabular-nums; }
-.tip-amounts input:checked + span { background: var(--link); border-color: var(--link); color: var(--bg); font-weight: 600; }
-.tip-amounts input:focus-visible + span, .tip-wish select:focus-visible, .tip-form button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.tip-amounts input[type="radio"]:checked + span { background: var(--link); border-color: var(--link); color: var(--bg); font-weight: 600; }
+.tip-amounts input[type="radio"]:focus-visible + span, .tip-wish select:focus-visible, .tip-form button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .tip-wish { display: flex; align-items: center; gap: 0.4rem; flex: 1 1 18rem; min-width: 0; max-width: 28rem; }
 .tip-wish span { font-size: 0.9rem; color: var(--ink-soft); }
 .tip-wish span { flex: none; }
 .tip-wish select { flex: 1 1 auto; width: 100%; min-width: 0; text-overflow: ellipsis; padding: 0.3rem 0.5rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--ink); font: inherit; font-size: 0.95rem; }
 .tip-form button { padding: 0.45rem 1.1rem; border: 0; border-radius: 999px; background: var(--link); color: var(--bg); font: inherit; font-weight: 600; cursor: pointer; }
 .tip-form button:hover { background: var(--link-hover); }
-html[data-skin="pulp"] .tip-amounts span, html[data-skin="pulp"] .tip-form button, html[data-skin="pulp"] .tip-wish select { border-radius: 0; }
+html[data-skin="pulp"] .tip-amounts span, html[data-skin="pulp"] .tip-form button, html[data-skin="pulp"] .tip-wish select, html[data-skin="pulp"] .tip-other { border-radius: 0; }
 html[data-skin="scientific"] .tip-amounts span, html[data-skin="scientific"] .tip-form button { border-radius: 2px; }
 article .tip-opens { margin: 0.6rem 0 0; font-size: 0.8rem; color: var(--ink-soft); }
