@@ -498,8 +498,10 @@ public final class Article {
 
     /**
      * The end of a private article: "private": {"url": "https://private.krm-demo.org/<repo>/…"} in its profile (the url
-     * may also be {"en": …, "ru": …}). The page itself is only a teaser; this block, the same for every private
-     * article, links to the full text. Its words follow the sign-in hint: "Sign in with GitHub to read" or "Open".
+     * may also be {"en": …, "ru": …}). The page itself is only a teaser; this block links to the full text. Its words
+     * follow the sign-in hint: "Sign in with GitHub to read" or "Open". An article may give its own invitation
+     * ("note" and "guest": {"en": …, "ru": …}) and the place its guests come from ("origin": {"href": …, "en": …, "ru": …}),
+     * shown with the GitHub mark.
      */
     static String privateMore(String name, String lang) {
         Path profilePath = DOCS.resolve(name + ".json");
@@ -512,14 +514,38 @@ public final class Article {
         if (!url.startsWith(PRIVATE_SITE)) {
             throw new IllegalStateException(profilePath + ": private.url must start with " + PRIVATE_SITE);
         }
-        String noteEn = "The rest of the story is for invited readers.", noteRu = "Продолжение — для приглашённых читателей.";
-        String guestEn = "Sign in with GitHub to read →", guestRu = "Войти через GitHub, чтобы прочитать →";
+        JsonNode note = priv.path("note");
+        String noteEn = note.path("en").asText("The rest of the story is for invited readers.");
+        String noteRu = note.path("ru").asText("Продолжение — для приглашённых читателей.");
+        JsonNode guest = priv.path("guest");
+        String guestEn = guest.path("en").asText("Sign in with GitHub to read →");
+        String guestRu = guest.path("ru").asText("Войти через GitHub, чтобы прочитать →");
         String userEn = "Open →", userRu = "Открыть →";
-        return "\n<p class=\"private-more\"><span" + pair("text", lang, noteEn, noteRu) + ">" + pick(lang, noteEn, noteRu)
+        String more = "\n<p class=\"private-more\"><span" + pair("text", lang, noteEn, noteRu) + ">" + pick(lang, noteEn, noteRu)
             + "</span> <a href=\"" + escape(url) + "\"><span class=\"private-guest\"" + pair("text", lang, guestEn, guestRu) + ">"
             + pick(lang, guestEn, guestRu) + "</span><span class=\"private-user\"" + pair("text", lang, userEn, userRu) + ">"
             + pick(lang, userEn, userRu) + "</span></a></p>\n";
+        JsonNode origin = priv.path("origin");
+        if (origin.isObject()) {
+            String href = origin.path("href").asText();
+            if (!href.startsWith("https://github.com/") && !href.startsWith(PRIVATE_SITE)) {
+                throw new IllegalStateException(profilePath + ": private.origin.href must start with https://github.com/ or "
+                    + PRIVATE_SITE);
+            }
+            String en = origin.path("en").asText(), ru = origin.path("ru").asText(en);
+            more += "<p class=\"private-origin\"><a href=\"" + escape(href) + "\">" + GITHUB_MARK + "<span"
+                + pair("text", lang, en, ru) + ">" + pick(lang, en, ru) + "</span></a></p>\n";
+        }
+        return more;
     }
+
+    /** The GitHub mark (Octicons "mark-github", MIT), coloured by the text around it. */
+    static final String GITHUB_MARK = "<svg class=\"github-mark\" viewBox=\"0 0 16 16\" width=\"28\" height=\"28\" aria-hidden=\"true\">"
+        + "<path fill=\"currentColor\" d=\"M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 "
+        + "0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27"
+        + "-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55"
+        + "-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 "
+        + "1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z\"/></svg>";
 
     // ---------------------------------------------------------------------------------------------- dates ---
 
