@@ -135,7 +135,8 @@ public final class Article {
             return Matcher.quoteReplacement("<h" + level + " id=\"" + id + "\">" + inner + "<a class=\"anchor\" href=\"#"
                 + id + "\"" + both(lang, "title", "anchor") + ">#</a></h" + level + ">");
         });
-        String tocList = tocList(toc);
+        // no contents for a short page (a teaser, a page of links): with fewer than three headings it only gets in the way
+        String tocList = toc.size() < 3 ? "" : tocList(toc);
 
         body = inlineFigures(body);
         body = body.replace("<table>", "<div class=\"table-wrap\"><table>").replace("</table>", "</table></div>");
