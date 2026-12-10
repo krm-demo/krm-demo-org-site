@@ -585,6 +585,10 @@ svg.lock { display: inline-block; width: 0.75em; height: 0.75em; margin-right: 0
 .private-mark svg.lock { margin: 0 0 0 0.4em; color: var(--ink-soft); }
 .private-more { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
 .private-more a { font-weight: 600; }
+.private-origin { margin-top: 1rem; font-style: italic; }
+.private-origin a { display: inline-flex; align-items: center; gap: .6rem; color: inherit; text-decoration: none; opacity: .8; }
+.private-origin a:hover { opacity: 1; text-decoration: underline; }
+.github-mark { flex: none; }
 .private-user { display: none; }
 html[data-signed-in] .private-user { display: inline; }
 html[data-signed-in] .private-guest { display: none; }

@@ -267,7 +267,9 @@ Some articles are only for invited readers. Their full text is a page of the pri
 repository `krm-demo/<repo>` (the private site is described in krm-demo/ai-plans-instr, `docs/private-site.md`). Here and
 on krm-demo.org there is only a public teaser; the full text never comes into this repository or the public bucket.
 
-- The profile gets `"private": { "url": …, "repo": … }`; `url` may also be `{ "en": …, "ru": … }`.
+- The profile gets `"private": { "url": …, "repo": … }`; `url` may also be `{ "en": …, "ru": … }`. Optional:
+  `"note"` and `"guest"` (`{ "en": …, "ru": … }`) replace the words of the closing block, and
+  `"origin": { "href": "https://github.com/…", "en": …, "ru": … }` adds a line with the GitHub mark under it.
 - `docs/<id>.<lang>.md` is the teaser: two or three paragraphs without the details, and the summary of the profile
   says nothing more. The guest and the signed-in reader see the same public page, so it shows exactly what a guest sees.
 - The build adds the same block at the end of every private article, "The rest of the story is for invited readers.
