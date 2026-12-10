@@ -5,5 +5,5 @@
 Двери открываются для приглашённых:
 
 - **[Балансы поют →](https://private.krm-demo.org/ai-plans-instr/plans-math/)** Потяните за струну, и весь хор запоёт по-другому.
-- **[Танцпол →](https://private.krm-demo.org/ai-plans-instr/stages/demo.html)** Пары меняются партнёрами и кружат по залу, то стоя, то лёжа.
+- **[Танцульки →](https://private.krm-demo.org/ai-plans-instr/stages/demo.html)** Пары меняются партнёрами и кружат по залу, то стоя, то лёжа.
 - **[Карусели →](https://private.krm-demo.org/ai-plans-instr/main/plans-dashboard/snapshots/)** Круг за кругом, катание за катанием.
