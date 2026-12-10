@@ -28,10 +28,23 @@
   },
   "private": {
     "url": {
-      "en": "https://private.krm-demo.org/ai-plans-instr/plans-math/article.en.html",
-      "ru": "https://private.krm-demo.org/ai-plans-instr/plans-math/article.ru.html"
+      "en": "https://private.krm-demo.org/ai-plans-instr/",
+      "ru": "https://private.krm-demo.org/ai-plans-instr/"
     },
-    "repo": "ai-plans-instr"
+    "repo": "ai-plans-instr",
+    "note": {
+      "en": "One invitation lets you in to all three.",
+      "ru": "Одно приглашение — сразу на всех троих."
+    },
+    "guest": {
+      "en": "Come in with GitHub →",
+      "ru": "Войти через GitHub →"
+    },
+    "origin": {
+      "href": "https://github.com/krm-demo/ai-plans-instr",
+      "en": "And this is where they came to our party from →",
+      "ru": "А приехали они к нам на вечеринку отсюда →"
+    }
   },
   "tip": {
     "wish": {
