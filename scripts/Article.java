@@ -528,8 +528,9 @@ public final class Article {
         JsonNode origin = priv.path("origin");
         if (origin.isObject()) {
             String href = origin.path("href").asText();
-            if (!href.startsWith("https://github.com/")) {
-                throw new IllegalStateException(profilePath + ": private.origin.href must start with https://github.com/");
+            if (!href.startsWith("https://github.com/") && !href.startsWith(PRIVATE_SITE)) {
+                throw new IllegalStateException(profilePath + ": private.origin.href must start with https://github.com/ or "
+                    + PRIVATE_SITE);
             }
             String en = origin.path("en").asText(), ru = origin.path("ru").asText(en);
             more += "<p class=\"private-origin\"><a href=\"" + escape(href) + "\">" + GITHUB_MARK + "<span"
