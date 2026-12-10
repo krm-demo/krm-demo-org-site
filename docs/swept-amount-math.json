@@ -39,11 +39,6 @@
     "guest": {
       "en": "Come in with GitHub →",
       "ru": "Войти через GitHub →"
-    },
-    "origin": {
-      "href": "https://github.com/krm-demo/ai-plans-instr",
-      "en": "And this is where they came to our party from →",
-      "ru": "А приехали они к нам на вечеринку отсюда →"
     }
   },
   "tip": {
