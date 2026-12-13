@@ -11,8 +11,12 @@
     { "name": "bot",        "sign": "star",   "color": "#4FD1C5", "use": "GitHub App krm-demo-release-bot" },
     { "name": "prompt",     "sign": "prompt", "color": "#B794F4", "use": "spare: the th-tool command" },
     { "name": "cu",         "word": "cu",         "color": "#ffffff", "use": "core-utils as a small icon" },
+    { "name": "tips",       "word": "$",          "color": "#68D391", "use": "krm-demo-org-tips: README and social preview" },
+    { "name": "bench",      "word": "ms",         "color": "#F6AD55", "use": "ai-benchmarks: README and social preview" },
     { "name": "krm-demo",   "word": "krm-demo",   "color": "#ffffff", "wide": true, "use": "social preview: krm-demo.org and the krm-demo repositories" },
     { "name": "th-tool",    "word": "th-tool",    "color": "#B794F4", "wide": true, "use": "social preview: th-tool-native and the channel repositories" },
-    { "name": "core-utils", "word": "cu",         "color": "#ffffff", "wide": true, "use": "social preview: core-utils" }
+    { "name": "core-utils", "word": "cu",         "color": "#ffffff", "wide": true, "use": "social preview: core-utils" },
+    { "name": "krm-demo-org-tips", "word": "$",  "color": "#68D391", "wide": true, "use": "social preview: krm-demo-org-tips" },
+    { "name": "ai-benchmarks",     "word": "ms", "color": "#F6AD55", "wide": true, "use": "social preview: ai-benchmarks" }
   ]
 }
