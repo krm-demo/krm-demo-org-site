@@ -1,0 +1,33 @@
+# krm-demo icons: the &#91;( )] logo for every place
+
+Drawn by [th-tool](https://github.com/krm-demo/core-utils/tree/main/th-tool#readme) from one Thymeleaf template;
+**generated: edit [`brand.json`](brand.json) or the templates and run `brand/make-icons.sh`, don't edit this file.**
+The files are in [`site/brand/`](../site/brand/), published as a page:
+[preview](https://krm-demo.github.io/krm-demo-org-site/brand/index.html) ·
+[krm-demo.org](https://krm-demo.org/brand/index.html).
+
+![All the icons, each with the name of its files](../site/brand/matrix.svg)
+
+| Icon | rounded | circle | square | Where |
+|---|---|---|---|---|
+<th:block th:each="v : ${brand.variants}">| `icon-[(${v.name})]` <th:block th:each="s : ${brand.shapes}">| <th:block th:if="${v.wide != true or s != 'circle'}"><img th:src="|../site/brand/icon-${v.name}-${s}.svg|" height="48" th:alt="|icon-${v.name}-${s}|"></th:block> </th:block>| [(${v.use})] |
+</th:block>
+## Files of each icon
+
+- `icon-NAME-SHAPE.svg`: the drawing (512 × 512; the wide ones 1024 × 512)
+- `icon-NAME-SHAPE-SIZE.png`: [(${#strings.listJoin(brand.sizes, ', ')})] px (the wide ones 640×320 and 1280×640)
+- `icon-NAME-SHAPE.ico`: 16, 32 and 48 px in one file (not for the wide ones)
+- `icons.svg`: all of them as `<symbol id="icon-NAME-SHAPE">`; `matrix.svg`, `matrix.png`: all on one page
+- `index.html`: the page with every file
+
+## How it is made
+
+| File | What it is |
+|---|---|
+| [`brand.json`](brand.json) | colors, shapes, sizes, and every place: a sign (`dash`, `tilde`, `plus`, `star`, `prompt`) or a word |
+| [`icon.svg.th`](icon.svg.th) | the logo as a Thymeleaf fragment; a natural template: opened as it is, it shows the plain `&#91;( - )]` |
+| [`one.svg.th`](one.svg.th), [`icons.svg.th`](icons.svg.th), [`matrix.svg.th`](matrix.svg.th), [`index.html.th`](index.html.th), [`README.md.th`](README.md.th) | one icon, the sprite, the matrix, the page, this file |
+| [`make-icons.sh`](make-icons.sh) | runs th-tool for all of them (`BG=none` for a transparent background, for one run) |
+
+The colors are those of the site's light skin ([`scripts/Favicons.java`](../scripts/Favicons.java)): `icon-github`
+and the favicon of krm-demo.org are the same picture.

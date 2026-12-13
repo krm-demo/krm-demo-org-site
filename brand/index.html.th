@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>krm-demo icons: the &#91;( )] logo for every place</title>
+  <meta name="description" content="The krm-demo logo &#91;( )] with a sign or a word inside: every icon in SVG, PNG and ICO, drawn by th-tool from one Thymeleaf template.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-light-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon-light-180x180.png">
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0 auto; max-width: 1080px; padding: 24px; color: #1c2533; }
+    h1 { font-size: 26px; } h2 { font-size: 20px; margin-top: 40px; }
+    .v { border-top: 1px solid #d6dbe6; padding: 18px 0; }
+    .v h3 { margin: 0 0 4px; font-family: ui-monospace, Menlo, monospace; font-size: 17px; }
+    .v p { margin: 0 0 12px; color: #4a5568; }
+    .shapes { display: flex; flex-wrap: wrap; gap: 28px; }
+    .shape img { display: block; height: 96px; margin-bottom: 6px; }
+    .shape code { font-size: 13px; }
+    .shape .files { font-size: 13px; line-height: 1.7; }
+    .shape .files a { margin-right: 6px; }
+    pre { background: #f1f3f8; padding: 12px; overflow-x: auto; }
+    .matrix { width: 100%; height: auto; border-radius: 12px; }
+  </style>
+</head>
+<body>
+<p><a href="../index.html">krm-demo.org</a></p>
+<h1>The &#91;( )] logo, for every place</h1>
+<p>One logo, one fixed frame (the navy square, the brackets, the parentheses), and one thing inside that changes:
+  a sign or a word. Every file below is drawn by
+  <a href="https://github.com/krm-demo/core-utils/tree/main/th-tool#readme">th-tool</a> from one Thymeleaf template;
+  the sources are in <a href="https://github.com/krm-demo/krm-demo-org-site/tree/main/brand">brand/</a>.
+  The favicon of this site is <code>icon-github</code>.</p>
+<p><img class="matrix" src="matrix.svg" alt="All the icons, each with the name of its files"></p>
+<p>Shapes: <code>rounded</code> (the site's corner radius), <code>circle</code> (for places that crop to a circle),
+  <code>square</code> (full bleed, for places that round the corners themselves).
+  All the icons in one file: <a href="icons.svg">icons.svg</a>, one <code>&lt;symbol&gt;</code> per icon:</p>
+<pre>&lt;svg width="64" height="64"&gt;&lt;use href="icons.svg#icon-bot-circle"/&gt;&lt;/svg&gt;</pre>
+
+<h2>The icons</h2>
+<div class="v" th:each="v : ${brand.variants}">
+  <h3 th:text="${'icon-' + v.name}">icon-github</h3>
+  <p th:text="${v.use}">GitHub profile of krm-demo</p>
+  <div class="shapes">
+    <div class="shape" th:each="s : ${v.wide == true ? {'rounded', 'square'} : brand.shapes}"
+         th:with="base=${'icon-' + v.name + '-' + s}">
+      <img th:src="${base + '.svg'}" th:alt="${base}" src="icon-github-rounded.svg" alt="icon-github-rounded">
+      <code th:text="${s}">rounded</code>
+      <div class="files">
+        <a th:href="${base + '.svg'}" href="#">svg</a>
+        <th:block th:if="${v.wide != true}">
+          <a th:each="n : ${brand.sizes}" th:href="${base + '-' + n + '.png'}" th:text="${n}" href="#">32</a>
+          <a th:href="${base + '.ico'}" href="#">ico</a>
+        </th:block>
+        <th:block th:if="${v.wide == true}">
+          <a th:href="${base + '-640x320.png'}" href="#">640×320</a>
+          <a th:href="${base + '-1280x640.png'}" href="#">1280×640</a>
+        </th:block>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

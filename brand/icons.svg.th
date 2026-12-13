@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:th="http://www.thymeleaf.org">
+  <!-- Every icon of brand.json in one file, as <symbol id="icon-NAME-SHAPE">. In a page:
+         <svg width="64" height="64"><use href="icons.svg#icon-bot-circle"/></svg>
+       (the wide ones: width="128" height="64"). -->
+  <th:block th:each="v : ${brand.variants}">
+    <symbol th:each="s : ${v.wide == true ? {'rounded', 'square'} : brand.shapes}"
+            th:attr="id=|icon-${v.name}-${s}|, viewBox=|0 0 ${v.wide == true ? 1024 : 512} 512|">
+      <th:block th:replace="~{icon.svg.th :: icon(${v}, ${brand}, ${s}, ${v.wide == true ? 1024 : 512})}"/>
+    </symbol>
+  </th:block>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:th="http://www.thymeleaf.org" viewBox="0 0 512 512" width="512" height="512">
+  <!-- The krm-demo logo [( )] with a sign or a word inside, the drawing of the site icon (scripts/Favicons.java) at
+       8 times its size. A natural template: opened as it is, this file shows the plain [( - )] logo; th-tool draws
+       every variant of brand.json from the fragment "icon" (see make-icons.sh).
+         v      a variant of brand.json (name, sign or word, color, wide)
+         b      brand.json (bg, fg); over.bg / over.fg replace them for one run
+         shape  rounded (the site's corner radius), circle (for places that crop to a circle), square (full bleed)
+         px     the width it gets, in px                                                                         -->
+  <g th:fragment="icon(v, b, shape, px)"
+     th:with="wide=${v.wide == true}, bg=${over.bg} ?: ${b.bg}, fg=${over.fg} ?: ${b.fg},
+              t=${v.word == null ? null : cu.text(v.word).bold().size(200).fit(wide ? 760 : 190)},
+              hc=${t == null ? 31 : (t.width() / 2 + 14 > 31 ? t.width() / 2 + 14 : 31)},
+              cx=${wide ? 512 : 256}, l=${cx - hc - 33}, r=${cx + hc + 33},
+              need=${2 * (hc + 225)},
+              w=${wide ? (need > 1024 ? need : 1024) : (need > 512 ? need : 512)},
+              h=${wide ? w / 2 : w},
+              k=${shape == 'circle' ? 0.86 : 1.0}"
+     th:attr="transform=|scale(${px.doubleValue() / w.doubleValue()}) translate(${w / 2 - cx} ${h / 2 - 256})|">
+    <th:block th:if="${bg != 'none'}">
+      <circle th:if="${shape == 'circle'}" th:attr="cx=${cx}, r=${h / 2}, fill=${bg}" cy="256"/>
+      <rect th:unless="${shape == 'circle'}" th:attr="x=${cx - w / 2}, y=${256 - h / 2}, width=${w}, height=${h},
+            rx=${shape == 'square' ? 0 : 112 * h / 512}, fill=${bg}" width="512" height="512" rx="112" fill="#123a73"/>
+    </th:block>
+    <g th:attr="transform=|translate(${cx} 256) scale(${k}) translate(${-cx} -256)|">
+      <g th:attr="stroke=${fg}" stroke="#ffffff" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path th:attr="d=|M${l - 72} 112H${l - 120}V400H${l - 72}|" d="M120 112H72V400H120"/>
+        <path th:attr="d=|M${l} 128Q${l - 60} 256 ${l} 384|" d="M192 128Q132 256 192 384"/>
+        <path th:attr="d=|M${r} 128Q${r + 60} 256 ${r} 384|" d="M320 128Q380 256 320 384"/>
+        <path th:attr="d=|M${r + 72} 112H${r + 120}V400H${r + 72}|" d="M392 112H440V400H392"/>
+      </g>
+      <g th:if="${t != null}" th:attr="fill=${v.color}" fill="#ffffff"
+         th:utext="${t.paths(cx, 256 + (t.ascent() - t.descent()) / 2, 'middle')}"></g>
+      <g th:if="${t == null}" th:attr="stroke=${v.color}" stroke="#8fc1ff" stroke-width="36" stroke-linecap="round"
+         stroke-linejoin="round" fill="none" th:switch="${v.sign}">
+        <path th:case="'dash'" d="M228 256H284"/>
+        <path th:case="'tilde'" opacity="0" th:attr="opacity=1" d="M210 268C228 232 244 232 256 256S286 280 302 244"/>
+        <path th:case="'plus'" opacity="0" th:attr="opacity=1" d="M256 220V292M220 256H292"/>
+        <path th:case="'star'" opacity="0" th:attr="opacity=1" d="M256 216V296M221 236L291 276M221 276L291 236"/>
+        <path th:case="'prompt'" opacity="0" th:attr="opacity=1" d="M234 218L280 256L234 294"/>
+      </g>
+    </g>
+  </g>
+</svg>
