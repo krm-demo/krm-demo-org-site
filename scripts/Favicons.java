@@ -18,6 +18,10 @@
 // and site/favicon.ico (16, 32, 48; light skin) for programs that only look at /favicon.ico.
 // site.js swaps the tab icon, the touch icon and the address-bar colour (theme-color) when the skin changes.
 // The home-screen icon in manifest.json stays light: a phone reads it once, when the site is added.
+//
+// The light skin is the brand icon icon-github-rounded of brand/ (krm-demo.org/brand/): the same colours and the
+// same drawing at 1/8 of its size. Change both together: brand/brand.json and brand/icon.svg.th, then
+// brand/make-icons.sh; the other skins only recolour the same drawing for the site's themes.
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
