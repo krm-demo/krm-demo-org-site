@@ -66,6 +66,10 @@ Sources of https://krm-demo.org.
 - `site/projects/<name>/` — scripts, styles and pictures of an interactive project page `site/<name>.<lang>.html` (hand-written, listed through
   its profile `docs/<name>.json` like an article). None at the moment; `site/projects/torricelli/demo.html` is not a project
   of its own but the interactive drawing of the article `docs/torricelli.<lang>.md` (language from `#ru` / `#en`), linked from its text.
+- `notebooks/` — the Math articles as Jupyter notebooks: Python computes, th-tool draws every figure and formula; GitHub
+  shows the saved outputs, Colab runs them. An article page links its notebook ("Jupyter", "Colab") when
+  `notebooks/<name>.<lang>.ipynb` exists. Rules and the list: [notebooks/README.md](notebooks/README.md); the workflow
+  `notebooks.yml` runs each one and compares its outputs (`scripts/notebooks.py`).
 - `drafts/` — material being prepared; not part of the site.
 - `.github/workflows/pages.yml` — preview: every push to `main` → GitHub Pages.
 - `.github/workflows/release-aws-s3.yml` — release: every `v*` tag → AWS S3 bucket `krm-demo.org`, then clears the CloudFront cache.

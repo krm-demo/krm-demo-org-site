@@ -575,8 +575,30 @@ public final class Article {
             }
         }
         items.add(item("<a href=\"" + sourceHref + "\" target=\"_blank\" rel=\"noopener\">Markdown</a>", ""));
+        items.addAll(notebook(name, lang));
         items.add("<span id=\"visit-badge\" class=\"meta-item\"></span>");
         return "        <p class=\"article-meta\">" + String.join("", items) + "</p>\n";
+    }
+
+    static final String NOTEBOOKS = "notebooks";
+    static final String COLAB = "https://colab.research.google.com/github/krm-demo/krm-demo-org-site/blob/main/";
+
+    /**
+     * The article as a Jupyter notebook, when notebooks/&lt;name&gt;.&lt;lang&gt;.ipynb exists (notebooks/README.md):
+     * "Jupyter" opens it on GitHub with its saved outputs, "Colab" runs it. No field in the profile: the file decides.
+     */
+    static List<String> notebook(String name, String lang) {
+        String file = NOTEBOOKS + "/" + name + "." + lang + ".ipynb";
+        if (!Files.isRegularFile(Path.of(file))) {
+            return List.of();
+        }
+        return List.of(
+            item("<a href=\"" + REPO_URL + "/blob/main/" + file + "\" target=\"_blank\" rel=\"noopener\""
+                + pair("title", lang, "This article as a Jupyter notebook: the pictures drawn by th-tool, on GitHub",
+                    "Эта статья как ноутбук Jupyter: рисунки нарисовал th-tool, на GitHub") + ">Jupyter</a>", ""),
+            item("<a href=\"" + COLAB + file + "\" target=\"_blank\" rel=\"noopener\""
+                + pair("title", lang, "Run this article in Google Colab: change a number, run the cell again",
+                    "Запустить статью в Google Colab: поменяйте число и запустите ячейку снова") + ">Colab</a>", ""));
     }
 
     // ------------------------------------------------------------------------- the site's texts, both languages ---
