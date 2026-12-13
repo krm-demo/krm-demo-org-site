@@ -1,0 +1,4 @@
+# What the notebooks import (Colab has numpy and scipy already; the first cell of a notebook installs th-tool there).
+th-tool==21.51.2
+numpy==2.3.5
+scipy==1.16.3

@@ -1,0 +1,32 @@
+name: Notebooks
+
+# The Jupyter notebooks of notebooks/: each one runs top to bottom with th-tool from PyPI, its outputs must be the
+# saved ones, its first cell has the Colab badge and its last cell the footer (scripts/notebooks.py).
+on:
+  pull_request:
+    paths: [notebooks/**, scripts/notebooks.py, .github/workflows/notebooks.yml]
+  push:
+    branches: [main]
+    paths: [notebooks/**, scripts/notebooks.py, .github/workflows/notebooks.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notebooks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'   # as in Colab
+      - name: The packages of the notebooks, and the runner of nbclient
+        run: |
+          python -m pip install --quiet --disable-pip-version-check -r notebooks/requirements.txt \
+            nbclient==0.11.0 nbformat==5.11.1 ipykernel==7.4.0
+          python -c 'import th_tool as th; print(th.run("--version").stdout.splitlines()[0])'
+      - name: Run every notebook, compare the outputs
+        run: python scripts/notebooks.py check
