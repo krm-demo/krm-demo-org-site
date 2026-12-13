@@ -44,6 +44,7 @@ public class Figures {
         figures.put("gauss-tails", Figures::gaussTails);
         figures.put("gauss-bell", Figures::gaussBell);
         figures.put("gauss-binomial", Figures::gaussBinomial);
+        figures.put("gauss-gamma-half", Figures::gaussGammaHalf);
         figures.put("crud-benchmark-threads", Figures::crudThreads);
         figures.put("th-tool-native-chain", Figures::nativeChain);
         figures.put("th-tool-native-startup", Figures::nativeStartup);
@@ -204,6 +205,73 @@ public class Figures {
             tex(p.px(14.2), p.py(0.112), "\\sigma = \\sqrt{n}/2", 19, "start", B),
             tex(p.px(0.3), p.py(0.16), "\\frac{n!}{k!\\,(n-k)!\\,2^n}, \\quad n = 20", 19, "start", A))));
         save("gauss-binomial.svg", 680, 330, parts);
+    }
+
+    /** Γ(s) from -4.7 to 4.7 with its poles; the factorials at the integers and the multiples of √π at the half-integers. */
+    static void gaussGammaHalf() {
+        double yMin = -5, yMax = 7;
+        Plot p = new Plot(60, 20, 580, 340, -4.7, 4.7, yMin, yMax);
+        List<String> parts = new ArrayList<>(p.frame(new double[] {-4, -3, -2, -1, 0, 1, 2, 3, 4},
+            new double[] {-4, -2, 0, 2, 4, 6}, "s", Figures::num, Figures::num));
+        for (int k = 0; k >= -4; k--) {
+            parts.add(seg(p.px(k), p.py(yMax), p.px(k), p.py(yMin), GRID, 1.2, "5 4"));
+        }
+        double[][] branches = {{0, 4.7}, {-1, 0}, {-2, -1}, {-3, -2}, {-4, -3}, {-4.7, -4}};
+        for (double[] b : branches) {                     // each branch, cut where it leaves [yMin, yMax]
+            List<Double> xs = new ArrayList<>(), ys = new ArrayList<>();
+            for (double x : linspace(b[0], b[1], 6001)) {
+                double y = x == Math.rint(x) && x <= 0 ? Double.NaN : gamma(x);
+                if (y >= yMin && y <= yMax) {
+                    xs.add(x);
+                    ys.add(y);
+                } else if (!xs.isEmpty()) {
+                    parts.add(p.line(xs.stream().mapToDouble(Double::doubleValue).toArray(),
+                        ys.stream().mapToDouble(Double::doubleValue).toArray(), A, 2.2));
+                    xs.clear();
+                    ys.clear();
+                }
+            }
+            if (!xs.isEmpty()) {
+                parts.add(p.line(xs.stream().mapToDouble(Double::doubleValue).toArray(),
+                    ys.stream().mapToDouble(Double::doubleValue).toArray(), A, 2.2));
+            }
+        }
+        parts.addAll(p.dots(new double[] {1, 2, 3, 4}, new double[] {1, 1, 2, 6}, INK, 4.5, true));
+        double[] hx = {-4.5, -3.5, -2.5, -1.5, -0.5, 0.5, 1.5, 2.5, 3.5};
+        parts.addAll(p.dots(hx, Arrays.stream(hx).map(Figures::gamma).toArray(), B, 5, false));
+        // labels: value, its x, dx, dy (px from the dot), anchor
+        Object[][] labels = {
+            {"\\sqrt{\\pi}", 0.5, 10.0, -8.0, "start"},
+            {"\\tfrac{\\sqrt{\\pi}}{2}", 1.5, 0.0, 30.0, "middle"},
+            {"\\tfrac{3\\sqrt{\\pi}}{4}", 2.5, 0.0, 32.0, "middle"},
+            {"\\tfrac{15\\sqrt{\\pi}}{8}", 3.5, -10.0, -4.0, "end"},
+            {"-2\\sqrt{\\pi}", -0.5, 14.0, 6.0, "start"},
+            {"\\tfrac{4\\sqrt{\\pi}}{3}", -1.5, 0.0, -24.0, "middle"},
+            {"-\\tfrac{8\\sqrt{\\pi}}{15}", -2.5, 0.0, 48.0, "middle"},
+            {"\\tfrac{16\\sqrt{\\pi}}{105}", -3.5, 0.0, -14.0, "middle"},
+        };
+        List<Tex> texs = new ArrayList<>();
+        for (Object[] l : labels) {
+            double x = (double) l[1];
+            texs.add(tex(p.px(x) + (double) l[2], p.py(gamma(x)) + (double) l[3], (String) l[0], 17, (String) l[4], B));
+        }
+        texs.add(tex(p.px(3.7), p.py(5.6), "\\Gamma(s)", 19, "end", A));
+        parts.addAll(latex(texs));
+        save("gauss-gamma-half.svg", 680, 400, parts);
+    }
+
+    /** The gamma function: Lanczos (g = 7, 9 terms) for s ≥ 1/2, the reflection formula below. */
+    static double gamma(double s) {
+        if (s < 0.5) {
+            return Math.PI / (Math.sin(Math.PI * s) * gamma(1 - s));
+        }
+        double[] c = {0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313,
+            -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7};
+        double x = s - 1, a = c[0], t = x + 7.5;
+        for (int i = 1; i < 9; i++) {
+            a += c[i] / (x + i);
+        }
+        return Math.sqrt(2 * Math.PI) * Math.pow(t, x + 0.5) * Math.exp(-t) * a;
     }
 
     /** A piece of a 3D view for the painter's algorithm: depth, polygon corners (x, y, z), stroke, fill, opacity, width. */
