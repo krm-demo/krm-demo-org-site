@@ -37,6 +37,12 @@
         <path th:case="'plus'" opacity="0" th:attr="opacity=1" d="M256 220V292M220 256H292"/>
         <path th:case="'star'" opacity="0" th:attr="opacity=1" d="M256 216V296M221 236L291 276M221 276L291 236"/>
         <path th:case="'prompt'" opacity="0" th:attr="opacity=1" d="M234 218L280 256L234 294"/>
+        <path th:case="'check'" opacity="0" th:attr="opacity=1" d="M222 258L246 282L292 228"/>
+        <path th:case="'lens'" opacity="0" th:attr="opacity=1" d="M226 256C226 239.4 239.4 226 256 226C272.6 226 286 239.4 286 256C286 272.6 272.6 286 256 286C239.4 286 226 272.6 226 256Z"/>
+        <g th:case="'eye'" opacity="0" th:attr="opacity=1" stroke-width="22">
+          <path d="M206 256Q256 206 306 256Q256 306 206 256Z"/>
+          <circle cx="256" cy="256" r="12" th:attr="fill=${v.color}" fill="#81E6D9"/>
+        </g>
       </g>
     </g>
   </g>
