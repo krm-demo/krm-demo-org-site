@@ -8,7 +8,7 @@
 - **Aurora MySQL** adds 4–14 ms to a write.
 - **S3 Express and S3 Standard** add 60–90 ms to a write.
 
-Under load all six cloud storages scale almost linearly: as many times more threads, as many times more operations a second. We found no storage at its limit anywhere, except for one heavy query over the whole table: there parallelism does not help at all. The full report of the run: [summary.md](projects/crud-benchmark/summary.md) and [results.json](projects/crud-benchmark/results.json). The archive of all runs: [krm-demo.github.io/ai-benchmarks](https://krm-demo.github.io/ai-benchmarks/). The code: [krm-demo/ai-benchmarks](https://github.com/krm-demo/ai-benchmarks/tree/main/aurora-dynamodb-s3).
+Under load all six cloud storages scale almost linearly: as many times more threads, as many times more operations a second. We found no storage at its limit anywhere, except for one heavy query over the whole table: there parallelism does not help at all. The full report of the run: [summary.md](projects/crud-benchmark/summary.md) and [results.json](projects/crud-benchmark/results.json). Charts, tables and every run: [krm-demo.github.io/ai-benchmarks](https://krm-demo.github.io/ai-benchmarks/#crud). The code and how to run it: [krm-demo/ai-benchmarks](https://github.com/krm-demo/ai-benchmarks#readme).
 
 ## 1. What is measured
 
@@ -181,7 +181,7 @@ The throughput stands still, and the wait grows to seconds: the queries just que
 ## References
 
 1. [krm-demo/ai-benchmarks](https://github.com/krm-demo/ai-benchmarks/tree/main/aurora-dynamodb-s3): the module `aurora-dynamodb-s3`, the workflows `aurora-benchmark`, `atlas` and `build`. GitHub.
-2. [The archive of runs](https://krm-demo.github.io/ai-benchmarks/) and [run 47753846452](https://github.com/krm-demo/ai-benchmarks/actions/runs/47753846452) of December 7, 2026, the source of the numbers in this article. GitHub Pages, GitHub Actions.
+2. [The results of every run, with charts](https://krm-demo.github.io/ai-benchmarks/#crud) and [run 47753846452](https://github.com/krm-demo/ai-benchmarks/actions/runs/47753846452) of December 7, 2026, the source of the numbers in this article. GitHub Pages, GitHub Actions.
 3. J. D. C. Little. [A Proof for the Queuing Formula: L = λW](https://doi.org/10.1287/opre.9.3.383). Operations Research, 1961.
 4. [Optimistic locking with version number](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBMapper.OptimisticLocking.html). Amazon DynamoDB Developer Guide.
 5. [Conditional requests](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-requests.html). Amazon S3 User Guide.
