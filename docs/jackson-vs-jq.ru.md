@@ -1,6 +1,6 @@
 # Как мистер Джексон навалял мисс jq, переехав на GraalVM (а потом пришёл Go)
 
-*История про одну маленькую утилиту на Java, девять рантаймов и benchmark, который должен был короновать Java, а в итоге поставил на место всех, включая саму Java. Все числа ниже взяты из [прогона benchmark'а №9](https://github.com/krm-demo/ai-benchmarks/releases/tag/json-table-bench-9) от 20 ноября 2026 года, кроме раздела 5 о th-tool (прогон №12); код лежит в [krm-demo/ai-benchmarks, json-benchmark](https://github.com/krm-demo/ai-benchmarks/tree/main/json-benchmark).*
+*История про одну маленькую утилиту на Java, девять рантаймов и benchmark, который должен был короновать Java, а в итоге поставил на место всех, включая саму Java. Все числа ниже взяты из [прогона benchmark'а №9](https://github.com/krm-demo/ai-benchmarks/releases/tag/json-table-bench-9) от 20 ноября 2026 года, кроме раздела 5 о th-tool (прогон №12); код лежит в [krm-demo/ai-benchmarks, json-benchmark](https://github.com/krm-demo/ai-benchmarks/tree/main/json-benchmark), а оба benchmark'а этого репозитория — на [его сайте](https://krm-demo.github.io/ai-benchmarks/#json).*
 
 **Коротко.** [Jackson](https://github.com/FasterXML/jackson){: .tech}, библиотека, которой большинство программ на [Java](https://dev.java/){: .tech} читает и пишет JSON, работает в native image от [GraalVM](https://www.graalvm.org/){: .tech}, ничем не жертвуя, если заранее перечислить все классы, которые ей придётся читать. Собранная так маленькая утилита на Java стартует примерно в 40 раз быстрее того же кода на обычной JVM. С [jq](https://jqlang.org/){: .cmd} — маленькой утилитой командной строки для JSON, которая есть почти в любом Linux, — она идёт вровень на крошечных файлах и обгоняет его в 3–5 раз на больших. А потом пришёл [Go](https://go.dev/){: .tech} и оказался быстрее всех, на любом размере и на любой платформе. Позже к забегу присоединилась наша собственная утилита [th-tool](https://github.com/krm-demo/core-utils/tree/main/th-tool){: .cmd}, шаблонный движок: обычную Java на маленьких файлах она обгоняет в разы, а профилировщик помог сделать её вдвое быстрее.
 
@@ -119,7 +119,8 @@ Linux на Intel, среднее время одного запуска, сам�
 
 ## Источники
 
-- Репозиторий: [krm-demo/ai-benchmarks, json-benchmark](https://github.com/krm-demo/ai-benchmarks/tree/main/json-benchmark) — утилита, шесть других версий и workflow benchmark'а.
+- Репозиторий: [krm-demo/ai-benchmarks, json-benchmark](https://github.com/krm-demo/ai-benchmarks/tree/main/json-benchmark) — утилита, шесть других версий и workflow benchmark'а; как запустить: [README](https://github.com/krm-demo/ai-benchmarks#readme).
+- [Сайт ai-benchmarks](https://krm-demo.github.io/ai-benchmarks/#json): этот benchmark и CRUD-benchmark на Aurora, DynamoDB, S3 и MongoDB Atlas (на английском).
 - Отчёты benchmark'а: [последний](https://github.com/krm-demo/ai-benchmarks/releases/latest), [прогон №9](https://github.com/krm-demo/ai-benchmarks/releases/tag/json-table-bench-9) (разделы 3 и 4) и [прогон №12](https://github.com/krm-demo/ai-benchmarks/releases/tag/json-table-bench-12) с th-tool (раздел 5).
 - [th-tool](https://github.com/krm-demo/core-utils/tree/main/th-tool) и его [native-бинарники](https://github.com/krm-demo/th-tool-native); [JBang](https://www.jbang.dev/), [Thymeleaf](https://www.thymeleaf.org/).
 - [Jackson in a GraalVM native image](https://github.com/krm-demo/ai-benchmarks/blob/main/json-benchmark/docs/jackson-native-image.md): что нужно регистрировать, с тестами (на английском).

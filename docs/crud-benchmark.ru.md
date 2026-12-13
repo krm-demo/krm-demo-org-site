@@ -8,7 +8,7 @@
 - **Aurora MySQL** добавляет 4–14 мс на запись.
 - **S3 Express и S3 Standard** добавляют 60–90 мс на запись.
 
-Под нагрузкой все шесть облачных хранилищ масштабируются почти линейно: во сколько раз больше потоков, во столько раз больше операций в секунду. Упора в само хранилище мы не нашли нигде, кроме одного тяжёлого запроса по всей таблице: там параллельность не помогает совсем. Полный отчёт прогона: [summary.md](projects/crud-benchmark/summary.md) и [results.json](projects/crud-benchmark/results.json). Архив всех прогонов: [krm-demo.github.io/ai-benchmarks](https://krm-demo.github.io/ai-benchmarks/). Код: [krm-demo/ai-benchmarks](https://github.com/krm-demo/ai-benchmarks/tree/main/aurora-dynamodb-s3).
+Под нагрузкой все шесть облачных хранилищ масштабируются почти линейно: во сколько раз больше потоков, во столько раз больше операций в секунду. Упора в само хранилище мы не нашли нигде, кроме одного тяжёлого запроса по всей таблице: там параллельность не помогает совсем. Полный отчёт прогона: [summary.md](projects/crud-benchmark/summary.md) и [results.json](projects/crud-benchmark/results.json). Графики, таблицы и все прогоны: [krm-demo.github.io/ai-benchmarks](https://krm-demo.github.io/ai-benchmarks/#crud). Код и как его запустить: [krm-demo/ai-benchmarks](https://github.com/krm-demo/ai-benchmarks#readme).
 
 ## 1. Что измеряется
 
@@ -181,7 +181,7 @@ $$S(K) = \frac{X(K)}{X(1)}, \qquad E(K) = \frac{S(K)}{K}.$$
 ## Литература
 
 1. [krm-demo/ai-benchmarks](https://github.com/krm-demo/ai-benchmarks/tree/main/aurora-dynamodb-s3): модуль `aurora-dynamodb-s3`, workflows `aurora-benchmark`, `atlas` и `build`. GitHub.
-2. [Архив прогонов](https://krm-demo.github.io/ai-benchmarks/) и [прогон 47753846452](https://github.com/krm-demo/ai-benchmarks/actions/runs/47753846452) от 7 декабря 2026 года, из которого взяты числа этой статьи. GitHub Pages, GitHub Actions.
+2. [Результаты всех прогонов, с графиками](https://krm-demo.github.io/ai-benchmarks/#crud) и [прогон 47753846452](https://github.com/krm-demo/ai-benchmarks/actions/runs/47753846452) от 7 декабря 2026 года, из которого взяты числа этой статьи. GitHub Pages, GitHub Actions.
 3. J. D. C. Little. [A Proof for the Queuing Formula: L = λW](https://doi.org/10.1287/opre.9.3.383). Operations Research, 1961.
 4. [Optimistic locking with version number](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBMapper.OptimisticLocking.html). Amazon DynamoDB Developer Guide.
 5. [Conditional requests](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-requests.html). Amazon S3 User Guide.
