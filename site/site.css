@@ -161,6 +161,8 @@ code, pre, kbd { font-family: var(--font-mono); }
     .wrap { padding: 0 1rem; }
     .skin-switch { gap: 0.1rem; }
     .lang-switch-head + .skin-switch { margin-left: 0.4rem; }
+    /* Large phone text: the switchers that do not fit next to the wordmark go to a second row, not past the edge. */
+    .site-head .krm-head-row { flex-wrap: wrap; row-gap: 0.4rem; }
     .lang-switch-head button { padding: 0.15rem 0.3rem; font-size: 0.75rem; }
     .skin-switch button, .skin-switch button[aria-checked="true"] { padding: 0.15rem; }
     .skin-switch button[aria-checked="true"] .skin-name { display: none; }
@@ -222,7 +224,7 @@ html[data-skin="pulp"] .site-foot { border-top-width: 4px; }
     border-top: 1px solid var(--rule);
 }
 .entry .glyph { width: 7.5rem; height: 4.25rem; color: var(--accent); }
-.entry h3 { margin: 0 0 0.3rem; font-size: 1.45rem; }
+.entry h3 { margin: 0 0 0.3rem; font-size: 1.45rem; overflow-wrap: break-word; }
 .entry h3 a { color: var(--ink); }
 .entry h3 a:hover { color: var(--link); }
 .entry p { margin: 0; max-width: 38rem; color: var(--ink-soft); }
@@ -345,7 +347,7 @@ a.lang-badge:hover, .lang-badge.active { background: var(--link); color: var(--b
     padding-top: 1.75rem;
 }
 .article-layout.no-toc { grid-template-columns: minmax(0, var(--measure)); }
-article { min-width: 0; }
+article { min-width: 0; overflow-wrap: break-word; }
 
 /* Above the title: the way home on the left, the languages on the right; under it one quiet line of facts. */
 .article-nav { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin: 0 0 0.5rem; font-size: 0.875rem; }
@@ -435,6 +437,10 @@ article td:first-child, article td code { white-space: nowrap; }
 article code { font-size: 0.875em; background: var(--surface); padding: 0.1em 0.3em; border-radius: 0.25em; }
 article pre { margin: 1rem 0 1.25rem; padding: 0.9rem 1rem; overflow-x: auto; background: var(--surface); border-radius: 0.4rem; font-size: 0.8125rem; line-height: 1.55; tab-size: 4; }
 article pre code { background: none; padding: 0; font-size: inherit; }
+/* Long names, paths and URLs in running text break anywhere instead of pushing the page wider than a phone. */
+article :not(pre) > code { overflow-wrap: anywhere; }
+/* A display formula wider than the column scrolls on its own. */
+article .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.1em 0; }
 html[data-skin="pulp"] article pre, html[data-skin="scientific"] article pre { border: 1px solid var(--rule); border-radius: 0; }
 /* Highlighting by highlight.js at build time (scripts/node-render.js): five kinds of token, coloured by the skin. */
 .code .hljs-keyword, .code .hljs-literal, .code .hljs-type { color: var(--tok-kw); font-weight: 600; }
