@@ -152,6 +152,49 @@ $$
 
 The factorials come back, this time upside down: the same numbers that $\Gamma$ takes at the positive integers stand, inverted and with alternating signs, at the poles on the negative side.
 
+**At the half-integers.** Shift the integer axis by a half: $s = \pm\frac12, \pm\frac32, \pm\frac52, \dots$ There are no poles there, and the rule $\Gamma(s+1) = s\,\Gamma(s)$ brings every value, step by step, back to $\Gamma(\frac12) = \sqrt{\pi}$, that is, to the Poisson integral. Going up the axis, the factors $\frac12, \frac32, \frac52, \dots$ add up to the double factorial of the odd numbers $(2n-1)!! = 1\cdot 3\cdot 5 \cdots (2n-1)$:
+
+$$
+\Gamma\!\left(n+\tfrac12\right) = \frac{1}{2}\cdot\frac{3}{2}\cdots\frac{2n-1}{2}\,\sqrt{\pi} = \frac{(2n-1)!!}{2^n}\,\sqrt{\pi} = \frac{(2n)!}{4^n\,n!}\,\sqrt{\pi} .
+$$
+
+The last equality is $(2n)! = (2n-1)!!\cdot 2^n n!$: the even factors of the factorial give $2\cdot 4\cdots 2n = 2^n n!$. Going down the axis we divide, $\Gamma(s) = \Gamma(s+1)/s$, and every divisor is negative, so the signs alternate:
+
+$$
+\Gamma\!\left(\tfrac12-n\right) = \frac{(-2)^n}{(2n-1)!!}\,\sqrt{\pi} = \frac{(-4)^n\,n!}{(2n)!}\,\sqrt{\pi} .
+$$
+
+| $s$ | $-\frac72$ | $-\frac52$ | $-\frac32$ | $-\frac12$ | $\frac12$ | $\frac32$ | $\frac52$ | $\frac72$ | $\frac92$ |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| $\Gamma(s)/\sqrt{\pi}$ | $\frac{16}{105}$ | $-\frac{8}{15}$ | $\frac43$ | $-2$ | $1$ | $\frac12$ | $\frac34$ | $\frac{15}{8}$ | $\frac{105}{16}$ |
+| $\Gamma(s)$ | $0.2701$ | $-0.9453$ | $2.3633$ | $-3.5449$ | $1.7725$ | $0.8862$ | $1.3293$ | $3.3234$ | $11.6317$ |
+
+The reflection formula ties the two together: at $s = \frac12 + n$ the sine is $\sin(\frac{\pi}{2} + \pi n) = (-1)^n$, so $\Gamma(\frac12+n)\,\Gamma(\frac12-n) = (-1)^n\pi$. The values at two points symmetric about $\frac12$ always multiply to $\pm\pi$: for example, $\Gamma(\frac32)\,\Gamma(-\frac12) = \frac{\sqrt\pi}{2}\cdot(-2\sqrt\pi) = -\pi$.
+
+![The gamma function from −4.7 to 4.7 with poles at the non-positive integers; the values at the half-integers, multiples of √π, are marked](figures/gauss-gamma-half.svg)
+
+The blue curve is $\Gamma(s)$, the dashed lines are the poles at $0, -1, -2, \dots$ The hollow circles are the factorials at the integers, the orange dots are the values at the half-integers, each a rational number times $\sqrt{\pi}$. Left of zero every arc between two poles passes through one half-integer point, the arcs open down and up in turn, and the further left, the closer the points come to the axis: $|\Gamma(\frac12-n)| = \pi/\Gamma(\frac12+n)$.
+
+<details markdown="1"><summary>Where else the half-integer values live: balls and coins</summary>
+
+**The area of a sphere in any dimension.** Take the bell $e^{-|x|^2}$ in $n$-dimensional space and compute its "volume" two ways, as in §1. By slices it is $\left(\int e^{-t^2}dt\right)^n = \pi^{n/2}$. By cylindrical walls, here spherical shells of radius $r$, it is $S_{n-1}\int_0^\infty r^{n-1}e^{-r^2}\,dr = S_{n-1}\cdot\frac12\Gamma(\frac{n}{2})$, where $S_{n-1}$ is the area of the unit sphere. Hence
+
+$$
+S_{n-1} = \frac{2\pi^{n/2}}{\Gamma(\frac{n}{2})}, \qquad V_n = \frac{\pi^{n/2}}{\Gamma(\frac{n}{2}+1)} .
+$$
+
+In an odd dimension these are half-integer values of the gamma function, and their $\sqrt\pi$ cancels against $\pi^{n/2}$: at $n = 3$ we get $S_2 = 2\pi^{3/2}/\frac{\sqrt\pi}{2} = 4\pi$ and $V_3 = \pi^{3/2}/\frac{3\sqrt\pi}{4} = \frac43\pi$.
+
+**A draw at heads or tails.** The probability of exactly $n$ heads in $2n$ tosses of a coin (§3) is a half-integer value too:
+
+$$
+\binom{2n}{n}\frac{1}{4^n} = \frac{(2n)!}{4^n\,n!\,n!} = \frac{\Gamma(n+\frac12)}{\sqrt\pi\;\Gamma(n+1)} \approx \frac{1}{\sqrt{\pi n}} .
+$$
+
+The approximation on the right is de Moivre's bell again, at its top: $\frac{1}{\sigma\sqrt{2\pi}}$ with $\sigma = \sqrt{2n}/2$.
+
+</details>
+
 ## 6. What it is called in different countries
 
 The same formula travels under different names, and almost none of them points at the discoverer.
