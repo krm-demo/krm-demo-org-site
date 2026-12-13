@@ -8,8 +8,8 @@
          px     the width it gets, in px                                                                         -->
   <g th:fragment="icon(v, b, shape, px)"
      th:with="wide=${v.wide == true}, bg=${over.bg} ?: ${b.bg}, fg=${over.fg} ?: ${b.fg},
-              t=${v.word == null ? null : cu.text(v.word).bold().size(200).fit(wide ? 760 : 190)},
-              hc=${t == null ? 31 : (t.width() / 2 + 14 > 31 ? t.width() / 2 + 14 : 31)},
+              t=${v.word == null ? null : cu.text(v.word).bold().size(wide and v.word.length() &lt; 4 ? 300 : 200).fit(wide ? 677 : 190)},
+              hc0=${t == null ? 31 : (t.width() / 2 + 14 > 31 ? t.width() / 2 + 14 : 31)}, hc=${wide and hc0 < 352.5 ? 352.5 : hc0},
               cx=${wide ? 512 : 256}, l=${cx - hc - 33}, r=${cx + hc + 33},
               need=${2 * (hc + 225)},
               w=${wide ? (need > 1024 ? need : 1024) : (need > 512 ? need : 512)},
