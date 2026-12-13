@@ -7,8 +7,8 @@
     
     <g transform="translate(512 256) scale(1.0) translate(-512 -256)">
       <g stroke="#ffffff" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <path d="M54.5 112H6.5V400H54.5"/>
-        <path d="M126.5 128Q66.5 256 126.5 384"/>
+        <path d="M54.50000000000006 112H6.500000000000057V400H54.50000000000006"/>
+        <path d="M126.50000000000006 128Q66.50000000000006 256 126.50000000000006 384"/>
         <path d="M897.5 128Q957.5 256 897.5 384"/>
         <path d="M969.5 112H1017.5V400H969.5"/>
       </g>

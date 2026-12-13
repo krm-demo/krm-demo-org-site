@@ -14,7 +14,7 @@
       </g>
       
       <g stroke="#FFD43B" stroke-width="36" stroke-linecap="round"
-         stroke-linejoin="round" fill="none">
+         stroke-linejoin="round" fill="none" transform="translate(0 0)">
         
         <path opacity="1" d="M210 268C228 232 244 232 256 256S286 280 302 244"/>
         
