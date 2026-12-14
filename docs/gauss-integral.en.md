@@ -152,7 +152,9 @@ $$
 
 The factorials come back, this time upside down: the same numbers that $\Gamma$ takes at the positive integers stand, inverted and with alternating signs, at the poles on the negative side.
 
-**At the half-integers.** Shift the integer axis by a half: $s = \pm\frac12, \pm\frac32, \pm\frac52, \dots$ There are no poles there, and the rule $\Gamma(s+1) = s\,\Gamma(s)$ brings every value, step by step, back to $\Gamma(\frac12) = \sqrt{\pi}$, that is, to the Poisson integral. Going up the axis, the factors $\frac12, \frac32, \frac52, \dots$ add up to the double factorial of the odd numbers $(2n-1)!! = 1\cdot 3\cdot 5 \cdots (2n-1)$:
+<details markdown="1"><summary>The gamma function at the half-integers: everything comes down to √π</summary>
+
+Shift the integer axis by a half: $s = \pm\frac12, \pm\frac32, \pm\frac52, \dots$ There are no poles there, and the rule $\Gamma(s+1) = s\,\Gamma(s)$ brings every value, step by step, back to $\Gamma(\frac12) = \sqrt{\pi}$, that is, to the Poisson integral. Going up the axis, the factors $\frac12, \frac32, \frac52, \dots$ add up to the double factorial of the odd numbers $(2n-1)!! = 1\cdot 3\cdot 5 \cdots (2n-1)$:
 
 $$
 \Gamma\!\left(n+\tfrac12\right) = \frac{1}{2}\cdot\frac{3}{2}\cdots\frac{2n-1}{2}\,\sqrt{\pi} = \frac{(2n-1)!!}{2^n}\,\sqrt{\pi} = \frac{(2n)!}{4^n\,n!}\,\sqrt{\pi} .
@@ -171,11 +173,9 @@ $$
 
 The reflection formula ties the two together: at $s = \frac12 + n$ the sine is $\sin(\frac{\pi}{2} + \pi n) = (-1)^n$, so $\Gamma(\frac12+n)\,\Gamma(\frac12-n) = (-1)^n\pi$. The values at two points symmetric about $\frac12$ always multiply to $\pm\pi$: for example, $\Gamma(\frac32)\,\Gamma(-\frac12) = \frac{\sqrt\pi}{2}\cdot(-2\sqrt\pi) = -\pi$.
 
-![The gamma function from −4.7 to 4.7 with poles at the non-positive integers; the values at the half-integers, multiples of √π, are marked](figures/gauss-gamma-half.svg)
+![The gamma function in two panels, for negative and for positive s; the poles at the non-positive integers with their residues above them; the values at the half-integers, multiples of √π, are marked](figures/gauss-gamma-half.svg)
 
-The blue curve is $\Gamma(s)$, the dashed lines are the poles at $0, -1, -2, \dots$ The hollow circles are the factorials at the integers, the orange dots are the values at the half-integers, each a rational number times $\sqrt{\pi}$. Left of zero every arc between two poles passes through one half-integer point, the arcs open down and up in turn, and the further left, the closer the points come to the axis: $|\Gamma(\frac12-n)| = \pi/\Gamma(\frac12+n)$.
-
-<details markdown="1"><summary>Where else the half-integer values live: balls and coins</summary>
+Left, $s < 0$; right, $s > 0$; both on one vertical scale. The blue curve is $\Gamma(s)$, and the arrows show where a branch runs off to infinity. The poles at $0, -1, -2, \dots$ are marked by bands, each with its residue $\frac{(-1)^n}{n!}$ on top: the residue decides on which side the branch goes up and on which it goes down. The hollow circles are the factorials at the integers, the orange dots are the values at the half-integers, each a rational number times $\sqrt{\pi}$. Left of zero every arc between two poles passes through one half-integer point, the arcs open down and up in turn, and the further left, the closer the points come to the axis: $|\Gamma(\frac12-n)| = \pi/\Gamma(\frac12+n)$.
 
 **The area of a sphere in any dimension.** Take the bell $e^{-|x|^2}$ in $n$-dimensional space and compute its "volume" two ways, as in §1. By slices it is $\left(\int e^{-t^2}dt\right)^n = \pi^{n/2}$. By cylindrical walls, here spherical shells of radius $r$, it is $S_{n-1}\int_0^\infty r^{n-1}e^{-r^2}\,dr = S_{n-1}\cdot\frac12\Gamma(\frac{n}{2})$, where $S_{n-1}$ is the area of the unit sphere. Hence
 

@@ -207,57 +207,83 @@ public class Figures {
         save("gauss-binomial.svg", 680, 330, parts);
     }
 
-    /** Γ(s) from -4.7 to 4.7 with its poles; the factorials at the integers and the multiples of √π at the half-integers. */
+    /** Γ(s) in two panels, s < 0 and s > 0: the poles at 0, -1, ..., -4 as bands with their residues on top, arrows
+     *  where a branch runs off to ±∞; the factorials at the integers and the multiples of √π at the half-integers. */
     static void gaussGammaHalf() {
         double yMin = -5, yMax = 7;
-        Plot p = new Plot(60, 20, 580, 340, -4.7, 4.7, yMin, yMax);
-        List<String> parts = new ArrayList<>(p.frame(new double[] {-4, -3, -2, -1, 0, 1, 2, 3, 4},
-            new double[] {-4, -2, 0, 2, 4, 6}, "s", Figures::num, Figures::num));
-        for (int k = 0; k >= -4; k--) {
-            parts.add(seg(p.px(k), p.py(yMax), p.px(k), p.py(yMin), GRID, 1.2, "5 4"));
+        Plot neg = new Plot(60, 56, 320, 300, -4.7, 0, yMin, yMax), pos = new Plot(420, 56, 300, 300, 0, 4.7, yMin, yMax);
+        List<String> parts = new ArrayList<>();
+        parts.add("<rect x=\"" + f1(neg.x0()) + "\" y=\"" + f1(neg.y0()) + "\" width=\"" + f1(neg.w()) + "\" height=\""
+            + f1(neg.h()) + "\" style=\"fill:" + GRID + ";fill-opacity:0.18\"/>");
+        parts.addAll(neg.frame(new double[] {-4, -3, -2, -1}, new double[] {-4, -2, 0, 2, 4, 6}, null, Figures::num,
+            Figures::num));
+        parts.addAll(pos.frame(new double[] {0, 1, 2, 3, 4}, new double[] {-4, -2, 0, 2, 4, 6}, "s", Figures::num, v -> ""));
+        List<Tex> texs = new ArrayList<>();
+        String[] residues = {"1", "-1", "\\tfrac12", "-\\tfrac16", "\\tfrac{1}{24}"};
+        for (int k = 0; k <= 4; k++) {                    // the pole at -k: a band, a dashed axis, its residue on top
+            double x = neg.px(-k);
+            parts.add("<rect x=\"" + f1(x - 7) + "\" y=\"" + f1(neg.y0()) + "\" width=\"" + (k == 0 ? 7 : 14) + "\" height=\"" + f1(neg.h())
+                + "\" style=\"fill:" + B + ";fill-opacity:0.10\"/>");
+            parts.add(seg(x, neg.y0(), x, neg.y0() + neg.h(), B, 1.2, "6 4"));
+            texs.add(tex(x, neg.y0() - 12, residues[k], 16, "middle", B));
         }
+        texs.add(tex(neg.x0() - 8, neg.y0() - 12, "\\operatorname{Res}", 16, "end", B));
         double[][] branches = {{0, 4.7}, {-1, 0}, {-2, -1}, {-3, -2}, {-4, -3}, {-4.7, -4}};
-        for (double[] b : branches) {                     // each branch, cut where it leaves [yMin, yMax]
-            List<Double> xs = new ArrayList<>(), ys = new ArrayList<>();
-            for (double x : linspace(b[0], b[1], 6001)) {
+        for (double[] br : branches) {                    // each branch, cut where it leaves [yMin, yMax]
+            Plot p = br[0] >= 0 ? pos : neg;
+            List<double[]> run = new ArrayList<>();
+            for (double x : linspace(br[0], br[1], 6001)) {
                 double y = x == Math.rint(x) && x <= 0 ? Double.NaN : gamma(x);
                 if (y >= yMin && y <= yMax) {
-                    xs.add(x);
-                    ys.add(y);
-                } else if (!xs.isEmpty()) {
-                    parts.add(p.line(xs.stream().mapToDouble(Double::doubleValue).toArray(),
-                        ys.stream().mapToDouble(Double::doubleValue).toArray(), A, 2.2));
-                    xs.clear();
-                    ys.clear();
+                    run.add(new double[] {x, y});
+                } else if (!run.isEmpty()) {
+                    parts.addAll(branchRun(p, run, yMin, yMax));
+                    run.clear();
                 }
             }
-            if (!xs.isEmpty()) {
-                parts.add(p.line(xs.stream().mapToDouble(Double::doubleValue).toArray(),
-                    ys.stream().mapToDouble(Double::doubleValue).toArray(), A, 2.2));
+            if (!run.isEmpty()) {
+                parts.addAll(branchRun(p, run, yMin, yMax));
             }
         }
-        parts.addAll(p.dots(new double[] {1, 2, 3, 4}, new double[] {1, 1, 2, 6}, INK, 4.5, true));
-        double[] hx = {-4.5, -3.5, -2.5, -1.5, -0.5, 0.5, 1.5, 2.5, 3.5};
-        parts.addAll(p.dots(hx, Arrays.stream(hx).map(Figures::gamma).toArray(), B, 5, false));
-        // labels: value, its x, dx, dy (px from the dot), anchor
+        parts.addAll(pos.dots(new double[] {1, 2, 3, 4}, new double[] {1, 1, 2, 6}, INK, 4.5, true));
+        double[] hn = {-4.5, -3.5, -2.5, -1.5, -0.5}, hp = {0.5, 1.5, 2.5, 3.5};
+        parts.addAll(neg.dots(hn, Arrays.stream(hn).map(Figures::gamma).toArray(), B, 5, false));
+        parts.addAll(pos.dots(hp, Arrays.stream(hp).map(Figures::gamma).toArray(), B, 5, false));
+        // labels: value, its s, dx, dy (px from the dot), anchor
         Object[][] labels = {
             {"\\sqrt{\\pi}", 0.5, 10.0, -8.0, "start"},
             {"\\tfrac{\\sqrt{\\pi}}{2}", 1.5, 0.0, 30.0, "middle"},
             {"\\tfrac{3\\sqrt{\\pi}}{4}", 2.5, 0.0, 32.0, "middle"},
             {"\\tfrac{15\\sqrt{\\pi}}{8}", 3.5, -10.0, -4.0, "end"},
-            {"-2\\sqrt{\\pi}", -0.5, 14.0, 6.0, "start"},
+            {"-2\\sqrt{\\pi}", -0.5, 0.0, -16.0, "middle"},
             {"\\tfrac{4\\sqrt{\\pi}}{3}", -1.5, 0.0, -24.0, "middle"},
             {"-\\tfrac{8\\sqrt{\\pi}}{15}", -2.5, 0.0, 48.0, "middle"},
             {"\\tfrac{16\\sqrt{\\pi}}{105}", -3.5, 0.0, -14.0, "middle"},
         };
-        List<Tex> texs = new ArrayList<>();
         for (Object[] l : labels) {
             double x = (double) l[1];
+            Plot p = x > 0 ? pos : neg;
             texs.add(tex(p.px(x) + (double) l[2], p.py(gamma(x)) + (double) l[3], (String) l[0], 17, (String) l[4], B));
         }
-        texs.add(tex(p.px(3.7), p.py(5.6), "\\Gamma(s)", 19, "end", A));
+        texs.add(tex(pos.px(3.7), pos.py(5.6), "\\Gamma(s)", 19, "end", A));
         parts.addAll(latex(texs));
-        save("gauss-gamma-half.svg", 680, 400, parts);
+        save("gauss-gamma-half.svg", 760, 400, parts);
+    }
+
+    /** A run of a branch of Γ as a line, with an arrow at each end that leaves the plot: the branch goes on to ±∞. */
+    static List<String> branchRun(Plot p, List<double[]> run, double yMin, double yMax) {
+        List<String> out = new ArrayList<>();
+        out.add(p.line(run.stream().mapToDouble(q -> q[0]).toArray(), run.stream().mapToDouble(q -> q[1]).toArray(), A, 2.2));
+        double edge = 0.03 * (yMax - yMin);
+        for (int end = 0; end < 2; end++) {
+            double[] q = run.get(end == 0 ? 0 : run.size() - 1);
+            if (run.size() < 30 || (q[1] < yMax - edge && q[1] > yMin + edge)) {
+                continue;
+            }
+            double[] r = run.get(end == 0 ? 25 : run.size() - 26);
+            out.add(arrow(p.px(r[0]), p.py(r[1]), p.px(q[0]), p.py(q[1]), A, 11));
+        }
+        return out;
     }
 
     /** The gamma function: Lanczos (g = 7, 9 terms) for s ≥ 1/2, the reflection formula below. */
