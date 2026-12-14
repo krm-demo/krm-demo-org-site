@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:th="http://www.thymeleaf.org" viewBox="0 0 64 64" width="64" height="64"
+     th:with="v=${brand.variants.{? #this.name == #vars.pick.name}[0]}, t=${cu.text(v.word).bold().size(62).fit(44)}">
+  <!-- A corner badge: the word or sign of one brand icon alone, on the navy circle, legible at 16 px (see make-icons.sh). -->
+  <circle cx="32" cy="32" r="31" th:attr="fill=${brand.bg}" fill="#123a73" stroke="#ffffff" stroke-width="2"/>
+  <g th:attr="fill=${v.color}, stroke=${v.color}, stroke-width=${v.thicken == null ? 0 : v.thicken * 62 / 200}" stroke-linejoin="round"
+     th:utext="${t.paths(32, 32 + (t.ascent() - t.descent()) / 2, 'middle')}"></g>
+</svg>

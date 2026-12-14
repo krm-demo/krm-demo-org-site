@@ -60,6 +60,7 @@ preview, the card of a link in chats and social networks (Settings → Social pr
 - `icon-NAME-SHAPE.svg`: the drawing (512 × 512; the wide ones 1024 × 512)
 - `icon-NAME-SHAPE-SIZE.png`: 32, 64, 256, 512, 1024 px (the wide ones 640×320 and 1280×640)
 - `icon-NAME-SHAPE.ico`: 16, 32 and 48 px in one file (not for the wide ones)
+- `badge-NAME.svg`: the word of a small icon alone on the navy circle, legible at 16 px: a corner badge (`badge-bench.svg`, the μ, on the home page next to the benchmark articles; the profile field `"badge"`)
 - `icons.svg`: all of them as `<symbol id="icon-NAME-SHAPE">`; `matrix.svg`, `matrix.png`: all on one page
 - `index.html`: the page with every file
 

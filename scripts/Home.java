@@ -288,18 +288,18 @@ public final class Home {
 
     /**
      * The icon with a small brand icon in its lower right corner when the profile has "badge": "bench" (an article about
-     * a benchmark: the μ of ai-benchmarks, site/brand/icon-bench-circle.svg). Without "badge" the icon is unchanged.
+     * a benchmark: the μ alone, site/brand/badge-bench.svg, drawn by brand/make-icons.sh). Without "badge" the icon is unchanged.
      */
     static String badged(JsonNode p, String icon, String name) {
         String badge = p.path("badge").asText(null);
         if (badge == null) {
             return icon;
         }
-        if (!Files.isRegularFile(Path.of("site", "brand", "icon-" + badge + "-circle.svg"))) {
+        if (!Files.isRegularFile(Path.of("site", "brand", "badge-" + badge + ".svg"))) {
             throw new IllegalStateException(name + ": badge '" + badge + "' has no site/brand/icon-" + badge + "-circle.svg");
         }
-        return "<span class=\"badged\">" + icon + "<img class=\"corner-badge\" src=\"brand/icon-" + badge
-            + "-circle.svg\" alt=\"\" aria-hidden=\"true\"></span>";
+        return "<span class=\"badged\">" + icon + "<img class=\"corner-badge\" src=\"brand/badge-" + badge
+            + ".svg\" alt=\"\" aria-hidden=\"true\"></span>";
     }
 
     /** The icon's SVG drawn into the page with a class, or an empty placeholder. */
