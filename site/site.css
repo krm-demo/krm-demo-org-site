@@ -294,6 +294,10 @@ html[data-skin="pulp"] .chip-all { border-width: 2px; }
     padding: 0.7rem 0; border-top: 1px solid var(--rule);
 }
 .item-icon { width: 3.5rem; height: 2rem; color: var(--accent); }
+/* An article about a benchmark: the μ brand icon in the lower right corner of its icon ("badge": "bench"). */
+.badged { position: relative; display: inline-block; line-height: 0; }
+.badged .corner-badge { position: absolute; right: -0.35rem; bottom: -0.35rem; width: 1.6rem; height: 1.6rem; }
+.item .badged .corner-badge { right: -0.3rem; bottom: -0.3rem; width: 1rem; height: 1rem; }
 .item-main { display: flex; flex-direction: column; min-width: 0; }
 .item-title a { color: var(--ink); font-weight: 600; }
 .item-title a:hover { color: var(--link); }
@@ -321,6 +325,8 @@ html[data-skin="pulp"] .chip-all { border-width: 2px; }
 
     .item { grid-template-columns: 2.6rem minmax(0, 1fr); }
     .item-icon { width: 2.6rem; height: 1.5rem; }
+    .entry .badged .corner-badge { width: 1.15rem; height: 1.15rem; right: -0.25rem; bottom: -0.25rem; }
+    .item .badged .corner-badge { width: 0.8rem; height: 0.8rem; }
     .item .entry-langs { grid-column: 2; margin-top: 0.3rem; }
     .item .entry-langs .lang-badge:first-child, .item .entry-langs .kind-badge { margin-left: 0; }
 }

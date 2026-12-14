@@ -22,6 +22,7 @@
     "en": "One small Java tool that turns JSON into a table, nine runtimes, three platforms and a GitHub Actions matrix: what GraalVM is for, when Jackson beats jq, and why Go took all the medals anyway.",
     "ru": "Одна маленькая утилита на Java, превращающая JSON в таблицу, девять рантаймов, три платформы и матрица GitHub Actions: зачем нужен GraalVM, когда Джексон обгоняет jq и почему все медали всё равно забрал Go."
   },
+  "badge": "bench",
   "icon": {
     "large": "icons/jackson-vs-jq.svg",
     "small": "icons/jackson-vs-jq.svg"
