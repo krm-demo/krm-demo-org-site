@@ -31,7 +31,7 @@
     { "name": "visits",     "sign": "eye",    "color": "#81E6D9", "use": "ai-sites-visits: README" },
     { "name": "plans",      "sign": "check",  "color": "#FBD38D", "use": "ai-plans-instr (private): README" },
     { "name": "photo",      "sign": "lens",   "color": "#F687B3", "use": "photo-retouch (private): README" },
-    { "name": "krm-demo",   "word": "krm-demo",   "color": "#ffffff", "wide": true, "use": "social preview: krm-demo.org and the krm-demo repositories" },
+    { "name": "krm-demo",   "sign": "dash",       "color": "#8fc1ff", "wide": true, "use": "social preview: krm-demo.org and the krm-demo repositories (the main logo, as icon-github)" },
     { "name": "th-tool",    "word": "th-tool",    "color": "#B794F4", "wide": true, "use": "social preview: th-tool-native" },
     { "name": "core-utils", "word": "cu",         "color": "#ffffff", "wide": true, "use": "social preview: core-utils" },
     { "name": "krm-demo-org-tips", "word": "$",  "color": "#68D391", "wide": true, "use": "social preview: krm-demo-org-tips" },
