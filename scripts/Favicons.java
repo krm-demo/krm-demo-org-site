@@ -20,7 +20,7 @@
 // The home-screen icon in manifest.json stays light: a phone reads it once, when the site is added.
 //
 // The light skin is the brand icon icon-github-rounded of brand/ (krm-demo.org/brand/): the same colours and the
-// same drawing at 1/8 of its size. Change both together: brand/brand.json and brand/icon.svg.th, then
+// same drawing at 1/8 of its size (the glyph at 0.9 in the rounded tile, full size in the full-bleed touch icons). Change both together: brand/brand.json and brand/icon.svg.th, then
 // brand/make-icons.sh; the other skins only recolour the same drawing for the site's themes.
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -69,12 +69,17 @@ public class Favicons {
         return """
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
                 <rect x="%s" y="%s" width="%s" height="%s" rx="%d" fill="%s"%s/>
-                <g fill="none" stroke-width="%s" stroke-linecap="round" stroke-linejoin="round">
+                <g fill="none" stroke-width="%s" stroke-linecap="round" stroke-linejoin="round"%s>
                     <path stroke="%s" d="%s"/>
                     <path stroke="%s" d="%s"/>
                 </g>
             </svg>
-            """.formatted(inset, inset, size, size, c.radius(), c.tile(), border, c.stroke(), c.ink(), GLYPH, c.dash(), DASH);
+            """.formatted(inset, inset, size, size, c.radius(), c.tile(), border, c.stroke(), glyphScale(c), c.ink(), GLYPH, c.dash(), DASH);
+    }
+
+    /** A rounded tile draws the glyph at 0.9 (brand/: the shape "rounded"); a full-bleed tile at full size ("square"). */
+    static String glyphScale(Skin c) {
+        return c.radius() > 0 ? " transform=\"translate(32 32) scale(0.9) translate(-32 -32)\"" : "";
     }
 
     /** 16 px: drawn on the pixel grid. Brackets 2 px wide, parentheses 1 px, the dash a 2 × 2 block. */

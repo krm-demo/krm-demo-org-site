@@ -5,7 +5,7 @@
       <circle cy="256" cx="256" r="325" fill="#123a73"/>
       
     
-    <g transform="translate(256 256) scale(0.86) translate(-256 -256)">
+    <g transform="translate(256 256) scale(0.8) translate(-256 -256)">
       <g stroke="#ffffff" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" fill="none">
         <path d="M51 112H3V400H51"/>
         <path d="M123 128Q63 256 123 384"/>

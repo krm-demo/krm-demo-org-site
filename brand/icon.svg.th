@@ -8,13 +8,13 @@
          px     the width it gets, in px                                                                         -->
   <g th:fragment="icon(v, b, shape, px)"
      th:with="wide=${v.wide == true}, bg=${over.bg} ?: ${b.bg}, fg=${over.fg} ?: ${b.fg},
-              t=${v.word == null ? null : cu.text(v.word).bold().size(wide ? 170 : 200).fit(wide ? 560 : 172)},
+              t=${v.word == null ? null : cu.text(v.word).bold().size((wide ? 170 : 200) * (v.word.length() == 1 ? 1.5 : 1.0)).fit(wide ? 560 : 172)},
               hc0=${t == null ? (wide ? 72 : 31) : (wide ? t.width() / 2 + 28 : 100)}, hc=${hc0 > 31 ? hc0 : 31},
               cx=${wide ? 512 : 256}, l=${cx - hc - 33}, r=${cx + hc + 33},
               need=${2 * (hc + (wide ? 200 : 225))},
               w=${wide ? (need > 1024 ? need : 1024) : (need > 512 ? need : 512)},
               h=${wide ? w / 2 : w},
-              k=${shape == 'circle' ? 0.86 : 1.0}"
+              k=${wide ? 1.0 : (shape == 'circle' ? 0.8 : (shape == 'rounded' ? 0.9 : 1.0))}"
      th:attr="transform=|scale(${px.doubleValue() / w.doubleValue()}) translate(${w / 2 - cx} ${h / 2 - 256})|">
     <th:block th:if="${bg != 'none'}">
       <circle th:if="${shape == 'circle'}" th:attr="cx=${cx}, r=${h / 2}, fill=${bg}" cy="256"/>
