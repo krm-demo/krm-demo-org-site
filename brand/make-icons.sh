@@ -49,6 +49,9 @@ for name in $(q "#strings.listJoin(brand.variants.{name}, ' ')"); do
     done
   fi
 done
+for name in $(q "#strings.listJoin(brand.badges, ' ')"); do
+  printf '{"name": "%s"}' "$name" | th-tool process badge.svg.th "${VARS[@]}" --var-file pick=- -o "$OUT/badge-$name.svg" >/dev/null
+done
 th-tool process icons.svg.th "${VARS[@]}" -o "$OUT/icons.svg" >/dev/null
 th-tool process matrix.svg.th "${VARS[@]}" -o "$OUT/matrix.svg" >/dev/null
 th-tool process matrix.svg.th "${VARS[@]}" -o "$OUT/matrix.png" >/dev/null

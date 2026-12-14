@@ -3,6 +3,7 @@
   "fg": "#ffffff",
   "note": "bg, fg and the github dash are the colours of the site's light skin (scripts/Favicons.java): the GitHub avatar and the favicon of krm-demo.org are the same picture",
   "shapes": ["rounded", "circle", "square"],
+  "badges": ["bench"],
   "sizes": [32, 64, 256, 512, 1024],
   "repos": [
     { "repo": "krm-demo-org-site", "icon": "github", "preview": "krm-demo",          "seen": "krm-demo.org: the favicon; the home page, turnkey-site, visit-counter" },
