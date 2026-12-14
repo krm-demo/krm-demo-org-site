@@ -12,6 +12,17 @@ The files are in [`site/brand/`](../site/brand/), published as a page:
 |---|---|---|---|---|
 <th:block th:each="v : ${brand.variants}">| `icon-[(${v.name})]` <th:block th:each="s : ${brand.shapes}">| <th:block th:if="${v.wide != true or s != 'circle'}"><img th:src="|../site/brand/icon-${v.name}-${s}.svg|" height="48" th:alt="|icon-${v.name}-${s}|"></th:block> </th:block>| [(${v.use})] |
 </th:block>
+## Where each repository uses them
+
+GitHub gives a repository no icon of its own (a browser tab on github.com always shows GitHub's). A repository shows
+its icon in two places: the title of its `README.md` (`.github/icon.svg`, the rounded small icon) and its social
+preview, the card of a link in chats and social networks (Settings → Social preview: the rounded wide PNG,
+1280 × 640; GitHub has no API for it, it is uploaded by hand).
+
+| Repository | README | Social preview | Linked from |
+|---|---|---|---|
+<th:block th:each="r : ${brand.repos}">| [`[(${r.repo})]`](https://github.com/krm-demo/[(${r.repo})])[(${r.private == true ? ' (private)' : ''})] | <img th:src="|../site/brand/icon-${r.icon}-rounded.svg|" height="32" th:alt="|icon-${r.icon}-rounded|"> `icon-[(${r.icon})]` | <img th:src="|../site/brand/icon-${r.preview}-rounded.svg|" height="32" th:alt="|icon-${r.preview}-rounded|"> `icon-[(${r.preview})]-rounded-1280x640.png` | [(${r.seen})] |
+</th:block>
 ## Files of each icon
 
 - `icon-NAME-SHAPE.svg`: the drawing (512 × 512; the wide ones 1024 × 512)
@@ -24,7 +35,7 @@ The files are in [`site/brand/`](../site/brand/), published as a page:
 
 | File | What it is |
 |---|---|
-| [`brand.json`](brand.json) | colors, shapes, sizes, and every place: a sign (`dash`, `tilde`, `plus`, `star`, `prompt`) or a word |
+| [`brand.json`](brand.json) | colors, shapes, sizes, and every place: a sign (`dash`, `tilde`, `plus`, `star`, `prompt`, `check`, `lens`, `eye`) or a word; `repos`: which icons each repository uses |
 | [`icon.svg.th`](icon.svg.th) | the logo as a Thymeleaf fragment; a natural template: opened as it is, it shows the plain `&#91;( - )]` |
 | [`one.svg.th`](one.svg.th), [`icons.svg.th`](icons.svg.th), [`matrix.svg.th`](matrix.svg.th), [`index.html.th`](index.html.th), [`README.md.th`](README.md.th) | one icon, the sprite, the matrix, the page, this file |
 | [`make-icons.sh`](make-icons.sh) | runs th-tool for all of them (`BG=none` for a transparent background, for one run) |

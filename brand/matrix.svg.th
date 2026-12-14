@@ -1,8 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:th="http://www.thymeleaf.org"
-     th:with="sq=${brand.variants.{? #this.wide != true}}, wd=${brand.variants.{? #this.wide == true}}"
+     th:with="sq=${brand.variants.{? #this.wide != true}}, wd=${brand.variants.{? #this.wide == true}},
+              ns=${brand.shapes.size()}, rw=${(wd.size() + 2) / 3},
+              W=${30 + sq.size() * 170 > 1040 ? 30 + sq.size() * 170 : 1040},
+              y0=${56 + ns * 200}, H=${y0 + 2 * rw * 196 - 2}"
+     th:attr="viewBox=|0 0 ${W} ${H}|, width=${W}, height=${H}"
      viewBox="0 0 1040 1050" width="1040" height="1050">
-  <!-- All the icons of brand.json on one page, each with the name of its files (icon-NAME-SHAPE...). -->
-  <rect width="1040" height="1050" rx="16" fill="#E9ECF3"/>
+  <!-- All the icons of brand.json on one page, each with the name of its files (icon-NAME-SHAPE...).
+       The small icons go in one row per shape (the page widens with them); the wide ones three to a row. -->
+  <rect th:attr="width=${W}, height=${H}" width="1040" height="1050" rx="16" fill="#E9ECF3"/>
   <th:block th:each="s, j : ${brand.shapes}">
     <g fill="#123a73" th:utext="${cu.text('Shape: ' + s).bold().size(18).paths(20, 34 + j.index * 200)}"></g>
     <g th:each="v, i : ${sq}" th:attr="transform=|translate(${20 + i.index * 170} ${46 + j.index * 200})|">
@@ -10,9 +15,9 @@
       <g fill="#123a73" th:utext="${cu.text('icon-' + v.name + '-' + s).size(13).paths(70, 160, 'middle')}"></g>
     </g>
   </th:block>
-  <g fill="#123a73" th:utext="${cu.text('Wide: social previews (1280 × 640)').bold().size(18).paths(20, 644)}"></g>
+  <g fill="#123a73" th:utext="${cu.text('Wide: social previews (1280 × 640)').bold().size(18).paths(20, y0 - 12)}"></g>
   <th:block th:each="s, j : ${ {'rounded', 'square'} }">
-    <g th:each="v, i : ${wd}" th:attr="transform=|translate(${20 + i.index * 340} ${656 + j.index * 196})|">
+    <g th:each="v, i : ${wd}" th:attr="transform=|translate(${20 + (i.index % 3) * 340} ${y0 + (j.index * rw + i.index / 3) * 196})|">
       <th:block th:replace="~{icon.svg.th :: icon(${v}, ${brand}, ${s}, 320)}"/>
       <g fill="#123a73" th:utext="${cu.text('icon-' + v.name + '-' + s).size(13).paths(160, 178, 'middle')}"></g>
     </g>
