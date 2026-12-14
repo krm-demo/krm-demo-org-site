@@ -8,10 +8,12 @@
          px     the width it gets, in px                                                                         -->
   <g th:fragment="icon(v, b, shape, px)"
      th:with="wide=${v.wide == true}, bg=${over.bg} ?: ${b.bg}, fg=${over.fg} ?: ${b.fg},
-              t=${v.word == null ? null : cu.text(v.word).bold().size(wide ? (v.word.length() == 1 ? 255 : 170) : (v.word.length() == 1 ? 300 : 240)).fit(wide ? 560 : 236)},
-              hc0=${t == null ? (wide ? 72 : 31) : (wide ? t.width() / 2 + 28 : 100)}, hc=${hc0 > 31 ? hc0 : 31},
+              short=${v.word != null and v.word.length() &lt;= 2},
+              big=${wide and not short},
+              t=${v.word == null ? null : cu.text(v.word).bold().size(big ? 170 : (v.word.length() == 1 ? 300 : 240)).fit(big ? 560 : 236)},
+              hc0=${t == null ? (wide ? 72 : 31) : (big ? t.width() / 2 + 28 : 100)}, hc=${hc0 > 31 ? hc0 : 31},
               cx=${wide ? 512 : 256}, l=${cx - hc - 33}, r=${cx + hc + 33},
-              need=${2 * (hc + (wide ? 200 : 225))},
+              need=${2 * (hc + (big ? 200 : 225))},
               w=${wide ? (need > 1024 ? need : 1024) : (need > 512 ? need : 512)},
               h=${wide ? w / 2 : w},
               k=${wide ? 1.0 : (shape == 'circle' ? 0.8 : (shape == 'rounded' ? 0.9 : 1.0))}"
