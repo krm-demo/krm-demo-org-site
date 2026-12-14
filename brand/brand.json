@@ -15,7 +15,6 @@
     { "repo": "pypi-native",       "icon": "pypi",   "preview": "pypi-native",       "seen": "not linked from the site yet (the th-tool package on PyPI)" },
     { "repo": "ai-benchmarks",     "icon": "bench",  "preview": "ai-benchmarks",     "seen": "krm-demo.org: crud-benchmark, jackson-vs-jq" },
     { "repo": "ai-sites-visits",   "icon": "visits", "preview": "ai-sites-visits",   "seen": "krm-demo.org: page-refresh, visit-counter, the visits page" },
-    { "repo": "ai-plans-instr",    "icon": "plans",  "preview": "ai-plans-instr",    "seen": "private.krm-demo.org/ai-plans-instr", "private": true },
     { "repo": "photo-retouch",     "icon": "photo",  "preview": "photo-retouch",     "seen": "private.krm-demo.org/photo-retouch", "private": true },
     { "repo": "krm-demo-org-tips", "icon": "tips",   "preview": "krm-demo-org-tips", "seen": "nowhere on the site: the inbox of tips", "private": true }
   ],
@@ -29,7 +28,6 @@
     { "name": "tips",       "word": "$",          "color": "#68D391", "use": "krm-demo-org-tips: README and social preview" },
     { "name": "bench",      "word": "μ",          "color": "#F6AD55", "thicken": 14, "use": "ai-benchmarks: README and social preview" },
     { "name": "visits",     "sign": "eye",    "color": "#81E6D9", "use": "ai-sites-visits: README" },
-    { "name": "plans",      "sign": "check",  "color": "#FBD38D", "use": "ai-plans-instr (private): README" },
     { "name": "photo",      "sign": "lens",   "color": "#F687B3", "use": "photo-retouch (private): README" },
     { "name": "krm-demo",   "sign": "dash",       "color": "#8fc1ff", "wide": true, "use": "social preview: krm-demo.org and the krm-demo repositories (the main logo, as icon-github)" },
     { "name": "th-tool",    "word": "th-tool",    "color": "#B794F4", "wide": true, "use": "social preview: th-tool-native" },
@@ -37,7 +35,6 @@
     { "name": "krm-demo-org-tips", "word": "$",  "color": "#68D391", "wide": true, "use": "social preview: krm-demo-org-tips" },
     { "name": "ai-benchmarks",     "word": "μ",  "color": "#F6AD55", "thicken": 14, "wide": true, "use": "social preview: ai-benchmarks" },
     { "name": "ai-sites-visits",   "word": "visits",  "color": "#81E6D9", "wide": true, "use": "social preview: ai-sites-visits" },
-    { "name": "ai-plans-instr",    "word": "plans",   "color": "#FBD38D", "wide": true, "use": "social preview: ai-plans-instr (private)" },
     { "name": "photo-retouch",     "word": "retouch", "color": "#F687B3", "wide": true, "use": "social preview: photo-retouch (private)" },
     { "name": "homebrew-native",   "word": "brew",    "color": "#B794F4", "wide": true, "use": "social preview: homebrew-native" },
     { "name": "scoop-native",      "word": "scoop",   "color": "#B794F4", "wide": true, "use": "social preview: scoop-native" },
