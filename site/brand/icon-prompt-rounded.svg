@@ -5,7 +5,7 @@
       
       <rect width="512" height="512" rx="112" fill="#123a73" x="0" y="0"/>
     
-    <g transform="translate(256 256) scale(1.0) translate(-256 -256)">
+    <g transform="translate(256 256) scale(0.9) translate(-256 -256)">
       <g stroke="#ffffff" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" fill="none">
         <path d="M120 112H72V400H120"/>
         <path d="M192 128Q132 256 192 384"/>
@@ -14,12 +14,15 @@
       </g>
       
       <g stroke="#B794F4" stroke-width="36" stroke-linecap="round"
-         stroke-linejoin="round" fill="none">
+         stroke-linejoin="round" fill="none" transform="translate(0 0)">
         
         
         
         
         <path opacity="1" d="M234 218L280 256L234 294"/>
+        
+        
+        
       </g>
     </g>
   </g>

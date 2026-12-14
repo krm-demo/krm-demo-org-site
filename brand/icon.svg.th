@@ -8,13 +8,13 @@
          px     the width it gets, in px                                                                         -->
   <g th:fragment="icon(v, b, shape, px)"
      th:with="wide=${v.wide == true}, bg=${over.bg} ?: ${b.bg}, fg=${over.fg} ?: ${b.fg},
-              t=${v.word == null ? null : cu.text(v.word).bold().size(wide and v.word.length() &lt; 4 ? 300 : 200).fit(wide ? 677 : 190)},
-              hc0=${t == null ? 31 : (t.width() / 2 + 14 > 31 ? t.width() / 2 + 14 : 31)}, hc=${wide and hc0 < 352.5 ? 352.5 : hc0},
+              t=${v.word == null ? null : cu.text(v.word).bold().size((wide ? 170 : 200) * (v.word.length() == 1 ? 1.5 : 1.0)).fit(wide ? 560 : 172)},
+              hc0=${t == null ? (wide ? 72 : 31) : (wide ? t.width() / 2 + 28 : 100)}, hc=${hc0 > 31 ? hc0 : 31},
               cx=${wide ? 512 : 256}, l=${cx - hc - 33}, r=${cx + hc + 33},
-              need=${2 * (hc + 225)},
+              need=${2 * (hc + (wide ? 200 : 225))},
               w=${wide ? (need > 1024 ? need : 1024) : (need > 512 ? need : 512)},
               h=${wide ? w / 2 : w},
-              k=${shape == 'circle' ? 0.86 : 1.0}"
+              k=${wide ? 1.0 : (shape == 'circle' ? 0.8 : (shape == 'rounded' ? 0.9 : 1.0))}"
      th:attr="transform=|scale(${px.doubleValue() / w.doubleValue()}) translate(${w / 2 - cx} ${h / 2 - 256})|">
     <th:block th:if="${bg != 'none'}">
       <circle th:if="${shape == 'circle'}" th:attr="cx=${cx}, r=${h / 2}, fill=${bg}" cy="256"/>
@@ -29,14 +29,20 @@
         <path th:attr="d=|M${r + 72} 112H${r + 120}V400H${r + 72}|" d="M392 112H440V400H392"/>
       </g>
       <g th:if="${t != null}" th:attr="fill=${v.color}" fill="#ffffff"
-         th:utext="${t.paths(cx, 256 + (t.ascent() - t.descent()) / 2, 'middle')}"></g>
-      <g th:if="${t == null}" th:attr="stroke=${v.color}" stroke="#8fc1ff" stroke-width="36" stroke-linecap="round"
+         th:utext="${t.paths(cx, 256 + t.ascent() / 2, 'middle')}"></g>
+      <g th:if="${t == null}" th:attr="stroke=${v.color}, transform=|translate(${cx - 256} 0)|" stroke="#8fc1ff" stroke-width="36" stroke-linecap="round"
          stroke-linejoin="round" fill="none" th:switch="${v.sign}">
         <path th:case="'dash'" d="M228 256H284"/>
         <path th:case="'tilde'" opacity="0" th:attr="opacity=1" d="M210 268C228 232 244 232 256 256S286 280 302 244"/>
         <path th:case="'plus'" opacity="0" th:attr="opacity=1" d="M256 220V292M220 256H292"/>
         <path th:case="'star'" opacity="0" th:attr="opacity=1" d="M256 216V296M221 236L291 276M221 276L291 236"/>
         <path th:case="'prompt'" opacity="0" th:attr="opacity=1" d="M234 218L280 256L234 294"/>
+        <path th:case="'check'" opacity="0" th:attr="opacity=1" d="M222 258L246 282L292 228"/>
+        <path th:case="'lens'" opacity="0" th:attr="opacity=1" d="M226 256C226 239.4 239.4 226 256 226C272.6 226 286 239.4 286 256C286 272.6 272.6 286 256 286C239.4 286 226 272.6 226 256Z"/>
+        <g th:case="'eye'" opacity="0" th:attr="opacity=1" stroke-width="22">
+          <path d="M206 256Q256 206 306 256Q256 306 206 256Z"/>
+          <circle cx="256" cy="256" r="12" th:attr="fill=${v.color}" fill="#81E6D9"/>
+        </g>
       </g>
     </g>
   </g>
