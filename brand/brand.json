@@ -35,7 +35,7 @@
     { "name": "th-tool",    "word": "th-tool",    "color": "#B794F4", "wide": true, "use": "social preview: th-tool-native" },
     { "name": "core-utils", "word": "cu",         "color": "#ffffff", "wide": true, "use": "social preview: core-utils" },
     { "name": "krm-demo-org-tips", "word": "$",  "color": "#68D391", "wide": true, "use": "social preview: krm-demo-org-tips" },
-    { "name": "ai-benchmarks",     "word": "μ",  "color": "#F6AD55", "thicken": 12, "wide": true, "use": "social preview: ai-benchmarks" },
+    { "name": "ai-benchmarks",     "word": "μ",  "color": "#F6AD55", "thicken": 14, "wide": true, "use": "social preview: ai-benchmarks" },
     { "name": "ai-sites-visits",   "word": "visits",  "color": "#81E6D9", "wide": true, "use": "social preview: ai-sites-visits" },
     { "name": "ai-plans-instr",    "word": "plans",   "color": "#FBD38D", "wide": true, "use": "social preview: ai-plans-instr (private)" },
     { "name": "photo-retouch",     "word": "retouch", "color": "#F687B3", "wide": true, "use": "social preview: photo-retouch (private)" },
