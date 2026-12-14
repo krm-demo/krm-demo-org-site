@@ -241,6 +241,7 @@ Projects have a profile and a `link` instead of Markdown. A bad profile stops th
   "title": { "en": { "full": "…", "medium": "…", "short": "…" }, "ru": { … } },
   "summary": { "en": "…", "ru": "…" },
   "icon": { "large": "icons/fft.svg", "small": "icons/fft.svg" },   // SVG in docs/icons/, stroke="currentColor"
+  "badge": "bench",                  // optional: a brand icon in the corner of the article's icon (bench: the μ of the benchmarks)
   "createdAt": "2026-11-18T15:43:15-05:00",
   "updatedAt": "2026-11-18T17:37:16-05:00",
   "stats": { "lastSeenAt": null, "visitors": null, "uniqueVisitors": null }
@@ -268,7 +269,7 @@ Projects have a profile and a `link` instead of Markdown. A bad profile stops th
 
 Some articles are only for invited readers. Their full text is a page of the private site
 `https://private.krm-demo.org/<repo>/…`, which shows it only to people who sign in with GitHub and are invited to the
-repository `krm-demo/<repo>` (the private site is described in krm-demo/ai-plans-instr, `docs/private-site.md`). Here and
+repository `krm-demo/<repo>` (the private site is described in its own private repository). Here and
 on krm-demo.org there is only a public teaser; the full text never comes into this repository or the public bucket.
 
 - The profile gets `"private": { "url": …, "repo": … }`; `url` may also be `{ "en": …, "ru": … }`. Optional:

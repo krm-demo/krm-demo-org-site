@@ -21,7 +21,7 @@ setting (CSS only).
   <div class="krm-head-row">
     <span class="krm-brand">
       <a class="krm-br" href="https://krm-demo.org/" aria-label="krm-demo.org">[(</a>
-      <a class="krm-name" href="https://krm-demo.github.io/ai-plans-instr/">plans-instr</a>
+      <a class="krm-name" href="https://krm-demo.github.io/core-utils/">core-utils</a>
       <span class="krm-sep" aria-hidden="true">/</span>
       <a class="krm-page" href="./">functional tests</a>
       <a class="krm-br" href="https://krm-demo.org/" aria-hidden="true" tabindex="-1">)]</a>

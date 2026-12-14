@@ -236,8 +236,8 @@ public final class Home {
         String summaryEn = p.path("summary").path("en").asText("");
         m.put("summaryEn", summaryEn);
         m.put("summaryRu", ru(p.path("summary").path("ru").asText(null), summaryEn));
-        m.put("glyph", icon(p, "large", "glyph", name));
-        m.put("itemIcon", icon(p, "small", "item-icon", name));
+        m.put("glyph", badged(p, icon(p, "large", "glyph", name), name));
+        m.put("itemIcon", badged(p, icon(p, "small", "item-icon", name), name));
         m.put("changed", changed);
         m.put("changedIso", changed.toString());
         m.put("updatedEn", "updated " + day(changed, "en"));
@@ -284,6 +284,22 @@ public final class Home {
     /** The Russian text, or null when there is none or it is the same as the English one. */
     static String ru(String ru, String en) {
         return ru == null || ru.equals(en) ? null : ru;
+    }
+
+    /**
+     * The icon with a small brand icon in its lower right corner when the profile has "badge": "bench" (an article about
+     * a benchmark: the μ of ai-benchmarks, site/brand/icon-bench-circle.svg). Without "badge" the icon is unchanged.
+     */
+    static String badged(JsonNode p, String icon, String name) {
+        String badge = p.path("badge").asText(null);
+        if (badge == null) {
+            return icon;
+        }
+        if (!Files.isRegularFile(Path.of("site", "brand", "icon-" + badge + "-circle.svg"))) {
+            throw new IllegalStateException(name + ": badge '" + badge + "' has no site/brand/icon-" + badge + "-circle.svg");
+        }
+        return "<span class=\"badged\">" + icon + "<img class=\"corner-badge\" src=\"brand/icon-" + badge
+            + "-circle.svg\" alt=\"\" aria-hidden=\"true\"></span>";
     }
 
     /** The icon's SVG drawn into the page with a class, or an empty placeholder. */
