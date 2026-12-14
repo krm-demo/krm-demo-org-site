@@ -2,7 +2,7 @@
 # Draws every icon of brand.json with th-tool into site/brand/ (published at krm-demo.org/brand/), and brand/README.md.
 #
 #   brand/make-icons.sh                    # after changing brand.json or a template
-#   BG=none brand/make-icons.sh            # transparent background, for one run (brand.json stays as it is)
+#   BG=none brand/make-icons.sh            # no tile at all, for one run (the PNG corners are always transparent)
 #   BG='#0e1116' FG='#dfe5ee' brand/make-icons.sh
 #
 # Files (see README.md): icon-NAME-SHAPE.svg, icon-NAME-SHAPE-SIZE.png, icon-NAME-SHAPE.ico, icons.svg (all of them
@@ -23,7 +23,7 @@ rm -f "$OUT"/icon-*
 
 one() {  # one NAME SHAPE PX FILE
   printf '{"name": "%s", "shape": "%s", "px": %s}' "$1" "$2" "$3" \
-    | th-tool process one.svg.th "${VARS[@]}" --var-file pick=- -o "$4" >/dev/null 2>&1
+    | th-tool process one.svg.th "${VARS[@]}" --var-file pick=- --png-background=transparent -o "$4" >/dev/null 2>&1
 }
 
 n=0
