@@ -8,7 +8,7 @@
          px     the width it gets, in px                                                                         -->
   <g th:fragment="icon(v, b, shape, px)"
      th:with="wide=${v.wide == true}, bg=${over.bg} ?: ${b.bg}, fg=${over.fg} ?: ${b.fg},
-              t=${v.word == null ? null : cu.text(v.word).bold().size((wide ? 170 : 200) * (v.word.length() == 1 ? 1.5 : 1.0)).fit(wide ? 560 : 172)},
+              t=${v.word == null ? null : cu.text(v.word).bold().size(wide ? (v.word.length() == 1 ? 255 : 170) : (v.word.length() == 1 ? 300 : 240)).fit(wide ? 560 : 236)},
               hc0=${t == null ? (wide ? 72 : 31) : (wide ? t.width() / 2 + 28 : 100)}, hc=${hc0 > 31 ? hc0 : 31},
               cx=${wide ? 512 : 256}, l=${cx - hc - 33}, r=${cx + hc + 33},
               need=${2 * (hc + (wide ? 200 : 225))},
@@ -28,7 +28,7 @@
         <path th:attr="d=|M${r} 128Q${r + 60} 256 ${r} 384|" d="M320 128Q380 256 320 384"/>
         <path th:attr="d=|M${r + 72} 112H${r + 120}V400H${r + 72}|" d="M392 112H440V400H392"/>
       </g>
-      <g th:if="${t != null}" th:attr="fill=${v.color}" fill="#ffffff"
+      <g th:if="${t != null}" th:attr="fill=${v.color}, stroke=${v.color}, stroke-width=${v.thicken == null ? 0 : v.thicken}" stroke-linejoin="round" fill="#ffffff"
          th:utext="${t.paths(cx, 256 + t.ascent() / 2, 'middle')}"></g>
       <g th:if="${t == null}" th:attr="stroke=${v.color}, transform=|translate(${cx - 256} 0)|" stroke="#8fc1ff" stroke-width="36" stroke-linecap="round"
          stroke-linejoin="round" fill="none" th:switch="${v.sign}">

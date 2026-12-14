@@ -23,7 +23,7 @@ rm -f "$OUT"/icon-*
 
 one() {  # one NAME SHAPE PX FILE
   printf '{"name": "%s", "shape": "%s", "px": %s}' "$1" "$2" "$3" \
-    | th-tool process one.svg.th "${VARS[@]}" --var-file pick=- --png-background=transparent -o "$4" >/dev/null 2>&1
+    | th-tool process one.svg.th "${VARS[@]}" --var-file pick=- --png-background=transparent -o "$4" >/dev/null
 }
 
 n=0
@@ -49,9 +49,9 @@ for name in $(q "#strings.listJoin(brand.variants.{name}, ' ')"); do
     done
   fi
 done
-th-tool process icons.svg.th "${VARS[@]}" -o "$OUT/icons.svg" >/dev/null 2>&1
-th-tool process matrix.svg.th "${VARS[@]}" -o "$OUT/matrix.svg" >/dev/null 2>&1
-th-tool process matrix.svg.th "${VARS[@]}" -o "$OUT/matrix.png" >/dev/null 2>&1
-th-tool process index.html.th "${VARS[@]}" -o "$OUT/index.html" >/dev/null 2>&1
-th-tool process README.md.th "${VARS[@]}" -o README.md >/dev/null 2>&1
+th-tool process icons.svg.th "${VARS[@]}" -o "$OUT/icons.svg" >/dev/null
+th-tool process matrix.svg.th "${VARS[@]}" -o "$OUT/matrix.svg" >/dev/null
+th-tool process matrix.svg.th "${VARS[@]}" -o "$OUT/matrix.png" >/dev/null
+th-tool process index.html.th "${VARS[@]}" -o "$OUT/index.html" >/dev/null
+th-tool process README.md.th "${VARS[@]}" -o README.md >/dev/null
 echo "$n icon files, icons.svg, matrix.svg, matrix.png and index.html in site/brand/; brand/README.md"
