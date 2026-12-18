@@ -24,6 +24,9 @@ Sources of https://krm-demo.org.
   - Math in `$...$` / `$$...$$` is rendered with KaTeX during the build; a formula that does not parse fails the build.
   - Proofs and long listings go in `<details markdown="1"><summary>Proof</summary> … </details>`; code blocks are highlighted.
   - `docs/figures/*.svg` are drawn by `scripts/Figures.java`, run by hand, results committed: `java -cp "$TH_TOOL_HOME/lib/*" scripts/Figures.java [name ...]` (Java and core-utils). Formulas in figures are SVG paths drawn by core-utils (`LaTeX`), bells are core-utils surfaces (`CuSurface`); the seeded noise and random points come from a port of NumPy's `default_rng`, so they match the articles' Python listings.
+  - `docs/figures/golden-*.svg` (the article golden-frogs) are drawn by `scripts/golden_figures.py`, plain Python with no
+    packages (`python3 scripts/golden_figures.py`), with the same conventions: no words, colours from the skin. The 3D bars
+    there use a third colour, `--fig-c`, which the skins do not define yet: its fallback is a green.
   - The full list of what an article may contain is at the top of `scripts/Article.java`.
 - `scripts/build.sh <target>` — the build used by both workflows: copies `site/` to `dist/`, generates the article pages,
   copies KaTeX's stylesheet and fonts to `dist/vendor/katex/`, and writes `dist/build-site.json`.

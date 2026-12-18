@@ -1,0 +1,284 @@
+# The golden ratio for frogs and sunflowers
+
+A frog hops up a staircase, a scheduler spreads tasks over time, a sunflower spreads its seeds around a circle. All
+three arrive at the same number, the golden ratio $\varphi = \frac{1 + \sqrt5}{2} \approx 1.618$. This article walks
+from the first problem to the last one, and stops at the pictures that turn up on the way.
+
+## 1. The frog on the stairs
+
+A frog sits at the foot of a staircase and hops up: one step at a time or two steps at once. In how many ways can it
+reach step number $N$?
+
+![The five ways to reach the fourth step](figures/golden-frog.svg)
+
+The five ways to reach the fourth step: blue arcs are hops of one step, orange arcs hops of two.
+
+There is no need to list the paths. The last hop to step $N$ starts either from step $N - 1$ or from step $N - 2$,
+and there is no other way. So the number of ways $W(N)$ is the sum of the two before it:
+
+$$W(N) = W(N - 1) + W(N - 2), \qquad W(1) = 1, \quad W(2) = 2.$$
+
+These are the Fibonacci numbers, $1, 2, 3, 5, 8, 13, 21, \dots$: $W(N) = F_{N+1}$ with $F_1 = F_2 = 1$.
+
+The problem is simple, but it has a catch for anyone who has not met dynamic programming. Written straight as a
+recursion, the function computes the same values again and again: about $\varphi^N$ calls, and at $N = 100$ the answer
+never comes. Dynamic programming keeps the last two answers and goes from the bottom up: $N$ steps and two numbers in
+memory.
+
+```python
+def ways_naive(n):                 # about φ^n calls: fine for 25, hopeless for 100
+    return 1 if n < 2 else ways_naive(n - 1) + ways_naive(n - 2)
+
+def ways(n):                       # dynamic programming: n steps, two numbers in memory
+    a, b = 1, 1                    # the ways to reach the steps n-2 and n-1
+    for _ in range(n - 1):
+        a, b = b, a + b
+    return b
+
+print([ways(n) for n in range(1, 11)])
+print(ways_naive(25), ways(25))
+print(ways(100))
+print(ways(41) / ways(40))
+```
+
+```text
+[1, 2, 3, 5, 8, 13, 21, 34, 55, 89]
+121393 121393
+573147844013817084101
+1.618033988749895
+```
+
+The last line is the ratio of two neighbouring answers. It already agrees with $\varphi$ in every digit
+[Python](https://www.python.org/){: .tech} prints.
+
+## 2. The golden ratio: a number whose fractional part is its reciprocal
+
+Why does the ratio of neighbouring Fibonacci numbers tend to $\varphi$? If $F_{n+1}/F_n \to x$, then
+$F_{n+1} = F_n + F_{n-1}$ gives $x = 1 + \frac1x$, that is
+
+$$x^2 = x + 1, \qquad \varphi = \frac{1 + \sqrt5}{2} \approx 1.6180339887.$$
+
+Divide $\varphi^2 = \varphi + 1$ by $\varphi$ and you get $\varphi = 1 + \frac1\varphi$. The fractional part of
+$\varphi$ is its own reciprocal:
+
+$$\frac1\varphi = \varphi - 1 \approx 0.6180339887.$$
+
+It is the only positive number with this property. This is the number the rest of the article uses, written
+$\alpha = \frac1\varphi = \frac{\sqrt5 - 1}{2}$. Stepping by $\varphi$ or by $\alpha$ around a circle gives the same
+points, because the two steps differ by exactly one full turn.
+
+## 3. How fast the Fibonacci numbers grow
+
+The Fibonacci numbers grow like the powers of $\varphi$. The exact formula (Binet's):
+
+$$F_n = \frac{\varphi^n - (-\alpha)^n}{\sqrt5}.$$
+
+The second term is below $\frac12$ from $n \ge 1$ on and melts away fast, so $F_n$ is simply $\varphi^n / \sqrt5$
+rounded to the nearest integer. For example, $\varphi^{10}/\sqrt5 \approx 55.004$ and $F_{10} = 55$. This is also
+where the $\varphi^N$ calls of the naive recursion come from: their number grows like the Fibonacci numbers
+themselves.
+
+<details markdown="1"><summary>Proof of Binet's formula</summary>
+
+Both $\varphi$ and $-\alpha = \frac{1 - \sqrt5}{2}$ are roots of $x^2 = x + 1$. So the sequences $\varphi^n$ and
+$(-\alpha)^n$ both follow the rule $L_{n+1} = L_n + L_{n-1}$: multiply $x^2 = x + 1$ by $x^{n-1}$. So does their
+difference divided by $\sqrt5$. Check the start: $n = 0$ gives $0$, $n = 1$ gives
+$\frac{\varphi + \alpha}{\sqrt5} = \frac{\sqrt5}{\sqrt5} = 1$. The same start and the same rule as $F_n$, so
+everything else agrees too. ∎
+
+</details>
+
+## 4. How to spread tasks over time without peaks
+
+Now a problem from our own work. A scheduler places runs into two-hour slots. Every run calls an outside service
+through a throttle that passes only so many calls a minute; whatever comes on top waits in a queue. Say a slot holds
+12,000 runs and the throttle is sized for the average flow with 5% to spare. We want the runs to come evenly at every
+moment while the slot fills, with no peaks.
+
+The first idea is to put each run at a random moment of the slot. But random points **clump by chance**: some stretch
+always gets more than the average. The worst excess grows like $\sqrt N$: about 130 extra runs at $N = 12{,}000$. The
+queue at the throttle reaches 46 calls, that is 26 seconds of waiting.
+
+It is better to do what the frog does: put every next run one step $\alpha$ further around the circle,
+
+$$x_k = \operatorname{frac}(k\alpha),$$
+
+where $\operatorname{frac}$ is the fractional part, "go around and start again", and $k$ is the number of the run in
+the slot. Such points are called quasi-random: nothing in them is random, and so there are no random clumps.
+
+![Thirty-four points on a circle: random and golden](figures/golden-circles.svg)
+
+The slot as a circle, 34 points. On the left random ones: crowded here, empty there. On the right
+$\operatorname{frac}(k\alpha)$: almost the marks of a ruler.
+
+For the golden points the worst excess grows like a logarithm: at most $2\log_\varphi N$ (12 at $N = 12{,}000$, in fact
+4.4). The queue at the same throttle stays under one and a half calls. Nothing can do better in order: W. Schmidt
+proved in 1972 that for every sequence the excess reaches $c \cdot \log N$ somewhere.
+
+<details markdown="1"><summary>Why the queue is at most the excess</summary>
+
+Say every stretch of the slot from $a$ to $b$ holds at most $N(b - a) + D$ runs, and the throttle passes $c \ge N$
+calls a slot. Take any moment $b$ and the last moment $a$ before it when the queue was empty. Since then the throttle
+has worked without a pause and passed $c(b - a)$ calls, while at most $N(b - a) + D$ came in. So the queue holds at
+most $D$. ∎
+
+</details>
+
+Why $\alpha$ in particular? The step $\frac12$ puts all points on two places, the step $0.62 = \frac{31}{50}$ on 50,
+the step $\pi - 3$ crowds them near 113 places for a long time, because $\pi \approx \frac{355}{113}$. The step has to
+be the number that fractions approximate worst. That is $\alpha$: its continued fraction is all ones.
+
+## 5. Three distances
+
+The golden points have a property no one expects. For every $N$ the distances between neighbours on the circle take
+**at most three values**. This is the three-distance theorem: H. Steinhaus conjectured it, and V. T. Sós, J. Surányi
+and S. Świerczkowski proved it in 1957–58. For the golden step the three values are known exactly. Let
+$F_m \le N \le F_{m+1}$ and $N = F_m + j$:
+
+| length | how many gaps |
+| --- | --- |
+| $\alpha^{m}$ (the shortest) | $j$ |
+| $\alpha^{m-1}$ (the medium) | $F_{m-2} + j$ |
+| $\alpha^{m-2} = \alpha^{m-1} + \alpha^{m}$ (the longest) | $F_{m-1} - j$ |
+
+For example, $N = 1000 = 987 + 13$ gives 13 gaps of $\alpha^{16}$, 390 of $\alpha^{15}$ and 597 of $\alpha^{14}$. The
+longest gap is always exactly $\varphi^2 \approx 2.62$ times the shortest. Random points spread their gaps along the
+exponential law: some almost zero, some $\ln N$ times the average.
+
+![The distances between neighbours: random and golden points](figures/golden-gaps.svg)
+
+12,000 points, the distance to the neighbour in units of the average. Grey bars are random points, blue ones golden
+points: three vertical lines, 0.49, 0.79 and 1.28.
+
+<details markdown="1"><summary>Proof</summary>
+
+Two facts are needed. First: a step of $F_h$ in number moves a point by exactly $\alpha^h$, because
+$F_h\alpha - F_{h-1} = (-1)^{h+1}\alpha^h$ (induction on $h$ from $\alpha^2 + \alpha = 1$). Second:
+$\alpha^{m-1} + \alpha^{m} = \alpha^{m-2}$.
+
+Induction on $N$, and the claim says not only the table but also who is whose neighbour. Call one direction around
+the circle "forward", so that a step of $F_m$ in number moves a point forward; then steps of $-F_{m-1}$ and of
+$F_{m-2}$ move it forward too. The claim: the next point forward from point $i$ is point $i + F_m$, at $\alpha^m$, if
+$i < j$; otherwise point $i - F_{m-1}$, at $\alpha^{m-1}$, if $i \ge F_{m-1}$; otherwise (for $j \le i < F_{m-1}$)
+point $i + F_{m-2}$, at $\alpha^{m-2}$. These three cases are the three rows of the table.
+
+At $N = 1$ there is one point, and its gap is the whole circle, $1 = \alpha^0$. The step from $N$ to $N + 1$: the new
+point $N = F_m + j$ is exactly $\alpha^m$ ahead of point $j$ (the first fact). Point $j$ is in the third case, the long
+gap $\alpha^{m-2}$ follows it, and the new point falls inside that gap. It cuts it into $\alpha^m$ and
+$\alpha^{m-2} - \alpha^m = \alpha^{m-1}$ (the second fact): one long gap becomes a short one and a medium one,
+nothing else changes, and the claim for $N + 1$ follows case by case. When $N$ reaches $F_{m+1}$, the third case is
+empty and everything starts again, one power lower. ∎
+
+</details>
+
+## 6. The ladder of distances and the stacks
+
+Call these three lengths with their counts **GRND(N)** (golden ratio neighbour distances). As a point of the
+segment $[0, 1]$ no length ever moves. All of them are rungs of one **ladder of distances**
+$1, \frac1\varphi, \frac1{\varphi^2}, \dots$, each rung $\varphi$ times shorter than the one before. GRND(N) is a window
+of three neighbouring rungs that slides one rung down at every Fibonacci number. Only the counts change.
+
+For every $N$ draw a row of bars: one bar per rung, its height the share of the gaps of that length. The colour is the
+role of the length at that $N$: orange the shortest, green the medium, blue the longest.
+
+![The share of the gaps of each length for every N from 2 to 89](figures/golden-stacks.svg)
+
+$N$ from 2 to 89, seen from the small $N$. Along each rung the bars pile up into a stack.
+
+![The same from the opposite side](figures/golden-stacks-back.svg)
+
+The same from the opposite side: from here the blue slopes show.
+
+Every stack is built the same way. The number of gaps of length $\alpha^e$ first grows by exactly 1 with every new
+point, then falls by exactly 1:
+
+$$c_e(N) = \begin{cases} N - F_e, & F_e \le N \le F_{e+2},\\ F_{e+3} - N, & F_{e+2} \le N \le F_{e+3}. \end{cases}$$
+
+The height of a bar is the share $c_e(N)/N$, so the roof of a stack is two hyperbolas:
+
+$$\frac{c_e(N)}{N} = 1 - \frac{F_e}{N} \quad\text{on the way up}, \qquad \frac{c_e(N)}{N} = \frac{F_{e+3}}{N} - 1 \quad\text{on the way down}.$$
+
+Every stack has a blue cap. The top is always at $N = F_{e+2}$, at exactly the moment the length becomes the longest.
+Its height $\frac{F_{e+1}}{F_{e+2}}$ tends to $\frac1\varphi \approx 61.8\%$. Orange turns green at $N = F_{e+1}$, at a
+height of about $\frac1{\varphi^2} \approx 38.2\%$.
+
+![One stack: the length φ⁻⁹ from N = 34 to N = 144](figures/golden-row.svg)
+
+A slice through one stack: the length $\alpha^9$ at every $N$ from 34 to 144. Dashed: the two hyperbolas of its roof.
+
+On a log scale of $N$ all stacks are the same. The way up takes two Fibonacci steps, the way down one, and every stack
+is the one before it, moved one rung.
+
+![The same stacks on a log scale of N](figures/golden-stacks-log.svg)
+
+$N$ from 2 to 377 on a log scale, every $N$ its own plate.
+
+## 7. Halving and chance, for comparison
+
+There is another quasi-random way: halve the gaps. The number $k$ is written in binary and read backwards after the
+point: $0, \frac12, \frac14, \frac34, \frac18, \dots$ It has a ladder of its own, $2^{-e}$, and at most two lengths at
+a time. Its stacks are two hyperbolas too, $2 - \frac{2^e}{N}$ and $\frac{2^{e+1}}{N} - 1$, but their top is 100%: at
+$N = 2^e$ all gaps are equal. Halving pulses: once per doubling of $N$ everything comes together into one length, then
+falls apart into two again.
+
+![Halving: the stacks for N from 2 to 128](figures/golden-stacks-bisection.svg)
+
+Halving, every $N$ from 2 to 128: orange the gaps already split, blue the ones not split yet, green the moment
+$N = 2^e$ when there is one length.
+
+![Halving, one stack: the length 1/32 from N = 16 to N = 64](figures/golden-row-bisection.svg)
+
+A slice through one stack of halving: the length $\frac1{32}$ from $N = 16$ to $N = 64$, its top 100% at $N = 32$.
+
+Random points have no ladder: their lengths are continuous. Put them into bins around the rungs $\varphi^{-e}$ and draw
+the expected share. Instead of stacks there are low, wide ridges: a bin never gets more than about 17.5% of the gaps
+(62% for the golden points), and a real random run also jumps around the expectation.
+
+![Random points: the expected share of the gaps in each bin](figures/golden-stacks-random.svg)
+
+Random points: the expected share of the gaps in each bin for $N$ from 2 to 89.
+
+![Random points, one bin: a run and the expectation](figures/golden-row-random.svg)
+
+One bin, around $\varphi^{-9}$, up to $N = 400$: grey bars are one random run, the line is the expectation
+$(1 - a)^{N-1} - (1 - b)^{N-1}$, where $[a, b)$ are the edges of the bin.
+
+## 8. Sunflowers and shells
+
+The golden points on a circle are a flattened sunflower. In H. Vogel's model (1979) seed number $k$ sits at the angle
+$2\pi k\alpha$, exactly our point $\operatorname{frac}(k\alpha)$, at the distance $\sqrt k$ from the centre, so that
+the seeds fill the disc evenly. The angle between seeds with neighbouring numbers is the "golden angle"
+$360° \cdot (1 - \alpha) \approx 137.5°$.
+
+![Vogel's sunflower: 987 seeds and their spirals](figures/golden-sunflower.svg)
+
+987 seeds of Vogel's sunflower. On the left the seeds whose numbers differ by 21 and by 34 are joined, on the right
+by 34 and by 55: 21 and 34 spirals, 34 and 55 spirals.
+
+The three distances of section 5 are the three families of spirals here. Seeds $k$ and $k + F_m$ are almost on one
+ray, because $F_m\alpha$ is almost an integer, so they line up into spirals, exactly $F_m$ of them. From the centre
+out the sunflower switches from the pair 21 and 34 to 34 and 55, then to 55 and 89, at the same Fibonacci numbers where
+our stacks change.
+
+Why does the plant choose $\alpha$? A new primordium appears in the largest free gap at the edge of the bud
+(Hofmeister's rule). S. Douady and Y. Couder reproduced it in 1992 with drops of a ferrofluid: at the right rate of
+growth the angle settles at 137.5° by itself. The reason is ours: this step cuts the largest gap in the ratio
+$\varphi : 1$ and never makes clumps. The scales of pine cones and pineapples sit the same way.
+
+And the shells? The shell of the nautilus is a true logarithmic spiral, but not a golden one, despite a popular
+legend. C. Falbo measured shells in 2005: a quarter turn makes the spiral grow about 1.33 times, not
+$\varphi \approx 1.618$ times. That takes nothing away from its beauty.
+
+## References
+
+- V. T. Sós. On the distribution mod 1 of the sequence $n\alpha$. Ann. Univ. Sci. Budapest, Eötvös Sect. Math. 1
+  (1958), 127–134.
+- S. Świerczkowski. On successive settings of an arc on the circumference of a circle. Fund. Math. 46 (1958), 187–189.
+- W. M. Schmidt. Irregularities of distribution VII. Acta Arithmetica 21 (1972), 45–50.
+- L. Kuipers, H. Niederreiter. Uniform Distribution of Sequences. Wiley, 1974.
+- D. E. Knuth. The Art of Computer Programming, vol. 3: Sorting and Searching, §6.4 (the three-distance theorem and
+  Fibonacci hashing). Addison-Wesley.
+- H. Vogel. A better way to construct the sunflower head. Mathematical Biosciences 44 (1979), 179–189.
+- S. Douady, Y. Couder. Phyllotaxis as a physical self-organized growth process. Physical Review Letters 68 (1992),
+  2098–2101.
+- C. Falbo. The golden ratio: a contrary viewpoint. The College Mathematics Journal 36 (2005), 123–134.

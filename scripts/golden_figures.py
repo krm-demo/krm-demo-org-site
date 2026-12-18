@@ -1,0 +1,358 @@
+"""The figures of docs/golden-frogs.<lang>.md, written as SVG into docs/figures/golden-*.svg.
+
+    usage:  python3 scripts/golden_figures.py        (from the repository root; plain Python 3, no packages)
+
+The same conventions as scripts/Figures.java: no words in a figure, only numbers and symbols, so one file serves every
+language; colours are CSS variables with fallbacks (var(--fig-a,#1456b8)), so on the site the skin supplies them and
+on GitHub the fallbacks are used. The three roles of a gap length (shortest, medium, longest) are --fig-b, --fig-c and
+--fig-a; --fig-c is not defined by the skins yet, its fallback is a green that reads on light and dark skins.
+
+The 3D bars are a painter's algorithm: the bars are sorted by the depth of their footprint (equal footprints on a
+grid, so the order is exact) and the faces of each bar are drawn from back to front, so a bar behind never covers a bar
+in front. The random points use a seeded generator, so the files do not change from run to run.
+"""
+import math
+import os
+import random
+
+OUT = os.path.join("docs", "figures")
+INK, GRID, BG = "var(--fig-ink,#222)", "var(--fig-grid,#ccc)", "var(--fig-bg,#fff)"
+A, B, C = "var(--fig-a,#1456b8)", "var(--fig-b,#c2410c)", "var(--fig-c,#0a8f6a)"
+SHORT, MEDIUM, LONG = B, C, A
+ALPHA = (math.sqrt(5) - 1) / 2
+FIB = [0, 1]
+while len(FIB) < 40:
+    FIB.append(FIB[-1] + FIB[-2])
+SUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
+
+
+def f1(x):
+    return f"{x:.1f}"
+
+
+def save(name, w, h, parts):
+    with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
+        f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
+                f'font-family="system-ui, sans-serif">\n')
+        f.write("\n".join(parts))
+        f.write("\n</svg>\n")
+    print("docs/figures/" + name)
+
+
+def text(x, y, s, size=12, anchor="middle", color=INK):
+    s = s.replace("&", "&amp;").replace("<", "&lt;")
+    return f'<text x="{f1(x)}" y="{f1(y)}" font-size="{size}" text-anchor="{anchor}" style="fill:{color}">{s}</text>'
+
+
+def line(x1, y1, x2, y2, color=INK, width=1.0, dash=None):
+    d = f";stroke-dasharray:{dash}" if dash else ""
+    return (f'<line x1="{f1(x1)}" y1="{f1(y1)}" x2="{f1(x2)}" y2="{f1(y2)}" '
+            f'style="stroke:{color};stroke-width:{width}{d}"/>')
+
+
+def poly(pts, fill, opacity=None, stroke=None):
+    o = f";fill-opacity:{opacity}" if opacity is not None else ""
+    s = f";stroke:{stroke};stroke-width:0.3" if stroke else ""
+    return f'<polygon points="{" ".join(f1(x) + "," + f1(y) for x, y in pts)}" style="fill:{fill}{o}{s}"/>'
+
+
+# ---------------------------------------------------------------------------------------------------------- the data
+
+def golden(n):
+    """GRND(n): {e: count} of the gaps alpha^e between the first n golden-ratio points; at most three e."""
+    m = 2
+    while FIB[m + 1] <= n:
+        m += 1
+    j = n - FIB[m]
+    return {e: c for e, c in ((m, j), (m - 1, FIB[m - 2] + j), (m - 2, FIB[m - 1] - j)) if c > 0}
+
+
+def bisection(n):
+    """{e: count} of the gaps 2^-e between the first n bisection points; at most two e."""
+    m = n.bit_length() - 1
+    j = n - 2 ** m
+    return {e: c for e, c in ((m + 1, 2 * j), (m, 2 ** m - j)) if c > 0}
+
+
+def random_expected(n):
+    """{e: expected count} of the gaps of n uniform random points in [alpha^(e+1/2), alpha^(e-1/2)):
+    every gap is Beta(1, n-1), so P(a <= gap < b) = (1-a)^(n-1) - (1-b)^(n-1)."""
+    out = {}
+    for e in range(0, 40):
+        a, b = ALPHA ** (e + 0.5), min(1.0, ALPHA ** (e - 0.5))
+        p = (1 - a) ** (n - 1) - (1 - b) ** (n - 1)
+        if p >= 0.01:
+            out[e] = n * p
+    return out
+
+
+def role_golden(e, cnt):
+    return [SHORT, MEDIUM, LONG][sorted(cnt, reverse=True).index(e)]
+
+
+def role_bisection(e, cnt):
+    return MEDIUM if len(cnt) == 1 else (SHORT if e == max(cnt) else LONG)
+
+
+# ------------------------------------------------------------------------------------------------------- 3D, by hand
+
+class View:
+    """An orthographic camera like matplotlib's: azimuth and elevation in degrees, the box scaled to 4 : 4 : 3."""
+
+    def __init__(self, elev, azim, xr, yr, zr):
+        a, b = math.radians(azim), math.radians(elev)
+        self.r = (-math.sin(a), math.cos(a), 0.0)
+        self.u = (-math.sin(b) * math.cos(a), -math.sin(b) * math.sin(a), math.cos(b))
+        self.d = (math.cos(b) * math.cos(a), math.cos(b) * math.sin(a), math.sin(b))
+        self.xr, self.yr, self.zr = xr, yr, zr
+
+    def norm(self, x, y, z):
+        (x0, x1), (y0, y1), (z0, z1) = self.xr, self.yr, self.zr
+        return ((x - x0) / (x1 - x0) - 0.5, (y - y0) / (y1 - y0) - 0.5, 0.75 * ((z - z0) / (z1 - z0) - 0.5))
+
+    def p(self, x, y, z):
+        v = self.norm(x, y, z)
+        dot = lambda w: v[0] * w[0] + v[1] * w[1] + v[2] * w[2]
+        return dot(self.r), -dot(self.u), dot(self.d)   # screen x, screen y (down), depth (bigger = nearer)
+
+
+def bars_figure(name, rows, colour, view_args, yticks, ylog, base, size=(640, 470)):
+    """rows: [(y, half depth, n, {e: count})]; one bar per (row, e), height = share of the gaps in %."""
+    W, H = size
+    bars = [(e, y, d, 100.0 * c / n, colour(e, cnt)) for y, d, n, cnt in rows for e, c in cnt.items()]
+    es = sorted({b[0] for b in bars})
+    xr, yr = (es[0] - 0.6, es[-1] + 0.6), (rows[0][0] - rows[0][1], rows[-1][0] + rows[-1][1])
+    v = View(*view_args, xr, yr, (0, 100))
+    corners = [v.p(x, y, z) for x in xr for y in yr for z in (0, 100)]
+    sx0, sx1 = min(c[0] for c in corners), max(c[0] for c in corners)
+    sy0, sy1 = min(c[1] for c in corners), max(c[1] for c in corners)
+    pad = 44
+    k = min((W - 2 * pad) / (sx1 - sx0), (H - 2 * pad) / (sy1 - sy0))
+    ox, oy = pad + ((W - 2 * pad) - k * (sx1 - sx0)) / 2 - k * sx0, pad + ((H - 2 * pad) - k * (sy1 - sy0)) / 2 - k * sy0
+    S = lambda x, y, z: (ox + k * v.p(x, y, z)[0], oy + k * v.p(x, y, z)[1])
+    D = lambda x, y, z: v.p(x, y, z)[2]
+    parts = []
+    # the floor axes and their numbers (behind the bars)
+    x_near = xr[0] if D(xr[0], 0.5 * sum(yr), 0) > D(xr[1], 0.5 * sum(yr), 0) else xr[1]
+    y_near = yr[0] if D(0.5 * sum(xr), yr[0], 0) > D(0.5 * sum(xr), yr[1], 0) else yr[1]
+    parts.append(line(*S(xr[0], y_near, 0), *S(xr[1], y_near, 0), INK, 1))
+    parts.append(line(*S(x_near, yr[0], 0), *S(x_near, yr[1], 0), INK, 1))
+    x_far = xr[1] if x_near == xr[0] else xr[0]
+    y_far = yr[1] if y_near == yr[0] else yr[0]
+    zaxis = [line(*S(x_far, y_near, 0), *S(x_far, y_near, 100), INK, 1)]
+    for z in (0, 50, 100):
+        px, py = S(x_far, y_near, z)
+        zaxis.append(line(px, py, px + 5, py, INK, 1))
+        zaxis.append(text(px + 9, py + 4, f"{z}%", 11, "start"))
+    step = max(1, len(es) // 10)
+    for e in es[::step]:
+        px, py = S(e, y_near, 0)
+        qx, qy = S(e, y_near + (y_near - y_far) * 0.04, 0)
+        parts.append(line(px, py, qx, qy, INK, 1))
+        parts.append(text(qx + (qx - px) * 2.2, qy + (qy - py) * 2.2 + 4, base + f"-{e}".translate(SUP), 10))
+    for t in yticks:
+        y = math.log10(t) if ylog else t
+        px, py = S(x_near, y, 0)
+        qx, qy = S(x_near + (x_near - x_far) * 0.03, y, 0)
+        parts.append(line(px, py, qx, qy, INK, 1))
+        parts.append(text(qx + (qx - px) * 2.6, qy + (qy - py) * 2.6 + 4, str(t), 10))
+    W2 = 0.3
+    cls = {SHORT: "gs", MEDIUM: "gm", LONG: "gl"}
+    parts.insert(0, "<style>.gs{fill:%s;stroke:%s}.gm{fill:%s;stroke:%s}.gl{fill:%s;stroke:%s}"
+                    ".gs,.gm,.gl{stroke-width:.3}.gd{fill:#000;fill-opacity:.36}.ge{fill:#000;fill-opacity:.18}</style>"
+                 % (SHORT, SHORT, MEDIUM, MEDIUM, LONG, LONG))
+    boxes = []
+    for e, y, d, h, col in bars:
+        x0, x1, y0, y1 = e - W2, e + W2, y - d, y + d
+        xs_ = x0 if D(x0, y, 0) > D(x1, y, 0) else x1               # the side of the bar that faces the eye
+        ys_ = y0 if D(e, y0, 0) > D(e, y1, 0) else y1
+        faces = [([(xs_, y0, 0), (xs_, y1, 0), (xs_, y1, h), (xs_, y0, h)], "gd"),
+                 ([(x0, ys_, 0), (x1, ys_, 0), (x1, ys_, h), (x0, ys_, h)], "ge"),
+                 ([(x0, y0, h), (x1, y0, h), (x1, y1, h), (x0, y1, h)], None)]
+        boxes.append((D(e, y, 0), cls[col], faces))
+    boxes.sort(key=lambda b: b[0])                                  # far bars first, the near ones are painted over
+    for _, c, faces in boxes:
+        for pts, dark in faces:
+            d = "M" + "L".join(f1(px) + " " + f1(py) for px, py in (S(*q) for q in pts)) + "Z"
+            parts.append(f'<path class="{c}" d="{d}"/>')
+            if dark:
+                parts.append(f'<path class="{dark}" d="{d}"/>')
+    parts += zaxis                                                  # the vertical axis on top of the bars
+    save(name, W, H, parts)
+
+
+# ------------------------------------------------------------------------------------------------- 2D charts, plain
+
+def chart(name, xs, hs, cols, x0, x1, ymax, xticks, curves, notes, xlog=False, bar_w=None, size=(640, 300)):
+    W, H = size
+    L, R, T, Bm = 50, 16, 16, 36
+    X = (lambda x: L + (math.log(x) - math.log(x0)) / (math.log(x1) - math.log(x0)) * (W - L - R)) if xlog else \
+        (lambda x: L + (x - x0) / (x1 - x0) * (W - L - R))
+    Y = lambda y: H - Bm - y / ymax * (H - T - Bm)
+    parts = []
+    for y in range(0, int(ymax) + 1, 20 if ymax > 60 else 10):
+        parts.append(line(L, Y(y), W - R, Y(y), GRID, 0.6))
+        parts.append(text(L - 6, Y(y) + 4, f"{y}%", 10, "end"))
+    for i, (x, h) in enumerate(zip(xs, hs)):
+        if xlog:
+            xa, xb = X(x - 0.5), X(x + 0.5)
+        else:
+            w = bar_w or 0.9
+            xa, xb = X(x - w / 2), X(x + w / 2)
+        parts.append(f'<rect x="{f1(xa)}" y="{f1(Y(h))}" width="{f1(max(0.6, xb - xa - 0.3))}" '
+                     f'height="{f1(Y(0) - Y(h))}" style="fill:{cols[i]}"/>')
+    for pts, dash in curves:
+        d = " ".join(("M" if i == 0 else "L") + f1(X(x)) + "," + f1(Y(y)) for i, (x, y) in enumerate(pts))
+        parts.append(f'<path d="{d}" style="fill:none;stroke:{INK};stroke-width:1.4'
+                     + (f';stroke-dasharray:{dash}' if dash else "") + '"/>')
+    parts.append(line(L, Y(0), W - R, Y(0), INK, 1))
+    for t in xticks:
+        parts.append(line(X(t), Y(0), X(t), Y(0) + 4, INK, 1))
+        parts.append(text(X(t), Y(0) + 17, str(t), 10))
+    for x, y, s, anchor in notes:
+        parts.append(text(X(x), Y(y), s, 12, anchor))
+    save(name, W, H, parts)
+
+
+# ------------------------------------------------------------------------------------------------------ the figures
+
+def frog():
+    """The five ways of the frog to step 4: rows of jumps of 1 or 2."""
+    ways = [[1, 1, 1, 1], [2, 1, 1], [1, 2, 1], [1, 1, 2], [2, 2]]
+    W, H, L, dx, dy = 640, 300, 120, 100, 54
+    parts = []
+    for r, w in enumerate(ways):
+        y = 40 + r * dy
+        for s in range(5):
+            parts.append(f'<circle cx="{L + s * dx}" cy="{y}" r="4" style="fill:{INK}"/>')
+        pos = 0
+        for j in w:
+            x1, x2 = L + pos * dx, L + (pos + j) * dx
+            hgt = 16 if j == 1 else 30
+            parts.append(f'<path d="M{x1},{y - 6} Q{(x1 + x2) / 2},{y - 6 - 2 * hgt} {x2},{y - 6}" '
+                         f'style="fill:none;stroke:{A if j == 1 else B};stroke-width:2"/>')
+            pos += j
+    for s in range(5):
+        parts.append(text(L + s * dx, H - 12, str(s), 12))
+    save("golden-frog.svg", W, H, parts)
+
+
+def circles(n=34):
+    rnd = random.Random(7)
+    W, H, R = 640, 300, 120
+    parts = []
+    for cx, pts, col in ((165, [rnd.random() for _ in range(n)], B), (475, [(k * ALPHA) % 1 for k in range(n)], A)):
+        parts.append(f'<circle cx="{cx}" cy="150" r="{R}" style="fill:none;stroke:{INK};stroke-width:1.5"/>')
+        for t in pts:
+            a = 2 * math.pi * t - math.pi / 2
+            parts.append(f'<circle cx="{f1(cx + R * math.cos(a))}" cy="{f1(150 + R * math.sin(a))}" r="4" style="fill:{col}"/>')
+    save("golden-circles.svg", W, H, parts)
+
+
+def gaps_histogram(n=12000):
+    rnd = random.Random(7)
+    def gaps(pts):
+        s = sorted(pts)
+        return [n * (b - a) for a, b in zip(s, s[1:] + [s[0] + 1])]
+    def hist(g):
+        h = [0] * 40
+        for v in g:
+            if v < 4:
+                h[int(v / 0.1)] += 1
+        return [100 * c / n for c in h]
+    hr, hg = hist(gaps([rnd.random() for _ in range(n)])), hist(gaps([(k * ALPHA) % 1 for k in range(n)]))
+    xs = [i * 0.1 + 0.05 for i in range(40)]
+    W, H, L, R, T, Bm = 640, 280, 50, 16, 16, 36
+    X = lambda x: L + x / 4 * (W - L - R)
+    Y = lambda y: H - Bm - y / 50 * (H - T - Bm)
+    parts = [line(L, Y(y), W - R, Y(y), GRID, 0.6) for y in range(0, 51, 10)]
+    parts += [text(L - 6, Y(y) + 4, f"{y}%", 10, "end") for y in range(0, 51, 10)]
+    for x, r, g in zip(xs, hr, hg):
+        parts.append(f'<rect x="{f1(X(x - 0.045))}" y="{f1(Y(r))}" width="{f1(X(0.09) - X(0))}" height="{f1(Y(0) - Y(r))}" style="fill:{GRID}"/>')
+        if g:
+            parts.append(f'<rect x="{f1(X(x - 0.045))}" y="{f1(Y(g))}" width="{f1(X(0.09) - X(0))}" height="{f1(Y(0) - Y(g))}" style="fill:{A}"/>')
+    parts.append(line(L, Y(0), W - R, Y(0), INK, 1))
+    for t in range(5):
+        parts.append(line(X(t), Y(0), X(t), Y(0) + 4, INK, 1))
+        parts.append(text(X(t), Y(0) + 17, str(t), 10))
+    save("golden-gaps.svg", W, H, parts)
+
+
+def stacks():
+    rows = [(n, 0.45, n, golden(n)) for n in range(2, 90)]
+    ticks = [2, 13, 21, 34, 55, 89]
+    bars_figure("golden-stacks.svg", rows, role_golden, (22, -30), ticks, False, "φ")
+    bars_figure("golden-stacks-back.svg", rows, role_golden, (18, 150), ticks, False, "φ")
+    rows = [(math.log10(n), 0.45 * (math.log10(n + 0.5) - math.log10(n - 0.5)), n, golden(n)) for n in range(2, 378)]
+    bars_figure("golden-stacks-log.svg", rows, role_golden, (45, -65), [5, 13, 34, 89, 233, 377], True, "φ")
+    rows = [(n, 0.45, n, bisection(n)) for n in range(2, 129)]
+    bars_figure("golden-stacks-bisection.svg", rows, role_bisection, (22, -30), [2, 16, 32, 64, 128], False, "2")
+    rows = [(n, 0.45, n, random_expected(n)) for n in range(2, 90)]
+    bars_figure("golden-stacks-random.svg", rows, lambda e, c: A, (22, -30), ticks, False, "φ")
+
+
+def rows():
+    e = 9
+    a, b, c, d = FIB[e], FIB[e + 1], FIB[e + 2], FIB[e + 3]
+    xs, hs, cs = [], [], []
+    for n in range(a, d + 1):
+        cnt = golden(n)
+        if e in cnt:
+            xs.append(n); hs.append(100 * cnt[e] / n); cs.append(role_golden(e, cnt))
+    up = [(n / 4, 100 * (1 - a / (n / 4))) for n in range(4 * a, 4 * c + 1)]
+    down = [(n / 4, 100 * (d / (n / 4) - 1)) for n in range(4 * c, 4 * d + 1)]
+    notes = [(a + 0.3 * (c - a), 100 * (1 - a / (a + 0.3 * (c - a))) + 8, f"1 − {a}/N", "end"),
+             (c + 0.45 * (d - c), 100 * (d / (c + 0.45 * (d - c)) - 1) + 6, f"{d}/N − 1", "start"),
+             (c, 100 * b / c + 6, f"{b}/{c} ≈ 1/φ", "middle")]
+    chart("golden-row.svg", xs, hs, cs, a - 2, d + 2, 80, [a, b, c, d], [(up, "5,4"), (down, "5,4")], notes)
+    # bisection: the gap 1/32, from N = 16 to 64
+    e2 = 5
+    a2, c2, d2 = 2 ** (e2 - 1), 2 ** e2, 2 ** (e2 + 1)
+    xs, hs, cs = [], [], []
+    for n in range(a2, d2 + 1):
+        cnt = bisection(n)
+        if e2 in cnt:
+            xs.append(n); hs.append(100 * cnt[e2] / n); cs.append(role_bisection(e2, cnt))
+    up = [(n / 4, 100 * (2 - c2 / (n / 4))) for n in range(4 * a2, 4 * c2 + 1)]
+    down = [(n / 4, 100 * (d2 / (n / 4) - 1)) for n in range(4 * c2, 4 * d2 + 1)]
+    notes = [(a2 + 0.35 * (c2 - a2), 100 * (2 - c2 / (a2 + 0.35 * (c2 - a2))) + 8, f"2 − {c2}/N", "end"),
+             (c2 + 0.4 * (d2 - c2), 100 * (d2 / (c2 + 0.4 * (d2 - c2)) - 1) + 6, f"{d2}/N − 1", "start")]
+    chart("golden-row-bisection.svg", xs, hs, cs, a2 - 1, d2 + 1, 100, [a2, c2, d2], [(up, "5,4"), (down, "5,4")], notes)
+    # uniform random: one run and the expectation, the bin around alpha^9, N up to 400
+    lo, hi = ALPHA ** 9.5, ALPHA ** 8.5
+    rnd = random.Random(7)
+    pts, xs, hs = [], [], []
+    import bisect as bs
+    for n in range(1, 401):
+        bs.insort(pts, rnd.random())
+        if n >= 2:
+            g = [q - p for p, q in zip(pts, pts[1:])] + [pts[0] + 1 - pts[-1]]
+            xs.append(n); hs.append(100 * sum(lo <= x < hi for x in g) / n)
+    ex = [(n, 100 * ((1 - lo) ** (n - 1) - (1 - hi) ** (n - 1))) for n in range(2, 401)]
+    chart("golden-row-random.svg", xs, hs, [GRID] * len(xs), 0, 402, 40, [2, 100, 200, 300, 400], [(ex, None)], [])
+
+
+def sunflower(n=987):
+    W, H = 640, 330
+    parts = []
+    for cx, (f1_, f2_, c1, c2) in ((165, (21, 34, SHORT, MEDIUM)), (475, (34, 55, MEDIUM, LONG))):
+        p = [(cx + 4.8 * math.sqrt(k) * math.cos(2 * math.pi * k * ALPHA),
+              165 + 4.8 * math.sqrt(k) * math.sin(2 * math.pi * k * ALPHA)) for k in range(n)]
+        for f, c in ((f1_, c1), (f2_, c2)):
+            d = "".join(f"M{f1(p[k][0])} {f1(p[k][1])}L{f1(p[k + f][0])} {f1(p[k + f][1])}"
+                        for k in range(n - f) if math.sqrt(k) >= 0.35 * math.sqrt(n))
+            parts.append(f'<path d="{d}" style="fill:none;stroke:{c};stroke-width:0.8"/>')
+        d = "".join(f"M{f1(x - 1.6)} {f1(y)}a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0" for x, y in p)
+        parts.append(f'<path d="{d}" style="fill:{INK}"/>')
+    save("golden-sunflower.svg", W, H, parts)
+
+
+if __name__ == "__main__":
+    if not os.path.isdir(OUT):
+        raise SystemExit("run from the repository root: no " + OUT)
+    frog()
+    circles()
+    gaps_histogram()
+    stacks()
+    rows()
+    sunflower()
