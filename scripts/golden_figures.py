@@ -347,11 +347,26 @@ def sunflower(n=987):
     save("golden-sunflower.svg", W, H, parts)
 
 
+def chords(n=55):
+    """The chord from each golden point to the next one: all the same length, all touching one inner circle."""
+    W, H, R, cx, cy = 640, 300, 130, 320, 150
+    xy = lambda t: (cx + R * math.cos(2 * math.pi * t - math.pi / 2), cy + R * math.sin(2 * math.pi * t - math.pi / 2))
+    pts = [(k * ALPHA) % 1 for k in range(n)]
+    d = "".join(f"M{f1(xy(a)[0])} {f1(xy(a)[1])}L{f1(xy(b)[0])} {f1(xy(b)[1])}" for a, b in zip(pts, pts[1:]))
+    r = R * math.cos(math.pi * (1 - ALPHA))
+    parts = [f'<circle cx="{cx}" cy="{cy}" r="{R}" style="fill:none;stroke:{INK};stroke-width:1.5"/>',
+             f'<path d="{d}" style="fill:none;stroke:{B};stroke-width:0.9;stroke-opacity:0.8"/>',
+             f'<circle cx="{cx}" cy="{cy}" r="{f1(r)}" style="fill:none;stroke:{A};stroke-width:1.5;stroke-dasharray:5,4"/>']
+    parts += [f'<circle cx="{f1(xy(t)[0])}" cy="{f1(xy(t)[1])}" r="3.2" style="fill:{A}"/>' for t in pts]
+    save("golden-chords.svg", W, H, parts)
+
+
 if __name__ == "__main__":
     if not os.path.isdir(OUT):
         raise SystemExit("run from the repository root: no " + OUT)
     frog()
     circles()
+    chords()
     gaps_histogram()
     stacks()
     rows()

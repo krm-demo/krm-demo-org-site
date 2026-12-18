@@ -111,6 +111,18 @@ the slot. Such points are called quasi-random: nothing in them is random, and so
 The slot as a circle, 34 points. On the left random ones: crowded here, empty there. On the right
 $\operatorname{frac}(k\alpha)$: almost the marks of a ruler.
 
+Join each point to the next one with a chord. All the chords come out the same length: each one spans the same golden
+angle $360° \cdot (1 - \alpha) \approx 137.5°$. So all of them touch one inner circle, of radius
+
+$$r = R\cos\frac{\pi}{\varphi^2} \approx 0.362\,R.$$
+
+![The chords from each golden point to the next one, and the circle they touch](figures/golden-chords.svg)
+
+55 points and the chords between neighbouring numbers. Dashed: the circle that every chord touches.
+
+And $\frac{\pi}{\varphi^2} = 1.19998\ldots$ is almost exactly 1.2 radians. The number 12 has turned up on this site
+before: at [the Torricelli point](torricelli.en.md) three roads meet at 120°. A coincidence, of course.
+
 For the golden points the worst excess grows like a logarithm: at most $2\log_\varphi N$ (12 at $N = 12{,}000$, in fact
 4.4). The queue at the same throttle stays under one and a half calls. Nothing can do better in order: W. Schmidt
 proved in 1972 that for every sequence the excess reaches $c \cdot \log N$ somewhere.
