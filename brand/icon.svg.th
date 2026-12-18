@@ -2,7 +2,8 @@
   <!-- The krm-demo logo [( )] with a sign or a word inside, the drawing of the site icon (scripts/Favicons.java) at
        8 times its size. A natural template: opened as it is, this file shows the plain [( - )] logo; th-tool draws
        every variant of brand.json from the fragment "icon" (see make-icons.sh).
-         v      a variant of brand.json (name, sign or word, color, wide)
+         v      a variant of brand.json (name, sign or word, color, wide; wordSize / wordFit for bigger letters,
+                and then the brackets move apart to fit the word)
          b      brand.json (bg, fg); over.bg / over.fg replace them for one run
          shape  rounded (the site's corner radius), circle (for places that crop to a circle), square (full bleed)
          px     the width it gets, in px                                                                         -->
@@ -10,8 +11,8 @@
      th:with="wide=${v.wide == true}, bg=${over.bg} ?: ${b.bg}, fg=${over.fg} ?: ${b.fg},
               short=${v.word != null and v.word.length() &lt;= 2},
               big=${wide and not short},
-              t=${v.word == null ? null : cu.text(v.word).bold().size(big ? 170 : (v.word.length() == 1 ? 300 : 240)).fit(big ? 560 : 236)},
-              hc0=${t == null ? (wide ? 72 : 31) : (big ? t.width() / 2 + 28 : 100)}, hc=${hc0 > 31 ? hc0 : 31},
+              t=${v.word == null ? null : cu.text(v.word).bold().size(v.wordSize != null ? v.wordSize : (big ? 170 : (v.word.length() == 1 ? 300 : 240))).fit(v.wordFit != null ? v.wordFit : (big ? 560 : 236))},
+              hc0=${t == null ? (wide ? 72 : 31) : (big or v.wordSize != null ? t.width() / 2 + 28 : 100)}, hc=${hc0 > 31 ? hc0 : 31},
               cx=${wide ? 512 : 256}, l=${cx - hc - 33}, r=${cx + hc + 33},
               need=${2 * (hc + (big ? 200 : 225))},
               w=${wide ? (need > 1024 ? need : 1024) : (need > 512 ? need : 512)},
