@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" font-family="system-ui, sans-serif">
+<circle cx="120" cy="40" r="4" style="fill:var(--fig-ink,#222)"/>
+<circle cx="220" cy="40" r="4" style="fill:var(--fig-ink,#222)"/>
+<circle cx="320" cy="40" r="4" style="fill:var(--fig-ink,#222)"/>
+<circle cx="420" cy="40" r="4" style="fill:var(--fig-ink,#222)"/>
+<circle cx="520" cy="40" r="4" style="fill:var(--fig-ink,#222)"/>
+<path d="M120,34 Q170.0,2 220,34" style="fill:none;stroke:var(--fig-a,#1456b8);stroke-width:2"/>
+<path d="M220,34 Q270.0,2 320,34" style="fill:none;stroke:var(--fig-a,#1456b8);stroke-width:2"/>
+<path d="M320,34 Q370.0,2 420,34" style="fill:none;stroke:var(--fig-a,#1456b8);stroke-width:2"/>
+<path d="M420,34 Q470.0,2 520,34" style="fill:none;stroke:var(--fig-a,#1456b8);stroke-width:2"/>
+<circle cx="120" cy="94" r="4" style="fill:var(--fig-ink,#222)"/>
+<circle cx="220" cy="94" r="4" style="fill:var(--fig-ink,#222)"/>
+<circle cx="320" cy="94" r="4" style="fill:var(--fig-ink,#222)"/>
+<circle cx="420" cy="94" r="4" style="fill:var(--fig-ink,#222)"/>
+<circle cx="520" cy="94" r="4" style="fill:var(--fig-ink,#222)"/>
+<path d="M120,88 Q220.0,28 320,88" style="fill:none;stroke:var(--fig-b,#c2410c);stroke-width:2"/>
+<path d="M320,88 Q370.0,56 420,88" style="fill:none;stroke:var(--fig-a,#1456b8);stroke-width:2"/>
+<path d="M420,88 Q470.0,56 520,88" style="fill:none;stroke:var(--fig-a,#1456b8);stroke-width:2"/>
+<circle cx="120" cy="148" r="4" style="fill:var(--fig-ink,#222)"/>
+<circle cx="220" cy="148" r="4" style="fill:var(--fig-ink,#222)"/>
+<circle cx="320" cy="148" r="4" style="fill:var(--fig-ink,#222)"/>
+<circle cx="420" cy="148" r="4" style="fill:var(--fig-ink,#222)"/>
+<circle cx="520" cy="148" r="4" style="fill:var(--fig-ink,#222)"/>
+<path d="M120,142 Q170.0,110 220,142" style="fill:none;stroke:var(--fig-a,#1456b8);stroke-width:2"/>
+<path d="M220,142 Q320.0,82 420,142" style="fill:none;stroke:var(--fig-b,#c2410c);stroke-width:2"/>
+<path d="M420,142 Q470.0,110 520,142" style="fill:none;stroke:var(--fig-a,#1456b8);stroke-width:2"/>
+<circle cx="120" cy="202" r="4" style="fill:var(--fig-ink,#222)"/>
+<circle cx="220" cy="202" r="4" style="fill:var(--fig-ink,#222)"/>
+<circle cx="320" cy="202" r="4" style="fill:var(--fig-ink,#222)"/>
+<circle cx="420" cy="202" r="4" style="fill:var(--fig-ink,#222)"/>
+<circle cx="520" cy="202" r="4" style="fill:var(--fig-ink,#222)"/>
+<path d="M120,196 Q170.0,164 220,196" style="fill:none;stroke:var(--fig-a,#1456b8);stroke-width:2"/>
+<path d="M220,196 Q270.0,164 320,196" style="fill:none;stroke:var(--fig-a,#1456b8);stroke-width:2"/>
+<path d="M320,196 Q420.0,136 520,196" style="fill:none;stroke:var(--fig-b,#c2410c);stroke-width:2"/>
+<circle cx="120" cy="256" r="4" style="fill:var(--fig-ink,#222)"/>
+<circle cx="220" cy="256" r="4" style="fill:var(--fig-ink,#222)"/>
+<circle cx="320" cy="256" r="4" style="fill:var(--fig-ink,#222)"/>
+<circle cx="420" cy="256" r="4" style="fill:var(--fig-ink,#222)"/>
+<circle cx="520" cy="256" r="4" style="fill:var(--fig-ink,#222)"/>
+<path d="M120,250 Q220.0,190 320,250" style="fill:none;stroke:var(--fig-b,#c2410c);stroke-width:2"/>
+<path d="M320,250 Q420.0,190 520,250" style="fill:none;stroke:var(--fig-b,#c2410c);stroke-width:2"/>
+<text x="120.0" y="288.0" font-size="12" text-anchor="middle" style="fill:var(--fig-ink,#222)">0</text>
+<text x="220.0" y="288.0" font-size="12" text-anchor="middle" style="fill:var(--fig-ink,#222)">1</text>
+<text x="320.0" y="288.0" font-size="12" text-anchor="middle" style="fill:var(--fig-ink,#222)">2</text>
+<text x="420.0" y="288.0" font-size="12" text-anchor="middle" style="fill:var(--fig-ink,#222)">3</text>
+<text x="520.0" y="288.0" font-size="12" text-anchor="middle" style="fill:var(--fig-ink,#222)">4</text>
+</svg>
