@@ -272,6 +272,19 @@
     if (wishes[from]) form.elements.item_name.placeholder = wishes[from];
   }
 
+  // Animations in an article sit in a <details>: the one for the current skin plays while it is open, and only then
+  // is it fetched (preload="none"). Readers who ask for less motion start it themselves.
+  document.addEventListener('toggle', function (e) {
+    var d = e.target;
+    if (!d.querySelectorAll) return;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var vs = d.querySelectorAll('video.anim');
+    for (var i = 0; i < vs.length; i++) {
+      if (d.open && !still && vs[i].offsetParent !== null) { var p = vs[i].play(); if (p) p.catch(function () {}); }
+      else vs[i].pause();
+    }
+  }, true);
+
   // Tip form, "More…": the reader's own amount goes to PayPal; without one PayPal asks.
   document.addEventListener('change', function (e) {
     var t = e.target;

@@ -149,9 +149,13 @@ $F_m \le N \le F_{m+1}$ и $N = F_m + j$:
 
 | длина | сколько промежутков |
 | --- | --- |
-| $\alpha^{m}$ (самая короткая) | $j$ |
-| $\alpha^{m-1}$ (средняя) | $F_{m-2} + j$ |
-| $\alpha^{m-2} = \alpha^{m-1} + \alpha^{m}$ (самая длинная) | $F_{m-1} - j$ |
+| <span class="g-short">■</span> $\alpha^{m}$ (самая короткая) | $j$ |
+| <span class="g-medium">■</span> $\alpha^{m-1}$ (средняя) | $F_{m-2} + j$ |
+| <span class="g-long">■</span> $\alpha^{m-2} = \alpha^{m-1} + \alpha^{m}$ (самая длинная) | $F_{m-1} - j$ |
+
+Обозначим эту тройку — три длины вместе с их количествами — буквой $\Gamma(N)$ (от *gaps*,
+промежутки). Цвета её частей дальше на всех рисунках одни и те же: <span class="g-short">■</span> самая короткая, <span class="g-medium">■</span> средняя,
+<span class="g-long">■</span> самая длинная.
 
 Например, при $N = 1000 = 987 + 13$ это 13 промежутков $\alpha^{16}$, 390 промежутков $\alpha^{15}$ и 597
 промежутков $\alpha^{14}$. Самый длинный промежуток всегда ровно в $\varphi^2 \approx 2{,}62$ раза длиннее самого
@@ -186,9 +190,8 @@ $\alpha^{m-2} - \alpha^m = \alpha^{m-1}$ (второй факт): один дл�
 
 ## 6. Лестница расстояний и стопочки
 
-Назовём эту тройку длин с их количествами **GRND(N)** (golden ratio neighbour distances). Как точка на отрезке
-$[0, 1]$ ни одна длина никогда не двигается. Все они — ступеньки одной **лестницы расстояний**
-$1, \frac1\varphi, \frac1{\varphi^2}, \dots$, каждая в $\varphi$ раз короче предыдущей. GRND(N) — это окно из трёх
+Как точка на отрезке $[0, 1]$ ни одна длина из $\Gamma(N)$ никогда не двигается. Все они — ступеньки одной **лестницы расстояний**
+$1, \frac1\varphi, \frac1{\varphi^2}, \dots$, каждая в $\varphi$ раз короче предыдущей. $\Gamma(N)$ — это окно из трёх
 соседних ступенек, которое на каждом числе Фибоначчи сдвигается на ступеньку вниз. Меняются только количества.
 
 Нарисуем для каждого $N$ ряд столбиков: по столбику на ступеньку, высота — доля промежутков этой длины. Цвет — роль
@@ -201,6 +204,24 @@ $N$ от 2 до 89, вид со стороны малых $N$. Вдоль каж
 ![То же с противоположной стороны](figures/golden-stacks-back.svg)
 
 То же с противоположной стороны: отсюда видны синие спуски.
+
+<details markdown="1"><summary>Анимация: стопочки целиком, полный оборот</summary>
+
+<video class="anim anim-light" src="projects/golden-frogs/stacks-turn-light.mp4" muted loop playsinline controls preload="none"></video>
+<video class="anim anim-dark" src="projects/golden-frogs/stacks-turn-dark.mp4" muted loop playsinline controls preload="none"></video>
+
+Стопочки для $N$ от 2 до 89 поворачиваются вокруг вертикальной оси. [Видео](https://krm-demo.org/projects/golden-frogs/stacks-turn-light.mp4).
+
+</details>
+
+<details markdown="1"><summary>Анимация: поперечное сечение — всегда не больше трёх столбиков</summary>
+
+<video class="anim anim-light" src="projects/golden-frogs/stacks-section-light.mp4" muted loop playsinline controls preload="none"></video>
+<video class="anim anim-dark" src="projects/golden-frogs/stacks-section-dark.mp4" muted loop playsinline controls preload="none"></video>
+
+Плоскость $N = \text{const}$ идёт от 2 до 89 и обратно. Всё, что она уже прошла, сплошное, впереди — только бледные крыши. Внизу то же сечение плоско: это и есть $\Gamma(N)$, три столбика с числами промежутков, а при $N$ из ряда Фибоначчи — два. [Видео](https://krm-demo.org/projects/golden-frogs/stacks-section-light.mp4).
+
+</details>
 
 Каждая стопочка устроена одинаково. Число промежутков длины $\alpha^e$ с каждой новой точкой сначала растёт ровно
 на 1, а потом ровно на 1 убывает:

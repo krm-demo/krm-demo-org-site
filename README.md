@@ -27,6 +27,8 @@ Sources of https://krm-demo.org.
   - `docs/figures/golden-*.svg` (the article golden-frogs) are drawn by `scripts/golden_figures.py`, plain Python with no
     packages (`python3 scripts/golden_figures.py`), with the same conventions: no words, colours from the skin. The 3D bars
     there use a third colour, `--fig-c`, which the skins do not define yet: its fallback is a green.
+  - `site/projects/golden-frogs/stacks-*.mp4`, the animations of that article, are drawn by `scripts/golden_animations.py`
+    (Python with `cairocffi`, then `ffmpeg`; the commands are at its top), one video per family of skins (`light`, `dark`).
   - The full list of what an article may contain is at the top of `scripts/Article.java`.
 - `scripts/build.sh <target>` — the build used by both workflows: copies `site/` to `dist/`, generates the article pages,
   copies KaTeX's stylesheet and fonts to `dist/vendor/katex/`, and writes `dist/build-site.json`.
