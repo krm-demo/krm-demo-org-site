@@ -5,17 +5,14 @@
 The conventions of scripts/golden_figures.py (whose helpers are imported): no words in a figure, colours from the skin
 through CSS variables with fallbacks. Shading is a black overlay of varying opacity on the skin's colour, so it darkens
 on light and dark skins alike. The random points and the random fields use seeded generators, so the files do not
-change from run to run.
-
-The surfaces of the last figure are drawn face by face: the faces turned away from the eye first, then the faces
-turned to it; that is exact for the convex shapes and for the bowl seen from above its rim.
+change from run to run. The rough surfaces of §8 are pictures, not figures: scripts/fields_render.py draws them.
 """
 import cmath
 import math
 import os
 import random
 
-from golden_figures import ALPHA, A, B, C, INK, GRID, save, text, line, f1
+from golden_figures import ALPHA, A, B, INK, GRID, save, text, line, f1
 
 N_SQ = 377                           # points in the square and disc panels
 
@@ -401,105 +398,6 @@ def periodogram():
     save("fields-periodogram.svg", W, H, parts)
 
 
-# ---------------------------------------------------------------------------- a field in space, on any surface
-
-G3 = root(3)
-
-
-def matern_freqs(M, ell, nu):
-    """M frequency vectors from the 3-dimensional golden sequence, phases frac(alpha j^2) (a linear rule would cancel)."""
-    ts = [(k + 0.5) / 4000 * math.pi / 2 for k in range(4000)]
-    cdf, acc = [], 0.0
-    for t in ts:
-        acc += math.sin(t) ** 2 * math.cos(t) ** (2 * nu - 1)
-        cdf.append(acc)
-    cdf = [c / acc for c in cdf]
-    kap = 1 / ell
-    out = []
-    import bisect
-    for j in range(M):
-        u = [(0.5 + j / G3 ** (i + 1)) % 1 for i in range(3)]
-        t = ts[min(len(ts) - 1, bisect.bisect_left(cdf, u[0]))]
-        w = kap * math.tan(t)
-        z, a = 1 - 2 * u[1], 2 * math.pi * u[2]
-        s = math.sqrt(1 - z * z)
-        out.append((w * s * math.cos(a), w * s * math.sin(a), w * z, 2 * math.pi * ((ALPHA * j * j) % 1)))
-    return out
-
-
-def field3(freqs, x, y, z):
-    return math.sqrt(2 / len(freqs)) * sum(math.cos(a * x + b * y + c * z + p) for a, b, c, p in freqs)
-
-
-def surfaces():
-    fr = matern_freqs(400, 0.16, 1.5)
-    amp = 0.05
-
-    def grid(nu, nv, fn):
-        return [[fn(i / nu, j / nv) for j in range(nv + 1)] for i in range(nu + 1)]
-
-    tau = 2 * math.pi
-    shapes = [
-        ("square", grid(32, 32, lambda u, v: ((2 * u - 1, 2 * v - 1, 0), (0, 0, 1)))),
-        ("disc", grid(14, 60, lambda u, v: ((u * math.cos(tau * v), u * math.sin(tau * v), 0), (0, 0, 1)))),
-        ("ring", grid(8, 60, lambda u, v: (((0.5 + 0.5 * u) * math.cos(tau * v), (0.5 + 0.5 * u) * math.sin(tau * v), 0),
-                                            (0, 0, 1)))),
-        ("sphere", grid(24, 48, lambda u, v: ((math.sin(math.pi * u) * math.cos(tau * v), math.sin(math.pi * u) * math.sin(tau * v),
-                                               math.cos(math.pi * u)),) * 2)),
-        ("cylinder", grid(16, 52, lambda u, v: ((0.7 * math.cos(tau * v), 0.7 * math.sin(tau * v), 1.6 * u - 0.8),
-                                                 (math.cos(tau * v), math.sin(tau * v), 0)))),
-        ("dish", grid(14, 60, lambda u, v: _dish(u, v))),
-    ]
-    elev, azim = math.radians(35), math.radians(-55)
-    eye = (math.cos(elev) * math.cos(azim), math.cos(elev) * math.sin(azim), math.sin(elev))
-    rgt = (-math.sin(azim), math.cos(azim), 0)
-    up = (-math.sin(elev) * math.cos(azim), -math.sin(elev) * math.sin(azim), math.cos(elev))
-    light = _unit((-0.4, -0.9, 1.2))
-    dot = lambda p, q: p[0] * q[0] + p[1] * q[1] + p[2] * q[2]
-    W, H, cw, ch = 640, 440, 200, 210
-    parts = [f"<style>.sf{{fill:{A}}}</style>"]
-    for s, (name, g) in enumerate(shapes):
-        ox, oy = 20 + (s % 3) * (cw + 10) + cw / 2, 10 + (s // 3) * (ch + 10) + ch / 2
-        P = [[None] * len(g[0]) for _ in g]
-        for i, row in enumerate(g):
-            for j, ((x, y, z), n) in enumerate(row):
-                h = amp * field3(fr, x, y, z)
-                P[i][j] = (x + h * n[0], y + h * n[1], z + h * n[2])
-        scale = 72 if name not in ("cylinder", "sphere") else 78
-        to2 = lambda p: (ox + scale * dot(p, rgt), oy - scale * dot(p, up))
-        back, front = [], []
-        for i in range(len(g) - 1):
-            for j in range(len(g[0]) - 1):
-                q = [P[i][j], P[i + 1][j], P[i + 1][j + 1], P[i][j + 1]]
-                d1 = [q[2][k] - q[0][k] for k in range(3)]
-                d2 = [q[3][k] - q[1][k] for k in range(3)]
-                nrm = (d1[1] * d2[2] - d1[2] * d2[1], d1[2] * d2[0] - d1[0] * d2[2], d1[0] * d2[1] - d1[1] * d2[0])
-                if dot(nrm, nrm) < 1e-14:
-                    continue
-                nrm = _unit(nrm)
-                ref = g[i][j][1]
-                if dot(nrm, ref) < 0:
-                    nrm = tuple(-c for c in nrm)
-                facing = dot(nrm, eye) > 0
-                shade = max(0.0, dot(nrm, light) * (1 if facing else -1))
-                depth = dot([sum(c[k] for c in q) / 4 for k in range(3)], eye)
-                (front if facing else back).append((depth, shade, [to2(c) for c in q]))
-        for group in (back, front):
-            group.sort(key=lambda t: t[0])
-            d = "".join("M" + "L".join(f1(x) + " " + f1(y) for x, y in pts) + "Z" for _, _, pts in group)
-            parts.append(f'<path class="sf" d="{d}" style="stroke:{A};stroke-width:0.4"/>')
-            lv = {}
-            for _, sh, pts in group:
-                k = max(0, min(11, int((1 - sh) * 12)))
-                if k:
-                    lv.setdefault(k, []).append(pts)
-            for k, polys in sorted(lv.items()):
-                d = "".join("M" + "L".join(f1(x) + " " + f1(y) for x, y in pts) + "Z" for pts in polys)
-                parts.append(f'<path d="{d}" style="fill:#000;fill-opacity:{k / 11 * (0.7 if group is front else 0.9):.2f};'
-                             f'stroke:none"/>')
-    save("fields-shapes.svg", W, H, parts)
-
-
 def corr_along(S, deg, rs):
     """The correlation of the field with spectrum S at the distances rs along the direction deg."""
     tot = sum(map(sum, S))
@@ -589,18 +487,6 @@ def directions_points():
     save("fields-directions-points.svg", W, H, parts)
 
 
-def _dish(u, v):
-    r, a = u, 2 * math.pi * v
-    z = 0.45 * r * r - 0.25
-    n = _unit((-0.9 * r * math.cos(a), -0.9 * r * math.sin(a), 1))
-    return (r * math.cos(a), r * math.sin(a), z), n
-
-
-def _unit(v):
-    m = math.sqrt(sum(c * c for c in v))
-    return tuple(c / m for c in v)
-
-
 if __name__ == "__main__":
     if not os.path.isdir(os.path.join("docs", "figures")):
         raise SystemExit("run from the repository root: no docs/figures")
@@ -611,7 +497,6 @@ if __name__ == "__main__":
     gallery()
     phases()
     periodogram()
-    surfaces()
     knobs()
     walks()
     sphere_points()

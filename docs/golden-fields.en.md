@@ -2,7 +2,7 @@
 
 *A sequel to [The golden ratio for frogs and sunflowers](golden-frogs.en.md). There the golden ratio spread points
 around a circle as evenly as anything can. Here the same points move to a square and into a disc, and then they turn
-into rough surfaces: on a square, a disc, a ring, a sphere, a cylinder and a dish. Proofs are hidden under "Proof",
+into rough surfaces: on a square, a disc, a ring, a dish, a sphere, an egg, a cylinder and a torus. Proofs are hidden under "Proof",
 every listing was run (Python with [NumPy](https://numpy.org/){: .tech}), and under each one is what it printed.*
 
 **In short.** Put the golden formula into both coordinates and all points land on the diagonal: a square needs two
@@ -372,7 +372,7 @@ one single pattern, and it is stationary in the same sense as the golden points 
 statistically like any other. Its heights are almost Gaussian, for the same reason as in
 [the DFT article](fft.en.md#s6-3): the height at a point is a sum of thousands of waves with "shuffled" phases.
 
-## 8. Closed surfaces: a square, a disc, a ring, a sphere, a cylinder, a dish
+## 8. Closed surfaces: from a square to a torus
 
 Each shape has waves of its own: sines on a torus, spherical harmonics on a sphere (see [the sampling
 article](sampling.en.md#s4)), Bessel functions in a disc. But one recipe fits every shape.
@@ -400,10 +400,7 @@ are quadratic again, $\mathrm{frac}(j^2\alpha)$. If the phases were the fourth c
 the sum would approximate not the field but its mean, that is zero: near the origin the heights come out almost half
 of those ordered, and the roughness builds up only far away.
 
-![One field on six surfaces](figures/fields-shapes.svg)
-
-One and the same field $H$ in space: $\ell = 0.16$, $\nu = 1.5$, 400 cosines; the surface is moved along its normal
-by $0.05 f$. Top a square, a disc and a ring; bottom a sphere, a cylinder and a parabolic dish.
+Here is the field in code, with a check on the unit sphere:
 
 ```python
 import numpy as np
@@ -471,6 +468,220 @@ out smoother than others.
 
 A surface "to order" means choosing three numbers: $\sigma$ (how high), $\ell$ (how wide) and $\nu$ (how smooth). Three
 values of $\nu$ are enough: $\frac12$ for rough stone, $\frac32$ for hills, $\frac52$ and more for smooth waves.
+
+### 8.1 Eight surfaces as one map
+
+One recipe fits every shape. A shape is a point $p(u, v)$ and the unit normal $n(u, v)$ there; the height is the value
+of the field $f$ at that point of space; the rough surface is
+
+$$q(u, v) = p(u, v) + a\,\max\bigl(f(p(u, v)),\, 0\bigr)\,n(u, v).$$
+
+Where the field is below zero there is sea: the surface stays smooth, and only the colour shows the depth. Where it is
+above, there is land: the point rises along the normal. The colours are those of a map, by the height $f$ in units of
+$\sigma$: dark blue deeps below $-1.4$, light blue shallows, a yellow shore at zero, green lowlands and forests up to
+$1$, brown mountains up to $2$ and snow above. The light is parallel, from the upper left, like sunlight: mountains cast
+shadows, the sea has a glint, and the far side of a shape sinks a little into haze.
+
+The field is the same everywhere: $\ell = 0.14$, $\nu = 1.5$, 512 cosines, the land raised by $af$ with $a = 0.05$.
+So the square, the disc and the ring are pieces of one map: they share the snowy mountain on the left. For the sphere
+and the egg $s(\theta, \varphi) = (\sin\theta\cos\varphi, \sin\theta\sin\varphi, \cos\theta)$ is a point of the unit
+sphere, and $\propto$ means "points the same way": the normal after dividing by its length.
+
+| Shape | What it looks like | Point $p$ | Normal $n$ |
+| --- | --- | --- | --- |
+| Square | <img src="projects/golden-fields/shape-square.png" alt="Square" width="180" height="180"> | $(u, v, 0)$, $\;u, v \in [-1, 1]$ | $(0, 0, 1)$ |
+| Disc | <img src="projects/golden-fields/shape-disc.png" alt="Disc" width="180" height="180"> | $(r\cos t, r\sin t, 0)$, $\;r \in [0, 1]$, $t \in [0, 2\pi]$ | $(0, 0, 1)$ |
+| Ring | <img src="projects/golden-fields/shape-ring.png" alt="Ring" width="180" height="180"> | the same, $r \in [\frac12, 1]$ | $(0, 0, 1)$ |
+| Dish | <img src="projects/golden-fields/shape-dish.png" alt="Dish" width="180" height="180"> | $(r\cos t, r\sin t, k r^2)$, $\;k = 0.45$ | $\propto(-2kr\cos t, -2kr\sin t, 1)$ |
+| Sphere | <img src="projects/golden-fields/shape-sphere.png" alt="Sphere" width="180" height="180"> | $R\,s(\theta, \varphi)$, $\;R = 0.9$ | $s(\theta, \varphi)$ |
+| Egg | <img src="projects/golden-fields/shape-egg.png" alt="Egg" width="180" height="180"> | $(b s_x, b s_y, c s_z)$, $\;b = 0.75$, $c = 1.05$ | $\propto(s_x/b, s_y/b, s_z/c)$ |
+| Cylinder | <img src="projects/golden-fields/shape-cylinder.png" alt="Cylinder" width="180" height="180"> | $(R\cos t, R\sin t, z)$, $\;R = 0.6$, $z \in [-0.85, 0.85]$ | $(\cos t, \sin t, 0)$ |
+| Torus | <img src="projects/golden-fields/shape-torus.png" alt="Torus" width="180" height="180"> | $(R + r\cos v)(\cos u, \sin u, 0) + (0, 0, r\sin v)$, $\;R = 0.72$, $r = 0.3$ | $(\cos v\cos u, \cos v\sin u, \sin v)$ |
+
+The pictures are drawn by the program [fields_render.py](https://github.com/krm-demo/krm-demo-org-site/blob/main/scripts/fields_render.py)
+(NumPy only: its own shadows, glints and haze; the sum leaves out the highest one and a half per cent of the frequencies, since ripples finer than a pixel draw moiré). The programs below build the same surfaces from the formulas of the
+table and draw them more simply, with [Matplotlib](https://matplotlib.org/){: .tech}: with the colours and the light,
+but without shadows. The common part is one, and each shape keeps three to five lines.
+
+<details markdown="1"><summary>Python: the common part — the field, raising the land, the colours</summary>
+
+```python
+import matplotlib.pyplot as plt
+from matplotlib.colors import LinearSegmentedColormap
+
+height, W = rough_space(sigma=1.0, ell=0.14, nu=1.5)          # rough_space: the listing above
+
+# colours of a map by the height (in sigma): deep sea, sea, shallows, shore, lowland, forest, hills, rocks, snow
+STOPS = [(-2.6, "#0e265c"), (-1.4, "#184ea0"), (-0.45, "#3e8ccd"), (-0.05, "#96c8e1"), (0.05, "#dece96"),
+         (0.35, "#7ab260"), (0.95, "#388046"), (1.45, "#967a50"), (1.9, "#786048"), (2.3, "#eef0f4")]
+MAP = LinearSegmentedColormap.from_list("map", [((h + 2.6) / 4.9, c) for h, c in STOPS])
+LIGHT = np.array([-0.5, -0.6, 0.65]) / np.linalg.norm([-0.5, -0.6, 0.65])
+
+def show(name, P, N, amp=0.05):
+    """P, N: points and unit normals of a shape on a grid (nu, nv, 3); draws the rough shape into <name>.png."""
+    h = height(P)                                                 # the field at the points of the shape
+    S = P + amp * np.maximum(h, 0)[..., None] * N                 # the land rises along the normal, the sea stays flat
+    n = np.cross(np.gradient(S, axis=0), np.gradient(S, axis=1))  # the normals of the rough surface
+    n /= np.linalg.norm(n, axis=-1, keepdims=True) + 1e-12
+    n = np.where((n * N).sum(-1, keepdims=True) < 0, -n, n)
+    rgb = MAP((h + 2.6) / 4.9)[..., :3] * (0.35 + 0.65 * np.clip(n @ LIGHT, 0, None))[..., None]
+    ax = plt.figure(figsize=(5, 5)).add_subplot(projection="3d")
+    ax.plot_surface(*S.transpose(2, 0, 1), facecolors=rgb, rstride=1, cstride=1, linewidth=0, shade=False)
+    lim = np.abs(S).max()
+    ax.set(xlim=(-lim, lim), ylim=(-lim, lim), zlim=(-lim, lim))
+    ax.set_box_aspect((1, 1, 1), zoom=1.3)
+    ax.set_axis_off()
+    plt.savefig(f"{name}.png", transparent=True, bbox_inches="tight")
+    plt.close()
+    # a seam: a side of the grid that meets its opposite side; the heights there are the same points' heights
+    seams = [np.abs(h.take(0, a) - h.take(-1, a)).max() for a in (0, 1) if np.allclose(P.take(0, a), P.take(-1, a))]
+    print(f"{name}: {h.size} points, sea {np.mean(h < 0):.0%}, peaks {amp * h.max():.3f}"
+          + "".join(f", seam {s:.0e}" for s in seams))
+```
+
+</details>
+
+<details markdown="1"><summary>Python: Square</summary>
+
+```python
+# square: p = (u, v, 0), n = (0, 0, 1)
+u, v = np.meshgrid(np.linspace(-1, 1, 201), np.linspace(-1, 1, 201), indexing="ij")
+P = np.stack([u, v, 0 * u], -1)
+show("square", P, np.broadcast_to([0.0, 0.0, 1.0], P.shape))
+```
+
+```text
+square: 40401 points, sea 49%, peaks 0.179
+```
+
+</details>
+
+<details markdown="1"><summary>Python: Disc</summary>
+
+```python
+# disc: p = (r cos t, r sin t, 0), n = (0, 0, 1)
+r, t = np.meshgrid(np.linspace(0, 1, 101), np.linspace(0, 2 * np.pi, 361), indexing="ij")
+P = np.stack([r * np.cos(t), r * np.sin(t), 0 * r], -1)
+show("disc", P, np.broadcast_to([0.0, 0.0, 1.0], P.shape))
+```
+
+```text
+disc: 36461 points, sea 51%, peaks 0.179, seam 3e-15
+```
+
+</details>
+
+<details markdown="1"><summary>Python: Ring</summary>
+
+```python
+# ring: the disc with r from 1/2 to 1
+r, t = np.meshgrid(np.linspace(0.5, 1, 51), np.linspace(0, 2 * np.pi, 361), indexing="ij")
+P = np.stack([r * np.cos(t), r * np.sin(t), 0 * r], -1)
+show("ring", P, np.broadcast_to([0.0, 0.0, 1.0], P.shape))
+```
+
+```text
+ring: 18411 points, sea 45%, peaks 0.179, seam 3e-15
+```
+
+</details>
+
+<details markdown="1"><summary>Python: Dish</summary>
+
+```python
+# dish: p = (r cos t, r sin t, c r^2), n ~ (-2cr cos t, -2cr sin t, 1)
+c = 0.45
+r, t = np.meshgrid(np.linspace(0, 1, 101), np.linspace(0, 2 * np.pi, 361), indexing="ij")
+P = np.stack([r * np.cos(t), r * np.sin(t), c * r * r], -1)
+N = np.stack([-2 * c * r * np.cos(t), -2 * c * r * np.sin(t), np.ones_like(r)], -1)
+show("dish", P, N / np.linalg.norm(N, axis=-1, keepdims=True))
+```
+
+```text
+dish: 36461 points, sea 61%, peaks 0.151, seam 5e-15
+```
+
+</details>
+
+<details markdown="1"><summary>Python: Sphere</summary>
+
+```python
+# sphere: p = R s, n = s, s = (sin th cos ph, sin th sin ph, cos th)
+th, ph = np.meshgrid(np.linspace(0, np.pi, 181), np.linspace(0, 2 * np.pi, 361), indexing="ij")
+s = np.stack([np.sin(th) * np.cos(ph), np.sin(th) * np.sin(ph), np.cos(th)], -1)
+show("sphere", 0.9 * s, s)
+```
+
+```text
+sphere: 65341 points, sea 46%, peaks 0.148, seam 4e-15
+```
+
+</details>
+
+<details markdown="1"><summary>Python: Egg</summary>
+
+```python
+# egg (an ellipsoid): p = (a s_x, a s_y, c s_z), n ~ (s_x / a, s_y / a, s_z / c)
+a, c = 0.75, 1.05
+th, ph = np.meshgrid(np.linspace(0, np.pi, 181), np.linspace(0, 2 * np.pi, 361), indexing="ij")
+s = np.stack([np.sin(th) * np.cos(ph), np.sin(th) * np.sin(ph), np.cos(th)], -1)
+N = s / [a, a, c]
+show("egg", s * [a, a, c], N / np.linalg.norm(N, axis=-1, keepdims=True))
+```
+
+```text
+egg: 65341 points, sea 47%, peaks 0.175, seam 4e-15
+```
+
+</details>
+
+<details markdown="1"><summary>Python: Cylinder</summary>
+
+```python
+# cylinder: p = (R cos t, R sin t, z), n = (cos t, sin t, 0)
+R = 0.6
+t, z = np.meshgrid(np.linspace(0, 2 * np.pi, 361), np.linspace(-0.85, 0.85, 171), indexing="ij")
+N = np.stack([np.cos(t), np.sin(t), 0 * t], -1)
+show("cylinder", R * N + np.stack([0 * t, 0 * t, z], -1), N)
+```
+
+```text
+cylinder: 61731 points, sea 55%, peaks 0.141, seam 3e-15
+```
+
+</details>
+
+<details markdown="1"><summary>Python: Torus</summary>
+
+```python
+# torus: p = (R + r cos v)(cos u, sin u, 0) + (0, 0, r sin v), n = (cos v cos u, cos v sin u, sin v)
+R, r = 0.72, 0.3
+u, v = np.meshgrid(np.linspace(0, 2 * np.pi, 361), np.linspace(0, 2 * np.pi, 181), indexing="ij")
+N = np.stack([np.cos(v) * np.cos(u), np.cos(v) * np.sin(u), np.sin(v)], -1)
+show("torus", N * r + np.stack([R * np.cos(u), R * np.sin(u), 0 * u], -1), N)
+```
+
+```text
+torus: 65341 points, sea 52%, peaks 0.160, seam 4e-15, seam 2e-15
+```
+
+</details>
+
+The line `seam` checks the closing up. The grid of an angle starts and ends at the same point, and the heights there
+agree to $10^{-15}$, that is up to rounding: there is no seam, because the height is a function of a point of space,
+not of the parameters $u, v$. A torus has two such "seams", along both angles. The share of sea is about one half, as
+it should be for a field with mean 0; the dish has 61%: it lies in another piece of space, and there is more sea
+there.
+
+<details markdown="1"><summary>Animation: the eight surfaces turn under a fixed sun</summary>
+
+<video class="anim anim-light" src="projects/golden-fields/shapes-turn-light.mp4" muted loop playsinline preload="none"></video>
+<video class="anim anim-dark" src="projects/golden-fields/shapes-turn-dark.mp4" muted loop playsinline preload="none"></video>
+
+The surfaces turn about the vertical axis while the light stays put: the shadows of the mountains creep over the
+slopes, the glint slides over the sea, the inner side of the torus goes into shadow. [Video](https://krm-demo.org/projects/golden-fields/shapes-turn-light.mp4).
+
+</details>
 
 ## 9. Directions: what a slice at an angle shows
 
