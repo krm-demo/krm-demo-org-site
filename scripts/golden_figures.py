@@ -234,7 +234,31 @@ def frog():
             pos += j
     for s in range(5):
         parts.append(text(L + s * dx, H - 12, str(s), 12))
+    parts += frog_cartoon(52, 150)
     save("golden-frog.svg", W, H, parts)
+
+
+def frog_cartoon(cx, cy):
+    """The frog herself, a cartoon one, sitting left of step 0 and looking at the stairs."""
+    o = f"stroke:{INK};stroke-width:1.6"
+    WHITE, PUPIL = "#ffffff", "#18212c"                 # the same in every skin: a frog's eyes do not change at night
+
+    def ell(x, y, rx, ry, fill, extra=""):
+        return f'<ellipse cx="{f1(cx + x)}" cy="{f1(cy + y)}" rx="{rx}" ry="{ry}" style="fill:{fill};{extra}"/>'
+    parts = [ell(-29, 24, 14, 19, C, o), ell(29, 24, 14, 19, C, o),               # back legs
+             ell(0, 12, 33, 30, C, o),                                           # body
+             ell(0, 20, 20, 17, WHITE, "fill-opacity:0.45"),                        # belly
+             ell(0, -22, 38, 25, C, o)]                                          # head
+    for x in (-17, 17):                                                          # eyes, looking right
+        parts += [ell(x, -46, 13, 13, C, o), ell(x, -47, 9, 9, WHITE, o),
+                  ell(x + 3, -46, 4.5, 4.5, PUPIL), ell(x + 4.5, -48, 1.4, 1.4, WHITE)]
+    parts += [ell(-25, -14, 5.5, 3.5, B, "fill-opacity:0.35"), ell(25, -14, 5.5, 3.5, B, "fill-opacity:0.35"),
+              f'<path d="M{f1(cx - 18)},{f1(cy - 18)} Q{f1(cx)},{f1(cy - 4)} {f1(cx + 18)},{f1(cy - 18)}" '
+              f'style="fill:none;stroke:{INK};stroke-width:1.8;stroke-linecap:round"/>']
+    for x in (-13, 13):                                                          # front feet with three toes
+        parts.append(ell(x, 40, 9, 5, C, o))
+        parts += [ell(x + t, 44, 2.6, 2.6, C, o) for t in (-6, 0, 6)]
+    return parts
 
 
 def circles(n=34):
