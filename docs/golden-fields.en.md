@@ -669,7 +669,10 @@ torus: 65341 points, sea 52%, peaks 0.160, seam 4e-15, seam 2e-15
 
 The line `seam` checks the closing up. The grid of an angle starts and ends at the same point, and the heights there
 agree to $10^{-15}$, that is up to rounding: there is no seam, because the height is a function of a point of space,
-not of the parameters $u, v$. A torus has two such "seams", along both angles. The share of sea is about one half, as
+not of the parameters $u, v$. A torus has two such "seams", along both angles. The torus is here for a reason: the square with glued sides of
+[§5](golden-fields.en.md#s5)–§7 is the same torus, only flat. It cannot be rolled into a doughnut in ordinary space
+without stretching, so the doughnut gets its field by the common recipe, from space, not as sines with the period of the
+square. The share of sea is about one half, as
 it should be for a field with mean 0; the dish has 61%: it lies in another piece of space, and there is more sea
 there.
 
