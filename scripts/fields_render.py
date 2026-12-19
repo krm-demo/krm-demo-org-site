@@ -6,8 +6,8 @@
              (skin: light or dark, the two backgrounds of the site)
 
   python3 scripts/fields_render.py pictures
-  python3 scripts/fields_render.py turn /tmp/f 240
-  ffmpeg -framerate 30 -i /tmp/f/light/f%04d.png -c:v libx264 -preset veryfast -crf 24 -pix_fmt yuv420p \\
+  python3 scripts/fields_render.py turn /tmp/f 120
+  ffmpeg -framerate 24 -i /tmp/f/light/f%04d.png -c:v libx264 -preset veryfast -crf 24 -pix_fmt yuv420p \\
          -movflags +faststart site/projects/golden-fields/shapes-turn-light.mp4
 
 Needs NumPy only. The renderer is a point splatter: every shape is a dense grid of points with normals; the points are
