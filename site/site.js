@@ -284,12 +284,89 @@
       else vs[i].pause();
     }
   }, true);
-  // No player controls (they would cover the lower part of the picture): a tap pauses or resumes.
+  // No player controls (they would cover the lower part of the picture): a tap pauses or resumes, in a wide set of
+  // animations all of them at once.
   document.addEventListener('click', function (e) {
     var v = e.target;
     if (!v.matches || !v.matches('video.anim')) return;
-    if (v.paused) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause();
+    var set = v.closest('.anim-set'), vs = set && WIDE.matches ? visibleVideos(set) : [v], play = v.paused;
+    for (var i = 0; i < vs.length; i++) {
+      if (play) { var p = vs[i].play(); if (p) p.catch(function () {}); } else vs[i].pause();
+    }
   });
+
+  // A set of animations: neighbouring <details> whose videos carry the class anim-set. On GitHub they stay a list of
+  // toggles. Here a narrow window shows them as tabs, one at a time; a window 1500px or wider shows them side by side
+  // across its whole width, opened and closed together and playing in step.
+  var WIDE = window.matchMedia ? window.matchMedia('(min-width: 1500px)') : { matches: false };
+  function visibleVideos(set) {
+    return Array.prototype.filter.call(set.querySelectorAll('video.anim'), function (v) { return v.offsetParent !== null; });
+  }
+  function initAnimSets() {
+    var all = document.querySelectorAll('article details'), groups = [], cur = null;
+    for (var i = 0; i < all.length; i++) {
+      var d = all[i];
+      if (!d.querySelector('video.anim-set')) continue;
+      if (cur && cur[cur.length - 1].nextElementSibling === d) cur.push(d); else groups.push(cur = [d]);
+    }
+    groups.forEach(function (g) {
+      if (g.length < 2) return;
+      var set = document.createElement('div'), tabs = document.createElement('div');
+      set.className = 'anim-set'; tabs.className = 'anim-tabs'; tabs.setAttribute('role', 'tablist');
+      g[0].parentNode.insertBefore(set, g[0]);
+      set.appendChild(tabs);
+      function mark() {
+        for (var k = 0; k < g.length; k++) tabs.children[k].setAttribute('aria-selected', String(g[k].classList.contains('current') && g[k].open));
+      }
+      g.forEach(function (d) {
+        set.appendChild(d);
+        var b = document.createElement('button'), s = d.querySelector('summary').textContent;
+        b.type = 'button'; b.setAttribute('role', 'tab');
+        s = s.slice(s.indexOf(':') + 1).trim();
+        b.textContent = s.charAt(0).toUpperCase() + s.slice(1);
+        b.addEventListener('click', function () {
+          var open = !(d.open && d.classList.contains('current'));
+          g.forEach(function (x) { x.classList.remove('current'); if (x !== d) x.open = false; });
+          d.classList.add('current'); d.open = open; mark();
+        });
+        tabs.appendChild(b);
+        d.addEventListener('toggle', function () {
+          if (WIDE.matches) {
+            if (d.open) visibleVideos(set).forEach(function (v) { if (v.paused) v.currentTime = 0; });
+            g.forEach(function (x) { x.open = d.open; });
+          }
+          mark();
+        });
+      });
+      g[0].classList.add('current');
+      mark();
+      // in step: a video that starts later joins the one already playing
+      set.addEventListener('playing', function (e) {
+        if (!WIDE.matches) return;
+        var vs = visibleVideos(set);
+        for (var k = 0; k < vs.length; k++) {
+          var o = vs[k];
+          if (o !== e.target && !o.paused && o.currentTime > 0) {
+            if (Math.abs(o.currentTime - e.target.currentTime) > 0.2) e.target.currentTime = o.currentTime;
+            return;
+          }
+        }
+      }, true);
+      function layout() {
+        set.style.width = ''; set.style.marginLeft = '';
+        if (!WIDE.matches) {
+          g.forEach(function (x) { if (!x.classList.contains('current')) x.open = false; });
+          return;
+        }
+        var w = Math.min(window.innerWidth - 48, 2600);
+        set.style.width = w + 'px';
+        set.style.marginLeft = ((window.innerWidth - w) / 2 - set.getBoundingClientRect().left) + 'px';
+      }
+      layout();
+      window.addEventListener('resize', layout);
+      if (WIDE.addEventListener) WIDE.addEventListener('change', layout);
+    });
+  }
 
   // Tip form, "More…": the reader's own amount goes to PayPal; without one PayPal asks.
   document.addEventListener('change', function (e) {
@@ -319,4 +396,6 @@
   else onReady();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initTipForm);
   else initTipForm();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAnimSets);
+  else initAnimSets();
 })();

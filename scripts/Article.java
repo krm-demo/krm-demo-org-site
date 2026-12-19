@@ -53,6 +53,8 @@ import java.util.stream.Stream;
  *   <li>Animations: in a &lt;details markdown="1"&gt;, two &lt;video class="anim anim-light|anim-dark" src="projects/..."
  *       muted loop playsinline preload="none"&gt;, one for the light skins and one for the dark one; site.js
  *       plays the visible one while the toggle is open, a tap pauses it. Below them a caption and a krm-demo.org link for GitHub.</li>
+ *   <li>A set of animations: neighbouring animation toggles whose videos also carry the class anim-set; site.js shows
+ *       them as tabs, or side by side in a window 1500px or wider. The part of each summary after ":" names its tab.</li>
  * </ul>
  */
 public final class Article {

@@ -212,12 +212,44 @@ The stacks for $N$ from 2 to 89 turn around the vertical axis. [The video](https
 
 </details>
 
-<details markdown="1"><summary>Animation: a cross-section — never more than three bars</summary>
+A cross-section is the plane $N = \text{const}$ going from 2 to 89 and back. It touches at most three neighbouring
+stacks, and two when $N$ is a Fibonacci number: the three-distance theorem of [§5](golden-frogs.en.md#s5), seen with
+the eyes. Below, three devices show the same section. The stacks in them are thin plates: a bar has only a height and a
+colour, and along the axis of the rungs stand only whole powers $\alpha^e$. Eleven marks sit on the trace of the plane,
+filled only where it touches a stack, and a bracket on the display counts the bars it cuts. What the plane has passed
+is solid, what lies ahead only faint roofs. The plane stops at any $N$ on the [interactive page](https://krm-demo.org/projects/golden-frogs/section.html#en).
 
-<video class="anim anim-light" src="projects/golden-frogs/stacks-section-light.mp4" muted loop playsinline preload="none"></video>
-<video class="anim anim-dark" src="projects/golden-frogs/stacks-section-dark.mp4" muted loop playsinline preload="none"></video>
+<details markdown="1"><summary>Cross-section: a gantry on rails</summary>
 
-The plane $N = \text{const}$ goes from 2 to 89 and back. What it has passed is solid, what lies ahead only faint roofs. Below, the same section flat: that is $\Gamma(N)$, three bars with the numbers of gaps, and two when $N$ is a Fibonacci number. [The video](https://krm-demo.org/projects/golden-frogs/stacks-section-light.mp4).
+<video class="anim anim-light anim-set" src="projects/golden-frogs/section-portal-light.mp4" muted loop playsinline preload="none"></video>
+<video class="anim anim-dark anim-set" src="projects/golden-frogs/section-portal-dark.mp4" muted loop playsinline preload="none"></video>
+
+A gantry runs on rails along the axis $N$ and lowers a sheet of light from its beam; where the sheet meets a plate, a
+strip lights up. A drag chain follows the gantry, as on a CNC machine, and a cable leads to a monitor showing $\Gamma(N)$.
+[The video](https://krm-demo.org/projects/golden-frogs/section-portal-light.mp4).
+
+</details>
+
+<details markdown="1"><summary>Cross-section: section A–A, as on a drawing</summary>
+
+<video class="anim anim-light anim-set" src="projects/golden-frogs/section-drafting-light.mp4" muted loop playsinline preload="none"></video>
+<video class="anim anim-dark anim-set" src="projects/golden-frogs/section-drafting-dark.mp4" muted loop playsinline preload="none"></video>
+
+The plane is marked the way a technical drawing marks a section: thick strokes along its trace, arrows and the letters
+A. Below lies the sheet A–A; dash-dotted lines lead to its corners from the corners of the plane, and a thin line from
+every cut bar to its copy. [The video](https://krm-demo.org/projects/golden-frogs/section-drafting-light.mp4).
+
+</details>
+
+<details markdown="1"><summary>Cross-section: true size</summary>
+
+<video class="anim anim-light anim-set" src="projects/golden-frogs/section-carriage-light.mp4" muted loop playsinline preload="none"></video>
+<video class="anim anim-dark anim-set" src="projects/golden-frogs/section-carriage-dark.mp4" muted loop playsinline preload="none"></video>
+
+In a front oblique view (depth at 45°, halved) the plane $N = \text{const}$ keeps its true shape, so the bars on it and
+on the display have the same height. The display hangs under the plane on rods and runs on its own rail, and the
+projection lines drop from every bar straight into its copy.
+[The video](https://krm-demo.org/projects/golden-frogs/section-carriage-light.mp4).
 
 </details>
 

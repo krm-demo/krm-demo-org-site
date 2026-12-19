@@ -29,6 +29,12 @@ Sources of https://krm-demo.org.
     there use a third colour, `--fig-c`, which the skins do not define yet: its fallback is a green.
   - `site/projects/golden-frogs/stacks-*.mp4`, the animations of that article, are drawn by `scripts/golden_animations.py`
     (Python with `cairocffi`, then `ffmpeg`; the commands are at its top), one video per family of skins (`light`, `dark`).
+  - The cross-section of those stacks is drawn by three "devices" in `site/projects/golden-frogs/section-devices.js`:
+    the interactive page `site/projects/golden-frogs/section.html` (tabs in a narrow window, all three side by side from
+    1500px) and the videos `section-<portal|drafting|carriage>-<light|dark>.mp4`, filmed from the same script by
+    `node scripts/golden_section_videos.js` (Playwright and `ffmpeg`). In the article they are three neighbouring
+    animation toggles whose videos carry the class `anim-set`: `site.js` turns them into tabs, or into one row across a
+    wide window that opens and plays together.
   - The full list of what an article may contain is at the top of `scripts/Article.java`.
 - `scripts/build.sh <target>` — the build used by both workflows: copies `site/` to `dist/`, generates the article pages,
   copies KaTeX's stylesheet and fonts to `dist/vendor/katex/`, and writes `dist/build-site.json`.
