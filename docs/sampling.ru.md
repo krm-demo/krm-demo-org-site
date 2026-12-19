@@ -17,7 +17,7 @@
 **Теорема (Уиттекер, Котельников, Шеннон).** Если в $x(t)$ нет частот $f_s/2$ и выше, то для любого $t$
 
 $$
-x(t) = \sum_{n=-\infty}^{\infty} x(n\Delta)\,\operatorname{sinc}\!\left(\frac{t - n\Delta}{\Delta}\right), \qquad \operatorname{sinc}(u) = \frac{\sin \pi u}{\pi u}.
+x(t) = \sum_{n=-\infty}^{\infty} x(n\Delta)\,\mathrm{sinc}\left(\frac{t - n\Delta}{\Delta}\right), \qquad \mathrm{sinc}(u) = \frac{\sin \pi u}{\pi u}.
 $$
 
 <details markdown="1"><summary>Доказательство</summary>

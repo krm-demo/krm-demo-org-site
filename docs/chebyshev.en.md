@@ -182,14 +182,14 @@ with equality only for $t = S_Mf$. The error formula is Parseval's identity appl
 **How fast do the coefficients fall off?** "Smooth implies exponential decay" is a common shorthand, and it is too strong. The precise statements:
 
 > **(a)** If $f$ is $2\pi$-periodic, $f, f', \dots, f^{(p-1)}$ are continuous and $f^{(p)}$ is piecewise smooth (it may jump), then $a_m, b_m = O(m^{-p-1})$. More generally it is enough that $f^{(p-1)}$ is absolutely continuous and $f^{(p)}$ has bounded variation.
-> **(b)** If $f$ is analytic and bounded by $B$ in the strip $\lvert\operatorname{Im}\varphi\rvert < \sigma$, then $\lvert a_m\rvert, \lvert b_m\rvert \le 2B\,e^{-\sigma' m}$ for every $\sigma' < \sigma$.
+> **(b)** If $f$ is analytic and bounded by $B$ in the strip $\lvert\mathrm{Im}\,\varphi\rvert < \sigma$, then $\lvert a_m\rvert, \lvert b_m\rvert \le 2B\,e^{-\sigma' m}$ for every $\sigma' < \sigma$.
 
 <details markdown="1">
 <summary>Proof</summary>
 
-(a) Write $c_m = \frac1{\pi}\int_0^{2\pi} f(\varphi)\,e^{-\mathrm{i}m\varphi}\,d\varphi$ (so $a_m = \operatorname{Re} c_m$, $b_m = -\operatorname{Im} c_m$). Integrate by parts $p$ times. The boundary terms cancel by periodicity, because $f, \dots, f^{(p-1)}$ are continuous on the circle. This gives $c_m = (\mathrm{i}m)^{-p}\,\frac1\pi\int f^{(p)}e^{-\mathrm{i}m\varphi}\,d\varphi$. One more integration by parts, in the Stieltjes sense, gives $\bigl\lvert\int f^{(p)}e^{-\mathrm{i}m\varphi}\bigr\rvert \le \operatorname{Var}(f^{(p)})/m$. Altogether $\lvert c_m\rvert \le \operatorname{Var}(f^{(p)})/(\pi m^{p+1})$.
+(a) Write $c_m = \frac1{\pi}\int_0^{2\pi} f(\varphi)\,e^{-\mathrm{i}m\varphi}\,d\varphi$ (so $a_m = \mathrm{Re}\,c_m$, $b_m = -\mathrm{Im}\,c_m$). Integrate by parts $p$ times. The boundary terms cancel by periodicity, because $f, \dots, f^{(p-1)}$ are continuous on the circle. This gives $c_m = (\mathrm{i}m)^{-p}\,\frac1\pi\int f^{(p)}e^{-\mathrm{i}m\varphi}\,d\varphi$. One more integration by parts, in the Stieltjes sense, gives $\bigl\lvert\int f^{(p)}e^{-\mathrm{i}m\varphi}\bigr\rvert \le \mathrm{Var}(f^{(p)})/m$. Altogether $\lvert c_m\rvert \le \mathrm{Var}(f^{(p)})/(\pi m^{p+1})$.
 
-(b) Take $m > 0$ and move the path of integration from the real axis down to $\operatorname{Im}\varphi = -\sigma'$. The integrand is analytic in between, and the two vertical sides of the rectangle cancel by periodicity. On the new path $\lvert e^{-\mathrm{i}m\varphi}\rvert = e^{-m\sigma'}$, so $\lvert c_m\rvert \le \frac1\pi\cdot 2\pi B\,e^{-m\sigma'}$. For $m < 0$ shift up instead.
+(b) Take $m > 0$ and move the path of integration from the real axis down to $\mathrm{Im}\,\varphi = -\sigma'$. The integrand is analytic in between, and the two vertical sides of the rectangle cancel by periodicity. On the new path $\lvert e^{-\mathrm{i}m\varphi}\rvert = e^{-m\sigma'}$, so $\lvert c_m\rvert \le \frac1\pi\cdot 2\pi B\,e^{-m\sigma'}$. For $m < 0$ shift up instead.
 </details>
 
 | | Interval $[-1, 1]$ | Circle $[0, 2\pi)$ |
@@ -247,7 +247,7 @@ The coefficients fall off only like $1/k$. Near the jump, the partial sums overs
 <details markdown="1">
 <summary>Proof</summary>
 
-This is [§2](#s2)(b) in disguise. The map $x = \cos\varphi$ sends the horizontal line $\operatorname{Im}\varphi = \eta$ onto the ellipse with semi-axes $\cosh\eta$ and $\sinh\eta$, whose sum is $e^\eta$. So "$f$ analytic inside $E_\rho$" means "$g(\varphi) = f(\cos\varphi)$ is analytic in the strip $\lvert\operatorname{Im}\varphi\rvert < \log\rho$". The contour shift of [§2](#s2)(b), applied to the cosine coefficients $c_k$ of $g$, gives $\lvert c_k\rvert \le 2B\rho'^{-k}$ for all $\rho' < \rho$, and by continuity also for $\rho' = \rho$. The truncation bound follows, since $\lvert T_k\rvert \le 1$ on $[-1,1]$, by summing the geometric series $\sum_{k > n}2B\rho^{-k}$.
+This is [§2](#s2)(b) in disguise. The map $x = \cos\varphi$ sends the horizontal line $\mathrm{Im}\,\varphi = \eta$ onto the ellipse with semi-axes $\cosh\eta$ and $\sinh\eta$, whose sum is $e^\eta$. So "$f$ analytic inside $E_\rho$" means "$g(\varphi) = f(\cos\varphi)$ is analytic in the strip $\lvert\mathrm{Im}\,\varphi\rvert < \log\rho$". The contour shift of [§2](#s2)(b), applied to the cosine coefficients $c_k$ of $g$, gives $\lvert c_k\rvert \le 2B\rho'^{-k}$ for all $\rho' < \rho$, and by continuity also for $\rho' = \rho$. The truncation bound follows, since $\lvert T_k\rvert \le 1$ on $[-1,1]$, by summing the geometric series $\sum_{k > n}2B\rho^{-k}$.
 </details>
 
 Two examples:
@@ -287,7 +287,7 @@ $$
 Differentiating twice multiplies $\cos m\varphi$ and $\sin m\varphi$ by $-m^2$, so $F''$ has Fourier coefficients $-m^2a_m$ and $-m^2b_m$. Parseval's identity, $\int_0^{2\pi}\lvert h\rvert^2 = \pi\sum(\alpha_m^2 + \beta_m^2)$ for $h$ with zero mean, gives the formula.
 </details>
 
-So the curve crosses the gap like an elastic ruler. That is literal: among all functions through given values, $\int\lvert F''\rvert^2$ is minimised by a cubic spline. The data no longer cover the circle evenly, so $A^{\mathsf T}A$ is not diagonal any more. We solve $(A^{\mathsf T}A + \lambda D)\,c = A^{\mathsf T}y$, with $D = \operatorname{diag}(m^4)$, which is symmetric positive definite and well-behaved for $\lambda > 0$.
+So the curve crosses the gap like an elastic ruler. That is literal: among all functions through given values, $\int\lvert F''\rvert^2$ is minimised by a cubic spline. The data no longer cover the circle evenly, so $A^{\mathsf T}A$ is not diagonal any more. We solve $(A^{\mathsf T}A + \lambda D)\,c = A^{\mathsf T}y$, with $D = \mathrm{diag}(m^4)$, which is symmetric positive definite and well-behaved for $\lambda > 0$.
 
 **3. Subtract the trend.** Subtract the straight line through the end values: $h(t) = f(t) - f(0) - \bigl(f(L) - f(0)\bigr)t/L$, so that $h(0) = h(L) = 0$. Now extend $h$ to $[-L, L]$ as an odd function and expand it in the sine series $h(t) = \sum_k \beta_k\sin(k\pi t/L)$.
 

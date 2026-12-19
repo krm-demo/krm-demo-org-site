@@ -101,15 +101,15 @@ queue at the throttle reaches 46 calls, that is 26 seconds of waiting.
 
 It is better to do what the frog does: put every next run one step $\alpha$ further around the circle,
 
-$$x_k = \operatorname{frac}(k\alpha),$$
+$$x_k = \mathrm{frac}(k\alpha),$$
 
-where $\operatorname{frac}$ is the fractional part, "go around and start again", and $k$ is the number of the run in
+where $\mathrm{frac}$ is the fractional part, "go around and start again", and $k$ is the number of the run in
 the slot. Such points are called quasi-random: nothing in them is random, and so there are no random clumps.
 
 ![Thirty-four points on a circle: random and golden](figures/golden-circles.svg)
 
 The slot as a circle, 34 points. On the left random ones: crowded here, empty there. On the right
-$\operatorname{frac}(k\alpha)$: almost the marks of a ruler.
+$\mathrm{frac}(k\alpha)$: almost the marks of a ruler.
 
 Join each point to the next one with a chord. All the chords come out the same length: each one spans the same golden
 angle $360° \cdot (1 - \alpha) \approx 137.5°$. So all of them touch one inner circle, of radius
@@ -278,7 +278,7 @@ $(1 - a)^{N-1} - (1 - b)^{N-1}$, where $[a, b)$ are the edges of the bin.
 ## 8. Sunflowers and shells
 
 The golden points on a circle are a flattened sunflower. In H. Vogel's model (1979) seed number $k$ sits at the angle
-$2\pi k\alpha$, exactly our point $\operatorname{frac}(k\alpha)$, at the distance $\sqrt k$ from the centre, so that
+$2\pi k\alpha$, exactly our point $\mathrm{frac}(k\alpha)$, at the distance $\sqrt k$ from the centre, so that
 the seeds fill the disc evenly. The angle between seeds with neighbouring numbers is the "golden angle"
 $360° \cdot (1 - \alpha) \approx 137.5°$.
 
