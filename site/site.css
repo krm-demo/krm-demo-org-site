@@ -479,6 +479,21 @@ article figure { margin: 1.75rem 0 0.5rem; }
 article video.anim { display: block; cursor: pointer; width: 100%; max-width: 720px; height: auto; margin: 1rem auto 0.5rem; border-radius: 8px; }
 article video.anim-dark, html[data-skin="dark"] article video.anim-light { display: none; }
 html[data-skin="dark"] article video.anim-dark { display: block; }
+/* A set of animations (site.js): tabs in a narrow window, side by side across a window 1500px or wider. */
+.anim-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1rem 0 0.5rem; }
+.anim-tabs button { font: inherit; font-size: 0.9rem; min-height: 2.25rem; padding: 0.3rem 0.85rem; border: 1px solid var(--rule); border-radius: 999px; background: none; color: var(--ink-soft); cursor: pointer; }
+.anim-tabs button:hover { color: var(--link-hover); }
+.anim-tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.anim-set details { display: none; }
+.anim-set details.current { display: block; }
+.anim-set details > summary { display: none; }
+@media (min-width: 1500px) {
+    .anim-set { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0 1.5rem; position: relative; z-index: 1; background: var(--bg); }
+    .anim-set .anim-tabs { display: none; }
+    .anim-set details, .anim-set details.current { display: block; }
+    .anim-set details > summary { display: list-item; }
+    .anim-set video.anim { max-width: none; }
+}
 /* The parts of a triple of gap lengths, in the colours of the figures. */
 .g-short { color: var(--fig-b); } .g-medium { color: var(--fig-c, #0a8f6a); } .g-long { color: var(--fig-a); }
 article figure svg { display: block; width: 100%; height: auto; max-width: 40rem; margin: 0 auto; font-family: var(--font-body); }

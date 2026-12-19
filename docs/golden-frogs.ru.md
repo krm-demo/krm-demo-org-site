@@ -214,12 +214,44 @@ $N$ от 2 до 89, вид со стороны малых $N$. Вдоль каж
 
 </details>
 
-<details markdown="1"><summary>Анимация: поперечное сечение — всегда не больше трёх столбиков</summary>
+Поперечное сечение — это плоскость $N = \text{const}$, которая идёт от 2 до 89 и обратно. Она задевает не больше трёх
+соседних стопочек, а при $N$ из ряда Фибоначчи две: это теорема о трёх расстояниях из [§5](golden-frogs.ru.md#s5),
+увиденная глазами. Ниже одно и то же сечение показывают три прибора. Стопочки в них тонкие пластинки: у столбика есть
+только высота и цвет, а вдоль оси ступенек стоят лишь целые степени $\alpha^e$. На следе плоскости одиннадцать меток,
+залиты только задетые, а скобка на экране считает разрезанные столбики. Всё прошедшее плоскостью сплошное, впереди
+только бледные крыши. Остановить плоскость на любом $N$ можно на [интерактивной странице](https://krm-demo.org/projects/golden-frogs/section.html#ru).
 
-<video class="anim anim-light" src="projects/golden-frogs/stacks-section-light.mp4" muted loop playsinline preload="none"></video>
-<video class="anim anim-dark" src="projects/golden-frogs/stacks-section-dark.mp4" muted loop playsinline preload="none"></video>
+<details markdown="1"><summary>Сечение: портал на рельсах</summary>
 
-Плоскость $N = \text{const}$ идёт от 2 до 89 и обратно. Всё, что она уже прошла, сплошное, впереди — только бледные крыши. Внизу то же сечение плоско: это и есть $\Gamma(N)$, три столбика с числами промежутков, а при $N$ из ряда Фибоначчи — два. [Видео](https://krm-demo.org/projects/golden-frogs/stacks-section-light.mp4).
+<video class="anim anim-light anim-set" src="projects/golden-frogs/section-portal-light.mp4" muted loop playsinline preload="none"></video>
+<video class="anim anim-dark anim-set" src="projects/golden-frogs/section-portal-dark.mp4" muted loop playsinline preload="none"></video>
+
+Портал едет по рельсам вдоль оси $N$ и опускает из балки световой лист; где лист касается пластинки, загорается
+полоска. За порталом тянется кабель-канал, как у станка с ЧПУ, а кабель ведёт к монитору, на котором видно $\Gamma(N)$.
+[Видео](https://krm-demo.org/projects/golden-frogs/section-portal-light.mp4).
+
+</details>
+
+<details markdown="1"><summary>Сечение: разрез А–А, как на чертеже</summary>
+
+<video class="anim anim-light anim-set" src="projects/golden-frogs/section-drafting-light.mp4" muted loop playsinline preload="none"></video>
+<video class="anim anim-dark anim-set" src="projects/golden-frogs/section-drafting-dark.mp4" muted loop playsinline preload="none"></video>
+
+Плоскость обозначена так, как разрез обозначают на чертеже: толстые штрихи по её следу, стрелки и буквы А. Внизу
+лист А–А; штрихпунктирные линии ведут к его углам от углов плоскости, а от каждого разрезанного столбика тонкая линия
+к его копии. [Видео](https://krm-demo.org/projects/golden-frogs/section-drafting-light.mp4).
+
+</details>
+
+<details markdown="1"><summary>Сечение: в натуральную величину</summary>
+
+<video class="anim anim-light anim-set" src="projects/golden-frogs/section-carriage-light.mp4" muted loop playsinline preload="none"></video>
+<video class="anim anim-dark anim-set" src="projects/golden-frogs/section-carriage-dark.mp4" muted loop playsinline preload="none"></video>
+
+Во фронтальной косоугольной проекции (глубина под 45° с сокращением вдвое) плоскость $N = \text{const}$ видна без
+искажений, поэтому столбики на ней и на экране одной высоты. Экран висит под плоскостью на тягах и ездит по своей
+направляющей, а линии связи падают от каждого столбика прямо в его копию.
+[Видео](https://krm-demo.org/projects/golden-frogs/section-carriage-light.mp4).
 
 </details>
 
