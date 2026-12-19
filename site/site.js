@@ -273,7 +273,7 @@
   }
 
   // Animations in an article sit in a <details>: the one for the current skin plays while it is open, and only then
-  // is it fetched (preload="none"). Readers who ask for less motion start it themselves.
+  // is it fetched (preload="none"). Readers who ask for less motion start it themselves, with a tap.
   document.addEventListener('toggle', function (e) {
     var d = e.target;
     if (!d.querySelectorAll) return;
@@ -284,6 +284,12 @@
       else vs[i].pause();
     }
   }, true);
+  // No player controls (they would cover the lower part of the picture): a tap pauses or resumes.
+  document.addEventListener('click', function (e) {
+    var v = e.target;
+    if (!v.matches || !v.matches('video.anim')) return;
+    if (v.paused) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause();
+  });
 
   // Tip form, "More…": the reader's own amount goes to PayPal; without one PayPal asks.
   document.addEventListener('change', function (e) {

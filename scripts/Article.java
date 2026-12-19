@@ -51,8 +51,8 @@ import java.util.stream.Stream;
  *   <li>Figures: ![description](figures/name.svg) on its own line, followed by a caption paragraph. The SVG is drawn
  *       into the page, so that it takes the colours of the current skin (see scripts/Figures.java).</li>
  *   <li>Animations: in a &lt;details markdown="1"&gt;, two &lt;video class="anim anim-light|anim-dark" src="projects/..."
- *       muted loop playsinline controls preload="none"&gt;, one for the light skins and one for the dark one; site.js
- *       plays the visible one while the toggle is open. Below them a caption and a krm-demo.org link for GitHub.</li>
+ *       muted loop playsinline preload="none"&gt;, one for the light skins and one for the dark one; site.js
+ *       plays the visible one while the toggle is open, a tap pauses it. Below them a caption and a krm-demo.org link for GitHub.</li>
  * </ul>
  */
 public final class Article {
