@@ -31,6 +31,9 @@ Sources of https://krm-demo.org.
     Python with no packages that reuses the helpers of `golden_figures.py` (`python3 scripts/fields_figures.py`); the
     figures `golden-stacks-bisection`, `golden-stacks-random`, `golden-row-bisection` and `golden-row-random` it shows
     come from `golden_figures.py`.
+  - `site/projects/golden-fields/shape-*.png` and `shapes-turn-<light|dark>.mp4`, the rough surfaces of that article
+    (§8), are drawn by `scripts/fields_render.py`, a small renderer in NumPy (colours of a map, a parallel light with
+    shadows); the commands, `pictures` and `turn` followed by `ffmpeg`, are at its top.
   - `site/projects/golden-frogs/stacks-*.mp4`, the animations of that article, are drawn by `scripts/golden_animations.py`
     (Python with `cairocffi`, then `ffmpeg`; the commands are at its top), one video per family of skins (`light`, `dark`).
   - The cross-section of those stacks is drawn by three "devices" in `site/projects/golden-frogs/section-devices.js`:

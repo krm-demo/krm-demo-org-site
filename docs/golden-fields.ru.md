@@ -2,7 +2,7 @@
 
 *Продолжение статьи [«Числа Фибоначчи: от лягушек до подсолнухов»](golden-frogs.ru.md). Там золотое сечение
 раскладывало точки по кругу так ровно, как только возможно. Здесь те же точки выходят на квадрат и в круг, а затем
-превращаются в шероховатые поверхности: на квадрате, круге, кольце, сфере, цилиндре и тарелке. Доказательства спрятаны
+превращаются в шероховатые поверхности: на квадрате, круге, кольце, тарелке, сфере, яйце, цилиндре и торе. Доказательства спрятаны
 под «Доказательство», все листинги запускались (Python с [NumPy](https://numpy.org/){: .tech}), и под каждым показано
 то, что он напечатал.*
 
@@ -373,7 +373,7 @@ golden=True   std 1.00  corr(8) 0.73 (Matern 0.74)  output/spectrum from 1.000 t
 её окно статистически похоже на любое другое. Распределение высот у неё почти гауссово по той же причине, что в
 [статье о ДПФ](fft.ru.md#s6-3): высота в точке — сумма тысяч волн с «перемешанными» фазами.
 
-## 8. Замкнутые поверхности: квадрат, круг, кольцо, сфера, цилиндр, тарелка
+## 8. Замкнутые поверхности: от квадрата до тора
 
 У каждой формы есть свои волны: синусы на торе, сферические функции на сфере (см. [статью об
 отсчётах](sampling.ru.md#s4)), функции Бесселя в круге. Но есть рецепт, один на все формы.
@@ -402,10 +402,7 @@ $$f(p) = \sigma\sqrt{\frac2M}\sum_{j<M}\cos(\omega_j\cdot p + \psi_j),$$
 последовательности, сумма начнёт приближать не поле, а его среднее, то есть ноль: у начала координат высоты
 получаются почти вдвое меньше заказанных, и шероховатость набирается только вдали.
 
-![Одно поле на шести поверхностях](figures/fields-shapes.svg)
-
-Одно и то же поле $H$ в пространстве: $\ell = 0{,}16$, $\nu = 1{,}5$, 400 косинусов; поверхность сдвинута вдоль
-нормали на $0{,}05 f$. Сверху квадрат, круг и кольцо; снизу сфера, цилиндр и параболическая тарелка.
+Вот это поле в коде и проверка на единичной сфере:
 
 ```python
 import numpy as np
@@ -473,6 +470,219 @@ corr(0.15) from 0.727 to 0.743, Matern 0.736
 Получить поверхность «на заказ» значит выбрать три числа: $\sigma$ (насколько высоко), $\ell$ (насколько широко) и
 $\nu$ (насколько гладко). Для $\nu$ хватает трёх значений: $\frac12$ — шершавый камень, $\frac32$ — холмы,
 $\frac52$ и больше — гладкие волны.
+
+### 8.1 Восемь поверхностей одной картой
+
+Рецепт один на все формы. Форма — это точка $p(u, v)$ и единичная нормаль $n(u, v)$ к ней; высота — значение
+поля $f$ в этой точке пространства; шероховатая поверхность —
+
+$$q(u, v) = p(u, v) + a\,\max\bigl(f(p(u, v)),\, 0\bigr)\,n(u, v).$$
+
+Где поле ниже нуля, там море: поверхность остаётся гладкой, а глубину показывает только цвет. Где выше, там суша:
+точка поднимается вдоль нормали. Цвет — как на географической карте, по высоте $f$ в единицах $\sigma$: тёмно-синие
+впадины ниже $-1{,}4$, голубое мелководье, жёлтый берег у нуля, зелёные низины и леса до $1$, коричневые горы до $2$
+и снег выше. Свет параллельный, сверху слева, как от солнца: горы отбрасывают тени, на море блик, а дальняя сторона
+формы чуть тонет в дымке.
+
+Везде одно и то же поле: $\ell = 0{,}14$, $\nu = 1{,}5$, 512 косинусов, суша поднята на $af$ при $a = 0{,}05$. Поэтому
+квадрат, круг и кольцо — куски одной карты: снежная гора слева у них общая. Для сферы и яйца
+$s(\theta, \varphi) = (\sin\theta\cos\varphi, \sin\theta\sin\varphi, \cos\theta)$ — точка единичной сферы, а знак
+$\propto$ значит «направлена так же», нормаль после деления на свою длину.
+
+| Форма | Как выглядит | Точка $p$ | Нормаль $n$ |
+| --- | --- | --- | --- |
+| Квадрат | <img src="projects/golden-fields/shape-square.png" alt="Квадрат" width="180" height="180"> | $(u, v, 0)$, $\;u, v \in [-1, 1]$ | $(0, 0, 1)$ |
+| Круг | <img src="projects/golden-fields/shape-disc.png" alt="Круг" width="180" height="180"> | $(r\cos t, r\sin t, 0)$, $\;r \in [0, 1]$, $t \in [0, 2\pi]$ | $(0, 0, 1)$ |
+| Кольцо | <img src="projects/golden-fields/shape-ring.png" alt="Кольцо" width="180" height="180"> | то же, $r \in [\frac12, 1]$ | $(0, 0, 1)$ |
+| Тарелка | <img src="projects/golden-fields/shape-dish.png" alt="Тарелка" width="180" height="180"> | $(r\cos t, r\sin t, k r^2)$, $\;k = 0{,}45$ | $\propto(-2kr\cos t, -2kr\sin t, 1)$ |
+| Сфера | <img src="projects/golden-fields/shape-sphere.png" alt="Сфера" width="180" height="180"> | $R\,s(\theta, \varphi)$, $\;R = 0{,}9$ | $s(\theta, \varphi)$ |
+| Яйцо | <img src="projects/golden-fields/shape-egg.png" alt="Яйцо" width="180" height="180"> | $(b s_x, b s_y, c s_z)$, $\;b = 0{,}75$, $c = 1{,}05$ | $\propto(s_x/b, s_y/b, s_z/c)$ |
+| Цилиндр | <img src="projects/golden-fields/shape-cylinder.png" alt="Цилиндр" width="180" height="180"> | $(R\cos t, R\sin t, z)$, $\;R = 0{,}6$, $z \in [-0{,}85; 0{,}85]$ | $(\cos t, \sin t, 0)$ |
+| Тор | <img src="projects/golden-fields/shape-torus.png" alt="Тор" width="180" height="180"> | $(R + r\cos v)(\cos u, \sin u, 0) + (0, 0, r\sin v)$, $\;R = 0{,}72$, $r = 0{,}3$ | $(\cos v\cos u, \cos v\sin u, \sin v)$ |
+
+Картинки нарисованы программой [fields_render.py](https://github.com/krm-demo/krm-demo-org-site/blob/main/scripts/fields_render.py)
+(только NumPy: свои тени, блики и дымка; из суммы убраны полтора процента самых высоких частот, иначе рябь мельче пикселя рисует муар). Программы ниже строят те же поверхности по формулам таблицы и рисуют их
+проще, средствами [Matplotlib](https://matplotlib.org/){: .tech}: с раскраской и светом, но без теней. Общая часть
+одна, для каждой формы остаются три-пять строк.
+
+<details markdown="1"><summary>Python: общая часть — поле, подъём суши, раскраска</summary>
+
+```python
+import matplotlib.pyplot as plt
+from matplotlib.colors import LinearSegmentedColormap
+
+height, W = rough_space(sigma=1.0, ell=0.14, nu=1.5)          # rough_space: the listing above
+
+# colours of a map by the height (in sigma): deep sea, sea, shallows, shore, lowland, forest, hills, rocks, snow
+STOPS = [(-2.6, "#0e265c"), (-1.4, "#184ea0"), (-0.45, "#3e8ccd"), (-0.05, "#96c8e1"), (0.05, "#dece96"),
+         (0.35, "#7ab260"), (0.95, "#388046"), (1.45, "#967a50"), (1.9, "#786048"), (2.3, "#eef0f4")]
+MAP = LinearSegmentedColormap.from_list("map", [((h + 2.6) / 4.9, c) for h, c in STOPS])
+LIGHT = np.array([-0.5, -0.6, 0.65]) / np.linalg.norm([-0.5, -0.6, 0.65])
+
+def show(name, P, N, amp=0.05):
+    """P, N: points and unit normals of a shape on a grid (nu, nv, 3); draws the rough shape into <name>.png."""
+    h = height(P)                                                 # the field at the points of the shape
+    S = P + amp * np.maximum(h, 0)[..., None] * N                 # the land rises along the normal, the sea stays flat
+    n = np.cross(np.gradient(S, axis=0), np.gradient(S, axis=1))  # the normals of the rough surface
+    n /= np.linalg.norm(n, axis=-1, keepdims=True) + 1e-12
+    n = np.where((n * N).sum(-1, keepdims=True) < 0, -n, n)
+    rgb = MAP((h + 2.6) / 4.9)[..., :3] * (0.35 + 0.65 * np.clip(n @ LIGHT, 0, None))[..., None]
+    ax = plt.figure(figsize=(5, 5)).add_subplot(projection="3d")
+    ax.plot_surface(*S.transpose(2, 0, 1), facecolors=rgb, rstride=1, cstride=1, linewidth=0, shade=False)
+    lim = np.abs(S).max()
+    ax.set(xlim=(-lim, lim), ylim=(-lim, lim), zlim=(-lim, lim))
+    ax.set_box_aspect((1, 1, 1), zoom=1.3)
+    ax.set_axis_off()
+    plt.savefig(f"{name}.png", transparent=True, bbox_inches="tight")
+    plt.close()
+    # a seam: a side of the grid that meets its opposite side; the heights there are the same points' heights
+    seams = [np.abs(h.take(0, a) - h.take(-1, a)).max() for a in (0, 1) if np.allclose(P.take(0, a), P.take(-1, a))]
+    print(f"{name}: {h.size} points, sea {np.mean(h < 0):.0%}, peaks {amp * h.max():.3f}"
+          + "".join(f", seam {s:.0e}" for s in seams))
+```
+
+</details>
+
+<details markdown="1"><summary>Python: Квадрат</summary>
+
+```python
+# square: p = (u, v, 0), n = (0, 0, 1)
+u, v = np.meshgrid(np.linspace(-1, 1, 201), np.linspace(-1, 1, 201), indexing="ij")
+P = np.stack([u, v, 0 * u], -1)
+show("square", P, np.broadcast_to([0.0, 0.0, 1.0], P.shape))
+```
+
+```text
+square: 40401 points, sea 49%, peaks 0.179
+```
+
+</details>
+
+<details markdown="1"><summary>Python: Круг</summary>
+
+```python
+# disc: p = (r cos t, r sin t, 0), n = (0, 0, 1)
+r, t = np.meshgrid(np.linspace(0, 1, 101), np.linspace(0, 2 * np.pi, 361), indexing="ij")
+P = np.stack([r * np.cos(t), r * np.sin(t), 0 * r], -1)
+show("disc", P, np.broadcast_to([0.0, 0.0, 1.0], P.shape))
+```
+
+```text
+disc: 36461 points, sea 51%, peaks 0.179, seam 3e-15
+```
+
+</details>
+
+<details markdown="1"><summary>Python: Кольцо</summary>
+
+```python
+# ring: the disc with r from 1/2 to 1
+r, t = np.meshgrid(np.linspace(0.5, 1, 51), np.linspace(0, 2 * np.pi, 361), indexing="ij")
+P = np.stack([r * np.cos(t), r * np.sin(t), 0 * r], -1)
+show("ring", P, np.broadcast_to([0.0, 0.0, 1.0], P.shape))
+```
+
+```text
+ring: 18411 points, sea 45%, peaks 0.179, seam 3e-15
+```
+
+</details>
+
+<details markdown="1"><summary>Python: Тарелка</summary>
+
+```python
+# dish: p = (r cos t, r sin t, c r^2), n ~ (-2cr cos t, -2cr sin t, 1)
+c = 0.45
+r, t = np.meshgrid(np.linspace(0, 1, 101), np.linspace(0, 2 * np.pi, 361), indexing="ij")
+P = np.stack([r * np.cos(t), r * np.sin(t), c * r * r], -1)
+N = np.stack([-2 * c * r * np.cos(t), -2 * c * r * np.sin(t), np.ones_like(r)], -1)
+show("dish", P, N / np.linalg.norm(N, axis=-1, keepdims=True))
+```
+
+```text
+dish: 36461 points, sea 61%, peaks 0.151, seam 5e-15
+```
+
+</details>
+
+<details markdown="1"><summary>Python: Сфера</summary>
+
+```python
+# sphere: p = R s, n = s, s = (sin th cos ph, sin th sin ph, cos th)
+th, ph = np.meshgrid(np.linspace(0, np.pi, 181), np.linspace(0, 2 * np.pi, 361), indexing="ij")
+s = np.stack([np.sin(th) * np.cos(ph), np.sin(th) * np.sin(ph), np.cos(th)], -1)
+show("sphere", 0.9 * s, s)
+```
+
+```text
+sphere: 65341 points, sea 46%, peaks 0.148, seam 4e-15
+```
+
+</details>
+
+<details markdown="1"><summary>Python: Яйцо</summary>
+
+```python
+# egg (an ellipsoid): p = (a s_x, a s_y, c s_z), n ~ (s_x / a, s_y / a, s_z / c)
+a, c = 0.75, 1.05
+th, ph = np.meshgrid(np.linspace(0, np.pi, 181), np.linspace(0, 2 * np.pi, 361), indexing="ij")
+s = np.stack([np.sin(th) * np.cos(ph), np.sin(th) * np.sin(ph), np.cos(th)], -1)
+N = s / [a, a, c]
+show("egg", s * [a, a, c], N / np.linalg.norm(N, axis=-1, keepdims=True))
+```
+
+```text
+egg: 65341 points, sea 47%, peaks 0.175, seam 4e-15
+```
+
+</details>
+
+<details markdown="1"><summary>Python: Цилиндр</summary>
+
+```python
+# cylinder: p = (R cos t, R sin t, z), n = (cos t, sin t, 0)
+R = 0.6
+t, z = np.meshgrid(np.linspace(0, 2 * np.pi, 361), np.linspace(-0.85, 0.85, 171), indexing="ij")
+N = np.stack([np.cos(t), np.sin(t), 0 * t], -1)
+show("cylinder", R * N + np.stack([0 * t, 0 * t, z], -1), N)
+```
+
+```text
+cylinder: 61731 points, sea 55%, peaks 0.141, seam 3e-15
+```
+
+</details>
+
+<details markdown="1"><summary>Python: Тор</summary>
+
+```python
+# torus: p = (R + r cos v)(cos u, sin u, 0) + (0, 0, r sin v), n = (cos v cos u, cos v sin u, sin v)
+R, r = 0.72, 0.3
+u, v = np.meshgrid(np.linspace(0, 2 * np.pi, 361), np.linspace(0, 2 * np.pi, 181), indexing="ij")
+N = np.stack([np.cos(v) * np.cos(u), np.cos(v) * np.sin(u), np.sin(v)], -1)
+show("torus", N * r + np.stack([R * np.cos(u), R * np.sin(u), 0 * u], -1), N)
+```
+
+```text
+torus: 65341 points, sea 52%, peaks 0.160, seam 4e-15, seam 2e-15
+```
+
+</details>
+
+Строчка `seam` — проверка замкнутости. Сетка по углу начинается и кончается в одной и той же точке, и высоты
+там совпадают с точностью до $10^{-15}$, то есть до округления: шва нет, потому что высота — функция точки
+пространства, а не параметров $u, v$. У тора таких «швов» два, по обоим углам. Доля моря около половины, как и
+должно быть у поля со средним 0; у тарелки 61%: она лежит в другом куске пространства, и моря там больше.
+
+<details markdown="1"><summary>Анимация: восемь поверхностей вращаются под неподвижным солнцем</summary>
+
+<video class="anim anim-light" src="projects/golden-fields/shapes-turn-light.mp4" muted loop playsinline preload="none"></video>
+<video class="anim anim-dark" src="projects/golden-fields/shapes-turn-dark.mp4" muted loop playsinline preload="none"></video>
+
+Поверхности поворачиваются вокруг вертикальной оси, а свет стоит на месте: тени гор переползают по склонам, блик
+скользит по морю, на торе внутренняя сторона уходит в тень. [Видео](https://krm-demo.org/projects/golden-fields/shapes-turn-light.mp4).
+
+</details>
 
 ## 9. Направления: что видно на срезе под углом
 
