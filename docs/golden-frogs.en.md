@@ -149,9 +149,12 @@ $F_m \le N \le F_{m+1}$ and $N = F_m + j$:
 
 | length | how many gaps |
 | --- | --- |
-| $\alpha^{m}$ (the shortest) | $j$ |
-| $\alpha^{m-1}$ (the medium) | $F_{m-2} + j$ |
-| $\alpha^{m-2} = \alpha^{m-1} + \alpha^{m}$ (the longest) | $F_{m-1} - j$ |
+| <span class="g-short">■</span> $\alpha^{m}$ (the shortest) | $j$ |
+| <span class="g-medium">■</span> $\alpha^{m-1}$ (the medium) | $F_{m-2} + j$ |
+| <span class="g-long">■</span> $\alpha^{m-2} = \alpha^{m-1} + \alpha^{m}$ (the longest) | $F_{m-1} - j$ |
+
+Call this triple, the three lengths with their counts, $\Gamma(N)$ (for *gaps*). Its parts keep their colours
+in every figure below: <span class="g-short">■</span> the shortest, <span class="g-medium">■</span> the medium, <span class="g-long">■</span> the longest.
 
 For example, $N = 1000 = 987 + 13$ gives 13 gaps of $\alpha^{16}$, 390 of $\alpha^{15}$ and 597 of $\alpha^{14}$. The
 longest gap is always exactly $\varphi^2 \approx 2.62$ times the shortest. Random points spread their gaps along the
@@ -185,9 +188,8 @@ empty and everything starts again, one power lower. ∎
 
 ## 6. The ladder of distances and the stacks
 
-Call these three lengths with their counts **GRND(N)** (golden ratio neighbour distances). As a point of the
-segment $[0, 1]$ no length ever moves. All of them are rungs of one **ladder of distances**
-$1, \frac1\varphi, \frac1{\varphi^2}, \dots$, each rung $\varphi$ times shorter than the one before. GRND(N) is a window
+As a point of the segment $[0, 1]$ no length of $\Gamma(N)$ ever moves. All of them are rungs of one **ladder of distances**
+$1, \frac1\varphi, \frac1{\varphi^2}, \dots$, each rung $\varphi$ times shorter than the one before. $\Gamma(N)$ is a window
 of three neighbouring rungs that slides one rung down at every Fibonacci number. Only the counts change.
 
 For every $N$ draw a row of bars: one bar per rung, its height the share of the gaps of that length. The colour is the
@@ -200,6 +202,24 @@ $N$ from 2 to 89, seen from the small $N$. Along each rung the bars pile up into
 ![The same from the opposite side](figures/golden-stacks-back.svg)
 
 The same from the opposite side: from here the blue slopes show.
+
+<details markdown="1"><summary>Animation: the whole stacks, a full turn</summary>
+
+<video class="anim anim-light" src="projects/golden-frogs/stacks-turn-light.mp4" muted loop playsinline controls preload="none"></video>
+<video class="anim anim-dark" src="projects/golden-frogs/stacks-turn-dark.mp4" muted loop playsinline controls preload="none"></video>
+
+The stacks for $N$ from 2 to 89 turn around the vertical axis. [The video](https://krm-demo.org/projects/golden-frogs/stacks-turn-light.mp4).
+
+</details>
+
+<details markdown="1"><summary>Animation: a cross-section — never more than three bars</summary>
+
+<video class="anim anim-light" src="projects/golden-frogs/stacks-section-light.mp4" muted loop playsinline controls preload="none"></video>
+<video class="anim anim-dark" src="projects/golden-frogs/stacks-section-dark.mp4" muted loop playsinline controls preload="none"></video>
+
+The plane $N = \text{const}$ goes from 2 to 89 and back. What it has passed is solid, what lies ahead only faint roofs. Below, the same section flat: that is $\Gamma(N)$, three bars with the numbers of gaps, and two when $N$ is a Fibonacci number. [The video](https://krm-demo.org/projects/golden-frogs/stacks-section-light.mp4).
+
+</details>
 
 Every stack is built the same way. The number of gaps of length $\alpha^e$ first grows by exactly 1 with every new
 point, then falls by exactly 1:

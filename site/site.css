@@ -475,6 +475,12 @@ article a.tech { color: var(--accent); font-weight: 600; }
 article a.cmd { font-family: var(--font-mono); font-size: 0.9em; color: var(--accent); background: var(--surface); padding: 0.05em 0.3em; border-radius: 0.25em; }
 article a.tech:hover, article a.cmd:hover { color: var(--link-hover); }   /* no underline: it breaks the line of the text */
 article figure { margin: 1.75rem 0 0.5rem; }
+/* Animations (MP4, one per light/dark family of skins) in a <details>; scripts/golden_animations.py draws them. */
+article video.anim { display: block; width: 100%; max-width: 720px; height: auto; margin: 1rem auto 0.5rem; border-radius: 8px; }
+article video.anim-dark, html[data-skin="dark"] article video.anim-light { display: none; }
+html[data-skin="dark"] article video.anim-dark { display: block; }
+/* The parts of a triple of gap lengths, in the colours of the figures. */
+.g-short { color: var(--fig-b); } .g-medium { color: var(--fig-c, #0a8f6a); } .g-long { color: var(--fig-a); }
 article figure svg { display: block; width: 100%; height: auto; max-width: 40rem; margin: 0 auto; font-family: var(--font-body); }
 article figure + p { margin-bottom: 1.75rem; font-size: 0.875em; line-height: 1.5; color: var(--ink-soft); text-align: left; }
 
