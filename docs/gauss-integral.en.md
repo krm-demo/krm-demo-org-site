@@ -24,7 +24,7 @@ Put a bell of height $z = e^{-(x^2+y^2)/2}$ over the $(x, y)$ plane and compute 
 
 ![Left: the bell cut by a plane x = const; right: the same bell and a thin cylindrical wall of radius r](figures/gauss-bell.svg)
 
-Left: a slice by the plane $x = \mathrm{const}$; right: a cylindrical wall of radius $r$. The same volume is made of slices or of walls.
+Left: a slice by the plane $x = \mathrm{const}$; right: a cylindrical wall of radius $r$. The same volume is made of slices or of walls. The part of the bell in front of the cut (on the right, also above the wall) is cut away and left as a faint outline.
 
 **Slices.** The height factors into a product: $e^{-(x^2+y^2)/2} = e^{-x^2/2}\cdot e^{-y^2/2}$. So the area of the slice at a fixed $x$ is
 

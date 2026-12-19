@@ -143,42 +143,163 @@ public class Figures {
         save("gauss-tails.svg", w, h, parts);
     }
 
-    /** The volume under the bell e^(-(x² + y²)/2), two ways: a slice x = const (left) and a cylindrical shell (right). */
+    /** The volume under the bell e^(-(x² + y²)/2), two ways: a slice x = const (left) and a cylindrical shell (right).
+     *  Both are cut-away views: the part of the bell in front of the cut (and, on the right, above the shell) is removed and left only as a faint outline,
+     *  the rest is opaque (every quad first covers what is behind it with the page colour, then gets its shade), so
+     *  no line shows through a surface and the cut itself is never under a layer of glass. */
     static void gaussBell() {
-        double s = 34.0, hz = 130.0;
+        double hz = 130.0, x0 = 0.6, r0 = 1.1, h0 = hz * Math.exp(-r0 * r0 / 2);
         DoubleBinaryOperator f = (x, y) -> hz * Math.exp(-(x * x + y * y) / 2);
-        double x0 = 0.6;
-        double[] ys = linspace(-3, 3, 61);
-        List<Piece> slice = new ArrayList<>();
-        for (int i = 0; i + 1 < ys.length; i++) {
-            double a = ys[i], b = ys[i + 1];
-            slice.add(new Piece(x0 + (a + b) / 2 + 0.01, new double[][] {{x0, a, 0}, {x0, b, 0},
-                {x0, b, f.applyAsDouble(x0, b)}, {x0, a, f.applyAsDouble(x0, a)}}, B, B, 0.55, 1.2));
+        Iso p1 = new Iso(220, 150, 34.0), p2 = new Iso(660, 150, 34.0);
+        List<String> parts = new ArrayList<>();
+
+        // left: the slice x = x0; the half x > x0 (nearer to the reader) is cut away
+        parts.add(poly(List.of(p1.at(-3, -3, 0), p1.at(3, -3, 0), p1.at(3, 3, 0), p1.at(-3, 3, 0)), GRID, 1, "none", 1, "4 3"));
+        double[] ys = linspace(-3, 3, 19);
+        List<double[][]> back = grid(linspace(-3, x0, 12), ys, f), front = grid(linspace(x0, 3, 8), ys, f);
+        for (double[][] q : byDepth(back)) {
+            parts.addAll(solid(p1, q));
         }
-        double r0 = 1.1;
-        double[] ts = linspace(0, 2 * Math.PI, 73);
-        double h0 = hz * Math.exp(-r0 * r0 / 2);
-        List<Piece> shell = new ArrayList<>();
+        List<double[]> face = new ArrayList<>(List.of(p1.at(x0, -3, 0), p1.at(x0, 3, 0)));
+        for (double y : linspace(3, -3, 61)) {
+            face.add(p1.at(x0, y, f.applyAsDouble(x0, y)));
+        }
+        parts.add(poly(face, "none", 0, BG, 1, null));
+        parts.add(poly(face, B, 1.8, B, 0.55, null));
+        for (double[][] q : front) {
+            parts.add(ghost(p1, q));
+        }
+
+        // right: the shell of radius r0; the bell outside it, on the reader's side, is cut away
+        List<double[]> rim = new ArrayList<>();
+        for (double t : linspace(0, 2 * Math.PI, 73)) {
+            rim.add(p2.at(3 * Math.cos(t), 3 * Math.sin(t), 0));
+        }
+        parts.add(poly(rim, GRID, 1, "none", 1, "4 3"));
+        double[] ts = linspace(0, 2 * Math.PI, 49);
+        List<double[][]> dome = polar(linspace(0, r0, 5), ts, f), outer = polar(linspace(r0, 3, 9), ts, f);
+        List<double[][]> outerBack = new ArrayList<>(), outerFront = new ArrayList<>();
+        for (double[][] q : outer) {
+            (facing(q) ? outerFront : outerBack).add(q);
+        }
+        List<double[][]> wallBack = new ArrayList<>(), wallFront = new ArrayList<>();
         for (int i = 0; i + 1 < ts.length; i++) {
-            double a = ts[i], b = ts[i + 1];
-            double ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
-            shell.add(new Piece(r0 * (ca + sa + cb + sb) / 2 + 0.01, new double[][] {{r0 * ca, r0 * sa, 0},
-                {r0 * cb, r0 * sb, 0}, {r0 * cb, r0 * sb, h0}, {r0 * ca, r0 * sa, h0}}, B, B, 0.45, 1.2));
+            double ca = Math.cos(ts[i]), sa = Math.sin(ts[i]), cb = Math.cos(ts[i + 1]), sb = Math.sin(ts[i + 1]);
+            double[][] w = {{r0 * ca, r0 * sa, 0}, {r0 * cb, r0 * sb, 0}, {r0 * cb, r0 * sb, h0}, {r0 * ca, r0 * sa, h0}};
+            (facing(w) ? wallFront : wallBack).add(w);
         }
-        Iso p1 = new Iso(220, 150, s), p2 = new Iso(660, 150, s);
-        List<String> parts = new ArrayList<>(bellPanel(p1, slice));
-        parts.addAll(bellPanel(p2, shell));
+        for (double[][] q : byDepth(outerBack)) {
+            parts.addAll(solid(p2, q));
+        }
+        for (double[][] w : byDepth(wallBack)) {                          // the inside of the far half of the wall
+            parts.add(poly(pts(p2, w), "none", 0, BG, 1, null));
+            parts.add(poly(pts(p2, w), B, 0.5, B, 0.75, null));
+        }
+        for (double[][] w : byDepth(wallFront)) {                         // the near half, lit from the left
+            double t = Math.atan2(w[0][1] + w[1][1], w[0][0] + w[1][0]);
+            parts.add(poly(pts(p2, w), "none", 0, BG, 1, null));
+            parts.add(poly(pts(p2, w), B, 0.5, B, 0.38 + 0.22 * Math.max(0, Math.sin(t - Math.PI / 4)), null));
+        }
+        for (double[][] q : outerFront) {
+            parts.add(ghost(p2, q));
+        }
+        for (double[][] q : dome) {                                          // the bell above the shell, cut away too
+            parts.add(ghost(p2, q));
+        }
+        List<double[]> top = new ArrayList<>();
+        for (double t : ts) {
+            top.add(p2.at(r0 * Math.cos(t), r0 * Math.sin(t), h0));
+        }
+        parts.add(poly(top, B, 1.6, "none", 1, null));                       // the upper edge of the thin wall
+        double[] c = p2.at(0, 0, h0), b = p2.at(r0 / Math.sqrt(2), -r0 / Math.sqrt(2), h0);
+        parts.add(seg(c[0], c[1], b[0], b[1], B, 1.6, null));                // the radius, across the top of the shell
+
         List<Tex> tex = new ArrayList<>(List.of(
             tex(220, 312, "I^2 = \\int_{-\\infty}^{\\infty} \\Big(\\int_{-\\infty}^{\\infty} e^{-(x^2+y^2)/2}\\,dy\\Big)\\,dx = I \\cdot I",
                 21, "middle", INK),
             tex(660, 312, "\\int_0^{\\infty} 2\\pi r \\cdot e^{-r^2/2}\\,dr = 2\\pi", 21, "middle", INK)));
         double[] a = p1.at(x0, 3, 0);
         tex.add(tex(a[0] - 10, a[1] + 10, "x = \\mathrm{const}", 19, "end", B));
-        double[] c = p2.at(0, 0, 0), b = p2.at(r0 / Math.sqrt(2), -r0 / Math.sqrt(2), 0);
-        parts.add(seg(c[0], c[1], b[0], b[1], B, 1.6, null));
-        tex.add(tex(b[0] + 10, b[1] + 7, "r", 21, "start", B));
+        double[] e = p2.at(r0, -r0, h0);
+        tex.add(tex(e[0] + 4, e[1] - 4, "r", 21, "start", B));
         parts.addAll(latex(tex));
         save("gauss-bell.svg", 880, 335, parts);
+    }
+
+    static final String BG = "var(--bg,#fff)";
+
+    /** Quads of the surface over a rectangular grid. */
+    static List<double[][]> grid(double[] xs, double[] ys, DoubleBinaryOperator f) {
+        List<double[][]> quads = new ArrayList<>();
+        for (int i = 0; i + 1 < xs.length; i++) {
+            for (int j = 0; j + 1 < ys.length; j++) {
+                double[] qx = {xs[i], xs[i + 1], xs[i + 1], xs[i]}, qy = {ys[j], ys[j], ys[j + 1], ys[j + 1]};
+                double[][] q = new double[4][];
+                for (int k = 0; k < 4; k++) {
+                    q[k] = new double[] {qx[k], qy[k], f.applyAsDouble(qx[k], qy[k])};
+                }
+                quads.add(q);
+            }
+        }
+        return quads;
+    }
+
+    /** Quads of the surface over a polar grid: rings rs, angles ts. */
+    static List<double[][]> polar(double[] rs, double[] ts, DoubleBinaryOperator f) {
+        List<double[][]> quads = new ArrayList<>();
+        for (int i = 0; i + 1 < rs.length; i++) {
+            for (int j = 0; j + 1 < ts.length; j++) {
+                double[] qr = {rs[i], rs[i + 1], rs[i + 1], rs[i]}, qt = {ts[j], ts[j], ts[j + 1], ts[j + 1]};
+                double[][] q = new double[4][];
+                for (int k = 0; k < 4; k++) {
+                    double x = qr[k] * Math.cos(qt[k]), y = qr[k] * Math.sin(qt[k]);
+                    q[k] = new double[] {x, y, f.applyAsDouble(x, y)};
+                }
+                quads.add(q);
+            }
+        }
+        return quads;
+    }
+
+    /** Farthest first: the reader looks from x + y large (see Iso). */
+    static List<double[][]> byDepth(List<double[][]> quads) {
+        List<double[][]> sorted = new ArrayList<>(quads);
+        sorted.sort(Comparator.comparingDouble(q -> (q[0][0] + q[0][1] + q[2][0] + q[2][1]) / 2));
+        return sorted;
+    }
+
+    /** On the reader's side of the axis. */
+    static boolean facing(double[][] q) {
+        return q[0][0] + q[0][1] + q[1][0] + q[1][1] + q[2][0] + q[2][1] > 1e-9;
+    }
+
+    static List<double[]> pts(Iso p, double[][] q) {
+        List<double[]> out = new ArrayList<>();
+        for (double[] c : q) {
+            out.add(p.at(c[0], c[1], c[2]));
+        }
+        return out;
+    }
+
+    /** An opaque quad of the bell: the page colour first, then a shade by the slope (light from the back left). */
+    static List<String> solid(Iso p, double[][] q) {
+        double s = p.s();
+        double ux = q[2][0] - q[0][0], uy = q[2][1] - q[0][1], uz = (q[2][2] - q[0][2]) / s;
+        double vx = q[3][0] - q[1][0], vy = q[3][1] - q[1][1], vz = (q[3][2] - q[1][2]) / s;
+        double nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+        double n = Math.sqrt(nx * nx + ny * ny + nz * nz);
+        double light = n < 1e-12 ? 1 : Math.abs((-0.45 * nx - 0.25 * ny + 0.86 * nz) / n);
+        List<double[]> pt = pts(p, q);
+        return List.of(poly(pt, "none", 0, BG, 1, null), poly(pt, A, 0.4, A, 0.14 + 0.22 * (1 - light), null));
+    }
+
+    /** What the cut removed: its grid lines only, faint, no fill. */
+    static String ghost(Iso p, double[][] q) {
+        StringBuilder d = new StringBuilder();
+        for (double[] c : pts(p, q)) {
+            d.append(d.isEmpty() ? "" : " ").append(f1(c[0])).append(',').append(f1(c[1]));
+        }
+        return "<polygon points=\"" + d + "\" style=\"fill:none;stroke:" + A + ";stroke-opacity:0.16;stroke-width:0.5;stroke-linejoin:round\"/>";
     }
 
     /** De Moivre's discovery: the binomial distribution for n = 20 coin tosses and the bell that fits it. */
