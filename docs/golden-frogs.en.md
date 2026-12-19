@@ -67,6 +67,25 @@ It is the only positive number with this property. This is the number the rest o
 $\alpha = \frac1\varphi = \frac{\sqrt5 - 1}{2}$. Stepping by $\varphi$ or by $\alpha$ around a circle gives the same
 points, because the two steps differ by exactly one full turn.
 
+**The golden ladder, both ways.** The powers of $\varphi$ make a ladder
+$\dots, \alpha^2, \alpha, 1, \varphi, \varphi^2, \dots$, and every rung is the sum of the two rungs below it:
+$\varphi^{n+1} = \varphi^n + \varphi^{n-1}$. Upwards it is climbed by the Fibonacci squares: next to two squares of 1
+put a square of 2, then 3, 5, 8, 13, and the arcs in the squares join into the *golden spiral*, which grows $\varphi$
+times in a quarter turn. Downwards it is climbed by the *golden rectangle* with sides $\varphi$ and 1: cut a square off
+it, and what is left is the same rectangle, only $\varphi$ times smaller. Keep cutting, and the sides of the squares go
+down the rungs $1, \alpha, \alpha^2, \dots$ without end.
+
+![The golden ladder up and down](figures/golden-ladder.svg)
+
+Left a $21 \times 13$ rectangle cut into the Fibonacci squares 13, 8, 5, 3, 2, 1, 1: the whole numbers reach 1 and
+stop. Right the golden rectangle: the squares $1, \alpha, \alpha^2, \dots$ go inwards for ever, and every three
+neighbours are coloured like the three distances of [§5](#s5).
+
+The whole article is a walk along this ladder. Upwards it grows: the Fibonacci numbers, the spiral, the frog that gets
+$\varphi$ times more paths with every step. Downwards it splits: the golden points on a circle, the golden angle between
+neighbours, the three distances and the *golden stacks*. Both ways the proportion is the same, and nothing sticks out:
+every rung is made of its two neighbours with nothing left over.
+
 ## 3. How fast the Fibonacci numbers grow
 
 The Fibonacci numbers grow like the powers of $\varphi$. The exact formula (Binet's):
@@ -104,7 +123,8 @@ It is better to do what the frog does: put every next run one step $\alpha$ furt
 $$x_k = \mathrm{frac}(k\alpha),$$
 
 where $\mathrm{frac}$ is the fractional part, "go around and start again", and $k$ is the number of the run in
-the slot. Such points are called quasi-random: nothing in them is random, and so there are no random clumps.
+the slot. Such points are called quasi-random: nothing in them is random, and so there are no random clumps. We call them
+*golden points*, and the rule $x_k = \mathrm{frac}(k\alpha)$ the generator of golden points.
 
 ![Thirty-four points on a circle: random and golden](figures/golden-circles.svg)
 
@@ -186,9 +206,9 @@ empty and everything starts again, one power lower. ∎
 
 </details>
 
-## 6. The ladder of distances and the stacks
+## 6. The golden ladder and the golden stacks
 
-As a point of the segment $[0, 1]$ no length of $\Gamma(N)$ ever moves. All of them are rungs of one **ladder of distances**
+As a point of the segment $[0, 1]$ no length of $\Gamma(N)$ ever moves. All of them are rungs of the same **golden ladder** as in [§2](#s2)
 $1, \frac1\varphi, \frac1{\varphi^2}, \dots$, each rung $\varphi$ times shorter than the one before. $\Gamma(N)$ is a window
 of three neighbouring rungs that slides one rung down at every Fibonacci number. Only the counts change.
 
@@ -198,6 +218,13 @@ role of the length at that $N$: orange the shortest, green the medium, blue the 
 ![The share of the gaps of each length for every N from 2 to 89](figures/golden-stacks.svg)
 
 $N$ from 2 to 89, seen from the small $N$. Along each rung the bars pile up into a stack.
+
+The row of bars of one length $\alpha^e$ over all $N$ we call a *golden stack* (or a Fibonacci stack). Each of its bars
+is the arcs of the circle of one length. A new point always cuts the longest arc, a blue one, into an orange one and a
+green one. When the last blue one is cut (that happens at a Fibonacci number), the green ones become blue, the orange
+ones green, and everything starts again one rung lower. That is why a bar changes colour: the length stays, only its
+role changes. Only the height and the colour of a brick mean something; its width we chose ourselves, to make it
+visible.
 
 ![The same from the opposite side](figures/golden-stacks-back.svg)
 
@@ -301,7 +328,7 @@ $\varphi : 1$ and never makes clumps. The scales of pine cones and pineapples si
 
 And the shells? The shell of the nautilus is a true logarithmic spiral, but not a golden one, despite a popular
 legend. C. Falbo measured shells in 2005: a quarter turn makes the spiral grow about 1.33 times, not
-$\varphi \approx 1.618$ times. That takes nothing away from its beauty.
+$\varphi \approx 1.618$ times, as the golden spiral of [§2](#s2) does. That takes nothing away from its beauty.
 
 How the same points fill a square, a disc and a sphere, and how to make a rough surface of any shape out of them, is told in [the sequel](golden-fields.en.md).
 

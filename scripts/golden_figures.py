@@ -385,6 +385,42 @@ def chords(n=55):
     save("golden-chords.svg", W, H, parts)
 
 
+def ladder():
+    """The golden ladder both ways: the Fibonacci rectangle 21 x 13 cut into squares 13, 8, ..., 1, 1 (whole numbers,
+    up to 1 and no further) and the golden rectangle phi x 1 cut into squares 1, alpha, alpha^2, ... (on and on)."""
+    W, H = 640, 250
+    parts = []
+
+    def cut(x, y, w, h, steps, colour, fill_by=None):
+        d = []
+        for i in range(steps):
+            k = i % 4
+            if k == 0:
+                sq, sx, sy, ex, ey, rest = (x, y, h), x, y + h, x + h, y, (x + h, y, w - h, h)
+            elif k == 1:
+                sq, sx, sy, ex, ey, rest = (x, y, w), x, y, x + w, y + w, (x, y + w, w, h - w)
+            elif k == 2:
+                sq, sx, sy, ex, ey, rest = (x + w - h, y, h), x + w, y, x + w - h, y + h, (x, y, w - h, h)
+            else:
+                sq, sx, sy, ex, ey, rest = (x, y + h - w, w), x + w, y + h, x, y + h - w, (x, y, w, h - w)
+            qx, qy, a = sq
+            if a < 0.4:
+                break
+            f = fill_by(i) if fill_by else None
+            parts.append(f'<rect x="{f1(qx)}" y="{f1(qy)}" width="{f1(a)}" height="{f1(a)}" style="fill:'
+                         + (f'{f};fill-opacity:.35' if f else "none") + f';stroke:{INK};stroke-width:0.8"/>')
+            d.append(f"M{f1(sx)} {f1(sy)}A{f1(a)} {f1(a)} 0 0 1 {f1(ex)} {f1(ey)}")
+            x, y, w, h = rest
+        parts.append(f'<path d="{"".join(d)}" style="fill:none;stroke:{colour};stroke-width:2"/>')
+
+    u = 10.5                                                     # the Fibonacci rectangle, 21 x 13 units
+    cut(25, (H - 13 * u) / 2, 21 * u, 13 * u, 7, B)
+    s = 141                                                      # the golden rectangle, phi x 1
+    roles = [LONG, MEDIUM, SHORT]
+    cut(W - 25 - s * (1 + ALPHA), (H - s) / 2, s * (1 + ALPHA), s, 40, A, lambda i: roles[i % 3])
+    save("golden-ladder.svg", W, H, parts)
+
+
 if __name__ == "__main__":
     if not os.path.isdir(OUT):
         raise SystemExit("run from the repository root: no " + OUT)
@@ -395,3 +431,4 @@ if __name__ == "__main__":
     stacks()
     rows()
     sunflower()
+    ladder()

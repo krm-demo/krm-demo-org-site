@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" width="640" height="250" font-family="system-ui, sans-serif">
+<rect x="25.0" y="56.8" width="136.5" height="136.5" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:0.8"/>
+<rect x="161.5" y="56.8" width="84.0" height="84.0" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:0.8"/>
+<rect x="193.0" y="140.8" width="52.5" height="52.5" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:0.8"/>
+<rect x="161.5" y="161.8" width="31.5" height="31.5" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:0.8"/>
+<rect x="161.5" y="140.8" width="21.0" height="21.0" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:0.8"/>
+<rect x="182.5" y="140.8" width="10.5" height="10.5" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:0.8"/>
+<rect x="182.5" y="151.2" width="10.5" height="10.5" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:0.8"/>
+<path d="M25.0 193.2A136.5 136.5 0 0 1 161.5 56.8M161.5 56.8A84.0 84.0 0 0 1 245.5 140.8M245.5 140.8A52.5 52.5 0 0 1 193.0 193.2M193.0 193.2A31.5 31.5 0 0 1 161.5 161.8M161.5 161.8A21.0 21.0 0 0 1 182.5 140.8M182.5 140.8A10.5 10.5 0 0 1 193.0 151.2M193.0 151.2A10.5 10.5 0 0 1 182.5 161.8" style="fill:none;stroke:var(--fig-b,#c2410c);stroke-width:2"/>
+<rect x="386.9" y="54.5" width="141.0" height="141.0" style="fill:var(--fig-a,#1456b8);fill-opacity:.35;stroke:var(--fig-ink,#222);stroke-width:0.8"/>
+<rect x="527.9" y="54.5" width="87.1" height="87.1" style="fill:var(--fig-c,#0a8f6a);fill-opacity:.35;stroke:var(--fig-ink,#222);stroke-width:0.8"/>
+<rect x="561.1" y="141.6" width="53.9" height="53.9" style="fill:var(--fig-b,#c2410c);fill-opacity:.35;stroke:var(--fig-ink,#222);stroke-width:0.8"/>
+<rect x="527.9" y="162.2" width="33.3" height="33.3" style="fill:var(--fig-a,#1456b8);fill-opacity:.35;stroke:var(--fig-ink,#222);stroke-width:0.8"/>
+<rect x="527.9" y="141.6" width="20.6" height="20.6" style="fill:var(--fig-c,#0a8f6a);fill-opacity:.35;stroke:var(--fig-ink,#222);stroke-width:0.8"/>
+<rect x="548.4" y="141.6" width="12.7" height="12.7" style="fill:var(--fig-b,#c2410c);fill-opacity:.35;stroke:var(--fig-ink,#222);stroke-width:0.8"/>
+<rect x="553.3" y="154.4" width="7.9" height="7.9" style="fill:var(--fig-a,#1456b8);fill-opacity:.35;stroke:var(--fig-ink,#222);stroke-width:0.8"/>
+<rect x="548.4" y="157.4" width="4.9" height="4.9" style="fill:var(--fig-c,#0a8f6a);fill-opacity:.35;stroke:var(--fig-ink,#222);stroke-width:0.8"/>
+<rect x="548.4" y="154.4" width="3.0" height="3.0" style="fill:var(--fig-b,#c2410c);fill-opacity:.35;stroke:var(--fig-ink,#222);stroke-width:0.8"/>
+<rect x="551.4" y="154.4" width="1.9" height="1.9" style="fill:var(--fig-a,#1456b8);fill-opacity:.35;stroke:var(--fig-ink,#222);stroke-width:0.8"/>
+<rect x="552.1" y="156.2" width="1.1" height="1.1" style="fill:var(--fig-c,#0a8f6a);fill-opacity:.35;stroke:var(--fig-ink,#222);stroke-width:0.8"/>
+<rect x="551.4" y="156.6" width="0.7" height="0.7" style="fill:var(--fig-b,#c2410c);fill-opacity:.35;stroke:var(--fig-ink,#222);stroke-width:0.8"/>
+<rect x="551.4" y="156.2" width="0.4" height="0.4" style="fill:var(--fig-a,#1456b8);fill-opacity:.35;stroke:var(--fig-ink,#222);stroke-width:0.8"/>
+<path d="M386.9 195.5A141.0 141.0 0 0 1 527.9 54.5M527.9 54.5A87.1 87.1 0 0 1 615.0 141.6M615.0 141.6A53.9 53.9 0 0 1 561.1 195.5M561.1 195.5A33.3 33.3 0 0 1 527.9 162.2M527.9 162.2A20.6 20.6 0 0 1 548.4 141.6M548.4 141.6A12.7 12.7 0 0 1 561.1 154.4M561.1 154.4A7.9 7.9 0 0 1 553.3 162.2M553.3 162.2A4.9 4.9 0 0 1 548.4 157.4M548.4 157.4A3.0 3.0 0 0 1 551.4 154.4M551.4 154.4A1.9 1.9 0 0 1 553.3 156.2M553.3 156.2A1.1 1.1 0 0 1 552.1 157.4M552.1 157.4A0.7 0.7 0 0 1 551.4 156.6M551.4 156.6A0.4 0.4 0 0 1 551.9 156.2" style="fill:none;stroke:var(--fig-a,#1456b8);stroke-width:2"/>
+</svg>
