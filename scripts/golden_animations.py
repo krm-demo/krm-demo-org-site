@@ -211,8 +211,10 @@ def frame(i, total, mode):
              MUTED, "r")
     bx0, bx1, base, hmax = 70, W - 50, H - 70, 220
     step = (bx1 - bx0) / EMAX
+    def bar_x(e):          # alpha^EMAX on the left, as in the stacks above
+        return bx0 + (EMAX - e) * step
     for e in range(EMAX + 1):
-        text(ctx, "α" + str(e).translate(SUP), bx0 + e * step, base + 24, 15, MUTED)
+        text(ctx, "α" + str(e).translate(SUP), bar_x(e), base + 24, 15, MUTED)
     ctx.set_source_rgb(*AXIS)
     ctx.rectangle(bx0 - step / 2, base, EMAX * step + step, 1.2)
     ctx.fill()
@@ -220,7 +222,7 @@ def frame(i, total, mode):
         if c == 0:
             continue
         h = hmax * c / n0
-        x = bx0 + e * step
+        x = bar_x(e)
         ctx.set_source_rgb(*ROLE[r])
         ctx.rectangle(x - step * 0.36, base - h, step * 0.72, h)
         ctx.fill()
