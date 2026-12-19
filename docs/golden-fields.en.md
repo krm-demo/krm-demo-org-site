@@ -252,8 +252,7 @@ that [the DFT article](fft.en.md#s6-3) had almost ready:
 
 The result is a stationary Gaussian field with spectrum $S$ and covariance $C$. All the roughness sits in the factor
 $\sqrt{S(h)}$. If it is constant, the result is white noise. If it falls like a bell, $e^{-\lvert h\rvert^2}$, the
-surface is infinitely smooth: the bell of the DFT article crushed all high frequencies, and the picture came out
-smooth. If it falls like a power, real roughness appears.
+surface is infinitely smooth: the bell crushes all high frequencies, and the picture comes out smooth. If it falls like a power, real roughness appears.
 
 In practice the Matérn spectrum (B. Matérn, 1960) is a good choice. In the plane
 
