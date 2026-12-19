@@ -472,7 +472,72 @@ out smoother than others.
 A surface "to order" means choosing three numbers: $\sigma$ (how high), $\ell$ (how wide) and $\nu$ (how smooth). Three
 values of $\nu$ are enough: $\frac12$ for rough stone, $\frac32$ for hills, $\frac52$ and more for smooth waves.
 
-## 9. What to choose
+## 9. Directions: what a slice at an angle shows
+
+Stationarity means that the statistics do not depend on the place. There is a second property, *isotropy*: the
+statistics do not depend on the direction, and a slice of the surface along an axis looks like a slice at 45°. Many
+simple models lack it.
+
+![Five fields and their correlation along an axis and along the diagonal](figures/fields-directions.svg)
+
+Five fields from the same random numbers. Under each is the correlation of heights at distances up to 20 cells: solid
+along an axis, dashed along the diagonal, thin dashed the level $\frac12$. From left to right: the product of two
+one-dimensional Markov processes; the Markov field on a grid ($\kappa = 0.2$); the field $H$ with $\nu = \frac12$;
+white noise smoothed by the two-dimensional $\frac{\sin x}{x}$; the same with a round kernel.
+
+- **The product.** The simplest way to make a field out of a one-dimensional process is to multiply two of them: the
+  covariance $e^{-\lvert d_x\rvert/\ell}\,e^{-\lvert d_y\rvert/\ell}$. A slice along an axis gives the original
+  one-dimensional process with all its properties, while along the diagonal the correlation falls $\sqrt2$ times
+  faster, $e^{-\sqrt2\,r/\ell}$. The lines of equal correlation are diamonds, and the map shows crosses along the axes.
+  No isotropy.
+- **The Markov field on a grid** is almost isotropic. It approximates an equation with the Laplacian, and the Laplacian
+  does not change under rotations. The axis differs from the diagonal only at a distance of one or two cells (the step
+  at the start of the curve).
+- **The field $H$** depends only on the length of the frequency $\lvert\omega\rvert$, so the curves coincide.
+- **$\frac{\sin x}{x}$ in the plane.** Samples of white noise multiplied by $\frac{\sin x}{x}\cdot\frac{\sin y}{y}$, as
+  in the sampling theorem, give a field with a square band of frequencies. Along the diagonal the square lets through
+  waves $\sqrt2$ times more frequent than along the axes, and the side lobes of the correlation on the axis and on the
+  diagonal differ. Its round relative, $\frac{J_1(r)}{r}$ (the shape of the spot of light behind a round lens), lets
+  through a disc of frequencies and is isotropic.
+
+And the golden points? Take 4181 points, tilt strips as wide as the mean spacing by an angle $\theta$, and find the
+worst deviation of the number of points in a strip from the expected one.
+
+![The worst deviation in strips against the direction](figures/fields-directions-points.svg)
+
+The deviation in strips against the direction, in polar coordinates; the circles are 10, 20 and 30 points. From left to
+right: random points, the Fibonacci lattice, $R_2$, the sunflower.
+
+Random points deviate by 12 to 34 in every direction. The Fibonacci lattice gives 1.3 to 2.3 almost everywhere, but
+23.5 in two directions: the lattice points stand in rows, and a strip along a row is either full of points or empty.
+$R_2$ has a few such rays, up to 19. The sunflower is the most even over directions: 5 to 13, almost a circle, because
+the golden angle keeps turning its rows. So the golden points are even in almost every direction, but not in all, and
+the more even the set, the more visible its special directions: a lattice is still a lattice.
+
+## 10. What none of the models can do
+
+All the surfaces of this article are good at one thing: roughness of a given height, width and smoothness, the same
+everywhere and in every direction. Real surfaces are more complex, and here is what none of our models achieved.
+
+1. **Asymmetric heights.** All fields here are Gaussian, their hills and pits are mirror images. Mountains have sharp
+   peaks and gentle valleys, lapped metal the opposite: flat plateaus and rare scratches. The spectrum does not set the
+   skew of the heights.
+2. **Shapes.** The spectrum sets only the covariance. Ridges, river beds, cracks and edges rest on phases that agree,
+   and we shuffle them (§7). Two surfaces with one spectrum can look quite different.
+3. **Different roughness in different places.** Our knobs are the same over the whole surface. A real mountain has
+   smooth valleys and rough slopes, and the Earth itself is not stationary.
+4. **Different scales.** Our smoothness $\nu$ is one for all scales, while the exponent of real terrain changes with
+   the scale and even with the height.
+5. **Curvature.** On the sphere and the dish the distances were measured in straight lines. When $\ell$ is comparable
+   to the radius, that is another model, and which covariances are allowed on a sphere at all is decided by a theory of
+   its own (I. Schoenberg, 1942).
+6. **Theorems for quasi-random surfaces.** For points we have a theorem: the discrepancy is at most $c\log N$. For the
+   quasi-random surface of §7 there is no such theorem: we only checked that the spectrum is exact and the caps are
+   alike. How even a deterministic surface with a given spectrum can be is an open question for us. There are also
+   higher-dimensional generalisations of the three-distance theorem (A. Haynes and J. Marklof, 2020), but they are
+   built in a more complex way than the golden stacks.
+
+## 11. What to choose
 
 | task | choice |
 | --- | --- |
@@ -483,9 +548,11 @@ values of $\nu$ are enough: $\frac12$ for rough stone, $\frac32$ for hills, $\fr
 | a rough surface on a torus | the spectrum of the field $H$, inverse FFT (§6) |
 | the same, with exactly the ordered spectrum | lengths 1, phases $\mathrm{frac}(j^2\alpha)$ (§7) |
 | a rough surface on any shape | a field in space from $M$ cosines (§8) |
+| the same in every direction | a spectrum depending only on $\lvert\omega\rvert$, not a product of one-dimensional ones (§9) |
+| points with no special directions | the sunflower, not the lattice (§9) |
 | white noise, "bumps" | only when they are what you need |
 
-## 10. History
+## 12. History
 
 **Weyl, 1916.** Hermann Weyl proved that $\mathrm{frac}(k\alpha)$ fills a segment evenly for any irrational $\alpha$,
 and pairs and triples of such numbers fill a square and a cube when the steps are independent over the rationals. The
@@ -532,3 +599,6 @@ spectrum as the field $H$.
 - K. Perlin. An image synthesizer. SIGGRAPH '85, Computer Graphics 19 (1985), 287–296.
 - A. Rahimi, B. Recht. Random features for large-scale kernel machines. NIPS 2007.
 - L. Kuipers, H. Niederreiter. Uniform Distribution of Sequences. Wiley, 1974.
+- I. J. Schoenberg. Positive definite functions on spheres. Duke Math. J. 9 (1942), 96–108.
+- A. Haynes, J. Marklof. Higher dimensional Steinhaus and Slater problems via homogeneous dynamics. Ann. Sci. ÉNS 53
+  (2020), 537–557.
