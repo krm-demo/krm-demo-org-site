@@ -277,37 +277,7 @@ is the one before it, moved one rung.
 
 $N$ from 2 to 377 on a log scale, every $N$ its own plate.
 
-## 7. Halving and chance, for comparison
-
-There is another quasi-random way: halve the gaps. The number $k$ is written in binary and read backwards after the
-point: $0, \frac12, \frac14, \frac34, \frac18, \dots$ It has a ladder of its own, $2^{-e}$, and at most two lengths at
-a time. Its stacks are two hyperbolas too, $2 - \frac{2^e}{N}$ and $\frac{2^{e+1}}{N} - 1$, but their top is 100%: at
-$N = 2^e$ all gaps are equal. Halving pulses: once per doubling of $N$ everything comes together into one length, then
-falls apart into two again.
-
-![Halving: the stacks for N from 2 to 128](figures/golden-stacks-bisection.svg)
-
-Halving, every $N$ from 2 to 128: orange the gaps already split, blue the ones not split yet, green the moment
-$N = 2^e$ when there is one length.
-
-![Halving, one stack: the length 1/32 from N = 16 to N = 64](figures/golden-row-bisection.svg)
-
-A slice through one stack of halving: the length $\frac1{32}$ from $N = 16$ to $N = 64$, its top 100% at $N = 32$.
-
-Random points have no ladder: their lengths are continuous. Put them into bins around the rungs $\varphi^{-e}$ and draw
-the expected share. Instead of stacks there are low, wide ridges: a bin never gets more than about 17.5% of the gaps
-(62% for the golden points), and a real random run also jumps around the expectation.
-
-![Random points: the expected share of the gaps in each bin](figures/golden-stacks-random.svg)
-
-Random points: the expected share of the gaps in each bin for $N$ from 2 to 89.
-
-![Random points, one bin: a run and the expectation](figures/golden-row-random.svg)
-
-One bin, around $\varphi^{-9}$, up to $N = 400$: grey bars are one random run, the line is the expectation
-$(1 - a)^{N-1} - (1 - b)^{N-1}$, where $[a, b)$ are the edges of the bin.
-
-## 8. Sunflowers and shells
+## 7. Sunflowers and shells
 
 The golden points on a circle are a flattened sunflower. In H. Vogel's model (1979) seed number $k$ sits at the angle
 $2\pi k\alpha$, exactly our point $\mathrm{frac}(k\alpha)$, at the distance $\sqrt k$ from the centre, so that
@@ -333,6 +303,59 @@ And the shells? The shell of the nautilus is a true logarithmic spiral, but not 
 legend. C. Falbo measured shells in 2005: a quarter turn makes the spiral grow about 1.33 times, not
 $\varphi \approx 1.618$ times. That takes nothing away from its beauty.
 
+How the same points fill a square, a disc and a sphere, and how to make a rough surface of any shape out of them, is told in [the sequel](golden-fields.en.md).
+
+## 8. History: from Indian verse to sunflowers
+
+**Euclid, around 300 BC.** The *Elements* (Book VI, Definition 3) cut a segment "in extreme and mean ratio": the whole
+is to the larger part as the larger part is to the smaller. That ratio is $\varphi$. Book XIII uses it to build the
+regular pentagon and the icosahedron: the diagonals of a pentagon cut each other in exactly this way.
+
+**Indian poets, 7th–12th centuries.** Sanskrit verse is measured in beats: a short syllable takes one beat, a long one
+two. In how many ways can a line of $N$ beats be filled? In exactly as many ways as the frog of [§1](#s1) gets to step
+$N$: a short syllable is a hop of one step, a long one a hop of two. The rule "the sum of the two before" for these
+numbers was known to Virahanka, Gopala (around 1135) and Hemachandra (around 1150), half a century before Fibonacci.
+
+**Fibonacci, 1202.** Leonardo of Pisa wrote the *Liber Abaci*, the textbook that brought the Hindu–Arabic numerals to
+Europe. Among its exercises is the rabbit problem: a pair of rabbits, from the second month of its life, brings a new
+pair every month; how many pairs are there after a year? The answer, 377, comes from adding the two months before. The
+sequence had no name then.
+
+**Pacioli, 1509.** Luca Pacioli published *On the Divine Proportion*, with drawings of polyhedra by Leonardo da Vinci.
+The ratio Euclid had named so modestly became "divine".
+
+**Kepler, 1597–1611.** In 1597 Michael Maestlin, in a letter to Kepler, gave the first known decimal value
+$\frac1\varphi \approx 0.6180340$. In 1609 Kepler wrote that the ratios of neighbours in the sequence 1, 1, 2, 3, 5, 8,
+13, … come closer and closer to the divine proportion, and in 1611, in his treatise on the six-cornered snowflake, he
+linked the sequence to five-petalled flowers.
+
+**Simson, de Moivre, Binet: 1718–1843.** Robert Simson proved in 1753 that the ratio of neighbours tends to $\varphi$.
+The explicit formula of [§3](#s3) was found by Abraham de Moivre in 1718, Euler knew it, and it is named after Jacques
+Binet, who derived it again in 1843.
+
+**Names, 1835–1914.** The words "golden section" (der goldene Schnitt) first appear in print in 1835, in a textbook by
+Martin Ohm. In 1854 Adolf Zeising declared the golden section the law of all nature and art, and people have searched
+for it everywhere ever since. Édouard Lucas named the sequence the Fibonacci numbers in the 1870s and studied its
+relative 2, 1, 3, 4, 7, 11, … (the Lucas numbers). The letter $\varphi$, after the sculptor Phidias, was proposed
+around 1909 by the American engineer Mark Barr.
+
+**Botanists, 1830–1868.** Karl Schimper and Alexander Braun noticed in the 1830s that the spirals on cones and flower
+heads count in Fibonacci numbers. The brothers Auguste and Louis Bravais measured the angle between neighbouring leaves
+in 1837: about 137.5°, the golden angle of [§4](#s4). Wilhelm Hofmeister stated in 1868 the rule [§7](#s7) talks
+about: a new bud appears where there is most room.
+
+**The 20th century.** Édouard Zeckendorf noticed that every natural number is, in exactly one way, a sum of
+non-neighbouring Fibonacci numbers. In 1963 the first issue of The Fibonacci Quarterly came out. In 1970 Yuri
+Matiyasevich used the Fibonacci numbers to show that even exponentiation is given by a Diophantine equation, and so
+settled Hilbert's tenth problem: there is no algorithm
+that solves every Diophantine equation. For a programmer the Fibonacci numbers are Knuth's Fibonacci hashing and the
+Fibonacci heaps of Fredman and Tarjan (1984).
+
+**Legends.** Many "golden" proportions in architecture and painting are later stretches. The dimensions of the
+Parthenon, the pyramids or the Mona Lisa fit $\varphi \approx 1.618$ about as well as they fit 1.6 or 1.65, and the
+shell of the nautilus, as we saw, does not grow by the golden rule. The real golden ratio is not in the proportions of
+buildings but in what frogs, schedulers and sunflowers do: in the number that fractions approximate worst of all.
+
 ## References
 
 - V. T. Sós. On the distribution mod 1 of the sequence $n\alpha$. Ann. Univ. Sci. Budapest, Eötvös Sect. Math. 1
@@ -346,3 +369,7 @@ $\varphi \approx 1.618$ times. That takes nothing away from its beauty.
 - S. Douady, Y. Couder. Phyllotaxis as a physical self-organized growth process. Physical Review Letters 68 (1992),
   2098–2101.
 - C. Falbo. The golden ratio: a contrary viewpoint. The College Mathematics Journal 36 (2005), 123–134.
+- P. Singh. The so-called Fibonacci numbers in ancient and medieval India. Historia Mathematica 12 (1985), 229–244.
+- R. Herz-Fischler. A Mathematical History of the Golden Number. Dover, 1998.
+- L. E. Sigler. Fibonacci's Liber Abaci: A Translation into Modern English. Springer, 2002.
+- M. Livio. The Golden Ratio: The Story of Phi, the World's Most Astonishing Number. Broadway Books, 2002.

@@ -19,8 +19,8 @@
     }
   },
   "summary": {
-    "en": "A frog on the stairs gives the Fibonacci numbers and the golden ratio; the golden ratio spreads tasks over time without peaks, leaves only three distances between neighbours, piles them into stacks, and places the seeds of a sunflower.",
-    "ru": "Лягушка на лестнице приводит к числам Фибоначчи и золотому сечению; золотое сечение раскладывает задачи по времени без пиков, оставляет между соседями всего три расстояния, складывает их в стопочки и расставляет семечки подсолнуха."
+    "en": "A frog on the stairs gives the Fibonacci numbers and the golden ratio; the golden ratio spreads tasks over time without peaks, leaves only three distances between neighbours, piles them into stacks and places the seeds of a sunflower; and a short history from Indian verse to the sunflower.",
+    "ru": "Лягушка на лестнице приводит к числам Фибоначчи и золотому сечению; золотое сечение раскладывает задачи по времени без пиков, оставляет между соседями всего три расстояния, складывает их в стопочки и расставляет семечки подсолнуха; и короткая история от индийских стихов до подсолнуха."
   },
   "icon": {
     "large": "icons/golden-frogs.svg",
@@ -33,7 +33,7 @@
     }
   },
   "createdAt": "2026-12-18T18:30:00-05:00",
-  "updatedAt": "2026-12-18T23:45:00-05:00",
+  "updatedAt": "2026-12-19T14:30:00-05:00",
   "stats": {
     "lastSeenAt": null,
     "visitors": null,
