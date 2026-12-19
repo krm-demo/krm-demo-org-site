@@ -47,6 +47,20 @@ Random points: the expected share of the gaps in each bin for $N$ from 2 to 89.
 One bin, around $\varphi^{-9}$, up to $N = 400$: grey bars are one random run, the line is the expectation
 $(1 - a)^{N-1} - (1 - b)^{N-1}$, where $[a, b)$ are the edges of the bin.
 
+**The longest gap.** If $N$ is known in advance, the best is to space the points evenly, every gap exactly $\frac1N$.
+But the points arrive one by one, and the first $N$ of them must be good for every $N$. Then no sequence keeps exactly
+$\frac1N$: N. de Bruijn and P. Erdős (1949) proved that for infinitely many $N$ the longest gap is at least
+$\frac{1}{N\ln 2} \approx \frac{1.443}{N}$. Golden points keep it between $\frac{1.17}{N}$ and $\frac{1.89}{N}$
+for every $N$: one and the same sawtooth, repeating at every factor $\varphi$. Halving gives exactly $\frac1N$ at the
+powers of two and almost $\frac2N$ just before them. For random points the longest gap grows like $\frac{\ln N}{N}$.
+
+![The longest and the shortest gap for every N](figures/fields-maxgap.svg)
+
+$N$ times the longest gap (solid lines) and times the shortest gap (dashed), for every $N$ from 2 to 12 000; $N$ on a
+log scale. Blue golden points, orange halving, grey random ones (the longest gap goes off the chart). The dashed line
+1 is points evenly spaced, the dotted one the bound $1/\ln 2$. How this works in a real schedule, with the tests and
+the queue at the throttle, is in [the private article on spreading runs over a slot](https://private.krm-demo.org/ai-plans-instr/articles/golden-offset.html), §4f.
+
 These three ways, gold, halving and chance, come back below in the plane, in the spectrum and on surfaces, and every
 time in the same roles: gold is the most even, halving is even but pulses, chance is lumpy.
 
@@ -823,3 +837,4 @@ spectrum as the field $H$.
 - I. J. Schoenberg. Positive definite functions on spheres. Duke Math. J. 9 (1942), 96–108.
 - A. Haynes, J. Marklof. Higher dimensional Steinhaus and Slater problems via homogeneous dynamics. Ann. Sci. ÉNS 53
   (2020), 537–557.
+- N. G. de Bruijn, P. Erdős. Sequences of points on a circle. Proc. Akad. Wet. Amsterdam 51 (1949), 46–49.

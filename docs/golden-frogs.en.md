@@ -160,6 +160,11 @@ Why $\alpha$ in particular? The step $\frac12$ puts all points on two places, th
 the step $\pi - 3$ crowds them near 113 places for a long time, because $\pi \approx \frac{355}{113}$. The step has to
 be the number that fractions approximate worst. That is $\alpha$: its continued fraction is all ones.
 
+How it works in a real scheduler (the code, the tests, the queue at the throttle, the comparison with halving and the
+longest gap for every $N$) is in [the private article on spreading runs over a slot](https://private.krm-demo.org/ai-plans-instr/articles/golden-offset.html). The sequel to this
+article, [golden points in the plane and rough surfaces](golden-fields.en.md), takes the same generator to two and
+three dimensions.
+
 ## 5. Three distances
 
 The golden points have a property no one expects. For every $N$ the distances between neighbours on the circle take

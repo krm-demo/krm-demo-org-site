@@ -12,7 +12,7 @@ import math
 import os
 import random
 
-from golden_figures import ALPHA, A, B, INK, GRID, save, text, line, f1
+from golden_figures import ALPHA, A, B, C, INK, GRID, save, text, line, f1
 
 N_SQ = 377                           # points in the square and disc panels
 
@@ -487,6 +487,66 @@ def directions_points():
     save("fields-directions-points.svg", W, H, parts)
 
 
+def maxgap():
+    """N times the longest gap (solid) and the shortest gap (dashed) for every N up to 12 000: golden, bisection,
+    random; the line 1 is N points evenly spaced, the dotted line 1/ln 2 the bound no sequence beats."""
+    import bisect as bs
+    NM = 12000
+
+    def halve(k):
+        return int(format(k, "b")[::-1], 2) / 2 ** k.bit_length() if k else 0.0
+
+    def run(f):
+        pts, gaps, out = [f(0)], [1.0], []
+        for k in range(1, NM):
+            x = f(k)
+            i = bs.bisect(pts, x)
+            a = pts[i - 1] if i > 0 else pts[-1] - 1
+            b = pts[i] if i < len(pts) else pts[0] + 1
+            del gaps[bs.bisect_left(gaps, b - a - 1e-12)]          # the gap just cut, up to rounding
+            bs.insort(gaps, x - a)
+            bs.insort(gaps, b - x)
+            pts.insert(i, x)
+            out.append((k + 1, (k + 1) * gaps[-1], (k + 1) * gaps[0]))
+        return out
+
+    rnd = random.Random(7)
+    W, H, L, R, T, BOT = 640, 260, 34, 12, 10, 26
+    pw, ph, ymax = W - L - R, H - T - BOT, 2.4
+    X = lambda n: L + pw * math.log(n / 2) / math.log(NM / 2)
+    Y = lambda v: T + ph * (1 - min(v, ymax + 0.05) / ymax)
+
+    def poly(points, color, width, dash=None):
+        cols = {}
+        for n, v in points:
+            c = int(X(n))
+            lo, hi = cols.get(c, ((n, v), (n, v)))
+            cols[c] = (min(lo, (n, v), key=lambda t: t[1]), max(hi, (n, v), key=lambda t: t[1]))
+        pts = [p for c in sorted(cols) for p in sorted(set(cols[c]))]
+        d = "M" + "L".join(f1(X(n)) + " " + f1(Y(v)) for n, v in pts)
+        da = f";stroke-dasharray:{dash}" if dash else ""
+        return f'<path d="{d}" style="fill:none;stroke:{color};stroke-width:{width}{da};stroke-linejoin:round"/>'
+
+    parts = [f'<clipPath id="mg"><rect x="{L}" y="{T}" width="{pw}" height="{ph + 2}"/></clipPath>']
+    for v in (0.5, 1.5, 2):
+        parts.append(line(L, Y(v), W - R, Y(v), GRID, 0.5))
+    for v in (0, 0.5, 1, 1.5, 2):
+        parts.append(text(L - 5, Y(v) + 4, f"{v:g}", 11, "end"))
+    parts.append(line(L, Y(1), W - R, Y(1), INK, 0.8, "5 4"))
+    parts.append(line(L, Y(1 / math.log(2)), W - R, Y(1 / math.log(2)), C, 1.2, "2 3"))
+    parts.append('<g clip-path="url(#mg)">')
+    for f, col, w in ((lambda k: rnd.random(), GRID, 1.2), (halve, B, 1.3), (lambda k: (k * ALPHA) % 1, A, 1.7)):
+        s = run(f)
+        parts.append(poly([(n, hi) for n, hi, lo in s], col, w))
+        parts.append(poly([(n, lo) for n, hi, lo in s], col, w, "4 3"))
+    parts.append('</g>')
+    parts.append(line(L, Y(0), W - R, Y(0), INK, 0.8))
+    for n in (2, 10, 100, 1000, 10000):
+        parts.append(line(X(n), Y(0), X(n), Y(0) + 4, INK, 0.8))
+        parts.append(text(X(n), Y(0) + 17, f"{n:,}".replace(",", "\u202f"), 11))
+    save("fields-maxgap.svg", W, H, parts)
+
+
 if __name__ == "__main__":
     if not os.path.isdir(os.path.join("docs", "figures")):
         raise SystemExit("run from the repository root: no docs/figures")
@@ -502,3 +562,4 @@ if __name__ == "__main__":
     sphere_points()
     directions_fields()
     directions_points()
+    maxgap()
