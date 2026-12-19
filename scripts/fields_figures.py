@@ -193,6 +193,13 @@ def spectrum_of(kind, ell=6.0, nu=1.5, kappa=0.25):
                 S[i][j] = 1.0
             elif kind == "markov":
                 S[i][j] = 1 / (kappa ** 2 + 4 * math.sin(math.pi * i / NT) ** 2 + 4 * math.sin(math.pi * j / NT) ** 2)
+            elif kind == "product":                                # two 1D Markov chains multiplied: exp(-|dx| - |dy|)
+                one = lambda h: 1 / (1 + (2 * math.pi * h * ell / NT) ** 2)
+                S[i][j] = one(freq(i)) * one(freq(j))
+            elif kind == "square":                                 # white noise through the 2D sin(x)/x: a square band
+                S[i][j] = 1.0 if abs(freq(i)) <= ell and abs(freq(j)) <= ell else 0.0
+            elif kind == "disc":                                   # ... through its round cousin: a disc band
+                S[i][j] = 1.0 if r <= ell else 0.0
             else:
                 S[i][j] = (1 + (2 * math.pi * r * ell / NT) ** 2) ** (-(nu + 1))
     return S
@@ -493,6 +500,95 @@ def surfaces():
     save("fields-shapes.svg", W, H, parts)
 
 
+def corr_along(S, deg, rs):
+    """The correlation of the field with spectrum S at the distances rs along the direction deg."""
+    tot = sum(map(sum, S))
+    c, sn = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+    out = []
+    for r in rs:
+        dx, dy = r * c, r * sn
+        out.append(sum(S[i][j] * math.cos(2 * math.pi * (freq(i) * dx + freq(j) * dy) / NT)
+                       for i in range(NT) for j in range(NT) if S[i][j]) / tot)
+    return out
+
+
+def directions_fields():
+    """Five fields and, under each, the correlation along an axis (solid) and along the diagonal (dashed)."""
+    W, H, size, gap = 640, 250, 112, 10
+    x0 = (W - 5 * size - 4 * gap) / 2
+    ph, am = random_phases(24)
+    models = [("product", {"ell": 4}), ("markov", {"kappa": 0.2}), ("matern", {"ell": 4, "nu": 0.5}),
+              ("square", {"ell": 7}), ("disc", {"ell": 8})]
+    rs = [k * 0.25 for k in range(0, 81)]
+    parts = []
+    for p, (kind, kw) in enumerate(models):
+        S = spectrum_of(kind, **kw)
+        f, _ = synth(S, ph, am)
+        ox = x0 + p * (size + gap)
+        heightmap(parts, f, ox, 6, size, profile=False)
+        y0, hh = 6 + size + 14 + 100, 100
+        parts.append(line(ox, y0, ox + size, y0, GRID, 0.6))
+        parts.append(line(ox, y0 - hh * 0.5, ox + size, y0 - hh * 0.5, GRID, 0.4, "2,2"))
+        for deg, dash in ((0, None), (45, "4,3")):
+            c = corr_along(S, deg, rs)
+            d = " ".join(("M" if k == 0 else "L") + f1(ox + r / 20 * size) + "," + f1(y0 - hh * 0.8 * v)
+                         for k, (r, v) in enumerate(zip(rs, c)))
+            parts.append(f'<path d="{d}" style="fill:none;stroke:{B};stroke-width:1.3'
+                         + (f';stroke-dasharray:{dash}' if dash else "") + '"/>')
+    save("fields-directions.svg", W, H, parts)
+
+
+def directions_points():
+    """For 4181 points, the worst error of the count in strips as wide as the mean spacing, against the direction:
+    a polar rose for random points, the Fibonacci lattice, R2 and the sunflower; all inside one central disc."""
+    n = 4181
+    rnd = random.Random(12)
+    sets = [[(rnd.random(), rnd.random()) for _ in range(n)],
+            [((k + 0.5) / n, (k * ALPHA) % 1) for k in range(n)],
+            [r2(k) for k in range(n)]]
+    sun = []
+    for k in range(n):
+        r, t = 0.45 * math.sqrt((k + 0.5) / n), 2 * math.pi * k * ALPHA
+        sun.append((0.5 + r * math.cos(t), 0.5 + r * math.sin(t)))
+    sets.append(sun)
+    dens = [n, n, n, n / (math.pi * 0.45 ** 2)]
+    w, R0 = 1 / math.sqrt(n), 0.45
+    nb = int(2 * R0 / w)
+    W, H, rad, gap = 640, 190, 70, 10
+    x0 = (W - 4 * 2 * rad - 3 * gap * 2) / 2
+    parts = []
+    for p, pts in enumerate(sets):
+        inside = [(x - 0.5, y - 0.5) for x, y in pts if (x - 0.5) ** 2 + (y - 0.5) ** 2 < R0 ** 2]
+        devs = []
+        for deg in range(180):
+            c, sn = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+            cnt = [0] * nb
+            for x, y in inside:
+                b = int((x * c + y * sn + R0) / w)
+                if 0 <= b < nb:
+                    cnt[b] += 1
+            worst = 0.0
+            for b in range(nb):
+                mid = -R0 + (b + 0.5) * w
+                chord = 2 * math.sqrt(max(R0 * R0 - mid * mid, 0))
+                worst = max(worst, abs(cnt[b] - chord * w * dens[p]))
+            devs.append(worst)
+        cx, cy = x0 + rad + p * (2 * rad + 2 * gap), H / 2
+        for ref in (10, 20, 30):
+            parts.append(f'<circle cx="{f1(cx)}" cy="{f1(cy)}" r="{f1(rad * ref / 30)}" '
+                         f'style="fill:none;stroke:{GRID};stroke-width:0.8"/>')
+        pts2 = []
+        for deg in range(360):
+            v = min(devs[deg % 180], 30)
+            a = math.radians(deg)
+            pts2.append((cx + rad * v / 30 * math.cos(a), cy - rad * v / 30 * math.sin(a)))
+        parts.append('<path d="M' + "L".join(f1(x) + " " + f1(y) for x, y in pts2) + f'Z" style="fill:{A if p else INK};'
+                     f'fill-opacity:.25;stroke:{A if p else INK};stroke-width:1.2"/>')
+        print("  strips", ["random", "lattice", "R2", "sunflower"][p], round(min(devs), 1), round(sorted(devs)[90], 1),
+              round(max(devs), 1))
+    save("fields-directions-points.svg", W, H, parts)
+
+
 def _dish(u, v):
     r, a = u, 2 * math.pi * v
     z = 0.45 * r * r - 0.25
@@ -519,3 +615,5 @@ if __name__ == "__main__":
     knobs()
     walks()
     sphere_points()
+    directions_fields()
+    directions_points()
