@@ -81,7 +81,7 @@ print([(float(freq[i]), round(float(amp[i]), 2)) for i in top])
 The samples say nothing about what the signal did between them, unless we know one more thing: that it contains no frequency of $f_s/2$ or above. Then the samples determine it completely, at every instant:
 
 $$
-x(t) = \sum_{n=-\infty}^{\infty} x(n\Delta)\,\operatorname{sinc}\!\left(\frac{t - n\Delta}{\Delta}\right), \qquad \operatorname{sinc}(u) = \frac{\sin \pi u}{\pi u}.
+x(t) = \sum_{n=-\infty}^{\infty} x(n\Delta)\,\mathrm{sinc}\left(\frac{t - n\Delta}{\Delta}\right), \qquad \mathrm{sinc}(u) = \frac{\sin \pi u}{\pi u}.
 $$
 
 This is the sampling theorem of Whittaker, Kotelnikov and Shannon. The next note, [How many dots does it take to draw the Earth?](sampling.en.md), proves it and follows it from the line to a ring, a plane and a sphere, with the history of the people behind it.

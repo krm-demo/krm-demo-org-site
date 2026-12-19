@@ -81,7 +81,7 @@ print([(float(freq[i]), round(float(amp[i]), 2)) for i in top])
 Отсчёты ничего не говорят о том, что сигнал делал между ними, если не знать ещё одного: в нём нет частот $f_s/2$ и выше. Тогда отсчёты определяют его полностью, в каждый момент:
 
 $$
-x(t) = \sum_{n=-\infty}^{\infty} x(n\Delta)\,\operatorname{sinc}\!\left(\frac{t - n\Delta}{\Delta}\right), \qquad \operatorname{sinc}(u) = \frac{\sin \pi u}{\pi u}.
+x(t) = \sum_{n=-\infty}^{\infty} x(n\Delta)\,\mathrm{sinc}\left(\frac{t - n\Delta}{\Delta}\right), \qquad \mathrm{sinc}(u) = \frac{\sin \pi u}{\pi u}.
 $$
 
 Это теорема отсчётов Уиттекера, Котельникова и Шеннона. Следующая заметка, [Сколько точек нужно, чтобы нарисовать Землю?](sampling.ru.md), доказывает её и проходит с ней от прямой до кольца, плоскости и сферы, с историей людей, которые её нашли.

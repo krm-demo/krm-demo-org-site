@@ -17,7 +17,7 @@ Take samples every $\Delta$ seconds, $f_s = 1/\Delta$ per second, as in [the FFT
 **Theorem (Whittaker, Kotelnikov, Shannon).** If $x(t)$ contains no frequency of $f_s/2$ or above, then for every $t$
 
 $$
-x(t) = \sum_{n=-\infty}^{\infty} x(n\Delta)\,\operatorname{sinc}\!\left(\frac{t - n\Delta}{\Delta}\right), \qquad \operatorname{sinc}(u) = \frac{\sin \pi u}{\pi u}.
+x(t) = \sum_{n=-\infty}^{\infty} x(n\Delta)\,\mathrm{sinc}\left(\frac{t - n\Delta}{\Delta}\right), \qquad \mathrm{sinc}(u) = \frac{\sin \pi u}{\pi u}.
 $$
 
 <details markdown="1"><summary>Proof</summary>

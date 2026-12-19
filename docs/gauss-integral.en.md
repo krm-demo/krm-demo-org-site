@@ -12,7 +12,7 @@ $$
 I = \int_{-\infty}^{\infty} e^{-x^2/2}\,dx .
 $$
 
-The usual road through an antiderivative is closed here. Liouville proved that the antiderivative of $e^{-x^2}$ is not an elementary function: it got a name of its own, the error function $\operatorname{erf}$. Still, the integral over the whole line can be computed exactly.
+The usual road through an antiderivative is closed here. Liouville proved that the antiderivative of $e^{-x^2}$ is not an elementary function: it got a name of its own, the error function $\mathrm{erf}$. Still, the integral over the whole line can be computed exactly.
 
 > **Answer.**
 > $$\int_{-\infty}^{\infty} e^{-x^2/2}\,dx = \sqrt{2\pi}, \qquad \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} e^{-x^2/2}\,dx = 1 .$$
@@ -147,7 +147,7 @@ So $(\frac12)! = \frac{\sqrt\pi}{2}$, and by §2 that is our integral: $\int_{-\
 **At the negative integers.** The rule $\Gamma(s) = \Gamma(s+1)/s$ carries the function to the whole complex plane except $0, -1, -2, \dots$, where it has simple poles. Near $s = -n$, $\Gamma(s) = \frac{\Gamma(s+n+1)}{s(s+1)\cdots(s+n)}$, and the [residue](https://en.wikipedia.org/wiki/Residue_(complex_analysis)) is
 
 $$
-\operatorname{Res}_{s=-n}\Gamma(s) = \frac{1}{2\pi i}\oint_{|s+n| = \varepsilon} \Gamma(s)\,ds = \frac{(-1)^n}{n!} , \qquad n = 0, 1, 2, \dots
+\mathrm{Res}_{s=-n}\Gamma(s) = \frac{1}{2\pi i}\oint_{|s+n| = \varepsilon} \Gamma(s)\,ds = \frac{(-1)^n}{n!} , \qquad n = 0, 1, 2, \dots
 $$
 
 The factorials come back, this time upside down: the same numbers that $\Gamma$ takes at the positive integers stand, inverted and with alternating signs, at the poles on the negative side.
