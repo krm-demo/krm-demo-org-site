@@ -233,23 +233,105 @@ def golden_phases(power):
 
 
 def heightmap(parts, f, ox, oy, size, color=A, profile=True):
-    """The field as a map (more colour = higher) and, under it, the profile along the middle row."""
-    c = size / NT
+    """The field as a map (more colour = higher) and, under it, the profile along the middle row.
+    Neighbouring cells of one level in a column are drawn as one rectangle."""
+    n = len(f)
+    c = size / n
     levels = {}
-    for i in range(NT):
-        for j in range(NT):
+    for i in range(n):
+        j = 0
+        while j < n:
             lev = max(0, min(9, int((f[i][j] + 2.5) / 5 * 10)))
-            levels.setdefault(lev, []).append((i, j))
-    for lev, cells in levels.items():
-        d = "".join(f"M{f1(ox + i * c)} {f1(oy + j * c)}h{c:.2f}v{c:.2f}h-{c:.2f}Z" for i, j in cells)
-        parts.append(f'<path d="{d}" style="fill:{color};fill-opacity:{0.08 + 0.92 * lev / 9:.2f}"/>')
+            j1 = j
+            while j1 + 1 < n and max(0, min(9, int((f[i][j1 + 1] + 2.5) / 5 * 10))) == lev:
+                j1 += 1
+            levels.setdefault(lev, []).append((i, j, j1 - j + 1))
+            j = j1 + 1
+    for lev, cells in sorted(levels.items()):
+        R = lambda v: int(round(v))                                # whole pixels: no seams between the cells
+        d = "".join(f"M{R(ox + i * c)} {R(oy + j * c)}H{R(ox + (i + 1) * c)}V{R(oy + (j + k) * c)}H{R(ox + i * c)}Z"
+                    for i, j, k in cells)
+        parts.append(f'<path d="{d}" style="fill:{color};fill-opacity:{0.08 + 0.92 * lev / 9:.2f};shape-rendering:crispEdges"/>')
     if profile:
-        row = NT // 2
+        row = n // 2
         parts.append(line(ox, oy + row * c + c / 2, ox + size, oy + row * c + c / 2, B, 0.8, "3,2"))
         y0 = oy + size + 34
-        d = " ".join(("M" if i == 0 else "L") + f1(ox + (i + 0.5) * c) + "," + f1(y0 - 9 * f[i][row]) for i in range(NT))
+        d = " ".join(("M" if i == 0 else "L") + f1(ox + (i + 0.5) * c) + "," + f1(y0 - 9 * f[i][row]) for i in range(n))
         parts.append(line(ox, y0, ox + size, y0, GRID, 0.6))
         parts.append(f'<path d="{d}" style="fill:none;stroke:{B};stroke-width:1.1"/>')
+
+
+def knobs():
+    """The three knobs: rows nu = 0.5, 1.5, 2.5 (top to bottom), columns ell = 2, 6, 18 cells; the same random numbers."""
+    W, H, size, gx, gy = 640, 600, 150, 40, 48
+    x0 = (W - 3 * size - 2 * gx) / 2
+    ph, am = random_phases(23)
+    parts = []
+    for r, nu in enumerate((0.5, 1.5, 2.5)):
+        for c, ell in enumerate((2, 6, 18)):
+            f, _ = synth(spectrum_of("matern", ell=ell, nu=nu), ph, am)
+            heightmap(parts, f, x0 + c * (size + gx), 6 + r * (size + gy), size, profile=False)
+            # the profile of the middle row, under the map
+            n = len(f)
+            y0 = 6 + r * (size + gy) + size + 24
+            ox = x0 + c * (size + gx)
+            d = " ".join(("M" if i == 0 else "L") + f1(ox + (i + 0.5) * size / n) + "," + f1(y0 - 6 * f[i][n // 2])
+                         for i in range(n))
+            parts.append(f'<path d="{d}" style="fill:none;stroke:{B};stroke-width:1"/>')
+    save("fields-knobs.svg", W, H, parts)
+
+
+def walks():
+    """The partial sums of e^{2 pi i theta_j}, j < 1000, as walks in the plane: linear golden, quadratic golden, random."""
+    W, H, M = 640, 230, 1000
+    rnd = random.Random(8)
+    thetas = [[(ALPHA * j) % 1 for j in range(M)], [(ALPHA * j * j) % 1 for j in range(M)],
+              [rnd.random() for _ in range(M)]]
+    parts = []
+    scale = 2.2
+    for p, th in enumerate(thetas):
+        cx, cy = 110 + p * 210, H / 2
+        parts.append(f'<circle cx="{cx}" cy="{cy}" r="{f1(scale * math.sqrt(M))}" '
+                     f'style="fill:none;stroke:{GRID};stroke-width:1;stroke-dasharray:4,3"/>')
+        z, pts = 0j, [(cx, cy)]
+        for t in th:
+            z += cmath.exp(2j * math.pi * t)
+            pts.append((cx + scale * z.real, cy - scale * z.imag))
+        d = "M" + "L".join(f1(x) + " " + f1(y) for x, y in pts)
+        parts.append(f'<path d="{d}" style="fill:none;stroke:{A if p < 2 else INK};stroke-width:0.7"/>')
+        parts.append(f'<circle cx="{f1(pts[-1][0])}" cy="{f1(pts[-1][1])}" r="3" style="fill:{B}"/>')
+    save("fields-walks.svg", W, H, parts)
+
+
+def sphere_points():
+    """1000 points on a sphere, the front half seen from the side: the golden spiral and random points."""
+    W, H, R, n = 640, 280, 120, 1000
+    rnd = random.Random(9)
+    sets = []
+    gold = []
+    for k in range(n):
+        z = 1 - (2 * k + 1) / n
+        a = 2 * math.pi * k * ALPHA
+        gold.append((math.sqrt(1 - z * z) * math.cos(a), math.sqrt(1 - z * z) * math.sin(a), z))
+    rand = []
+    for _ in range(n):
+        z = 2 * rnd.random() - 1
+        a = 2 * math.pi * rnd.random()
+        rand.append((math.sqrt(1 - z * z) * math.cos(a), math.sqrt(1 - z * z) * math.sin(a), z))
+    parts = []
+    tilt = math.radians(20)
+    for p, pts in enumerate((gold, rand)):
+        cx, cy = 170 + p * 300, H / 2
+        parts.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" style="fill:none;stroke:{GRID};stroke-width:1"/>')
+        front = []
+        for x, y, z in pts:
+            y2, z2 = y * math.cos(tilt) - z * math.sin(tilt), y * math.sin(tilt) + z * math.cos(tilt)
+            if x > 0:
+                front.append((cx + R * y2, cy - R * z2, 0.8 + 1.0 * x))
+        for rr in (1.0, 1.4, 1.8):
+            sel = [(u, v) for u, v, r_ in front if abs(r_ - rr) <= 0.2]
+            parts.append(dots(sel, rr, A if p == 0 else INK))
+    save("fields-sphere-points.svg", W, H, parts)
 
 
 def gallery():
@@ -351,15 +433,15 @@ def surfaces():
 
     tau = 2 * math.pi
     shapes = [
-        ("square", grid(36, 36, lambda u, v: ((2 * u - 1, 2 * v - 1, 0), (0, 0, 1)))),
-        ("disc", grid(14, 64, lambda u, v: ((u * math.cos(tau * v), u * math.sin(tau * v), 0), (0, 0, 1)))),
-        ("ring", grid(8, 56, lambda u, v: (((0.5 + 0.5 * u) * math.cos(tau * v), (0.5 + 0.5 * u) * math.sin(tau * v), 0),
+        ("square", grid(32, 32, lambda u, v: ((2 * u - 1, 2 * v - 1, 0), (0, 0, 1)))),
+        ("disc", grid(14, 60, lambda u, v: ((u * math.cos(tau * v), u * math.sin(tau * v), 0), (0, 0, 1)))),
+        ("ring", grid(8, 60, lambda u, v: (((0.5 + 0.5 * u) * math.cos(tau * v), (0.5 + 0.5 * u) * math.sin(tau * v), 0),
                                             (0, 0, 1)))),
-        ("sphere", grid(28, 56, lambda u, v: ((math.sin(math.pi * u) * math.cos(tau * v), math.sin(math.pi * u) * math.sin(tau * v),
+        ("sphere", grid(24, 48, lambda u, v: ((math.sin(math.pi * u) * math.cos(tau * v), math.sin(math.pi * u) * math.sin(tau * v),
                                                math.cos(math.pi * u)),) * 2)),
-        ("cylinder", grid(18, 56, lambda u, v: ((0.7 * math.cos(tau * v), 0.7 * math.sin(tau * v), 1.6 * u - 0.8),
+        ("cylinder", grid(16, 52, lambda u, v: ((0.7 * math.cos(tau * v), 0.7 * math.sin(tau * v), 1.6 * u - 0.8),
                                                  (math.cos(tau * v), math.sin(tau * v), 0)))),
-        ("dish", grid(16, 64, lambda u, v: _dish(u, v))),
+        ("dish", grid(14, 60, lambda u, v: _dish(u, v))),
     ]
     elev, azim = math.radians(35), math.radians(-55)
     eye = (math.cos(elev) * math.cos(azim), math.cos(elev) * math.sin(azim), math.sin(elev))
@@ -434,3 +516,6 @@ if __name__ == "__main__":
     phases()
     periodogram()
     surfaces()
+    knobs()
+    walks()
+    sphere_points()

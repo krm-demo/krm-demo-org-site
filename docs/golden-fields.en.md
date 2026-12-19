@@ -16,12 +16,12 @@ frequencies and with the phases. That gives a surface on any closed shape, equal
 ## 1. First on a line: halving and chance
 
 In [the first article](golden-frogs.en.md#s6) the golden points $\mathrm{frac}(k\alpha)$ on a circle left at most three
-distances between neighbours, and for every $N$ these distances piled up into stacks. Two other ways are worth a
+distances between neighbours, and for every $N$ these distances piled up into golden stacks. Two other ways are worth a
 comparison.
 
 The first one is quasi-random too: halve the gaps. The number $k$ is written in binary and read backwards after the
 point: $0, \frac12, \frac14, \frac34, \frac18, \dots$ It has a ladder of its own, $2^{-e}$, and at most two lengths at
-a time. Its stacks are two hyperbolas too, $2 - \frac{2^e}{N}$ and $\frac{2^{e+1}}{N} - 1$, but their top is 100%: at
+a time. Its *binary stacks* are two hyperbolas too, $2 - \frac{2^e}{N}$ and $\frac{2^{e+1}}{N} - 1$, but their top is 100%: at
 $N = 2^e$ all gaps are equal. Halving pulses: once per doubling of $N$ everything comes together into one length, then
 falls apart into two again.
 
@@ -254,11 +254,11 @@ The result is a stationary Gaussian field with spectrum $S$ and covariance $C$. 
 $\sqrt{S(h)}$. If it is constant, the result is white noise. If it falls like a bell, $e^{-\lvert h\rvert^2}$, the
 surface is infinitely smooth: the bell crushes all high frequencies, and the picture comes out smooth. If it falls like a power, real roughness appears.
 
-In practice the Matérn spectrum (B. Matérn, 1960) is a good choice. In the plane
+In practice one family of spectra is enough. A field with this spectrum we call **the field $H$** (for height):
 
-$$S(\omega) \propto \Bigl(1 + \ell^2\lvert\omega\rvert^2\Bigr)^{-(\nu + 1)},$$
+$$S_H(\omega) \propto \Bigl(1 + \ell^2\lvert\omega\rvert^2\Bigr)^{-(\nu + 1)}.$$
 
-and it has exactly the knobs one needs:
+It has exactly the three knobs one needs:
 
 - $\sigma$, the spread of heights (the typical height of a bump);
 - $\ell$, the correlation length (the typical width of a bump);
@@ -266,16 +266,27 @@ and it has exactly the knobs one needs:
   fractal of dimension $3 - \nu$, and the smaller $\nu$, the more fine ripple. The profile for $\nu = \frac12$ is the
   Ornstein–Uhlenbeck process.
 
+![The three knobs of the field H: smoothness by rows, width by columns](figures/fields-knobs.svg)
+
+The same random numbers, nine fields $H$. Top to bottom the smoothness $\nu = \frac12, \frac32, \frac52$, left to
+right the width $\ell = 2, 6, 18$ cells; under each field is its profile. Downwards the fine ripple goes away while the
+big hills stay in place; to the right the hills grow while the ripple stays the same. The knobs are independent, and
+each one does its own job.
+
+**Where it comes from.** The Swedish statistician Bertil Matérn (1917–2007) worked at the Forestry Research Institute
+and studied how alike neighbouring plots of forest are: how many trees and how much timber they hold. In his 1960
+thesis "Spatial variation" he derived this family, and in the literature the field $H$ is called the Matérn field (in
+the listings below, `Matern`). The special case $\nu = 1$ had been found by Whittle in 1954.
+
 The Markov field on a grid belongs to this family too: its spectrum
-$1/(\kappa^2 + 4\sin^2\frac{\pi h_1}{n} + 4\sin^2\frac{\pi h_2}{n})$ behaves at long wavelengths like Matérn with
-$\nu = 0$, the roughest one there is. Whittle showed that Matérn with $\nu = 1$ in the plane is Markov too, only its
+$1/(\kappa^2 + 4\sin^2\frac{\pi h_1}{n} + 4\sin^2\frac{\pi h_2}{n})$ behaves at long wavelengths like the field $H$ with $\nu = 0$, the roughest one there is. Whittle showed that the field $H$ with $\nu = 1$ in the plane is Markov too, only its
 "neighbours" are the neighbours of neighbours.
 
 ![Four fields on a 64 × 64 torus](figures/fields-gallery.svg)
 
 Four fields with the same $\sigma$ and the same random numbers $\xi_h$, on a $64 \times 64$ torus; more colour means
 higher. Under each is the profile along the middle row (dashed). From left to right: white noise; the Markov field
-($\kappa = 0.1$); Matérn $\ell = 5$, $\nu = 1.5$; Matérn $\ell = 16$, $\nu = 0.35$, big hills covered with fine ripple.
+($\kappa = 0.1$); the field $H$ with $\ell = 5$, $\nu = 1.5$; with $\ell = 16$, $\nu = 0.35$, big hills covered with fine ripple.
 
 Since the frequencies are integers, all these fields close up by themselves: the right edge of the square runs into the
 left one, the top into the bottom. A square with such fields is a torus, the same one as in §5.
@@ -290,7 +301,7 @@ anywhere from almost zero to ten times the ordered one and more.
 ![The power of each frequency: random lengths and constant ones](figures/fields-periodogram.svg)
 
 The power of each frequency of a $64 \times 64$ field against the size of the frequency $\lvert h\rvert$; dashed is the
-ordered Matérn spectrum. Left $\xi_h$ random, right the lengths constant: every point lies on the dashed line.
+ordered spectrum of the field $H$. Left $\xi_h$ random, right the lengths constant: every point lies on the dashed line.
 
 The length can simply be fixed: $\lvert\xi_h\rvert = 1$. That leaves the phases, and here the golden ratio needs care.
 Number the frequencies row by row, $j = 0, 1, 2, \dots$, and take the phase $2\pi\,\mathrm{frac}(j\alpha)$. That is
@@ -301,13 +312,21 @@ like those of random numbers.
 
 ![Phases: random, linear golden, quadratic golden](figures/fields-phases.svg)
 
-The same lengths, Matérn $\ell = 5$, $\nu = 1.5$. Left random phases; middle $\mathrm{frac}(j\alpha)$, the whole surface
+The same lengths, the field $H$ with $\ell = 5$, $\nu = 1.5$. Left random phases; middle $\mathrm{frac}(j\alpha)$, the whole surface
 gathered into a few patterns; right $\mathrm{frac}(j^2\alpha)$.
 
 The square of the number helps: the phase $2\pi\,\mathrm{frac}(j^2\alpha)$. H. Weyl proved in 1916 that
 $\mathrm{frac}(j^2\alpha)$ fills a segment evenly too, but its sums grow roughly like $\sqrt N$, like those of random
 numbers, and the surface looks natural. The result is a deterministic surface whose spectrum is exactly the one
 ordered, not the one ordered on average.
+
+![Sums of unit arrows: linear golden phases, quadratic ones, random ones](figures/fields-walks.svg)
+
+Add up, one after another, 1000 arrows of length 1 turned by the angles $2\pi\theta_j$; the orange dot is where the sum
+ends, the dashed circle has radius $\sqrt{1000}$. Left $\theta_j = \mathrm{frac}(j\alpha)$: the arrows go round the
+circle so evenly that the sum never gets further than 1.3 from the start, and the whole line has shrunk into a dot.
+Middle $\mathrm{frac}(j^2\alpha)$, right random angles: both sums wander like a drunkard and get about
+$\sqrt{1000} \approx 32$ away. A surface needs exactly this kind of spread.
 
 ```python
 import numpy as np
@@ -345,7 +364,7 @@ golden=False  std 1.00  corr(8) 0.71 (Matern 0.74)  output/spectrum from 0.000 t
 golden=True   std 1.00  corr(8) 0.73 (Matern 0.74)  output/spectrum from 1.000 to 1.00
 ```
 
-The correlation at distance $\ell$ for Matérn with $\nu = 1.5$ is $(1 + 1)e^{-1} = 2/e \approx 0.74$; both surfaces
+The correlation at distance $\ell$ for the field $H$ with $\nu = 1.5$ is $(1 + 1)e^{-1} = 2/e \approx 0.74$; both surfaces
 give it to within hundredths. `np.roll` works in the listing because the field closes up on the torus.
 
 What it costs. A random field is stationary "in law": among all its runs no place is special. A quasi-random surface is
@@ -355,18 +374,16 @@ statistically like any other. Its heights are almost Gaussian, for the same reas
 
 ## 8. Closed surfaces: a square, a disc, a ring, a sphere, a cylinder, a dish
 
-Each shape has waves of its own. On a torus they are sines with integer frequencies (§6). On a sphere they are the
-spherical harmonics $Y_\ell^m$ of [the sampling article](sampling.en.md#s4), and stationarity there means that the
-spectrum depends on $\ell$ only. On a cylinder, $e^{in\theta}$ around the circle times sines along the axis. In a disc
-and a ring, Bessel functions. Each shape could get a recipe of its own, but one recipe fits them all.
+Each shape has waves of its own: sines on a torus, spherical harmonics on a sphere (see [the sampling
+article](sampling.en.md#s4)), Bessel functions in a disc. But one recipe fits every shape.
 
 Take a stationary field not on the surface but in the whole of space, and simply look at its values at the points of
 the surface. A field in space is easy to build as a sum of $M$ cosines:
 
 $$f(p) = \sigma\sqrt{\frac2M}\sum_{j<M}\cos(\omega_j\cdot p + \psi_j),$$
 
-where the frequencies $\omega_j$ are points spread through space with the density of the Matérn spectrum, and the
-phases $\psi_j$ are shuffled. On average such a field has the Matérn covariance (M. Shinozuka's method, 1971; in
+where the frequencies $\omega_j$ are points spread through space with the density of the spectrum $S_H$, and the
+phases $\psi_j$ are shuffled. On average such a field has the covariance of the field $H$ (M. Shinozuka's method, 1971; in
 machine learning, "random Fourier features"). The rest comes by itself:
 
 - **closed**: the height is a function of a point of space, so the surface has no seams, wherever it closes up;
@@ -378,15 +395,14 @@ machine learning, "random Fourier features"). The rest comes by itself:
 The golden ratio helps twice. The frequencies are points in three dimensions, and it pays to take them from the
 three-dimensional golden sequence: the steps $1/g, 1/g^2, 1/g^3$, where $g \approx 1.2207$ is the root of
 $x^4 = x + 1$. The first coordinate sets the size of the frequency, the other two its direction, even on the sphere.
-The covariance the sum carries is then more accurate than with random frequencies: the worst deviation from the Matérn
-formula is 0.05 against 0.12 on average for random ones at $M = 256$, and 0.025 against 0.08 at $M = 512$. The phases
+The covariance the sum carries is then more accurate than with random frequencies: the worst deviation from the formula is 0.05 against 0.12 on average for random ones at $M = 256$, and 0.025 against 0.08 at $M = 512$. The phases
 are quadratic again, $\mathrm{frac}(j^2\alpha)$. If the phases were the fourth coordinate of the same golden sequence,
 the sum would approximate not the field but its mean, that is zero: near the origin the heights come out almost half
 of those ordered, and the roughness builds up only far away.
 
 ![One field on six surfaces](figures/fields-shapes.svg)
 
-One and the same field in space: Matérn $\ell = 0.16$, $\nu = 1.5$, 400 cosines; the surface is moved along its normal
+One and the same field $H$ in space: $\ell = 0.16$, $\nu = 1.5$, 400 cosines; the surface is moved along its normal
 by $0.05 f$. Top a square, a disc and a ring; bottom a sphere, a cylinder and a parabolic dish.
 
 ```python
@@ -440,7 +456,15 @@ corr(0.15) from 0.727 to 0.743, Matern 0.736
 ```
 
 The points on the sphere are golden too: $z_k = 1 - \frac{2k + 1}{N}$ and the angle $2\pi k\alpha$. That is the
-sunflower of §3, pulled over the sphere by the same area-keeping map. The correlation of heights at distance $\ell$ is
+sunflower of §3, pulled over the sphere by the same area-keeping map: equal strips in $z$ have equal areas on a sphere
+(Archimedes knew that).
+
+![A thousand points on a sphere: the golden spiral and random ones](figures/fields-sphere-points.svg)
+
+1000 points on a sphere, the front half visible. Left the golden spiral: the points go in even rows of spirals, like the
+seeds of a sunflower. Right random ones: clumps and bald patches, like random points in a square.
+
+The correlation of heights at distance $\ell$ is
 the ordered one in all 200 directions: $2/e \approx 0.74$. The spread of heights within the caps (from 0.026 to 0.049
 against 0.051 overall) is of the same size as for random runs: a cap holds only a few dozen bumps, and some caps come
 out smoother than others.
@@ -456,7 +480,7 @@ values of $\nu$ are enough: $\frac12$ for rough stone, $\frac32$ for hills, $\fr
 | points in a square added one at a time | $R_2$: steps $1/\rho$, $1/\rho^2$ |
 | points in a disc | the sunflower: $r = \sqrt{(k + 1/2)/N}$, $\theta = 2\pi k\alpha$ |
 | points on a sphere | the golden spiral: $z = 1 - \frac{2k + 1}{N}$, angle $2\pi k\alpha$ |
-| a rough surface on a torus | the Matérn spectrum, inverse FFT (§6) |
+| a rough surface on a torus | the spectrum of the field $H$, inverse FFT (§6) |
 | the same, with exactly the ordered spectrum | lengths 1, phases $\mathrm{frac}(j^2\alpha)$ (§7) |
 | a rough surface on any shape | a field in space from $M$ cosines (§8) |
 | white noise, "bumps" | only when they are what you need |
@@ -485,7 +509,7 @@ Julian Besag (1974) gave a general theory of Markov fields on a grid.
 
 **Computer graphics, 1985.** Ken Perlin invented the noise that still draws clouds, marble and mountains; it won him a
 technical Academy Award in 1997. A sum of several copies of Perlin noise at different scales has the same power-law
-spectrum as Matérn.
+spectrum as the field $H$.
 
 ## References
 
