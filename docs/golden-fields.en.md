@@ -471,12 +471,15 @@ values of $\nu$ are enough: $\frac12$ for rough stone, $\frac32$ for hills, $\fr
 
 ### 8.1 Eight surfaces as one map
 
-One recipe fits every shape. A shape is a point $p(u, v)$ and the unit normal $n(u, v)$ there; the height is the value
-of the field $f$ at that point of space; the rough surface is
+One recipe fits every shape. A shape is a *base surface*: a smooth point $p(u, v)$ given by a formula, and the unit
+normal $n(u, v)$ there. Noise is laid onto the base surface: the height is the value of the field $f$ at that point of
+space, and the rough surface is
 
 $$q(u, v) = p(u, v) + a\,\max\bigl(f(p(u, v)),\, 0\bigr)\,n(u, v).$$
 
-Where the field is below zero there is sea: the surface stays smooth, and only the colour shows the depth. Where it is
+Almost every object around us is made this way: a deterministic base surface and noise laid onto it, whose
+neighbouring points are tied to each other (here by the covariance of the field $H$). The base surface is the mean line
+of the noise, the sea level. Where the field is below zero there is sea: the surface stays smooth, and only the colour shows the depth. Where it is
 above, there is land: the point rises along the normal. The colours are those of a map, by the height $f$ in units of
 $\sigma$: dark blue deeps below $-1.4$, light blue shallows, a yellow shore at zero, green lowlands and forests up to
 $1$, brown mountains up to $2$ and snow above. The light is parallel, from the upper left, like sunlight: mountains cast
@@ -750,6 +753,10 @@ everywhere and in every direction. Real surfaces are more complex, and here is w
    alike. How even a deterministic surface with a given spectrum can be is an open question for us. There are also
    higher-dimensional generalisations of the three-distance theorem (A. Haynes and J. Marklof, 2020), but they are
    built in a more complex way than the golden stacks.
+7. **Motion.** Ripples on the sea are noise that changes continuously in time, and neighbouring moments are tied just
+   as neighbouring points are. All our fields are frozen. A field in space and time is built by the same recipe
+   (frequencies in time join the frequencies in space), but its spectrum is decided by the physics of waves, not by
+   statistics.
 
 ## 11. What to choose
 
