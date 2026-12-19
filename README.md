@@ -27,6 +27,10 @@ Sources of https://krm-demo.org.
   - `docs/figures/golden-*.svg` (the article golden-frogs) are drawn by `scripts/golden_figures.py`, plain Python with no
     packages (`python3 scripts/golden_figures.py`), with the same conventions: no words, colours from the skin. The 3D bars
     there use a third colour, `--fig-c`, which the skins do not define yet: its fallback is a green.
+  - `docs/figures/fields-*.svg` (the article golden-fields, the sequel) are drawn by `scripts/fields_figures.py`, plain
+    Python with no packages that reuses the helpers of `golden_figures.py` (`python3 scripts/fields_figures.py`); the
+    figures `golden-stacks-bisection`, `golden-stacks-random`, `golden-row-bisection` and `golden-row-random` it shows
+    come from `golden_figures.py`.
   - `site/projects/golden-frogs/stacks-*.mp4`, the animations of that article, are drawn by `scripts/golden_animations.py`
     (Python with `cairocffi`, then `ffmpeg`; the commands are at its top), one video per family of skins (`light`, `dark`).
   - The cross-section of those stacks is drawn by three "devices" in `site/projects/golden-frogs/section-devices.js`:

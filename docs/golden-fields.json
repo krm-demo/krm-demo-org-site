@@ -1,0 +1,42 @@
+{
+  "id": "golden-fields",
+  "kind": "article",
+  "category": "math",
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "title": {
+    "en": {
+      "full": "Golden points in the plane and rough surfaces",
+      "medium": "Golden points and rough surfaces",
+      "short": "Rough surfaces"
+    },
+    "ru": {
+      "full": "Золотые точки на плоскости и шероховатые поверхности",
+      "medium": "Золотые точки и шероховатость",
+      "short": "Шероховатость"
+    }
+  },
+  "summary": {
+    "en": "Why one golden formula for both axes puts every point on the diagonal, how the Fibonacci lattice and the sunflower fill a square and a disc with bumps no higher than log N, what makes them cleaner than white noise, and how to build a rough surface with a chosen height, width and smoothness on a square, a disc, a ring, a sphere, a cylinder or a dish.",
+    "ru": "Почему одна золотая формула на обе оси кладёт все точки на диагональ, как решётка Фибоначчи и подсолнух заполняют квадрат и круг с пупырышками не выше log N, чем они чище белого шума и как построить шероховатую поверхность заданной высоты, ширины и гладкости на квадрате, круге, кольце, сфере, цилиндре или тарелке."
+  },
+  "icon": {
+    "large": "icons/golden-fields.svg",
+    "small": "icons/golden-fields.svg"
+  },
+  "tip": {
+    "wish": {
+      "en": "Evenly spread, like golden points",
+      "ru": "Ровно, как золотые точки"
+    }
+  },
+  "createdAt": "2026-12-19T14:30:00-05:00",
+  "updatedAt": "2026-12-19T14:30:00-05:00",
+  "stats": {
+    "lastSeenAt": null,
+    "visitors": null,
+    "uniqueVisitors": null
+  }
+}
