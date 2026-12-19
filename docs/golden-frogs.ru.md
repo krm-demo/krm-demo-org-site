@@ -207,8 +207,8 @@ $N$ от 2 до 89, вид со стороны малых $N$. Вдоль каж
 
 <details markdown="1"><summary>Анимация: стопочки целиком, полный оборот</summary>
 
-<video class="anim anim-light" src="projects/golden-frogs/stacks-turn-light.mp4" muted loop playsinline controls preload="none"></video>
-<video class="anim anim-dark" src="projects/golden-frogs/stacks-turn-dark.mp4" muted loop playsinline controls preload="none"></video>
+<video class="anim anim-light" src="projects/golden-frogs/stacks-turn-light.mp4" muted loop playsinline preload="none"></video>
+<video class="anim anim-dark" src="projects/golden-frogs/stacks-turn-dark.mp4" muted loop playsinline preload="none"></video>
 
 Стопочки для $N$ от 2 до 89 поворачиваются вокруг вертикальной оси. [Видео](https://krm-demo.org/projects/golden-frogs/stacks-turn-light.mp4).
 
@@ -216,8 +216,8 @@ $N$ от 2 до 89, вид со стороны малых $N$. Вдоль каж
 
 <details markdown="1"><summary>Анимация: поперечное сечение — всегда не больше трёх столбиков</summary>
 
-<video class="anim anim-light" src="projects/golden-frogs/stacks-section-light.mp4" muted loop playsinline controls preload="none"></video>
-<video class="anim anim-dark" src="projects/golden-frogs/stacks-section-dark.mp4" muted loop playsinline controls preload="none"></video>
+<video class="anim anim-light" src="projects/golden-frogs/stacks-section-light.mp4" muted loop playsinline preload="none"></video>
+<video class="anim anim-dark" src="projects/golden-frogs/stacks-section-dark.mp4" muted loop playsinline preload="none"></video>
 
 Плоскость $N = \text{const}$ идёт от 2 до 89 и обратно. Всё, что она уже прошла, сплошное, впереди — только бледные крыши. Внизу то же сечение плоско: это и есть $\Gamma(N)$, три столбика с числами промежутков, а при $N$ из ряда Фибоначчи — два. [Видео](https://krm-demo.org/projects/golden-frogs/stacks-section-light.mp4).
 

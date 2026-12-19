@@ -205,8 +205,8 @@ The same from the opposite side: from here the blue slopes show.
 
 <details markdown="1"><summary>Animation: the whole stacks, a full turn</summary>
 
-<video class="anim anim-light" src="projects/golden-frogs/stacks-turn-light.mp4" muted loop playsinline controls preload="none"></video>
-<video class="anim anim-dark" src="projects/golden-frogs/stacks-turn-dark.mp4" muted loop playsinline controls preload="none"></video>
+<video class="anim anim-light" src="projects/golden-frogs/stacks-turn-light.mp4" muted loop playsinline preload="none"></video>
+<video class="anim anim-dark" src="projects/golden-frogs/stacks-turn-dark.mp4" muted loop playsinline preload="none"></video>
 
 The stacks for $N$ from 2 to 89 turn around the vertical axis. [The video](https://krm-demo.org/projects/golden-frogs/stacks-turn-light.mp4).
 
@@ -214,8 +214,8 @@ The stacks for $N$ from 2 to 89 turn around the vertical axis. [The video](https
 
 <details markdown="1"><summary>Animation: a cross-section — never more than three bars</summary>
 
-<video class="anim anim-light" src="projects/golden-frogs/stacks-section-light.mp4" muted loop playsinline controls preload="none"></video>
-<video class="anim anim-dark" src="projects/golden-frogs/stacks-section-dark.mp4" muted loop playsinline controls preload="none"></video>
+<video class="anim anim-light" src="projects/golden-frogs/stacks-section-light.mp4" muted loop playsinline preload="none"></video>
+<video class="anim anim-dark" src="projects/golden-frogs/stacks-section-dark.mp4" muted loop playsinline preload="none"></video>
 
 The plane $N = \text{const}$ goes from 2 to 89 and back. What it has passed is solid, what lies ahead only faint roofs. Below, the same section flat: that is $\Gamma(N)$, three bars with the numbers of gaps, and two when $N$ is a Fibonacci number. [The video](https://krm-demo.org/projects/golden-frogs/stacks-section-light.mp4).
 
