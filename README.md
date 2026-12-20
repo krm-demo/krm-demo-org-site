@@ -33,7 +33,9 @@ Sources of https://krm-demo.org.
     come from `golden_figures.py`.
   - `site/projects/golden-fields/shape-*.png` and `shapes-turn-<light|dark>.mp4`, the rough surfaces of that article
     (§8), are drawn by `scripts/fields_render.py`, a small renderer in NumPy (colours of a map, a parallel light with
-    shadows); the commands, `pictures` and `turn` followed by `ffmpeg`, are at its top.
+    shadows); the commands, `pictures` and `turn` followed by `ffmpeg`, are at its top. Its command `sizes` draws
+    the sphere at five sizes (`sphere-<px>.png`) for `site/projects/golden-fields/sizes.html`, the page of §8.2 that the
+    article embeds as an iframe on screens 1100 px and wider (`.wide-only` / `.narrow-only` in `site.css`).
   - `site/projects/golden-frogs/stacks-*.mp4`, the animations of that article, are drawn by `scripts/golden_animations.py`
     (Python with `cairocffi`, then `ffmpeg`; the commands are at its top), one video per family of skins (`light`, `dark`).
   - The cross-section of those stacks is drawn by three "devices" in `site/projects/golden-frogs/section-devices.js`:
