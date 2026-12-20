@@ -165,8 +165,18 @@ git push origin v1.1.0
 
 Or, where only commits can be pushed (a phone, a cloud session): write the new version into the file `RELEASE`
 on a branch and merge its PR (`main` is protected: no direct push). The workflow `release-request.yml` tags that commit, and the tag starts the release as usual.
-It needs the repository secret `RELEASE_TAG_TOKEN`, a personal access token with **Contents: read and write**
-(a tag pushed with the built-in `GITHUB_TOKEN` would not start the release workflow). It never moves an existing tag.
+A tag pushed with the built-in `GITHUB_TOKEN` would not start the release workflow, so the tag is pushed with a token
+of the GitHub App `krm-demo-release-bot`, made fresh in every run by
+[actions/create-github-app-token](https://github.com/actions/create-github-app-token): nothing to renew. It needs:
+
+- the App installed on this repository with **Contents: read and write**;
+- the repository secrets `RELEASE_APP_ID` (the App ID from the App's settings page) and `RELEASE_APP_PRIVATE_KEY`
+  (the whole `.pem` file of a private key generated there).
+
+Without those two secrets the workflow falls back to `RELEASE_TAG_TOKEN`, a personal access token with **Contents: read
+and write**, which expires; once the App secrets are in place, delete it. The workflow never moves an existing tag. If a
+request failed (e.g. a secret was wrong), fix it and repeat the request with **Actions → Release request → Run workflow**
+on `main`: it tags the head of `main` with the version in `RELEASE`.
 
 ```bash
 git switch -c release-v1.1.0 && echo v1.1.0 > RELEASE && git commit -am "Release v1.1.0" && git push -u origin HEAD
