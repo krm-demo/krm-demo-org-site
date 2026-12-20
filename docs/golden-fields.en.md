@@ -524,8 +524,8 @@ sphere, and $\propto$ means "points the same way": the normal after dividing by 
 
 **Dedication.** The dish in the table is a parabolic antenna, the favourite surface of Alexander Sergeyevich
 Mazmanishvili, the author's scientific supervisor. A very long time ago we tried together to draw random fields like
-these on the antenna, the sphere, the cylinder and the doughnut. These pictures are a tribute to him. On the antenna
-the bumps look like what birds leave behind, and as the table shows, the birds spared none of the shapes.
+these on the antenna, the sphere, the cylinder and the doughnut. These pictures are a tribute to him. The bumps on
+the antenna are what the birds dropped on it from above, and as the table shows, the birds spared no one.
 
 The pictures are drawn by the program [fields_render.py](https://github.com/krm-demo/krm-demo-org-site/blob/main/scripts/fields_render.py)
 (NumPy only: its own shadows, glints and haze; the sum leaves out the highest one and a half per cent of the frequencies, since ripples finer than a pixel draw moiré). The programs below build the same surfaces from the formulas of the
