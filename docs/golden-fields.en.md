@@ -61,6 +61,13 @@ log scale. Blue golden points, orange halving, grey random ones (the longest gap
 1 is points evenly spaced, the dotted one the bound $1/\ln 2$. How this works in a real schedule, with the tests and
 the queue at the throttle, is in [the private article on spreading runs over a slot](https://private.krm-demo.org/ai-plans-instr/articles/golden-offset.html), §4f.
 
+**So the golden saw is smoother.** Its teeth are shorter and less sharp. A golden tooth rises from 1.17 to 1.89 and
+drops by a factor $\varphi \approx 1.62$; a halving tooth rises from 1 to almost 2 and drops by half. The worst case is
+1.89 for gold against 2, the swing 0.72 against 1. The golden teeth also come more often: a new one starts each time
+$N$ grows $\varphi$ times, not twice, so each tooth is shorter along $N$ as well. On average
+the two saws are almost the same (1.52 and 1.50 for $N$ from 16 to 4096), so gold wins not on average but on evenness:
+for every $N$ the cover stays closer to the same, and the jumps are smaller.
+
 These three ways, gold, halving and chance, come back below in the plane, in the spectrum and on surfaces, and every
 time in the same roles: gold is the most even, halving is even but pulses, chance is lumpy.
 
