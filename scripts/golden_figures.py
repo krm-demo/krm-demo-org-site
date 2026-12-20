@@ -421,6 +421,35 @@ def ladder():
     save("golden-ladder.svg", W, H, parts)
 
 
+def chords_anim(n=144, step=0.15, hold=3.0):
+    """Three circles side by side, points added one by one with the chord from the previous point, fading: uniform
+    random (left), halving (middle), golden (right). An endless SVG animation (SMIL): no script, no raster."""
+    W, H, R = 640, 230, 95
+    centres = [(110, 115), (320, 115), (530, 115)]
+    rnd = random.Random(7)
+    halve = lambda k: int(format(k, "b")[::-1], 2) / 2 ** k.bit_length() if k else 0.0
+    sets = [[rnd.random() for _ in range(n)], [halve(k) for k in range(n)], [(k * ALPHA) % 1 for k in range(n)]]
+    dur = n * step + hold
+    at = lambda k: k * step / dur                                     # when point k appears, as a share of the loop
+    fade = 14 * step / dur
+    parts = []
+    for (cx, cy), pts in zip(centres, sets):
+        xy = lambda t: (cx + R * math.sin(2 * math.pi * t), cy - R * math.cos(2 * math.pi * t))
+        parts.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" style="fill:none;stroke:{GRID};stroke-width:1.5"/>')
+        for k in range(1, n):
+            (x1, y1), (x2, y2), a = xy(pts[k - 1]), xy(pts[k]), at(k)
+            b = min(a + fade, 1.0)
+            parts.append(f'<line x1="{f1(x1)}" y1="{f1(y1)}" x2="{f1(x2)}" y2="{f1(y2)}" style="stroke:{B};stroke-width:1.1" '
+                         f'opacity="0"><animate attributeName="opacity" dur="{dur:g}s" repeatCount="indefinite" '
+                         f'values="0;0;.9;0;0" keyTimes="0;{a:.4f};{a:.4f};{b:.4f};1"/></line>')
+        for k in range(n):
+            (x, y), a = xy(pts[k]), at(k)
+            parts.append(f'<circle cx="{f1(x)}" cy="{f1(y)}" r="0" style="fill:{A}"><animate attributeName="r" '
+                         f'dur="{dur:g}s" repeatCount="indefinite" values="0;0;4.6;2.8;2.8" '
+                         f'keyTimes="0;{a:.4f};{a:.4f};{min(a + 2 * step / dur, 1):.4f};1"/></circle>')
+    save("golden-chords-three.svg", W, H, parts)
+
+
 if __name__ == "__main__":
     if not os.path.isdir(OUT):
         raise SystemExit("run from the repository root: no " + OUT)
@@ -432,3 +461,4 @@ if __name__ == "__main__":
     rows()
     sunflower()
     ladder()
+    chords_anim()

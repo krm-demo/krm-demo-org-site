@@ -143,6 +143,14 @@ $$r = R\cos\frac{\pi}{\varphi^2} \approx 0.362\,R.$$
 And $\frac{\pi}{\varphi^2} = 1.19998\ldots$ is almost exactly 1.2 radians. The number 12 has turned up on this site
 before: at [the Torricelli point](torricelli.en.md) three roads meet at 120°. A coincidence, of course.
 
+![Three ways on a circle: random points, halving and golden ones, with chords](figures/golden-chords-three.svg)
+
+The points appear one by one, and a fading chord runs from the previous point to the new one. Left random ones: the
+chords go anywhere, the points clump. Middle halving, $0, \frac12, \frac14, \frac34, \frac18, \dots$ (more in
+[the sequel](golden-fields.en.md#s1)): every second chord is a diameter, because a point with an odd
+number lands exactly opposite the one before it. Right golden ones: all chords have the same length and wrap an empty
+inner circle. This is a plain SVG with the animation inside it, no script and no video.
+
 For the golden points the worst excess grows like a logarithm: at most $2\log_\varphi N$ (12 at $N = 12{,}000$, in fact
 4.4). The queue at the same throttle stays under one and a half calls. Nothing can do better in order: W. Schmidt
 proved in 1972 that for every sequence the excess reaches $c \cdot \log N$ somewhere.
