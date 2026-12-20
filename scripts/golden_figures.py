@@ -261,16 +261,67 @@ def frog_cartoon(cx, cy):
     return parts
 
 
+def arc(cx, cy, r, t0, t1, colour, width):
+    """The arc of the circle from t0 to t1 (turns, clockwise from the top), as a stroked path."""
+    a0, a1 = 2 * math.pi * t0 - math.pi / 2, 2 * math.pi * t1 - math.pi / 2
+    big = 1 if t1 - t0 > 0.5 else 0
+    return (f'<path d="M{f1(cx + r * math.cos(a0))} {f1(cy + r * math.sin(a0))}A{r} {r} 0 {big} 1 '
+            f'{f1(cx + r * math.cos(a1))} {f1(cy + r * math.sin(a1))}" style="fill:none;stroke:{colour};stroke-width:{width}"/>')
+
+
+def golden_arcs(cx, cy, r, n, width, dot):
+    """The first n golden points on a circle, every arc between neighbours in the colour of its role in the stacks."""
+    cnt = golden(n)
+    pts = sorted((k * ALPHA) % 1 for k in range(n))
+    parts = []
+    for t0, t1 in zip(pts, pts[1:] + [pts[0] + 1]):
+        e = round(math.log(t1 - t0) / math.log(ALPHA))
+        parts.append(arc(cx, cy, r, t0, t1, role_golden(e, cnt), width))
+    for t in pts:
+        a = 2 * math.pi * t - math.pi / 2
+        parts.append(f'<circle cx="{f1(cx + r * math.cos(a))}" cy="{f1(cy + r * math.sin(a))}" r="{dot}" style="fill:{INK}"/>')
+    return parts
+
+
 def circles(n=34):
     rnd = random.Random(7)
     W, H, R = 640, 300, 120
-    parts = []
-    for cx, pts, col in ((165, [rnd.random() for _ in range(n)], B), (475, [(k * ALPHA) % 1 for k in range(n)], A)):
-        parts.append(f'<circle cx="{cx}" cy="150" r="{R}" style="fill:none;stroke:{INK};stroke-width:1.5"/>')
-        for t in pts:
-            a = 2 * math.pi * t - math.pi / 2
-            parts.append(f'<circle cx="{f1(cx + R * math.cos(a))}" cy="{f1(150 + R * math.sin(a))}" r="4" style="fill:{col}"/>')
+    parts = [f'<circle cx="165" cy="150" r="{R}" style="fill:none;stroke:{GRID};stroke-width:5"/>']
+    for t in [rnd.random() for _ in range(n)]:
+        a = 2 * math.pi * t - math.pi / 2
+        parts.append(f'<circle cx="{f1(165 + R * math.cos(a))}" cy="{f1(150 + R * math.sin(a))}" r="4" style="fill:{INK}"/>')
+    parts += golden_arcs(475, 150, R, n, 5, 4)
     save("golden-circles.svg", W, H, parts)
+
+
+def arcs_to_bars(first=8, last=13):
+    """One circle per N from one Fibonacci number to the next, its arcs coloured by role, and under it the bars of
+    that N: one bar per arc length, as tall as the share of the arcs of that length, in the same colour."""
+    ns = list(range(first, last + 1))
+    es = sorted({e for n in ns for e in golden(n)})
+    W, H, R, CY, BASE, TALL = 640, 250, 38, 82, 214, 80
+    pw = W / len(ns)
+    parts = []
+    for i, n in enumerate(ns):
+        cx = pw * (i + 0.5)
+        parts.append(text(cx, 22, f"N = {n}", 12))
+        parts += golden_arcs(cx, CY, R, n, 5, 2.6)
+        a = 2 * math.pi * (((n - 1) * ALPHA) % 1) - math.pi / 2       # the newest point, ringed
+        parts.append(f'<circle cx="{f1(cx + R * math.cos(a))}" cy="{f1(CY + R * math.sin(a))}" r="6" '
+                     f'style="fill:none;stroke:{INK};stroke-width:1.3"/>')
+        cnt = golden(n)
+        bw, gap = 14, 5
+        x0 = cx - (len(es) * (bw + gap) - gap) / 2
+        for k, e in enumerate(es):
+            x = x0 + k * (bw + gap)
+            if e in cnt:
+                h = TALL * cnt[e] / n
+                parts.append(f'<rect x="{f1(x)}" y="{f1(BASE - h)}" width="{bw}" height="{f1(h)}" '
+                             f'style="fill:{role_golden(e, cnt)}"/>')
+                parts.append(text(x + bw / 2, BASE - h - 4, str(cnt[e]), 10))
+            parts.append(text(x + bw / 2, BASE + 14, ("φ" + f"-{e}".translate(SUP)), 9))
+        parts.append(line(x0 - 3, BASE, x0 + len(es) * (bw + gap) - gap + 3, BASE, INK, 1))
+    save("golden-arcs.svg", W, H, parts)
 
 
 def gaps_histogram(n=12000):
@@ -455,6 +506,7 @@ if __name__ == "__main__":
         raise SystemExit("run from the repository root: no " + OUT)
     frog()
     circles()
+    arcs_to_bars()
     chords()
     gaps_histogram()
     stacks()
