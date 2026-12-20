@@ -522,6 +522,11 @@ sphere, and $\propto$ means "points the same way": the normal after dividing by 
 | Cylinder | <img src="projects/golden-fields/shape-cylinder.png" alt="Cylinder" width="180" height="180"> | $(R\cos t, R\sin t, z)$, $\;R = 0.6$, $z \in [-0.85, 0.85]$ | $(\cos t, \sin t, 0)$ |
 | Torus | <img src="projects/golden-fields/shape-torus.png" alt="Torus" width="180" height="180"> | $(R + r\cos v)(\cos u, \sin u, 0) + (0, 0, r\sin v)$, $\;R = 0.72$, $r = 0.3$ | $(\cos v\cos u, \cos v\sin u, \sin v)$ |
 
+**Dedication.** The dish in the table is a parabolic antenna, the favourite surface of Alexander Sergeyevich
+Mazmanishvili, the author's scientific supervisor. A very long time ago we tried together to draw random fields like
+these on the antenna, the sphere, the cylinder and the doughnut. These pictures are a tribute to him. On the antenna
+the bumps look like what birds leave behind, and as the table shows, the birds spared none of the shapes.
+
 The pictures are drawn by the program [fields_render.py](https://github.com/krm-demo/krm-demo-org-site/blob/main/scripts/fields_render.py)
 (NumPy only: its own shadows, glints and haze; the sum leaves out the highest one and a half per cent of the frequencies, since ripples finer than a pixel draw moiré). The programs below build the same surfaces from the formulas of the
 table and draw them more simply, with [Matplotlib](https://matplotlib.org/){: .tech}: with the colours and the light,
