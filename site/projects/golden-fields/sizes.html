@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Одна картинка на разных экранах</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-light-32x32.png">
+<link rel="stylesheet" href="../../kit/v1/head.css">
+<script src="../../kit/v1/head.js"></script>
+<style>
+/* One picture on screens of different sizes, for docs/golden-fields.*.md §8.2. The rough sphere of §8 was drawn
+   natively at 96, 192, 384, 768 and 1152 pixels (scripts/fields_render.py sizes); the reader sets the width the picture
+   takes on the screen and sees which file it needs, and what one fixed file looks like instead. Next to it a vector
+   picture (SVG), which has no resolution at all. Language from #ru / #en; embedded in the article as an iframe
+   (?embed hides the header). */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14181f);--ink:light-dark(#18212c,#dfe5ee);--mute:light-dark(#5d6878,#8a95a6);--rule:light-dark(#d6dde7,#303a49);--panel:light-dark(#f2f4f8,#1c222c);--blue:light-dark(#1456b8,#8fc1ff);--gold:light-dark(#c2410c,#ff9a5c)}
+:root[data-skin=light],:root[data-skin=scientific],:root[data-skin=pulp]{color-scheme:light}:root[data-skin=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.embed .krm-head{display:none}
+.embed .wrap{padding-top:4px}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto;padding:16px max(3vw,16px) 32px}
+h1{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:8px 0 8px}
+.embed h1{display:none}
+.lead{max-width:80ch;margin:0 0 14px;color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 12px}
+button{font:inherit;font-size:15px;min-height:40px;padding:0 12px;border-radius:9px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.w{display:flex;align-items:center;gap:10px;flex:1 1 260px}
+.w input{flex:1;accent-color:var(--blue);height:40px}
+.w output,.mono{font:14px ui-monospace,Menlo,Consolas,monospace}
+.seg{display:flex}.seg button{border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:9px 0 0 9px;margin-left:0}.seg button:last-child{border-radius:0 9px 9px 0}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.panel{background:var(--panel);border-radius:12px;padding:12px}
+.panel h2{font-size:16px;margin:0 0 4px}
+.panel p{margin:0 0 8px;font-size:14px;color:var(--mute)}
+.stage{overflow:hidden;min-height:120px}
+.box{resize:horizontal;overflow:hidden;width:240px;min-width:48px;max-width:100%;border:1px dashed var(--rule);border-radius:4px}
+.box img,.box svg{display:block;width:100%;height:auto}
+.info{margin:8px 0 0;font-size:14px}
+.info b{font-variant-numeric:tabular-nums}
+.bad{color:var(--gold)}
+.files{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.files span{font:12px ui-monospace,Menlo,Consolas,monospace;padding:2px 6px;border:1px solid var(--rule);border-radius:6px;color:var(--mute)}
+.files span.on{border-color:var(--blue);color:var(--ink);background:color-mix(in srgb,var(--blue) 14%,transparent)}
+@media(max-width:600px){.panels{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="krm-head"><div class="krm-head-row"><span class="krm-brand"><a class="krm-br" href="https://krm-demo.org/" aria-label="krm-demo.org">[(</a><a class="krm-name" href="../../">krm-demo</a><span class="krm-sep" aria-hidden="true">/</span><a class="krm-page" href="./sizes.html" data-t="title">Одна картинка на разных экранах</a><a class="krm-br" href="https://krm-demo.org/" aria-hidden="true" tabindex="-1">)]</a></span><a class="krm-aside" id="back" href="../../golden-fields.ru.html#s8-2" data-t="back">← К статье</a></div></header>
+<div class="wrap">
+<h1 data-t="h1">Одна картинка на разных экранах</h1>
+<p class="lead" data-t="lead"></p>
+<div class="bar">
+<label class="w"><span data-t="width">Ширина на экране</span> <input id="w" type="range" min="48" max="560" step="1" value="240"><output id="wv">240 px</output></label>
+<div class="seg" role="group" aria-label="DPR"><button type="button" data-d="1">1×</button><button type="button" data-d="2">2×</button><button type="button" data-d="3">3×</button></div>
+<div class="seg" role="group"><button type="button" id="fit" aria-pressed="true" data-t="fit">Подбирать файл</button><button type="button" id="one" aria-pressed="false" data-t="one">Один файл 384 px</button></div>
+</div>
+<div class="panels">
+<section class="panel">
+<h2 data-t="rasterH">Растр: PNG</h2>
+<p data-t="rasterP"></p>
+<div class="stage"><div class="box" id="rbox"><img id="img" alt="" src="sphere-384.png" width="384" height="384"></div></div>
+<p class="info" id="rinfo"></p>
+<div class="files" id="files"></div>
+</section>
+<section class="panel">
+<h2 data-t="vectorH">Вектор: SVG</h2>
+<p data-t="vectorP"></p>
+<div class="stage"><div class="box" id="vbox"><svg id="svg" viewBox="-1.05 -1.05 2.1 2.1" role="img"></svg></div></div>
+<p class="info" id="vinfo"></p>
+<p class="info"><span data-t="cu1"></span> <a id="cu" href="https://github.com/krm-demo/core-utils/blob/main/examples/th-tool/gallery/rendered/README.md" target="_blank" rel="noopener">core-utils</a><span data-t="cu2"></span></p>
+</section>
+</div>
+</div>
+<script>
+{
+const FILES = [[96, 16774], [192, 58894], [384, 193539], [768, 569904], [1152, 1011796]];
+const T = {
+  ru: { title: 'Одна картинка на разных экранах', back: '← К статье', h1: 'Одна картинка на разных экранах',
+    lead: 'Шероховатая сфера из §8 нарисована пять раз, каждый раз в своём размере: 96, 192, 384, 768 и 1152 точки. Задайте ширину, которую картинка занимает на экране, и плотность экрана: 1× — обычный монитор, 2× — ноутбук с ретиной и большинство телефонов, 3× — дорогие телефоны. Рамку можно тянуть и за правый нижний угол.',
+    width: 'Ширина на экране', fit: 'Подбирать файл', one: 'Один файл 384 px',
+    rasterH: 'Растр: PNG', rasterP: 'Картинка из точек. Нужно, чтобы на каждую точку экрана приходилась хотя бы одна точка файла: меньше — мыло, сильно больше — лишние килобайты.',
+    vectorH: 'Вектор: SVG', vectorP: 'Те же золотые точки подсолнуха, но записанные как круги с координатами. Браузер рисует их заново при каждом размере, поэтому файл один и всегда чёткий.',
+    need: (c, d) => `на экране ${c} × ${c} CSS px, при ${d}× это ${c * d} × ${c * d} точек экрана`,
+    file: (w, kb) => `файл sphere-${w}.png, ${w} × ${w}, ${kb} КБ`,
+    up: k => `растянут в ${k} раза: мыло`, down: k => `сжат в ${k} раза: лишние байты`, ok: k => k < 1.05 ? 'точка в точку' : `сжат в ${k} раза: так и нужно, меньший файл был бы мылом`,
+    vec: (n, kb) => `${n} кругов, ${kb} КБ при любом размере`,
+    cu1: 'Так же устроены рисунки и формулы, которые рисует наша библиотека', cu2: ': каждая буква формулы — контур SVG, без шрифтов и без растра, поэтому они самые адаптивные.' },
+  en: { title: 'One picture on screens of different sizes', back: '← To the article', h1: 'One picture on screens of different sizes',
+    lead: 'The rough sphere of §8 is drawn five times, each time at its own size: 96, 192, 384, 768 and 1152 pixels. Set the width the picture takes on the screen and the density of the screen: 1× an ordinary monitor, 2× a retina laptop and most phones, 3× expensive phones. The frame can also be dragged by its lower right corner.',
+    width: 'Width on screen', fit: 'Pick the file', one: 'One file, 384 px',
+    rasterH: 'Raster: PNG', rasterP: 'A picture made of pixels. Every pixel of the screen needs at least one pixel of the file: fewer is blur, many more is wasted kilobytes.',
+    vectorH: 'Vector: SVG', vectorP: 'The same golden points of a sunflower, written as circles with coordinates. The browser draws them anew at every size, so there is one file and it is always sharp.',
+    need: (c, d) => `${c} × ${c} CSS px on screen, at ${d}× that is ${c * d} × ${c * d} screen pixels`,
+    file: (w, kb) => `file sphere-${w}.png, ${w} × ${w}, ${kb} KB`,
+    up: k => `stretched ${k} times: blur`, down: k => `shrunk ${k} times: wasted bytes`, ok: k => k < 1.05 ? 'pixel for pixel' : `shrunk ${k} times: as it should be, a smaller file would blur`,
+    vec: (n, kb) => `${n} circles, ${kb} KB at any size`,
+    cu1: 'The figures and formulas drawn by our library', cu2: ' work the same way: every letter of a formula is an SVG outline, no fonts and no raster, which makes them the most adaptive of all.' } };
+let L = T.ru, dpr = Math.min(3, Math.max(1, Math.round(window.devicePixelRatio || 1))), fixed = false;
+const $ = id => document.getElementById(id);
+if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');
+
+// the vector picture: 377 golden points of a sunflower, radius sqrt((k + 1/2) / N), angle 2 pi k alpha
+const A = (Math.sqrt(5) - 1) / 2, NS = 377, NS_ = [];
+for (let k = 0; k < NS; k++) {
+  const r = Math.sqrt((k + 0.5) / NS), t = 2 * Math.PI * k * A;
+  NS_.push(`<circle cx="${(r * Math.cos(t)).toFixed(4)}" cy="${(r * Math.sin(t)).toFixed(4)}" r="0.028" fill="${k % 2 ? 'var(--blue)' : 'var(--gold)'}"/>`);
+}
+$('svg').innerHTML = NS_.join('');
+const svgBytes = new XMLSerializer().serializeToString($('svg')).length;
+
+function pick(need) {
+  if (fixed) return FILES[2];
+  return FILES.find(f => f[0] >= need) || FILES[FILES.length - 1];
+}
+function show() {
+  const c = Math.round($('rbox').getBoundingClientRect().width), need = c * dpr, f = pick(need);
+  const src = `sphere-${f[0]}.png`;
+  if (!$('img').src.endsWith(src)) $('img').src = src;
+  const k = f[0] / need, kb = Math.round(f[1] / 1024);
+  const verdict = k < 0.95 ? `<span class="bad">${L.up((1 / k).toFixed(1).replace('.', L === T.ru ? ',' : '.'))}</span>`
+    : k > 1.9 ? `<span class="bad">${L.down(k.toFixed(1).replace('.', L === T.ru ? ',' : '.'))}</span>` : L.ok(k.toFixed(1).replace('.', L === T.ru ? ',' : '.'));
+  $('rinfo').innerHTML = `<b>${L.need(c, dpr)}</b>; ${L.file(f[0], kb)}; ${verdict}`;
+  $('vinfo').textContent = L.vec(NS, (svgBytes / 1024).toFixed(1).replace('.', L === T.ru ? ',' : '.'));
+  $('files').innerHTML = FILES.map(x => `<span class="${x === f ? 'on' : ''}">${x[0]} px · ${Math.round(x[1] / 1024)} KB</span>`).join('');
+  $('wv').textContent = c + ' px';
+  $('w').value = c;
+  document.querySelectorAll('[data-d]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.d === dpr)));
+  $('fit').setAttribute('aria-pressed', String(!fixed)); $('one').setAttribute('aria-pressed', String(fixed));
+}
+function width(c) { $('rbox').style.width = c + 'px'; $('vbox').style.width = c + 'px'; show(); }
+$('w').oninput = e => width(+e.target.value);
+document.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { dpr = +b.dataset.d; show(); });
+$('fit').onclick = () => { fixed = false; show(); };
+$('one').onclick = () => { fixed = true; show(); };
+// dragging the corner of either frame moves both
+for (const [me, other] of [['rbox', 'vbox'], ['vbox', 'rbox']]) {
+  new ResizeObserver(() => {
+    const real = Math.round($(me).getBoundingClientRect().width) + 'px';
+    if ($(other).style.width !== real) $(other).style.width = real;
+    show();
+  }).observe($(me));
+}
+function fitRange() { $('w').max = Math.max(96, Math.floor($('rbox').parentElement.getBoundingClientRect().width)); }
+function lang() {
+  const h = location.hash.slice(1), k = T[h] ? h : ((navigator.language || '').startsWith('ru') ? 'ru' : 'en');
+  L = T[k]; document.documentElement.lang = k; document.title = L.title;
+  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = L[e.dataset.t]; });
+  $('back').href = '../../golden-fields.' + k + '.html#s8-2';
+  $('img').alt = k === 'ru' ? 'Шероховатая сфера, раскрашенная как карта' : 'A rough sphere coloured like a map';
+  $('svg').setAttribute('aria-label', k === 'ru' ? 'Подсолнух из 377 золотых точек' : 'A sunflower of 377 golden points');
+  show();
+}
+addEventListener('resize', () => { fitRange(); show(); });
+fitRange(); lang(); addEventListener('hashchange', lang);
+}
+</script>
+</body>
+</html>

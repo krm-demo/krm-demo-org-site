@@ -703,6 +703,14 @@ slopes, the glint slides over the sea, the inner side of the torus goes into sha
 
 </details>
 
+### 8.2 One picture on screens of different sizes
+
+<div class="wide-only">
+<p>The pictures of this chapter are raster: a file has a fixed number of pixels. On a phone the sphere takes about 180 pixels across, on a large monitor it could take 600, and a screen of density 2× or 3× asks for two or three times as many pixels of the file. Below, the sphere of the table is drawn five times, each time anew at its own size. You can see which file each width needs and what happens with one file for all screens. Next to it, for comparison, a vector picture: SVG has no resolution at all, which is why the charts of this article are made that way.</p>
+<iframe class="demo" src="projects/golden-fields/sizes.html?embed#en" title="One picture on screens of different sizes" loading="lazy"></iframe>
+</div>
+<p class="narrow-only">Here is a chapter with an interactive picture: how one sphere looks on screens of different widths and densities, raster against vector. It is shown on screens at least 1100 pixels wide, that is on a laptop or a monitor; it can also be <a href="projects/golden-fields/sizes.html#en">opened on its own</a>.</p>
+
 ## 9. Directions: what a slice at an angle shows
 
 Stationarity means that the statistics do not depend on the place. There is a second property, *isotropy*: the

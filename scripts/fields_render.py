@@ -2,10 +2,12 @@
 (sea depths, shores, lowlands, mountains, snow), lit by a parallel light with shadows.
 
   pictures   site/projects/golden-fields/shape-<name>.png, transparent, one per shape
+  sizes      the sphere drawn natively at 96, 192, 384, 768 and 1152 pixels: sphere-<px>.png, for sizes.html
   turn       frames of all eight shapes turning about the vertical axis, for site/projects/golden-fields/shapes-turn-<skin>.mp4
              (skin: light or dark, the two backgrounds of the site)
 
   python3 scripts/fields_render.py pictures
+  python3 scripts/fields_render.py sizes
   python3 scripts/fields_render.py turn /tmp/f 120
   ffmpeg -framerate 24 -i /tmp/f/light/f%04d.png -c:v libx264 -preset veryfast -crf 24 -pix_fmt yuv420p \\
          -movflags +faststart site/projects/golden-fields/shapes-turn-light.mp4
@@ -305,6 +307,19 @@ def pictures(size=360):
         print(path, f"h from {h.min():.2f} to {h.max():.2f}")
 
 
+def sizes(widths=(96, 192, 384, 768, 1152)):
+    """The sphere at several sizes, each drawn at its own size (not scaled), with as many points as it needs."""
+    os.makedirs(OUT, exist_ok=True)
+    height = rough_space(ELL, NU)
+    for w in widths:
+        P, N, h = displaced(sphere, height, AMP, wrap=WRAP["sphere"], detail=max(w / 360, 0.4))
+        img = render(P, N, h, w, yaw=-0.6, pitch=PITCH.get("sphere", 0.38), scale=SCALE["sphere"], light_cam=LIGHT,
+                     closed=True)
+        path = os.path.join(OUT, f"sphere-{w}.png")
+        save_png(path, img)
+        print(path, os.path.getsize(path), "bytes")
+
+
 def turn(folder, frames, cell=240):
     """Frames of the eight shapes turning under a fixed light, on the light and the dark background of the site:
     <folder>/light/f0000.png ... and <folder>/dark/f0000.png ..."""
@@ -334,5 +349,7 @@ if __name__ == "__main__":
         raise SystemExit("run from the repository root")
     if sys.argv[1] == "pictures":
         pictures()
+    elif sys.argv[1] == "sizes":
+        sizes()
     else:
         turn(sys.argv[2], int(sys.argv[3]))
