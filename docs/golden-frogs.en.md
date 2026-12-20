@@ -129,7 +129,8 @@ the slot. Such points are called quasi-random: nothing in them is random, and so
 ![Thirty-four points on a circle: random and golden](figures/golden-circles.svg)
 
 The slot as a circle, 34 points. On the left random ones: crowded here, empty there. On the right
-$\mathrm{frac}(k\alpha)$: almost the marks of a ruler.
+$\mathrm{frac}(k\alpha)$: almost the marks of a ruler. The arcs between neighbouring golden points are coloured like the bricks of the golden
+stacks in [§6](#s6); at $N = 34$ there are only two lengths, green and orange.
 
 Join each point to the next one with a chord. All the chords come out the same length: each one spans the same golden
 angle $360° \cdot (1 - \alpha) \approx 137.5°$. So all of them touch one inner circle, of radius
@@ -150,6 +151,25 @@ chords go anywhere, the points clump. Middle halving, $0, \frac12, \frac14, \fra
 [the sequel](golden-fields.en.md#s1)): every second chord is a diameter, because a point with an odd
 number lands exactly opposite the one before it. Right golden ones: all chords have the same length and wrap an empty
 inner circle. This is a plain SVG with the animation inside it, no script and no video.
+
+<details markdown="1"><summary>The longest gap: the golden saw is smoother</summary>
+
+How evenly the points cut the circle shows in the longest arc. Times $N$, it is exactly 1 for points evenly spaced;
+for the golden points and for halving it is a saw.
+
+![The longest and the shortest gap for every N](figures/fields-maxgap.svg)
+
+$N$ times the longest arc (solid lines) and times the shortest (dashed), for $N$ from 2 to 12 000; $N$ on a log scale.
+Blue golden points, orange halving, grey random ones (the longest arc goes off the chart). The dashed line 1 is points
+evenly spaced.
+
+The teeth of the golden saw are shorter and less sharp. A golden tooth rises from 1.17 to 1.89 and drops by a factor
+$\varphi$; a halving tooth rises from 1 to almost 2 and drops by half. The worst case is 1.89 against 2, the swing 0.72
+against 1, and the golden teeth come more often. On average the two saws are almost the same (1.52 and 1.50), so the
+golden cut of the circle beats halving not on average but on smoothness: for every $N$ the circle is cut almost
+equally evenly. More in [the sequel](golden-fields.en.md#s1).
+
+</details>
 
 For the golden points the worst excess grows like a logarithm: at most $2\log_\varphi N$ (12 at $N = 12{,}000$, in fact
 4.4). The queue at the same throttle stays under one and a half calls. Nothing can do better in order: W. Schmidt
@@ -227,6 +247,16 @@ of three neighbouring rungs that slides one rung down at every Fibonacci number.
 
 For every $N$ draw a row of bars: one bar per rung, its height the share of the gaps of that length. The colour is the
 role of the length at that $N$: orange the shortest, green the medium, blue the longest.
+
+Where the bricks come from shows on the circle. Colour every arc between neighbouring points by its role, and put the
+bars under the circle: one bar per length, its height the share of the arcs of that length, the number above it how
+many there are.
+
+![Circles from N = 8 to N = 13: the arcs in the colours of their roles and the bars under them](figures/golden-arcs.svg)
+
+From $N = 8$ to $N = 13$, the newest point ringed. Every new point cuts one blue arc into a green and an orange one:
+one blue fewer, one green and one orange more. At $N = 8$ and $N = 13$ there is no blue, only two lengths. Put such
+rows of bars for every $N$ one behind the other, and you get the stacks.
 
 ![The share of the gaps of each length for every N from 2 to 89](figures/golden-stacks.svg)
 
