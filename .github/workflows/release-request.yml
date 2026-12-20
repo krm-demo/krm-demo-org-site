@@ -6,14 +6,18 @@ name: Release request (RELEASE file → v* tag)
 #     echo v1.1.0 > RELEASE && git commit -am "Release v1.1.0" && git push
 #
 # This workflow creates the tag on that commit. The tag then starts "Release to AWS S3 (krm-demo.org)"
-# like a tag pushed by hand. The tag is pushed with the secret RELEASE_TAG_TOKEN (a personal access token
-# with Contents: read and write), because tags pushed with the built-in GITHUB_TOKEN do not start workflows.
-# An existing tag is never moved: re-using a version fails.
+# like a tag pushed by hand. Tags pushed with the built-in GITHUB_TOKEN do not start workflows, so the tag is
+# pushed with a token of the GitHub App krm-demo-release-bot: the secrets RELEASE_APP_ID and RELEASE_APP_PRIVATE_KEY
+# (the App needs Contents: read and write on this repository). That token is made fresh for every run and never
+# expires. Without those secrets the old personal access token RELEASE_TAG_TOKEN is used, which does expire.
+# An existing tag is never moved: re-using a version fails. "Run workflow" (workflow_dispatch) on main repeats a
+# request that failed, e.g. after a secret was fixed.
 
 on:
   push:
     branches: [main]
     paths: [RELEASE]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -27,18 +31,37 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Check the token secret
+      - name: Check the secrets
+        id: secrets
         env:
+          APP_ID: ${{ secrets.RELEASE_APP_ID }}
+          APP_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
           TOKEN: ${{ secrets.RELEASE_TAG_TOKEN }}
         run: |
-          if [ -z "$TOKEN" ]; then
-            echo "::error::The repository secret RELEASE_TAG_TOKEN is missing (Settings → Secrets and variables → Actions)."
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::error::Run this on main, not on $GITHUB_REF."
+            exit 1
+          fi
+          if [ -n "$APP_ID" ] && [ -n "$APP_KEY" ]; then
+            echo "app=true" >> "$GITHUB_OUTPUT"
+          elif [ -n "$TOKEN" ]; then
+            echo "::warning::Using the personal access token RELEASE_TAG_TOKEN, which expires; add RELEASE_APP_ID and RELEASE_APP_PRIVATE_KEY (README, Releases)."
+          else
+            echo "::error::No token: add the secrets RELEASE_APP_ID and RELEASE_APP_PRIVATE_KEY (Settings → Secrets and variables → Actions)."
             exit 1
           fi
 
+      - name: Make a token of the GitHub App
+        id: app
+        if: steps.secrets.outputs.app == 'true'
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+
       - uses: actions/checkout@v5
         with:
-          token: ${{ secrets.RELEASE_TAG_TOKEN }}
+          token: ${{ steps.app.outputs.token || secrets.RELEASE_TAG_TOKEN }}
           fetch-depth: 0
 
       - name: Read and check the version
