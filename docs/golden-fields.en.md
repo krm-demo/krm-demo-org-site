@@ -399,7 +399,10 @@ colours by $f/\sigma$: deeps below $-1.4$, shallows, shore, forests up to 1, mou
 from the upper left: shadows, a glint, haze.
 
 One field everywhere: $\ell = 0.14$, $\nu = 1.5$, 512 cosines, $a = 0.05$; the square, the disc and the ring are
-pieces of one map. $s(\theta, \varphi)$ is a point of the unit sphere, $\propto$ means "points the same way".
+pieces of one map. The generator is the sum of cosines above, a frequency decomposition, not interpolation from
+samples: the golden numbers set not points on the surface but the frequencies (the three-dimensional golden sequence:
+the length by the spectrum $S_H$, the direction over the sphere) and the phases $\mathrm{frac}(j^2\alpha)$. The kernel
+$\frac{\sin x}{x}$ of §9 is only a model for comparison. $s(\theta, \varphi)$ is a point of the unit sphere, $\propto$ means "points the same way".
 
 | Shape | What it looks like | Point $p$ | Normal $n$ |
 | --- | --- | --- | --- |
@@ -417,7 +420,7 @@ All eight shapes turning are shown at the very top of the article.
 **Dedication.** The dish in the table is a parabolic antenna, the favourite surface of Alexander Sergeyevich
 Mazmanishvili, the author's scientific supervisor. A very long time ago we tried together to draw random fields like
 these on the antenna, the sphere, the cylinder and the doughnut. These pictures are a tribute to him. The bumps on
-the antenna are what the birds dropped on it from above, and as the table shows, the birds spared no one.
+the antenna are what the birds dropped on it from above, and as the table shows, the birds spared no surface, not even the doughnut.
 
 The pictures are drawn by [fields_render.py](https://github.com/krm-demo/krm-demo-org-site/blob/main/scripts/fields_render.py)
 (NumPy only, with shadows; without the top 1.5% of the frequencies, to avoid moiré). The programs below draw the same
