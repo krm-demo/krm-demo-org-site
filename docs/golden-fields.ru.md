@@ -6,6 +6,16 @@
 под «Доказательство», все листинги запускались (Python с [NumPy](https://numpy.org/){: .tech}), и под каждым показано
 то, что он напечатал.*
 
+<details markdown="1" open><summary>Анимация: восемь поверхностей вращаются под неподвижным солнцем</summary>
+
+<video class="anim anim-light" src="projects/golden-fields/shapes-turn-light.mp4" poster="projects/golden-fields/shapes-turn-light.jpg" muted loop playsinline preload="none"></video>
+<video class="anim anim-dark" src="projects/golden-fields/shapes-turn-dark.mp4" poster="projects/golden-fields/shapes-turn-dark.jpg" muted loop playsinline preload="none"></video>
+
+Поверхности поворачиваются вокруг вертикальной оси, а свет стоит на месте: тени гор переползают по склонам, блик
+скользит по морю, на торе внутренняя сторона уходит в тень. Касание картинки останавливает и снова запускает вращение. [Видео](https://krm-demo.org/projects/golden-fields/shapes-turn-light.mp4).
+
+</details>
+
 **Коротко.** Если подставить золотую формулу в обе координаты, все точки лягут на диагональ: для квадрата нужно два
 числа, а не одно. Лучшая пара — «время» $k/N$ по одной оси и золотая точка $\mathrm{frac}(k\alpha)$ по другой; на
 круге это и есть подсолнух. Тогда в любой клетке оказывается почти ровно среднее число точек, а отклонение растёт как
@@ -526,15 +536,7 @@ $\propto$ значит «направлена так же», нормаль по
 | Цилиндр | <img src="projects/golden-fields/shape-cylinder.png" alt="Цилиндр" width="180" height="180"> | $(R\cos t, R\sin t, z)$, $\;R = 0{,}6$, $z \in [-0{,}85; 0{,}85]$ | $(\cos t, \sin t, 0)$ |
 | Тор | <img src="projects/golden-fields/shape-torus.png" alt="Тор" width="180" height="180"> | $(R + r\cos v)(\cos u, \sin u, 0) + (0, 0, r\sin v)$, $\;R = 0{,}72$, $r = 0{,}3$ | $(\cos v\cos u, \cos v\sin u, \sin v)$ |
 
-<details markdown="1" open><summary>Анимация: восемь поверхностей вращаются под неподвижным солнцем</summary>
-
-<video class="anim anim-light" src="projects/golden-fields/shapes-turn-light.mp4" poster="projects/golden-fields/shapes-turn-light.jpg" muted loop playsinline preload="none"></video>
-<video class="anim anim-dark" src="projects/golden-fields/shapes-turn-dark.mp4" poster="projects/golden-fields/shapes-turn-dark.jpg" muted loop playsinline preload="none"></video>
-
-Поверхности поворачиваются вокруг вертикальной оси, а свет стоит на месте: тени гор переползают по склонам, блик
-скользит по морю, на торе внутренняя сторона уходит в тень. Касание картинки останавливает и снова запускает вращение. [Видео](https://krm-demo.org/projects/golden-fields/shapes-turn-light.mp4).
-
-</details>
+Вращение всех восьми форм показано в самом начале статьи.
 
 **Посвящение.** Тарелка в таблице — параболическая антенна, любимая поверхность Александра Сергеевича
 Мазманишвили, научного руководителя автора. Когда-то очень давно мы вместе пытались нарисовать вот такие случайные
