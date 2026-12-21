@@ -24,7 +24,7 @@ smoothness $\nu$. The golden ratio gives the frequencies and the phases, and so 
 Let us compare the golden points of [the first article](golden-frogs.en.md#s6) with two other ways.
 
 **Halving**: the number $k$ in binary, read backwards, gives $0, \frac12, \frac14, \frac34, \frac18, \dots$ The
-lengths are rungs $2^{-e}$, at most two of them, and the stacks are the hyperbolas $2 - \frac{2^e}{N}$ and
+gap lengths are powers $2^{-e}$, at most two different ones, and the stacks are the hyperbolas $2 - \frac{2^e}{N}$ and
 $\frac{2^{e+1}}{N} - 1$ with a top of 100% at $N = 2^e$. Halving pulses: once per doubling all lengths are equal.
 
 ![Halving: the stacks for N from 2 to 128](figures/golden-stacks-bisection.svg)
@@ -35,7 +35,7 @@ $N$ from 2 to 128: orange the halved gaps, blue the whole ones, green $N = 2^e$.
 
 One stack: the length $\frac1{32}$, the top 100% at $N = 32$.
 
-**Chance**: no ladder. Sort the lengths into bins around $\varphi^{-e}$: instead of stacks there are gentle ridges,
+**Random points**: the gap lengths can be anything, not from a short list. Sort them into bins around $\varphi^{-e}$: instead of stacks there are gentle ridges,
 no higher than 17.5% (62% for golden ones), and a run jumps around the expectation.
 
 ![Random points: the expected share of the gaps in each bin](figures/golden-stacks-random.svg)
