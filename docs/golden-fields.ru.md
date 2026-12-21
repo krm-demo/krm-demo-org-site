@@ -526,6 +526,16 @@ $\propto$ значит «направлена так же», нормаль по
 | Цилиндр | <img src="projects/golden-fields/shape-cylinder.png" alt="Цилиндр" width="180" height="180"> | $(R\cos t, R\sin t, z)$, $\;R = 0{,}6$, $z \in [-0{,}85; 0{,}85]$ | $(\cos t, \sin t, 0)$ |
 | Тор | <img src="projects/golden-fields/shape-torus.png" alt="Тор" width="180" height="180"> | $(R + r\cos v)(\cos u, \sin u, 0) + (0, 0, r\sin v)$, $\;R = 0{,}72$, $r = 0{,}3$ | $(\cos v\cos u, \cos v\sin u, \sin v)$ |
 
+<details markdown="1" open><summary>Анимация: восемь поверхностей вращаются под неподвижным солнцем</summary>
+
+<video class="anim anim-light" src="projects/golden-fields/shapes-turn-light.mp4" poster="projects/golden-fields/shapes-turn-light.jpg" muted loop playsinline preload="none"></video>
+<video class="anim anim-dark" src="projects/golden-fields/shapes-turn-dark.mp4" poster="projects/golden-fields/shapes-turn-dark.jpg" muted loop playsinline preload="none"></video>
+
+Поверхности поворачиваются вокруг вертикальной оси, а свет стоит на месте: тени гор переползают по склонам, блик
+скользит по морю, на торе внутренняя сторона уходит в тень. Касание картинки останавливает и снова запускает вращение. [Видео](https://krm-demo.org/projects/golden-fields/shapes-turn-light.mp4).
+
+</details>
+
 **Посвящение.** Тарелка в таблице — параболическая антенна, любимая поверхность Александра Сергеевича
 Мазманишвили, научного руководителя автора. Когда-то очень давно мы вместе пытались нарисовать вот такие случайные
 поля на антенне, сфере, цилиндре и бублике. Эти картинки — дань уважения ему. Пупырышки на антенне — это то, что на неё
@@ -706,16 +716,6 @@ torus: 65341 points, sea 52%, peaks 0.160, seam 4e-15, seam 2e-15
 [§5](golden-fields.ru.md#s5)–§7 — это тот же тор, только плоский. Свернуть его в бублик без растяжений в обычном
 пространстве нельзя, поэтому бублик получает поле по общему рецепту, из пространства, а не синусы с периодом квадрата. Доля моря около половины, как и
 должно быть у поля со средним 0; у тарелки 61%: она лежит в другом куске пространства, и моря там больше.
-
-<details markdown="1"><summary>Анимация: восемь поверхностей вращаются под неподвижным солнцем</summary>
-
-<video class="anim anim-light" src="projects/golden-fields/shapes-turn-light.mp4" muted loop playsinline preload="none"></video>
-<video class="anim anim-dark" src="projects/golden-fields/shapes-turn-dark.mp4" muted loop playsinline preload="none"></video>
-
-Поверхности поворачиваются вокруг вертикальной оси, а свет стоит на месте: тени гор переползают по склонам, блик
-скользит по морю, на торе внутренняя сторона уходит в тень. [Видео](https://krm-demo.org/projects/golden-fields/shapes-turn-light.mp4).
-
-</details>
 
 ### 8.2 Одна картинка на разных экранах
 
