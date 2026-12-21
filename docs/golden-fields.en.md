@@ -59,7 +59,7 @@ halving, grey random points; the line 1 is even spacing, the dotted one $1/\ln 2
 article](https://private.krm-demo.org/ai-plans-instr/articles/golden-offset.html), §4f.
 
 **So the golden saw is smoother.** Its teeth are shorter (0.72 against 1) and drop by $\varphi$, not by half; the
-worst case is 1.89 against 2. On average the saws are equal (1.52 and 1.50), so gold wins on evenness.
+largest value is 1.89 against 2. On average the saws are equal (1.52 and 1.50), so gold wins on evenness.
 
 Below, the three ways keep these roles: gold the most even, halving even but pulsing, random points lumpy.
 
