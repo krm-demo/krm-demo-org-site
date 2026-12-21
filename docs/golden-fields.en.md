@@ -134,8 +134,7 @@ Archimedean spiral.
 377 points: one formula; $R_2$ with a uniform $r$; the sunflower $r = \sqrt{(k + 1/2)/N}$, $\theta = 2\pi k\alpha$;
 chance.
 
-A uniform $r$ crowds the points in the centre: the area of a ring grows like $r$, so $r^2$ must be uniform, $r =
-\sqrt u$. With this fix the Fibonacci lattice becomes Vogel's sunflower of [the first article](golden-frogs.en.md#s7).
+A uniform $r$ crowds the points in the centre: the area of a ring grows like $r$, so $r^2$ must be uniform, $r = \sqrt u$. With this fix the Fibonacci lattice becomes Vogel's sunflower of [the first article](golden-frogs.en.md#s7).
 The map $(x, y) \mapsto (\sqrt x, 2\pi y)$ keeps areas, so everything said about the cells of a square holds for rings
 cut into sectors: 987 seeds in 72 cells give 13–14 each (chance gives 7 to 21).
 
@@ -173,8 +172,7 @@ shows that $D_n \le 2\log_\varphi n$. ∎
 
 </details>
 
-The order cannot be better: by W. Schmidt (1972) any $N$ points of a square have a rectangle with discrepancy $\ge
-c\log N$. The Fibonacci lattice was studied by S. Zaremba (1966): the continued fraction of $F_{m-1}/F_m$ is all ones.
+The order cannot be better: by W. Schmidt (1972) any $N$ points of a square have a rectangle with discrepancy $\ge c\log N$. The Fibonacci lattice was studied by S. Zaremba (1966): the continued fraction of $F_{m-1}/F_m$ is all ones.
 
 ## 5. The spectrum of points: white noise and "cleaner than white"
 
@@ -190,8 +188,7 @@ $S(h) \approx 1$ everywhere: white noise.
 $S(h)$ for $\lvert h_1\rvert, \lvert h_2\rvert \le 40$, 987 points, darker is bigger. Chance, $R_2$, the Fibonacci
 lattice.
 
-For golden points the sum is a geometric series (§2), and $S(h) \le \frac{1}{4N\lVert t\rVert^2}$, $t = h_1\alpha +
-h_2\beta$: the spectrum is almost empty. For the lattice of 987 points only six frequencies in the window respond, all
+For golden points the sum is a geometric series (§2), and $S(h) \le \frac{1}{4N\lVert t\rVert^2}$, $t = h_1\alpha + h_2\beta$: the spectrum is almost empty. For the lattice of 987 points only six frequencies in the window respond, all
 from Fibonacci numbers, $\pm(21, 21)$, $\pm(34, -13)$, $\pm(13, -34)$, but with $S(h) \approx N$. Around zero it is
 empty: the set is *hyperuniform*, "cleaner than white noise".
 
@@ -235,8 +232,7 @@ under each field its profile. The knobs are independent.
 
 **Where it comes from.** The family was derived by the Swedish forest statistician Bertil Matérn (1917–2007) in his
 1960 thesis, so the field $H$ is called the Matérn field (`Matern` in the listings); the case $\nu = 1$ was found by
-Whittle in 1954. The Markov field on a grid with the spectrum $1/(\kappa^2 + 4\sin^2\frac{\pi h_1}{n} +
-4\sin^2\frac{\pi h_2}{n})$ behaves on long waves like the field $H$ with $\nu = 0$.
+Whittle in 1954. The Markov field on a grid with the spectrum $1/(\kappa^2 + 4\sin^2\frac{\pi h_1}{n} + 4\sin^2\frac{\pi h_2}{n})$ behaves on long waves like the field $H$ with $\nu = 0$.
 
 ![Four fields on a 64 × 64 torus](figures/fields-gallery.svg)
 
