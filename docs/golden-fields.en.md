@@ -19,9 +19,9 @@ disc this is the sunflower. The deviation from the mean in a cell grows like $\l
 $\sqrt N$. A rough surface is set by a spectrum with three knobs: height $\sigma$, correlation length $\ell$ and
 smoothness $\nu$. The golden ratio gives the frequencies and the phases, and so a surface on any closed shape.
 
-## 1. First on a line: halving and chance
+## 1. First on a line: halving and random points
 
-Let us compare the golden points of [the first article](golden-frogs.en.md#s6) with two other ways.
+Let us compare the golden points of [the first article](golden-frogs.en.md#s6) with two other ways. Golden points and halving are deterministic: for the same $N$ they are always the same points. The third way is probabilistic: independent random points, uniformly distributed on the segment.
 
 **Halving**: the number $k$ in binary, read backwards, gives $0, \frac12, \frac14, \frac34, \frac18, \dots$ The
 gap lengths are powers $2^{-e}$, at most two different ones, and the stacks are the hyperbolas $2 - \frac{2^e}{N}$ and
@@ -35,7 +35,7 @@ $N$ from 2 to 128: orange the halved gaps, blue the whole ones, green $N = 2^e$.
 
 One stack: the length $\frac1{32}$, the top 100% at $N = 32$.
 
-**Random points**: the gap lengths can be anything, not from a short list. Sort them into bins around $\varphi^{-e}$: instead of stacks there are gentle ridges,
+**Random (uniformly distributed) points**: the gap lengths can be anything, not from a short list. Sort them into bins around $\varphi^{-e}$: instead of stacks there are gentle ridges,
 no higher than 17.5% (62% for golden ones), and a run jumps around the expectation.
 
 ![Random points: the expected share of the gaps in each bin](figures/golden-stacks-random.svg)
@@ -55,13 +55,13 @@ halving between $\frac1N$ and almost $\frac2N$, random points let it grow like $
 ![The longest and the shortest gap for every N](figures/fields-maxgap.svg)
 
 $N$ times the longest (solid) and the shortest (dashed) gap, $N$ from 2 to 12 000 on a log scale. Blue gold, orange
-halving, grey chance; the line 1 is even spacing, the dotted one $1/\ln 2$. Use in a schedule: [the private
+halving, grey random points; the line 1 is even spacing, the dotted one $1/\ln 2$. Use in a schedule: [the private
 article](https://private.krm-demo.org/ai-plans-instr/articles/golden-offset.html), §4f.
 
 **So the golden saw is smoother.** Its teeth are shorter (0.72 against 1) and drop by $\varphi$, not by half; the
-worst case is 1.89 against 2. On average the saws are equal (1.52 and 1.50), so gold wins on evenness.
+largest value is 1.89 against 2. On average the saws are equal (1.52 and 1.50), so gold wins on evenness.
 
-Below, the three ways keep these roles: gold the most even, halving even but pulsing, chance lumpy.
+Below, the three ways keep these roles: gold the most even, halving even but pulsing, random points lumpy.
 
 ## 2. A square: one formula for both axes
 
@@ -70,7 +70,7 @@ shifted, on segments parallel to it).
 
 ![377 points in a square, four ways](figures/fields-square.svg)
 
-377 points: one formula for $x$ and $y$; $R_2$; the "time" $\frac{k + 1/2}{N}$ and $\mathrm{frac}(k\alpha)$; chance.
+377 points: one formula for $x$ and $y$; $R_2$; the "time" $\frac{k + 1/2}{N}$ and $\mathrm{frac}(k\alpha)$; random points.
 
 A second step $\beta$ is needed such that $h_1\alpha + h_2\beta$ is not an integer for any non-zero integer pair;
 $\beta = \alpha$ fails, $\sqrt2 - 1$ works. The best pair comes from the *plastic number* $\rho \approx 1.3247$, the
@@ -132,20 +132,20 @@ Archimedean spiral.
 ![Points in a disc, four ways](figures/fields-disc.svg)
 
 377 points: one formula; $R_2$ with a uniform $r$; the sunflower $r = \sqrt{(k + 1/2)/N}$, $\theta = 2\pi k\alpha$;
-chance.
+random points.
 
 A uniform $r$ crowds the points in the centre: the area of a ring grows like $r$, so $r^2$ must be uniform, $r = \sqrt u$. With this fix the Fibonacci lattice becomes Vogel's sunflower of [the first article](golden-frogs.en.md#s7).
 The map $(x, y) \mapsto (\sqrt x, 2\pi y)$ keeps areas, so everything said about the cells of a square holds for rings
-cut into sectors: 987 seeds in 72 cells give 13–14 each (chance gives 7 to 21).
+cut into sectors: 987 seeds in 72 cells give 13–14 each (random points give 7 to 21).
 
 ## 4. Bumps: how many points fell into a cell
 
-Put on each of the $10 \times 10$ cells a bar "points in the cell minus the mean". Chance gives bumps about
+Put on each of the $10 \times 10$ cells a bar "points in the cell minus the mean". Random points give bumps about
 $\sqrt{16} = 4$ high (6 to 26), the Fibonacci lattice almost a plane (15 to 18).
 
 ![Deviations from the average in the cells: random points and the Fibonacci lattice](figures/fields-bumps.svg)
 
-1597 points, a bar is the points in a cell minus 15.97. Left chance, right the Fibonacci lattice.
+1597 points, a bar is the points in a cell minus 15.97. Left random points, right the Fibonacci lattice.
 
 The *discrepancy* is the largest difference between the number of points in a rectangle and $N \cdot$ its area. For
 the Fibonacci lattice it is no bigger than the one-dimensional one of [the first article](golden-frogs.en.md#s4), so
@@ -157,7 +157,7 @@ it grows like $\log N$:
 | $R_2$ | 5.6 | 9.2 | 7.1 | 11.0 | 9.5 |
 | random (average of 5 runs) | 14.4 | 29.6 | 46.5 | 93.1 | 164.9 |
 
-Rectangles with corners on a $48 \times 48$ grid. Chance grows like $\sqrt N$, the lattice barely at all.
+Rectangles with corners on a $48 \times 48$ grid. For random points the discrepancy grows like $\sqrt N$, for the lattice barely at all.
 
 <details markdown="1"><summary>Proof: the lattice's discrepancy is at most the one-dimensional one</summary>
 
@@ -180,12 +180,12 @@ Split the bumps into frequencies, as in [the DFT article](fft.en.md). For an int
 
 $$S(h) = \frac1N \Bigl|\sum_{k<N} e^{2\pi i (h_1x_k + h_2y_k)}\Bigr|^2.$$
 
-is the *structure factor*, the points' response to the wave $h$. For chance the sum wanders off by $\sqrt N$, and
+is the *structure factor*, the points' response to the wave $h$. For random points the sum wanders off by $\sqrt N$, and
 $S(h) \approx 1$ everywhere: white noise.
 
 ![The structure factor: random points, R2 and the Fibonacci lattice](figures/fields-spectrum.svg)
 
-$S(h)$ for $\lvert h_1\rvert, \lvert h_2\rvert \le 40$, 987 points, darker is bigger. Chance, $R_2$, the Fibonacci
+$S(h)$ for $\lvert h_1\rvert, \lvert h_2\rvert \le 40$, 987 points, darker is bigger. Random points, $R_2$, the Fibonacci
 lattice.
 
 For golden points the sum is a geometric series (§2), and $S(h) \le \frac{1}{4N\lVert t\rVert^2}$, $t = h_1\alpha + h_2\beta$: the spectrum is almost empty. For the lattice of 987 points only six frequencies in the window respond, all
@@ -381,7 +381,7 @@ $2\pi k\alpha$ (equal strips in $z$ have equal areas, as Archimedes knew).
 
 ![A thousand points on a sphere: the golden spiral and random ones](figures/fields-sphere-points.svg)
 
-1000 points on a sphere, the front half: the golden spiral and chance.
+1000 points on a sphere, the front half: the golden spiral and random points.
 
 The correlation at distance $\ell$ in all 200 directions is the ordered $2/e \approx 0.74$; the spread in the caps
 (0.026–0.049 against 0.051 overall) is like that of random runs. Three values of $\nu$ are enough: $\frac12$ stone,
@@ -622,9 +622,9 @@ points).
 
 ![The worst deviation in strips against the direction](figures/fields-directions-points.svg)
 
-Circles at 10, 20 and 30 points: chance, the Fibonacci lattice, $R_2$, the sunflower.
+Circles at 10, 20 and 30 points: random points, the Fibonacci lattice, $R_2$, the sunflower.
 
-Chance: 12–34 in every direction. The lattice: 1.3–2.3, but 23.5 along two rows. $R_2$: a few rays up to 19. The
+Random points: 12–34 in every direction. The lattice: 1.3–2.3, but 23.5 along two rows. $R_2$: a few rays up to 19. The
 sunflower: 5–13, almost a circle, as the golden angle keeps turning its rows. The more even a set, the more its
 preferred directions show.
 
