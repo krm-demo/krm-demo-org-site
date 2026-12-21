@@ -5,6 +5,16 @@ around a circle as evenly as anything can. Here the same points move to a square
 into rough surfaces: on a square, a disc, a ring, a dish, a sphere, an egg, a cylinder and a torus. Proofs are hidden under "Proof",
 every listing was run (Python with [NumPy](https://numpy.org/){: .tech}), and under each one is what it printed.*
 
+<details markdown="1" open><summary>Animation: the eight surfaces turn under a fixed sun</summary>
+
+<video class="anim anim-light" src="projects/golden-fields/shapes-turn-light.mp4" poster="projects/golden-fields/shapes-turn-light.jpg" muted loop playsinline preload="none"></video>
+<video class="anim anim-dark" src="projects/golden-fields/shapes-turn-dark.mp4" poster="projects/golden-fields/shapes-turn-dark.jpg" muted loop playsinline preload="none"></video>
+
+The surfaces turn about the vertical axis while the light stays put: the shadows of the mountains creep over the
+slopes, the glint slides over the sea, the inner side of the torus goes into shadow. A tap on the picture stops and restarts the turning. [Video](https://krm-demo.org/projects/golden-fields/shapes-turn-light.mp4).
+
+</details>
+
 **In short.** Put the golden formula into both coordinates and all points land on the diagonal: a square needs two
 numbers, not one. The best pair is "time" $k/N$ along one axis and the golden point $\mathrm{frac}(k\alpha)$ along the
 other; in a disc that is the sunflower. Then every cell holds almost exactly the average number of points, and the
@@ -522,15 +532,7 @@ sphere, and $\propto$ means "points the same way": the normal after dividing by 
 | Cylinder | <img src="projects/golden-fields/shape-cylinder.png" alt="Cylinder" width="180" height="180"> | $(R\cos t, R\sin t, z)$, $\;R = 0.6$, $z \in [-0.85, 0.85]$ | $(\cos t, \sin t, 0)$ |
 | Torus | <img src="projects/golden-fields/shape-torus.png" alt="Torus" width="180" height="180"> | $(R + r\cos v)(\cos u, \sin u, 0) + (0, 0, r\sin v)$, $\;R = 0.72$, $r = 0.3$ | $(\cos v\cos u, \cos v\sin u, \sin v)$ |
 
-<details markdown="1" open><summary>Animation: the eight surfaces turn under a fixed sun</summary>
-
-<video class="anim anim-light" src="projects/golden-fields/shapes-turn-light.mp4" poster="projects/golden-fields/shapes-turn-light.jpg" muted loop playsinline preload="none"></video>
-<video class="anim anim-dark" src="projects/golden-fields/shapes-turn-dark.mp4" poster="projects/golden-fields/shapes-turn-dark.jpg" muted loop playsinline preload="none"></video>
-
-The surfaces turn about the vertical axis while the light stays put: the shadows of the mountains creep over the
-slopes, the glint slides over the sea, the inner side of the torus goes into shadow. A tap on the picture stops and restarts the turning. [Video](https://krm-demo.org/projects/golden-fields/shapes-turn-light.mp4).
-
-</details>
+All eight shapes turning are shown at the very top of the article.
 
 **Dedication.** The dish in the table is a parabolic antenna, the favourite surface of Alexander Sergeyevich
 Mazmanishvili, the author's scientific supervisor. A very long time ago we tried together to draw random fields like
