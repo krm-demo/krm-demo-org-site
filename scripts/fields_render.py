@@ -11,6 +11,8 @@
   python3 scripts/fields_render.py turn /tmp/f 120
   ffmpeg -framerate 24 -i /tmp/f/light/f%04d.png -c:v libx264 -preset veryfast -crf 24 -pix_fmt yuv420p \\
          -movflags +faststart site/projects/golden-fields/shapes-turn-light.mp4
+  ffmpeg -ss 0 -i site/projects/golden-fields/shapes-turn-light.mp4 -frames:v 1 -q:v 4 \\
+         site/projects/golden-fields/shapes-turn-light.jpg      (the poster: the first frame; the same for dark)
 
 Needs NumPy only. The renderer is a point splatter: every shape is a dense grid of points with normals; the points are
 projected orthographically, and for each pixel the nearest point wins (a z-buffer built by sorting). Shadows come from

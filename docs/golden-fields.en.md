@@ -522,6 +522,16 @@ sphere, and $\propto$ means "points the same way": the normal after dividing by 
 | Cylinder | <img src="projects/golden-fields/shape-cylinder.png" alt="Cylinder" width="180" height="180"> | $(R\cos t, R\sin t, z)$, $\;R = 0.6$, $z \in [-0.85, 0.85]$ | $(\cos t, \sin t, 0)$ |
 | Torus | <img src="projects/golden-fields/shape-torus.png" alt="Torus" width="180" height="180"> | $(R + r\cos v)(\cos u, \sin u, 0) + (0, 0, r\sin v)$, $\;R = 0.72$, $r = 0.3$ | $(\cos v\cos u, \cos v\sin u, \sin v)$ |
 
+<details markdown="1" open><summary>Animation: the eight surfaces turn under a fixed sun</summary>
+
+<video class="anim anim-light" src="projects/golden-fields/shapes-turn-light.mp4" poster="projects/golden-fields/shapes-turn-light.jpg" muted loop playsinline preload="none"></video>
+<video class="anim anim-dark" src="projects/golden-fields/shapes-turn-dark.mp4" poster="projects/golden-fields/shapes-turn-dark.jpg" muted loop playsinline preload="none"></video>
+
+The surfaces turn about the vertical axis while the light stays put: the shadows of the mountains creep over the
+slopes, the glint slides over the sea, the inner side of the torus goes into shadow. A tap on the picture stops and restarts the turning. [Video](https://krm-demo.org/projects/golden-fields/shapes-turn-light.mp4).
+
+</details>
+
 **Dedication.** The dish in the table is a parabolic antenna, the favourite surface of Alexander Sergeyevich
 Mazmanishvili, the author's scientific supervisor. A very long time ago we tried together to draw random fields like
 these on the antenna, the sphere, the cylinder and the doughnut. These pictures are a tribute to him. The bumps on
@@ -704,16 +714,6 @@ without stretching, so the doughnut gets its field by the common recipe, from sp
 square. The share of sea is about one half, as
 it should be for a field with mean 0; the dish has 61%: it lies in another piece of space, and there is more sea
 there.
-
-<details markdown="1"><summary>Animation: the eight surfaces turn under a fixed sun</summary>
-
-<video class="anim anim-light" src="projects/golden-fields/shapes-turn-light.mp4" muted loop playsinline preload="none"></video>
-<video class="anim anim-dark" src="projects/golden-fields/shapes-turn-dark.mp4" muted loop playsinline preload="none"></video>
-
-The surfaces turn about the vertical axis while the light stays put: the shadows of the mountains creep over the
-slopes, the glint slides over the sea, the inner side of the torus goes into shadow. [Video](https://krm-demo.org/projects/golden-fields/shapes-turn-light.mp4).
-
-</details>
 
 ### 8.2 One picture on screens of different sizes
 
