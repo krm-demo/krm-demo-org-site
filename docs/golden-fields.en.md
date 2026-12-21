@@ -1,104 +1,81 @@
 # Golden points in the plane and rough surfaces
 
-*A sequel to [The golden ratio for frogs and sunflowers](golden-frogs.en.md). There the golden ratio spread points
-around a circle as evenly as anything can. Here the same points move to a square and into a disc, and then they turn
-into rough surfaces: on a square, a disc, a ring, a dish, a sphere, an egg, a cylinder and a torus. Proofs are hidden under "Proof",
-every listing was run (Python with [NumPy](https://numpy.org/){: .tech}), and under each one is what it printed.*
+*A sequel to [The golden ratio for frogs and sunflowers](golden-frogs.en.md): the same golden points in a square,
+in a disc and on rough surfaces. The Python listings with [NumPy](https://numpy.org/){: .tech} were run, and each
+shows its output.*
 
 <details markdown="1" open><summary>Animation: the eight surfaces turn under a fixed sun</summary>
 
 <video class="anim anim-light" src="projects/golden-fields/shapes-turn-light.mp4" poster="projects/golden-fields/shapes-turn-light.jpg" muted loop playsinline preload="none"></video>
 <video class="anim anim-dark" src="projects/golden-fields/shapes-turn-dark.mp4" poster="projects/golden-fields/shapes-turn-dark.jpg" muted loop playsinline preload="none"></video>
 
-The surfaces turn about the vertical axis while the light stays put: the shadows of the mountains creep over the
-slopes, the glint slides over the sea, the inner side of the torus goes into shadow. A tap on the picture stops and restarts the turning. [Video](https://krm-demo.org/projects/golden-fields/shapes-turn-light.mp4).
+The surfaces turn under a fixed sun: mountain shadows creep over the slopes, the glint slides over the sea. A tap
+stops and restarts the turning. [Video](https://krm-demo.org/projects/golden-fields/shapes-turn-light.mp4).
 
 </details>
 
-**In short.** Put the golden formula into both coordinates and all points land on the diagonal: a square needs two
-numbers, not one. The best pair is "time" $k/N$ along one axis and the golden point $\mathrm{frac}(k\alpha)$ along the
-other; in a disc that is the sunflower. Then every cell holds almost exactly the average number of points, and the
-error grows like $\log N$, while for random points it grows like $\sqrt N$. A rough surface is set not by a set of
-points but by a spectrum: how much height each frequency gets. Two parameters, the height $\sigma$ and the correlation
-length $\ell$, plus a third, the smoothness $\nu$, set the roughness, and the golden ratio helps twice: with the
-frequencies and with the phases. That gives a surface on any closed shape, equally rough everywhere.
+**In short.** A square needs a pair of numbers: the "time" $k/N$ and the golden point $\mathrm{frac}(k\alpha)$; in a
+disc this is the sunflower. The deviation from the mean in a cell grows like $\log N$, for random points like
+$\sqrt N$. A rough surface is set by a spectrum with three knobs: height $\sigma$, correlation length $\ell$ and
+smoothness $\nu$. The golden ratio gives the frequencies and the phases, and so a surface on any closed shape.
 
 ## 1. First on a line: halving and chance
 
-In [the first article](golden-frogs.en.md#s6) the golden points $\mathrm{frac}(k\alpha)$ on a circle left at most three
-distances between neighbours, and for every $N$ these distances piled up into golden stacks. Two other ways are worth a
-comparison.
+Let us compare the golden points of [the first article](golden-frogs.en.md#s6) with two other ways.
 
-The first one is quasi-random too: halve the gaps. The number $k$ is written in binary and read backwards after the
-point: $0, \frac12, \frac14, \frac34, \frac18, \dots$ It has a ladder of its own, $2^{-e}$, and at most two lengths at
-a time. Its *binary stacks* are two hyperbolas too, $2 - \frac{2^e}{N}$ and $\frac{2^{e+1}}{N} - 1$, but their top is 100%: at
-$N = 2^e$ all gaps are equal. Halving pulses: once per doubling of $N$ everything comes together into one length, then
-falls apart into two again.
+**Halving**: the number $k$ in binary, read backwards, gives $0, \frac12, \frac14, \frac34, \frac18, \dots$ The
+lengths are rungs $2^{-e}$, at most two of them, and the stacks are the hyperbolas $2 - \frac{2^e}{N}$ and
+$\frac{2^{e+1}}{N} - 1$ with a top of 100% at $N = 2^e$. Halving pulses: once per doubling all lengths are equal.
 
 ![Halving: the stacks for N from 2 to 128](figures/golden-stacks-bisection.svg)
 
-Halving, every $N$ from 2 to 128: orange the gaps already split, blue the ones not split yet, green the moment
-$N = 2^e$ when there is one length.
+$N$ from 2 to 128: orange the halved gaps, blue the whole ones, green $N = 2^e$.
 
 ![Halving, one stack: the length 1/32 from N = 16 to N = 64](figures/golden-row-bisection.svg)
 
-A slice through one stack of halving: the length $\frac1{32}$ from $N = 16$ to $N = 64$, its top 100% at $N = 32$.
+One stack: the length $\frac1{32}$, the top 100% at $N = 32$.
 
-The second way is chance. Random points have no ladder: their lengths are continuous. Put them into bins around the
-rungs $\varphi^{-e}$ and draw the expected share. Instead of stacks there are low, wide ridges: a bin never gets more
-than about 17.5% of the gaps (62% for the golden points), and a real random run also jumps around the expectation.
+**Chance**: no ladder. Sort the lengths into bins around $\varphi^{-e}$: instead of stacks there are gentle ridges,
+no higher than 17.5% (62% for golden ones), and a run jumps around the expectation.
 
 ![Random points: the expected share of the gaps in each bin](figures/golden-stacks-random.svg)
 
-Random points: the expected share of the gaps in each bin for $N$ from 2 to 89.
+The expected share of the gaps in each bin, $N$ from 2 to 89.
 
 ![Random points, one bin: a run and the expectation](figures/golden-row-random.svg)
 
-One bin, around $\varphi^{-9}$, up to $N = 400$: grey bars are one random run, the line is the expectation
-$(1 - a)^{N-1} - (1 - b)^{N-1}$, where $[a, b)$ are the edges of the bin.
+The bin around $\varphi^{-9}$: grey one run, the line the expectation $(1 - a)^{N-1} - (1 - b)^{N-1}$ for the bin
+$[a, b)$.
 
-**The longest gap.** If $N$ is known in advance, the best is to space the points evenly, every gap exactly $\frac1N$.
-But the points arrive one by one, and the first $N$ of them must be good for every $N$. Then no sequence keeps exactly
-$\frac1N$: N. de Bruijn and P. Erdős (1949) proved that for infinitely many $N$ the longest gap is at least
-$\frac{1}{N\ln 2} \approx \frac{1.443}{N}$. Golden points keep it between $\frac{1.17}{N}$ and $\frac{1.89}{N}$
-for every $N$: one and the same sawtooth, repeating at every factor $\varphi$. Halving gives exactly $\frac1N$ at the
-powers of two and almost $\frac2N$ just before them. For random points the longest gap grows like $\frac{\ln N}{N}$.
+**The longest gap.** Knowing $N$ in advance, one spaces the points $\frac1N$ apart. But if the first $N$ points
+must be good for every $N$, then by N. de Bruijn and P. Erdős (1949) the longest gap is infinitely often at least
+$\frac{1}{N\ln 2} \approx \frac{1.443}{N}$. Golden points keep it between $\frac{1.17}{N}$ and $\frac{1.89}{N}$,
+halving between $\frac1N$ and almost $\frac2N$, random points let it grow like $\frac{\ln N}{N}$.
 
 ![The longest and the shortest gap for every N](figures/fields-maxgap.svg)
 
-$N$ times the longest gap (solid lines) and times the shortest gap (dashed), for every $N$ from 2 to 12 000; $N$ on a
-log scale. Blue golden points, orange halving, grey random ones (the longest gap goes off the chart). The dashed line
-1 is points evenly spaced, the dotted one the bound $1/\ln 2$. How this works in a real schedule, with the tests and
-the queue at the throttle, is in [the private article on spreading runs over a slot](https://private.krm-demo.org/ai-plans-instr/articles/golden-offset.html), §4f.
+$N$ times the longest (solid) and the shortest (dashed) gap, $N$ from 2 to 12 000 on a log scale. Blue gold, orange
+halving, grey chance; the line 1 is even spacing, the dotted one $1/\ln 2$. Use in a schedule: [the private
+article](https://private.krm-demo.org/ai-plans-instr/articles/golden-offset.html), §4f.
 
-**So the golden saw is smoother.** Its teeth are shorter and less sharp. A golden tooth rises from 1.17 to 1.89 and
-drops by a factor $\varphi \approx 1.62$; a halving tooth rises from 1 to almost 2 and drops by half. The worst case is
-1.89 for gold against 2, the swing 0.72 against 1. The golden teeth also come more often: a new one starts each time
-$N$ grows $\varphi$ times, not twice, so each tooth is shorter along $N$ as well. On average
-the two saws are almost the same (1.52 and 1.50 for $N$ from 16 to 4096), so gold wins not on average but on evenness:
-for every $N$ the cover stays closer to the same, and the jumps are smaller.
+**So the golden saw is smoother.** Its teeth are shorter (0.72 against 1) and drop by $\varphi$, not by half; the
+worst case is 1.89 against 2. On average the saws are equal (1.52 and 1.50), so gold wins on evenness.
 
-These three ways, gold, halving and chance, come back below in the plane, in the spectrum and on surfaces, and every
-time in the same roles: gold is the most even, halving is even but pulses, chance is lumpy.
+Below, the three ways keep these roles: gold the most even, halving even but pulsing, chance lumpy.
 
 ## 2. A square: one formula for both axes
 
-A point of a square has two coordinates. The simplest thing is the same golden formula for both:
-$x_k = y_k = \mathrm{frac}(k\alpha)$. Each coordinate on its own is spread perfectly, but together they are always
-equal, and all points land on the diagonal. Shifting one of them by a constant changes nothing: the points land on
-segments parallel to the diagonal.
+One golden formula for both coordinates, $x_k = y_k = \mathrm{frac}(k\alpha)$, puts all points on the diagonal (or,
+shifted, on segments parallel to it).
 
 ![377 points in a square, four ways](figures/fields-square.svg)
 
-377 points in a square. From left to right: the same formula for $x$ and $y$; a pair of steps from the plastic
-number; "time" $\frac{k + 1/2}{N}$ across and the golden point $\mathrm{frac}(k\alpha)$ up; random points.
+377 points: one formula for $x$ and $y$; $R_2$; the "time" $\frac{k + 1/2}{N}$ and $\mathrm{frac}(k\alpha)$; chance.
 
-So the second axis needs another step $\beta$, and such that no combination $h_1\alpha + h_2\beta$ with integers
-$h_1, h_2$, not both zero, is an integer. With $\beta = \alpha$ this fails at once: $1\cdot\alpha - 1\cdot\beta = 0$.
-For example, $\beta = \sqrt2 - 1$ works. But a pair made for two dimensions is better. The golden ratio has relatives:
-the positive root of $x^{d+1} = x + 1$. For $d = 1$ that is $x^2 = x + 1$, that is $\varphi$, and for $d = 2$ it is
-$x^3 = x + 1$, the *plastic number* $\rho \approx 1.3247$. The steps $\frac1\rho$ and $\frac1{\rho^2}$ give the
-sequence M. Roberts called $R_2$ (the second picture).
+A second step $\beta$ is needed such that $h_1\alpha + h_2\beta$ is not an integer for any non-zero integer pair;
+$\beta = \alpha$ fails, $\sqrt2 - 1$ works. The best pair comes from the *plastic number* $\rho \approx 1.3247$, the
+root of $x^3 = x + 1$ (for $\varphi$ it is $x^2 = x + 1$): steps $\frac1\rho$ and $\frac1{\rho^2}$, M. Roberts'
+sequence $R_2$.
 
 <details markdown="1"><summary>Proof: why the pair $(\alpha, \beta)$ fills the square</summary>
 
@@ -115,12 +92,10 @@ points sit on the lines $h_1x + h_2y = \text{const}$. ∎
 
 </details>
 
-There is a third way, the most even one, and we have met it already. Let "time" run across,
-$x_k = \frac{k + 1/2}{N}$, and the golden point up, $y_k = \mathrm{frac}(k\alpha)$ (the third picture). It is the same
-sequence as in [the first article](golden-frogs.en.md#s4), unrolled in time: the column of the square from $x = a$ to
-$x = b$ holds the points numbered from $aN$ to $bN$. It is almost a lattice, the *Fibonacci lattice*: for $N = F_m$ it
-is often written as $\bigl(\frac{k}{F_m}, \mathrm{frac}(\frac{k F_{m-1}}{F_m})\bigr)$, and that is a true lattice. The
-number of points has to be known in advance, but nothing in a square is more even, as we will see.
+The most even way is the "time" $x_k = \frac{k + 1/2}{N}$ across and the golden point $y_k = \mathrm{frac}(k\alpha)$
+up: the sequence of [the first article](golden-frogs.en.md#s4) unrolled in time. This is the *Fibonacci lattice*; at
+$N = F_m$ it is the exact lattice $\bigl(\frac{k}{F_m}, \mathrm{frac}(\frac{k F_{m-1}}{F_m})\bigr)$. The number of
+points must be known in advance, but nothing in a square is more even.
 
 ```python
 import numpy as np
@@ -151,42 +126,31 @@ lattice  cells from 15 to  18, mean 15.97
 
 ## 3. A disc: polar coordinates and the sunflower
 
-In a disc a point has a radius $r$ and an angle $\theta$. The same trap: take $r = \mathrm{frac}(k\alpha)$ and
-$\theta = 2\pi\,\mathrm{frac}(k\alpha)$, then $r = \frac{\theta}{2\pi}$, and all points land on one turn of an
-Archimedean spiral (the first picture).
+The same trap: $r = \mathrm{frac}(k\alpha)$ and $\theta = 2\pi\,\mathrm{frac}(k\alpha)$ put the points on an
+Archimedean spiral.
 
 ![Points in a disc, four ways](figures/fields-disc.svg)
 
-377 points in a disc. From left to right: one formula for the radius and the angle; independent radius and angle from
-$R_2$, but the radius uniform; the radius $\sqrt{(k + 1/2)/N}$ and the angle $2\pi k\alpha$, the sunflower; random
-points with the right density.
+377 points: one formula; $R_2$ with a uniform $r$; the sunflower $r = \sqrt{(k + 1/2)/N}$, $\theta = 2\pi k\alpha$;
+chance.
 
-The second trap is subtler. Take the radius and the angle independent, from the pair $R_2$, but the radius uniform on
-$[0, 1]$. The points crowd in the centre: a ring of width $dr$ gets the same number of points, while its area
-$2\pi r\,dr$ grows with $r$. For the points to follow the area, not $r$ but $r^2$ must be uniform: $r = \sqrt u$.
-
-With this fix the Fibonacci lattice of §2 turns into the sunflower: $r_k = \sqrt{(k + 1/2)/N}$,
-$\theta_k = 2\pi k\alpha$. That is Vogel's model from [the first article](golden-frogs.en.md#s7), only scaled to the
-unit disc. The map $(x, y) \mapsto (r = \sqrt x, \theta = 2\pi y)$ keeps areas, so everything proved below about the
-cells of a square holds for the "cells" of a disc too: rings of equal area cut into equal sectors. For example, the
-987 seeds of a sunflower in 72 such cells (6 rings of 12 sectors, 13.7 on average) give 13 or 14 seeds in every cell.
-Random points with the same density give from 7 to 21.
+A uniform $r$ crowds the points in the centre: the area of a ring grows like $r$, so $r^2$ must be uniform, $r =
+\sqrt u$. With this fix the Fibonacci lattice becomes Vogel's sunflower of [the first article](golden-frogs.en.md#s7).
+The map $(x, y) \mapsto (\sqrt x, 2\pi y)$ keeps areas, so everything said about the cells of a square holds for rings
+cut into sectors: 987 seeds in 72 cells give 13–14 each (chance gives 7 to 21).
 
 ## 4. Bumps: how many points fell into a cell
 
-Cut the square into $10 \times 10$ cells and stand a bar on each: "how many points fell here, minus the average". A
-perfectly even set gives a plane. Random points give a bumpy surface with pits and hills of about $\sqrt{16} = 4$: the
-cells hold from 6 to 26 points with an average of 16. The Fibonacci lattice gives almost a plane: from 15 to 18.
+Put on each of the $10 \times 10$ cells a bar "points in the cell minus the mean". Chance gives bumps about
+$\sqrt{16} = 4$ high (6 to 26), the Fibonacci lattice almost a plane (15 to 18).
 
 ![Deviations from the average in the cells: random points and the Fibonacci lattice](figures/fields-bumps.svg)
 
-1597 points, $10 \times 10$ cells, each bar the number of points in the cell minus 15.97 (blue up, orange down). Left
-random points, right the Fibonacci lattice, on the same scale.
+1597 points, a bar is the points in a cell minus 15.97. Left chance, right the Fibonacci lattice.
 
-The height of these bumps is bounded by the very limit proved in [the first article](golden-frogs.en.md#s4). Take any
-rectangle with sides along the axes, not necessarily a cell, and count by how much the number of points in it differs
-from $N \cdot$ its area. That number is called the *discrepancy*. For the Fibonacci lattice the discrepancy of any
-rectangle is at most that of the one-dimensional golden points, so it grows like $\log N$:
+The *discrepancy* is the largest difference between the number of points in a rectangle and $N \cdot$ its area. For
+the Fibonacci lattice it is no bigger than the one-dimensional one of [the first article](golden-frogs.en.md#s4), so
+it grows like $\log N$:
 
 | $N$ | 89 | 377 | 987 | 4181 | 10 946 |
 | --- | --- | --- | --- | --- | --- |
@@ -194,8 +158,7 @@ rectangle is at most that of the one-dimensional golden points, so it grows like
 | $R_2$ | 5.6 | 9.2 | 7.1 | 11.0 | 9.5 |
 | random (average of 5 runs) | 14.4 | 29.6 | 46.5 | 93.1 | 164.9 |
 
-The largest discrepancy over all rectangles with corners on a $48 \times 48$ grid. For random points it grows like
-$\sqrt N$ (120 times more points, 11 times the discrepancy), for the Fibonacci lattice barely at all.
+Rectangles with corners on a $48 \times 48$ grid. Chance grows like $\sqrt N$, the lattice barely at all.
 
 <details markdown="1"><summary>Proof: the lattice's discrepancy is at most the one-dimensional one</summary>
 
@@ -210,154 +173,102 @@ shows that $D_n \le 2\log_\varphi n$. ∎
 
 </details>
 
-The order cannot be better. W. Schmidt proved in 1972 that for any $N$ points in a square some rectangle has a
-discrepancy of at least $c\log N$ (the same theorem the first article mentions: for sequences on a segment and for
-sets in a square it is one and the same). S. Zaremba studied the Fibonacci lattice as a set with discrepancy of order
-$\log N$ in 1966; the reason is the same as for the one-dimensional points: the continued fraction of $F_{m-1}/F_m$ is
-all ones.
+The order cannot be better: by W. Schmidt (1972) any $N$ points of a square have a rectangle with discrepancy $\ge
+c\log N$. The Fibonacci lattice was studied by S. Zaremba (1966): the continued fraction of $F_{m-1}/F_m$ is all ones.
 
 ## 5. The spectrum of points: white noise and "cleaner than white"
 
-The bumps are easy to split into frequencies, like a signal in [the DFT article](fft.en.md). For every integer
-frequency $h = (h_1, h_2)$ compute
+Split the bumps into frequencies, as in [the DFT article](fft.en.md). For an integer frequency $h = (h_1, h_2)$
 
 $$S(h) = \frac1N \Bigl|\sum_{k<N} e^{2\pi i (h_1x_k + h_2y_k)}\Bigr|^2.$$
 
-This is the *structure factor*: how strongly the points "answer" a wave of frequency $h$. For random points the terms
-are independent random turns, their sum wanders like a drunkard and gets about $\sqrt N$ away, so $S(h) \approx 1$ at
-every frequency. That is white noise: all frequencies alike.
+is the *structure factor*, the points' response to the wave $h$. For chance the sum wanders off by $\sqrt N$, and
+$S(h) \approx 1$ everywhere: white noise.
 
 ![The structure factor: random points, R2 and the Fibonacci lattice](figures/fields-spectrum.svg)
 
-$S(h)$ for $\lvert h_1\rvert, \lvert h_2\rvert \le 40$, 987 points; the darker, the larger (black is 2 and more), the
-circle is the centre, $h = 0$. Left random points, middle $R_2$, right the Fibonacci lattice.
+$S(h)$ for $\lvert h_1\rvert, \lvert h_2\rvert \le 40$, 987 points, darker is bigger. Chance, $R_2$, the Fibonacci
+lattice.
 
-For the golden points the sum is a geometric series (the proof in §2), it never gets further than
-$\frac{1}{2\lVert t\rVert}$, and $S(h) \le \frac{1}{4N\lVert t\rVert^2}$, where $t = h_1\alpha + h_2\beta$. At almost
-every frequency that is tiny, and the spectrum is almost empty. Only the few frequencies where $t$ is almost an integer
-answer, and then strongly. The Fibonacci lattice of 987 points has just six of them in the window of the picture, and
-all six are made of Fibonacci numbers: $\pm(21, 21)$, $\pm(34, -13)$ and $\pm(13, -34)$. There all 987 waves add up in
-phase, and $S(h) \approx N$. Around zero is an empty disc: at long wavelengths the points show no unevenness at all.
-Such sets are called *hyperuniform*; that is the exact meaning of "cleaner than white noise".
+For golden points the sum is a geometric series (§2), and $S(h) \le \frac{1}{4N\lVert t\rVert^2}$, $t = h_1\alpha +
+h_2\beta$: the spectrum is almost empty. For the lattice of 987 points only six frequencies in the window respond, all
+from Fibonacci numbers, $\pm(21, 21)$, $\pm(34, -13)$, $\pm(13, -34)$, but with $S(h) \approx N$. Around zero it is
+empty: the set is *hyperuniform*, "cleaner than white noise".
 
-Stationarity shows here too. Start the golden sequence not at $k = 0$ but at $k_0$, and all points move by the same
-vector $k_0(\alpha, \beta)$ modulo 1: the same picture, only shifted. A shift modulo 1 is a shift on a *torus*: a
-square whose right side is glued to its left side and its top to its bottom. On the torus the golden set has no edge
-and no special place, and any window looks like any other. White noise is stationary too, but only on average over all
-runs; any single picture of it has its own random clumps.
+Starting at $k_0$ instead of 0 only shifts every point by $k_0(\alpha, \beta)$ modulo 1, that is, along a *torus* (a
+square with glued sides). Every window looks like every other; white noise is stationary only on average over runs.
 
 ## 6. A rough surface: a random field
 
-The bumps of §4 are a surface that came out by chance. Now let us build a surface on purpose: a height $f(x)$ at every
-point of a square, a disc or a sphere. A random function of a point is called a *random field*.
+A *random field* is a random height $f(x)$ at every point. It is *stationary* if its statistics depend only on the
+shift. The *covariance* $C(d)$ is the mean product of heights at distance $d$; it falls from $\sigma^2$ to zero, and
+where it has clearly fallen is the *correlation length* $\ell$. White noise (independent heights) looks unnatural:
+on a real surface neighbours are at almost the same height.
 
-A field is *stationary* if its statistics do not depend on the place: the mean height, the spread of heights and the
-link between the heights of two points depend only on the shift between the points. That link is the *covariance*
-$C(d)$: the average product of the heights of two points at distance $d$. Neighbours have similar heights, distant
-points do not, so $C(d)$ falls from $\sigma^2$ at $d = 0$ to zero. The distance at which it drops noticeably is the
-*correlation length* $\ell$.
-
-Two different kinds of independence are easy to confuse here. For a set of points (§2) the *coordinates* $x$ and $y$
-of one point must not be linked, or the points land on a line. For a surface what matters is the link between the
-*heights* of neighbouring points. White noise, heights independent in every cell, looks unnatural exactly because it
-has no such link: on a real surface neighbouring points are at almost the same height.
-
-Another word often confused with stationarity is a *Markov field*. A field is Markov if the height at a point, given
-the heights of its neighbours, does not depend on anything else. This is about how far the direct link reaches, not
-about whether everything is alike in different places: there are stationary fields that are not Markov, and Markov
-fields that are not stationary. The simplest stationary Markov field on a grid: given the four neighbours, the height
-at a point is Gaussian, with a constant spread and the mean
+A field is *Markov* if, given the neighbours, the height does not depend on the rest; that is not the same as
+stationary. The simplest such field on a grid is Gaussian with the mean
 
 $$\mathbb E\bigl[f_{ij} \mid \text{neighbours}\bigr] = \frac{f_{i-1,j} + f_{i+1,j} + f_{i,j-1} + f_{i,j+1}}{4 + \kappa^2},$$
 
-that is, a little below the neighbours' average; a small $\kappa$ means a long correlation. P. Whittle showed in 1954
-how such fields relate to continuous ones.
+(a small $\kappa$ means a long correlation; P. Whittle, 1954).
 
-A stationary field is best described by its spectrum. The *Wiener–Khinchin theorem*: the Fourier transform of the
-covariance $C(d)$ is the spectral density $S(\omega)$, how much of the variance sits at each frequency. Hence a recipe
-that [the DFT article](fft.en.md#s6-3) had almost ready:
+By the *Wiener–Khinchin theorem* the Fourier transform of the covariance is the spectral density $S(\omega)$. The
+recipe from [the DFT article](fft.en.md#s6-3):
 
 1. At every frequency $h$ take an independent complex normal number $\xi_h$ (white noise).
 2. Multiply it by $\sqrt{S(h)}$.
 3. Take the inverse FFT.
 
-The result is a stationary Gaussian field with spectrum $S$ and covariance $C$. All the roughness sits in the factor
-$\sqrt{S(h)}$. If it is constant, the result is white noise. If it falls like a bell, $e^{-\lvert h\rvert^2}$, the
-surface is infinitely smooth: the bell crushes all high frequencies, and the picture comes out smooth. If it falls like a power, real roughness appears.
-
-In practice one family of spectra is enough. A field with this spectrum we call **the field $H$** (for height):
+All the roughness is in $\sqrt{S(h)}$: a constant gives white noise, a bell $e^{-\lvert h\rvert^2}$ a smooth surface,
+a power real roughness. A handy family is **the field $H$** (for height):
 
 $$S_H(\omega) \propto \Bigl(1 + \ell^2\lvert\omega\rvert^2\Bigr)^{-(\nu + 1)}.$$
 
-It has exactly the three knobs one needs:
-
-- $\sigma$, the spread of heights (the typical height of a bump);
-- $\ell$, the correlation length (the typical width of a bump);
-- $\nu$, the smoothness. For $\nu > 1$ the profile is smooth and can be differentiated; for $\nu < 1$ the surface is a
-  fractal of dimension $3 - \nu$, and the smaller $\nu$, the more fine ripple. The profile for $\nu = \frac12$ is the
-  Ornstein–Uhlenbeck process.
+Three knobs: $\sigma$ the height of the bumps, $\ell$ their width, $\nu$ the smoothness (for $\nu > 1$ the profile is
+smooth, for $\nu < 1$ the surface is a fractal of dimension $3 - \nu$; $\nu = \frac12$ is the Ornstein–Uhlenbeck
+process).
 
 ![The three knobs of the field H: smoothness by rows, width by columns](figures/fields-knobs.svg)
 
-The same random numbers, nine fields $H$. Top to bottom the smoothness $\nu = \frac12, \frac32, \frac52$, left to
-right the width $\ell = 2, 6, 18$ cells; under each field is its profile. Downwards the fine ripple goes away while the
-big hills stay in place; to the right the hills grow while the ripple stays the same. The knobs are independent, and
-each one does its own job.
+The same random numbers: top to bottom $\nu = \frac12, \frac32, \frac52$, left to right $\ell = 2, 6, 18$ cells,
+under each field its profile. The knobs are independent.
 
-**Where it comes from.** The Swedish statistician Bertil Matérn (1917–2007) worked at the Forestry Research Institute
-and studied how alike neighbouring plots of forest are: how many trees and how much timber they hold. In his 1960
-thesis "Spatial variation" he derived this family, and in the literature the field $H$ is called the Matérn field (in
-the listings below, `Matern`). The special case $\nu = 1$ had been found by Whittle in 1954.
-
-The Markov field on a grid belongs to this family too: its spectrum
-$1/(\kappa^2 + 4\sin^2\frac{\pi h_1}{n} + 4\sin^2\frac{\pi h_2}{n})$ behaves at long wavelengths like the field $H$ with $\nu = 0$, the roughest one there is. Whittle showed that the field $H$ with $\nu = 1$ in the plane is Markov too, only its
-"neighbours" are the neighbours of neighbours.
+**Where it comes from.** The family was derived by the Swedish forest statistician Bertil Matérn (1917–2007) in his
+1960 thesis, so the field $H$ is called the Matérn field (`Matern` in the listings); the case $\nu = 1$ was found by
+Whittle in 1954. The Markov field on a grid with the spectrum $1/(\kappa^2 + 4\sin^2\frac{\pi h_1}{n} +
+4\sin^2\frac{\pi h_2}{n})$ behaves on long waves like the field $H$ with $\nu = 0$.
 
 ![Four fields on a 64 × 64 torus](figures/fields-gallery.svg)
 
-Four fields with the same $\sigma$ and the same random numbers $\xi_h$, on a $64 \times 64$ torus; more colour means
-higher. Under each is the profile along the middle row (dashed). From left to right: white noise; the Markov field
-($\kappa = 0.1$); the field $H$ with $\ell = 5$, $\nu = 1.5$; with $\ell = 16$, $\nu = 0.35$, big hills covered with fine ripple.
-
-Since the frequencies are integers, all these fields close up by themselves: the right edge of the square runs into the
-left one, the top into the bottom. A square with such fields is a torus, the same one as in §5.
+The same $\xi_h$ on a $64 \times 64$ torus, each with its profile: white noise; a Markov field ($\kappa = 0.1$); the
+field $H$ with $\ell = 5$, $\nu = 1.5$; the field $H$ with $\ell = 16$, $\nu = 0.35$. The frequencies are integers,
+so the fields close up on the torus.
 
 ## 7. A quasi-random surface
 
-In the recipe of §6 the chance sits in the numbers $\xi_h$, and each has two parts: a length and a phase. The length
-$\lvert\xi_h\rvert$ follows Rayleigh's distribution, and because of it the spectrum of each single surface does not
-match the one ordered: it is bumpy, just like the cells of random points in §4. At each frequency the power comes out
-anywhere from almost zero to ten times the ordered one and more.
+$\xi_h$ has two parts, a length and a phase. A random length (Rayleigh) makes the spectrum of each surface bumpy: from
+almost zero to ten times the ordered one.
 
 ![The power of each frequency: random lengths and constant ones](figures/fields-periodogram.svg)
 
-The power of each frequency of a $64 \times 64$ field against the size of the frequency $\lvert h\rvert$; dashed is the
-ordered spectrum of the field $H$. Left $\xi_h$ random, right the lengths constant: every point lies on the dashed line.
+The power of the frequencies of a $64 \times 64$ field against $\lvert h\rvert$, dashed the ordered spectrum. Left
+random $\xi_h$, right fixed lengths.
 
-The length can simply be fixed: $\lvert\xi_h\rvert = 1$. That leaves the phases, and here the golden ratio needs care.
-Number the frequencies row by row, $j = 0, 1, 2, \dots$, and take the phase $2\pi\,\mathrm{frac}(j\alpha)$. That is
-exactly the trap of §2 in a new guise: the phase is a linear function of the frequency, and a linear phase is a shift.
-All waves add up at one point into a huge hump; instead of a surface there is one peak copied over the torus. A
-sequence that is too even cancels itself: its sums are bounded (§2), while a surface needs sums of order $\sqrt N$,
-like those of random numbers.
+Fix $\lvert\xi_h\rvert = 1$. Phases $2\pi\,\mathrm{frac}(j\alpha)$ by the frequency's number are the trap of §2: a
+linear phase is a shift, and all waves add up into one hump. The sums of a too even sequence are bounded, and a
+surface needs sums of order $\sqrt N$.
 
 ![Phases: random, linear golden, quadratic golden](figures/fields-phases.svg)
 
-The same lengths, the field $H$ with $\ell = 5$, $\nu = 1.5$. Left random phases; middle $\mathrm{frac}(j\alpha)$, the whole surface
-gathered into a few patterns; right $\mathrm{frac}(j^2\alpha)$.
+The field $H$ with $\ell = 5$, $\nu = 1.5$: random phases, $\mathrm{frac}(j\alpha)$, $\mathrm{frac}(j^2\alpha)$.
 
-The square of the number helps: the phase $2\pi\,\mathrm{frac}(j^2\alpha)$. H. Weyl proved in 1916 that
-$\mathrm{frac}(j^2\alpha)$ fills a segment evenly too, but its sums grow roughly like $\sqrt N$, like those of random
-numbers, and the surface looks natural. The result is a deterministic surface whose spectrum is exactly the one
-ordered, not the one ordered on average.
+The square of the number helps, $2\pi\,\mathrm{frac}(j^2\alpha)$: by H. Weyl (1916) it is uniform, yet its sums grow
+like $\sqrt N$. The result is a deterministic surface with exactly the ordered spectrum.
 
 ![Sums of unit arrows: linear golden phases, quadratic ones, random ones](figures/fields-walks.svg)
 
-Add up, one after another, 1000 arrows of length 1 turned by the angles $2\pi\theta_j$; the orange dot is where the sum
-ends, the dashed circle has radius $\sqrt{1000}$. Left $\theta_j = \mathrm{frac}(j\alpha)$: the arrows go round the
-circle so evenly that the sum never gets further than 1.3 from the start, and the whole line has shrunk into a dot.
-Middle $\mathrm{frac}(j^2\alpha)$, right random angles: both sums wander like a drunkard and get about
-$\sqrt{1000} \approx 32$ away. A surface needs exactly this kind of spread.
+1000 unit arrows at angles $2\pi\theta_j$, dashed the radius $\sqrt{1000}$. With $\mathrm{frac}(j\alpha)$ the sum
+never goes beyond 1.3; with $\mathrm{frac}(j^2\alpha)$ and random angles it goes about 32 away.
 
 ```python
 import numpy as np
@@ -398,40 +309,26 @@ golden=True   std 1.00  corr(8) 0.73 (Matern 0.74)  output/spectrum from 1.000 t
 The correlation at distance $\ell$ for the field $H$ with $\nu = 1.5$ is $(1 + 1)e^{-1} = 2/e \approx 0.74$; both surfaces
 give it to within hundredths. `np.roll` works in the listing because the field closes up on the torus.
 
-What it costs. A random field is stationary "in law": among all its runs no place is special. A quasi-random surface is
-one single pattern, and it is stationary in the same sense as the golden points of §5: any window of it is
-statistically like any other. Its heights are almost Gaussian, for the same reason as in
-[the DFT article](fft.en.md#s6-3): the height at a point is a sum of thousands of waves with "shuffled" phases.
+The price: the quasi-random surface is one pattern, stationary like the golden points of §5 (every window looks like
+every other), not "by law". The heights are almost Gaussian, as in [the DFT article](fft.en.md#s6-3).
 
 ## 8. Closed surfaces: from a square to a torus
 
-Each shape has waves of its own: sines on a torus, spherical harmonics on a sphere (see [the sampling
-article](sampling.en.md#s4)), Bessel functions in a disc. But one recipe fits every shape.
-
-Take a stationary field not on the surface but in the whole of space, and simply look at its values at the points of
-the surface. A field in space is easy to build as a sum of $M$ cosines:
+Each shape has its own waves (spherical harmonics, see [the sampling article](sampling.en.md#s4); Bessel functions),
+but one recipe fits every shape: take a stationary field in the whole of space, a sum of $M$ cosines, and read it
+at the points of the surface:
 
 $$f(p) = \sigma\sqrt{\frac2M}\sum_{j<M}\cos(\omega_j\cdot p + \psi_j),$$
 
-where the frequencies $\omega_j$ are points spread through space with the density of the spectrum $S_H$, and the
-phases $\psi_j$ are shuffled. On average such a field has the covariance of the field $H$ (M. Shinozuka's method, 1971; in
-machine learning, "random Fourier features"). The rest comes by itself:
+the frequencies $\omega_j$ follow the spectrum $S_H$, the phases $\psi_j$ are shuffled (M. Shinozuka's method,
+1971; "random Fourier features"). There are no seams, since the height is a function of a point of space; the field
+does not change under the turns and shifts that keep the shape; the knobs $\sigma$, $\ell$, $\nu$ are the same
+(distance in a straight line, which does not matter while $\ell$ is much smaller than the radius of curvature).
 
-- **closed**: the height is a function of a point of space, so the surface has no seams, wherever it closes up;
-- **stationary**: on a sphere the field does not change under rotations, on a cylinder under rotations about the axis
-  and shifts along it, on flat pieces under shifts; on a dish the roughness is the same in terms of distances in space;
-- **the parameters** are the same: $\sigma$, $\ell$, $\nu$. The distance here is the straight one, not the one along the
-  surface, but while $\ell$ is much smaller than the radius of curvature, the difference does not show.
-
-The golden ratio helps twice. The frequencies are points in three dimensions, and it pays to take them from the
-three-dimensional golden sequence: the steps $1/g, 1/g^2, 1/g^3$, where $g \approx 1.2207$ is the root of
-$x^4 = x + 1$. The first coordinate sets the size of the frequency, the other two its direction, even on the sphere.
-The covariance the sum carries is then more accurate than with random frequencies: the worst deviation from the formula is 0.05 against 0.12 on average for random ones at $M = 256$, and 0.025 against 0.08 at $M = 512$. The phases
-are quadratic again, $\mathrm{frac}(j^2\alpha)$. If the phases were the fourth coordinate of the same golden sequence,
-the sum would approximate not the field but its mean, that is zero: near the origin the heights come out almost half
-of those ordered, and the roughness builds up only far away.
-
-Here is the field in code, with a check on the unit sphere:
+The frequencies come from the three-dimensional golden sequence with steps $1/g, 1/g^2, 1/g^3$, $g \approx 1.2207$
+the root of $x^4 = x + 1$: the worst covariance error at $M = 512$ is 0.025 against 0.08 for random ones. The phases
+are $\mathrm{frac}(j^2\alpha)$ again; making them a fourth golden coordinate fails: near the origin the heights come
+out half as large.
 
 ```python
 import numpy as np
@@ -483,43 +380,30 @@ heights: mean -0.0040, std 0.0512
 corr(0.15) from 0.727 to 0.743, Matern 0.736
 ```
 
-The points on the sphere are golden too: $z_k = 1 - \frac{2k + 1}{N}$ and the angle $2\pi k\alpha$. That is the
-sunflower of §3, pulled over the sphere by the same area-keeping map: equal strips in $z$ have equal areas on a sphere
-(Archimedes knew that).
+The points on the sphere are the sunflower of §3 pulled over the sphere: $z_k = 1 - \frac{2k + 1}{N}$, the angle
+$2\pi k\alpha$ (equal strips in $z$ have equal areas, as Archimedes knew).
 
 ![A thousand points on a sphere: the golden spiral and random ones](figures/fields-sphere-points.svg)
 
-1000 points on a sphere, the front half visible. Left the golden spiral: the points go in even rows of spirals, like the
-seeds of a sunflower. Right random ones: clumps and bald patches, like random points in a square.
+1000 points on a sphere, the front half: the golden spiral and chance.
 
-The correlation of heights at distance $\ell$ is
-the ordered one in all 200 directions: $2/e \approx 0.74$. The spread of heights within the caps (from 0.026 to 0.049
-against 0.051 overall) is of the same size as for random runs: a cap holds only a few dozen bumps, and some caps come
-out smoother than others.
-
-A surface "to order" means choosing three numbers: $\sigma$ (how high), $\ell$ (how wide) and $\nu$ (how smooth). Three
-values of $\nu$ are enough: $\frac12$ for rough stone, $\frac32$ for hills, $\frac52$ and more for smooth waves.
+The correlation at distance $\ell$ in all 200 directions is the ordered $2/e \approx 0.74$; the spread in the caps
+(0.026–0.049 against 0.051 overall) is like that of random runs. Three values of $\nu$ are enough: $\frac12$ stone,
+$\frac32$ hills, $\frac52$ smooth waves.
 
 ### 8.1 Eight surfaces as one map
 
-One recipe fits every shape. A shape is a *base surface*: a smooth point $p(u, v)$ given by a formula, and the unit
-normal $n(u, v)$ there. Noise is laid onto the base surface: the height is the value of the field $f$ at that point of
-space, and the rough surface is
+A shape is a *base surface*: a point $p(u, v)$ and the unit normal $n(u, v)$. The rough surface is
 
 $$q(u, v) = p(u, v) + a\,\max\bigl(f(p(u, v)),\, 0\bigr)\,n(u, v).$$
 
-Almost every object around us is made this way: a deterministic base surface and noise laid onto it, whose
-neighbouring points are tied to each other (here by the covariance of the field $H$). The base surface is the mean line
-of the noise, the sea level. Where the field is below zero there is sea: the surface stays smooth, and only the colour shows the depth. Where it is
-above, there is land: the point rises along the normal. The colours are those of a map, by the height $f$ in units of
-$\sigma$: dark blue deeps below $-1.4$, light blue shallows, a yellow shore at zero, green lowlands and forests up to
-$1$, brown mountains up to $2$ and snow above. The light is parallel, from the upper left, like sunlight: mountains cast
-shadows, the sea has a glint, and the far side of a shape sinks a little into haze.
+Almost every object is made this way: a deterministic base surface and noise with linked neighbours. The base
+surface is the sea level: below zero a smooth sea, its depth shown by colour; above, land raised along the normal. Map
+colours by $f/\sigma$: deeps below $-1.4$, shallows, shore, forests up to 1, mountains up to 2, snow above. The sun
+from the upper left: shadows, a glint, haze.
 
-The field is the same everywhere: $\ell = 0.14$, $\nu = 1.5$, 512 cosines, the land raised by $af$ with $a = 0.05$.
-So the square, the disc and the ring are pieces of one map: they share the snowy mountain on the left. For the sphere
-and the egg $s(\theta, \varphi) = (\sin\theta\cos\varphi, \sin\theta\sin\varphi, \cos\theta)$ is a point of the unit
-sphere, and $\propto$ means "points the same way": the normal after dividing by its length.
+One field everywhere: $\ell = 0.14$, $\nu = 1.5$, 512 cosines, $a = 0.05$; the square, the disc and the ring are
+pieces of one map. $s(\theta, \varphi)$ is a point of the unit sphere, $\propto$ means "points the same way".
 
 | Shape | What it looks like | Point $p$ | Normal $n$ |
 | --- | --- | --- | --- |
@@ -539,10 +423,9 @@ Mazmanishvili, the author's scientific supervisor. A very long time ago we tried
 these on the antenna, the sphere, the cylinder and the doughnut. These pictures are a tribute to him. The bumps on
 the antenna are what the birds dropped on it from above, and as the table shows, the birds spared no one.
 
-The pictures are drawn by the program [fields_render.py](https://github.com/krm-demo/krm-demo-org-site/blob/main/scripts/fields_render.py)
-(NumPy only: its own shadows, glints and haze; the sum leaves out the highest one and a half per cent of the frequencies, since ripples finer than a pixel draw moiré). The programs below build the same surfaces from the formulas of the
-table and draw them more simply, with [Matplotlib](https://matplotlib.org/){: .tech}: with the colours and the light,
-but without shadows. The common part is one, and each shape keeps three to five lines.
+The pictures are drawn by [fields_render.py](https://github.com/krm-demo/krm-demo-org-site/blob/main/scripts/fields_render.py)
+(NumPy only, with shadows; without the top 1.5% of the frequencies, to avoid moiré). The programs below draw the same
+shapes more simply, in [Matplotlib](https://matplotlib.org/){: .tech}, without shadows.
 
 <details markdown="1"><summary>Python: the common part — the field, raising the land, the colours</summary>
 
@@ -708,91 +591,59 @@ torus: 65341 points, sea 52%, peaks 0.160, seam 4e-15, seam 2e-15
 
 </details>
 
-The line `seam` checks the closing up. The grid of an angle starts and ends at the same point, and the heights there
-agree to $10^{-15}$, that is up to rounding: there is no seam, because the height is a function of a point of space,
-not of the parameters $u, v$. A torus has two such "seams", along both angles. The torus is here for a reason: the square with glued sides of
-[§5](golden-fields.en.md#s5)–§7 is the same torus, only flat. It cannot be rolled into a doughnut in ordinary space
-without stretching, so the doughnut gets its field by the common recipe, from space, not as sines with the period of the
-square. The share of sea is about one half, as
-it should be for a field with mean 0; the dish has 61%: it lies in another piece of space, and there is more sea
-there.
+`seam` is the height difference across the seam, $10^{-15}$: there is no seam. The flat torus of §5–§7 cannot be
+rolled into a doughnut without stretching, so the doughnut takes its field from space. About half is sea, the dish
+61%: it lies in another piece of space.
 
 ### 8.2 One picture on screens of different sizes
 
 <div class="wide-only">
-<p>The pictures of this chapter are raster: a file has a fixed number of pixels. On a phone the sphere takes about 180 pixels across, on a large monitor it could take 600, and a screen of density 2× or 3× asks for two or three times as many pixels of the file. Below, the sphere of the table is drawn five times, each time anew at its own size. You can see which file each width needs and what happens with one file for all screens. Next to it, for comparison, a vector picture: SVG has no resolution at all, which is why the charts of this article are made that way.</p>
+<p>A raster has a fixed number of pixels, while screens ask for 180 to 1800. The sphere is drawn at five sizes: which file each width needs, and what one file for all screens does. Next to it a vector: SVG has no resolution.</p>
 <iframe class="demo" src="projects/golden-fields/sizes.html?embed#en" title="One picture on screens of different sizes" loading="lazy"></iframe>
 </div>
-<p class="narrow-only">Here is a chapter with an interactive picture: how one sphere looks on screens of different widths and densities, raster against vector. It is shown on screens at least 1100 pixels wide, that is on a laptop or a monitor; it can also be <a href="projects/golden-fields/sizes.html#en">opened on its own</a>.</p>
+<p class="narrow-only">An interactive chapter on the sphere on different screens shows from 1100 pixels wide; it can be <a href="projects/golden-fields/sizes.html#en">opened on its own</a>.</p>
 
 ## 9. Directions: what a slice at an angle shows
 
-Stationarity means that the statistics do not depend on the place. There is a second property, *isotropy*: the
-statistics do not depend on the direction, and a slice of the surface along an axis looks like a slice at 45°. Many
-simple models lack it.
+*Isotropy* means the statistics do not depend on direction: a cut along an axis looks like one at 45°.
 
 ![Five fields and their correlation along an axis and along the diagonal](figures/fields-directions.svg)
 
-Five fields from the same random numbers. Under each is the correlation of heights at distances up to 20 cells: solid
-along an axis, dashed along the diagonal, thin dashed the level $\frac12$. From left to right: the product of two
-one-dimensional Markov processes; the Markov field on a grid ($\kappa = 0.2$); the field $H$ with $\nu = \frac12$;
-white noise smoothed by the two-dimensional $\frac{\sin x}{x}$; the same with a round kernel.
+Under each field its correlation up to 20 cells: solid along an axis, dashed along the diagonal.
 
-- **The product.** The simplest way to make a field out of a one-dimensional process is to multiply two of them: the
-  covariance $e^{-\lvert d_x\rvert/\ell}\,e^{-\lvert d_y\rvert/\ell}$. A slice along an axis gives the original
-  one-dimensional process with all its properties, while along the diagonal the correlation falls $\sqrt2$ times
-  faster, $e^{-\sqrt2\,r/\ell}$. The lines of equal correlation are diamonds, and the map shows crosses along the axes.
-  No isotropy.
-- **The Markov field on a grid** is almost isotropic. It approximates an equation with the Laplacian, and the Laplacian
-  does not change under rotations. The axis differs from the diagonal only at a distance of one or two cells (the step
-  at the start of the curve).
-- **The field $H$** depends only on the length of the frequency $\lvert\omega\rvert$, so the curves coincide.
-- **$\frac{\sin x}{x}$ in the plane.** Samples of white noise multiplied by $\frac{\sin x}{x}\cdot\frac{\sin y}{y}$, as
-  in the sampling theorem, give a field with a square band of frequencies. Along the diagonal the square lets through
-  waves $\sqrt2$ times more frequent than along the axes, and the side lobes of the correlation on the axis and on the
-  diagonal differ. Its round relative, $\frac{J_1(r)}{r}$ (the shape of the spot of light behind a round lens), lets
-  through a disc of frequencies and is isotropic.
+- **A product** of one-dimensional processes, $e^{-\lvert d_x\rvert/\ell}\,e^{-\lvert d_y\rvert/\ell}$: along the
+  diagonal the correlation falls $\sqrt2$ times faster, the map shows crosses. No isotropy.
+- **A Markov field on a grid** ($\kappa = 0.2$) is almost isotropic: the Laplacian does not change under rotation.
+- **The field $H$** ($\nu = \frac12$) depends only on $\lvert\omega\rvert$: the curves coincide.
+- **$\frac{\sin x}{x}\cdot\frac{\sin y}{y}$** passes a square of frequencies and is not isotropic; the round kernel
+  $\frac{J_1(r)}{r}$ is.
 
-And the golden points? Take 4181 points, tilt strips as wide as the mean spacing by an angle $\theta$, and find the
-worst deviation of the number of points in a strip from the expected one.
+For golden points, tilt strips at an angle $\theta$ and find the worst deviation of the number of points (4181
+points).
 
 ![The worst deviation in strips against the direction](figures/fields-directions-points.svg)
 
-The deviation in strips against the direction, in polar coordinates; the circles are 10, 20 and 30 points. From left to
-right: random points, the Fibonacci lattice, $R_2$, the sunflower.
+Circles at 10, 20 and 30 points: chance, the Fibonacci lattice, $R_2$, the sunflower.
 
-Random points deviate by 12 to 34 in every direction. The Fibonacci lattice gives 1.3 to 2.3 almost everywhere, but
-23.5 in two directions: the lattice points stand in rows, and a strip along a row is either full of points or empty.
-$R_2$ has a few such rays, up to 19. The sunflower is the most even over directions: 5 to 13, almost a circle, because
-the golden angle keeps turning its rows. So the golden points are even in almost every direction, but not in all, and
-the more even the set, the more visible its special directions: a lattice is still a lattice.
+Chance: 12–34 in every direction. The lattice: 1.3–2.3, but 23.5 along two rows. $R_2$: a few rays up to 19. The
+sunflower: 5–13, almost a circle, as the golden angle keeps turning its rows. The more even a set, the more its
+preferred directions show.
 
 ## 10. What none of the models can do
 
-All the surfaces of this article are good at one thing: roughness of a given height, width and smoothness, the same
-everywhere and in every direction. Real surfaces are more complex, and here is what none of our models achieved.
+Our surfaces give roughness with a set height, width and smoothness, the same everywhere. What they cannot do:
 
-1. **Asymmetric heights.** All fields here are Gaussian, their hills and pits are mirror images. Mountains have sharp
-   peaks and gentle valleys, lapped metal the opposite: flat plateaus and rare scratches. The spectrum does not set the
-   skew of the heights.
-2. **Shapes.** The spectrum sets only the covariance. Ridges, river beds, cracks and edges rest on phases that agree,
-   and we shuffle them (§7). Two surfaces with one spectrum can look quite different.
-3. **Different roughness in different places.** Our knobs are the same over the whole surface. A real mountain has
-   smooth valleys and rough slopes, and the Earth itself is not stationary.
-4. **Different scales.** Our smoothness $\nu$ is one for all scales, while the exponent of real terrain changes with
-   the scale and even with the height.
-5. **Curvature.** On the sphere and the dish the distances were measured in straight lines. When $\ell$ is comparable
-   to the radius, that is another model, and which covariances are allowed on a sphere at all is decided by a theory of
-   its own (I. Schoenberg, 1942).
-6. **Theorems for quasi-random surfaces.** For points we have a theorem: the discrepancy is at most $c\log N$. For the
-   quasi-random surface of §7 there is no such theorem: we only checked that the spectrum is exact and the caps are
-   alike. How even a deterministic surface with a given spectrum can be is an open question for us. There are also
-   higher-dimensional generalisations of the three-distance theorem (A. Haynes and J. Marklof, 2020), but they are
-   built in a more complex way than the golden stacks.
-7. **Motion.** Ripples on the sea are noise that changes continuously in time, and neighbouring moments are tied just
-   as neighbouring points are. All our fields are frozen. A field in space and time is built by the same recipe
-   (frequencies in time join the frequencies in space), but its spectrum is decided by the physics of waves, not by
-   statistics.
+1. **Asymmetric heights.** Gaussian hills and pits are mirror images; mountains have sharp peaks, lapped metal
+   plateaus.
+2. **Shapes.** Ridges and cracks rest on coordinated phases, and we shuffle them (§7).
+3. **Different roughness in different places**: one set of knobs for the whole surface.
+4. **Different scales**: one $\nu$, while the exponent of real relief changes with scale.
+5. **Curvature**: with $\ell$ comparable to the radius one needs the theory of covariances on a sphere (I. Schoenberg,
+   1942).
+6. **Theorems**: the quasi-random surface of §7 has no analogue of $c\log N$; the higher-dimensional three distances
+   (A. Haynes, J. Marklof, 2020) are harder than the stacks.
+7. **Motion**: ripples on the sea change in time; the recipe is the same (frequencies in time), but the spectrum is set
+   by the physics of waves.
 
 ## 11. What to choose
 
@@ -811,29 +662,12 @@ everywhere and in every direction. Real surfaces are more complex, and here is w
 
 ## 12. History
 
-**Weyl, 1916.** Hermann Weyl proved that $\mathrm{frac}(k\alpha)$ fills a segment evenly for any irrational $\alpha$,
-and pairs and triples of such numbers fill a square and a cube when the steps are independent over the rationals. The
-same paper has Weyl's criterion from §2 and the evenness of $\mathrm{frac}(k^2\alpha)$, on which the phases of §7 rest.
-
-**Roth, 1954; Schmidt, 1972.** Klaus Roth showed that no $N$ points in a square can be more even than a certain limit;
-Wolfgang Schmidt sharpened the limit to $c\log N$, and the Fibonacci lattice reaches it.
-
-**Lattices, 1959–1966.** Nikolai Korobov (1959) and Edmund Hlawka (1962) proposed computing integrals over "good
-lattices" instead of random points. Stanisław Zaremba showed in 1966 that the Fibonacci lattice in a square is one of
-the best.
-
-**Sequences, 1960–1967.** John Halton (1960) extended the halving of §1 to several axes with different bases, Ilya
-Sobol (1967) built sequences that are still the standard of quasi-Monte Carlo. In 2018 Martin Roberts noticed that $d$
-dimensions need just one number, the root of $x^{d+1} = x + 1$, and called the resulting sequence $R_d$.
-
-**Random fields, 1954–1974.** Peter Whittle (1954) studied stationary processes in the plane and linked Markov fields
-on a grid with continuous ones. Bertil Matérn, in his 1960 thesis on forest plots, proposed a family of covariances with
-three parameters. Masanobu Shinozuka (1971) built random surfaces as sums of cosines for strength calculations, and
-Julian Besag (1974) gave a general theory of Markov fields on a grid.
-
-**Computer graphics, 1985.** Ken Perlin invented the noise that still draws clouds, marble and mountains; it won him a
-technical Academy Award in 1997. A sum of several copies of Perlin noise at different scales has the same power-law
-spectrum as the field $H$.
+**Weyl, 1916**: uniformity of $\mathrm{frac}(k\alpha)$, of pairs and triples of such numbers, the criterion of §2 and
+$\mathrm{frac}(k^2\alpha)$ for the phases of §7. **Roth, 1954; Schmidt, 1972**: the limit of evenness $c\log N$,
+reached by the Fibonacci lattice. **Lattices**: N. Korobov (1959), E. Hlawka (1962), S. Zaremba (1966). **Sequences**:
+J. Halton (1960), I. Sobol (1967), M. Roberts (2018, $R_d$ from the root of $x^{d+1} = x + 1$). **Random fields**:
+P. Whittle (1954), B. Matérn (1960), M. Shinozuka (1971, sums of cosines), J. Besag (1974). **Graphics**: K. Perlin's
+noise (1985, an Oscar in 1997) has the same power spectrum as the field $H$.
 
 ## References
 
