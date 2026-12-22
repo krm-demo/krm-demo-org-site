@@ -86,6 +86,55 @@ $$
 
 This is the sampling theorem of Whittaker, Kotelnikov and Shannon. The next note, [How many dots does it take to draw the Earth?](sampling.en.md), proves it and follows it from the line to a ring, a plane and a sphere, with the history of the people behind it.
 
+### 1.3 The truncated DFT is the best approximation
+
+Keep only $K$ of the $N$ frequencies and try to approximate the signal by a sum of these harmonics. Which coefficients make the sum of squared errors smallest? The very same ones as in the full DFT.
+
+> **Theorem.** Let $\mathcal K$ be any set of frequencies from $0, \dots, N-1$. Among all sums $s_n = \sum_{k\in\mathcal K} c_k\,\omega^{kn}$ the error $\sum_n\lvert x_n - s_n\rvert^2$ is minimised by a single set of coefficients
+> $$c_k = \frac{X_k}{N}, \qquad\text{and then}\qquad \sum_{n=0}^{N-1}\lvert x_n - s_n\rvert^2 = \frac1N\sum_{k\notin\mathcal K}\lvert X_k\rvert^2 .$$
+
+<details markdown="1">
+<summary>Proof</summary>
+
+By the inversion formula the DFT of $s_n$ equals $N c_k$ for $k\in\mathcal K$ and zero for the other $k$. Apply Parseval's identity to the difference $x_n - s_n$:
+
+$$
+\sum_n\lvert x_n - s_n\rvert^2 = \frac1N\sum_{k\in\mathcal K}\lvert X_k - Nc_k\rvert^2 + \frac1N\sum_{k\notin\mathcal K}\lvert X_k\rvert^2 .
+$$
+
+The second term does not depend on $c_k$; the first is non-negative and vanishes only at $c_k = X_k/N$.
+</details>
+
+This is least squares with no system of equations to solve: harmonics are orthogonal on a uniform grid. The general case, where there is a system, and the proof of the minimum for it are in [§0 of the article on Chebyshev polynomials](chebyshev.en.md#s0).
+
+- **The error is the energy of the dropped frequencies.** It is best to keep the frequencies with the largest $\lvert X_k\rvert$. Lossy compression rests on this ([§4](#s4)).
+- **Add a frequency, and the old coefficients stay the same.** One FFT is enough for all sets $\mathcal K$ at once.
+- **A real signal.** Take the frequencies in pairs $k$ and $N-k$; the sum is then real too.
+- **The minimum is at the grid points.** It promises nothing between the samples if the signal contains frequencies of $f_s/2$ or above.
+
+```python
+import numpy as np
+
+N, M = 32, 3
+t = np.arange(N) / N                                    # one period, N equally spaced samples
+rng = np.random.default_rng(1)
+x = np.exp(np.sin(2*np.pi*t)) + rng.normal(0, 0.1, N)   # a periodic signal plus noise
+
+k = np.arange(-M, M + 1)                                # keep 7 frequencies out of 32
+X = np.fft.fft(x)
+c = X[k] / N                                            # the theorem: just cut the spectrum
+
+A = np.exp(2j*np.pi * np.outer(t, k))                   # the same fit by general least squares
+c_ls = np.linalg.lstsq(A, x, rcond=None)[0]
+
+error = np.sum(np.abs(x - A @ c)**2)
+dropped = (np.sum(np.abs(X)**2) - np.sum(np.abs(X[k])**2)) / N
+print(f"{np.max(np.abs(c - c_ls)):.0e}  {error:.6f}  {dropped:.6f}")
+# 1e-15  0.222832  0.222832
+```
+
+Seven frequencies out of 32: the coefficients agree with general least squares, and the error with the energy of the dropped frequencies.
+
 ## 2. The FFT: halve, transform, combine
 
 > **Theorem.** Let $N$ be even. Let $E$ be the DFT, of length $N/2$, of the even-numbered samples $x_0, x_2, \dots$ and $O$ that of the odd-numbered samples $x_1, x_3, \dots$. Then for $0 \le k < N/2$

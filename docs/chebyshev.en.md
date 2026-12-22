@@ -14,6 +14,34 @@ $$
 
 chosen by least squares: minimise $\sum_i \bigl(y_i - \sum_k c_k \phi_k(x_i)\bigr)^2$. With the $N\times K$ matrix $A_{ik} = \phi_k(x_i)$ this is $\min_c \lVert y - Ac \rVert_2$, solved by the normal equations $A^{\mathsf T}A\,c = A^{\mathsf T}y$ (or, more stably, by a QR factorisation of $A$).
 
+> **Why this is the minimum.** If $\hat c$ solves the normal equations, then for every shift $h$
+> $$\lVert y - A(\hat c + h)\rVert^2 = \lVert y - A\hat c\rVert^2 + \lVert Ah\rVert^2 .$$
+> No other point is better. If the columns of $A$ are linearly independent, every other point is strictly worse, and the minimum is unique.
+
+<details markdown="1">
+<summary>Proof, in two ways</summary>
+
+Let $S(c) = \lVert y - Ac\rVert^2$. Its gradient $\nabla S(c) = 2A^{\mathsf T}(Ac - y)$ is zero exactly when the normal equations hold. But a zero gradient is not yet a minimum: $u^2 - v^2$ has a saddle at zero.
+
+*Comparison with any other point.* Let $r = y - A\hat c$ be the vector of errors. The normal equations say that $A^{\mathsf T}r = 0$. Therefore
+
+$$
+S(\hat c + h) = \lVert r - Ah\rVert^2 = \lVert r\rVert^2 - 2\,h^{\mathsf T}\underbrace{A^{\mathsf T}r}_{=\,0} + \lVert Ah\rVert^2 = S(\hat c) + \lVert Ah\rVert^2 .
+$$
+
+The equality $S(\hat c + h) = S(\hat c)$ requires $Ah = 0$, and for independent columns that means $h = 0$. Geometrically this is the Pythagorean theorem: $r$ is perpendicular to every column of $A$, and $A\hat c$ is the projection of $y$ onto their span.
+
+*Through the Hessian matrix.* It is constant: $H = 2A^{\mathsf T}A$. For independent columns $h^{\mathsf T}Hh = 2\lVert Ah\rVert^2 > 0$ for all $h \ne 0$, so $H$ is positive definite. The function $S$ is quadratic, so its Taylor formula stops at the second term and is exact for every $h$, not only a small one:
+
+$$
+S(\hat c + h) = S(\hat c) + \underbrace{\nabla S(\hat c)^{\mathsf T}h}_{=\,0} + \tfrac12\,h^{\mathsf T}Hh > S(\hat c), \qquad h \ne 0 .
+$$
+
+So the minimum is not only local but global. Both ways say the same thing: $\tfrac12 h^{\mathsf T}Hh = \lVert Ah\rVert^2$.
+</details>
+
+If the columns $a_k$ of $A$ are orthogonal as well, there is no system to solve: each parameter is found on its own, $\hat c_k = a_k^{\mathsf T}y / \lVert a_k\rVert^2$. Below this happens twice: on the interval ([§1.4](#s1-4)) and on the circle ([§2](#s2)).
+
 Two choices are ours: the **functions** $\phi_k$ and, sometimes, the **points** $x_i$. They do different jobs and are easy to mix up, so we start by separating them.
 
 ## 1. The interval $[-1, 1]$: Chebyshev polynomials and Chebyshev points
@@ -178,6 +206,8 @@ $$
 
 with equality only for $t = S_Mf$. The error formula is Parseval's identity applied to $f - S_Mf = \sum_{m>M}(\dots)$.
 </details>
+
+The same holds for $N$ samples: the truncated DFT gives the smallest sum of squared errors at the grid points ([§1.3 of the note on the DFT](fft.en.md#s1-3)).
 
 **How fast do the coefficients fall off?** "Smooth implies exponential decay" is a common shorthand, and it is too strong. The precise statements:
 
