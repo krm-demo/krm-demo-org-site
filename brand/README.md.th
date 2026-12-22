@@ -36,7 +36,7 @@ preview, the card of a link in chats and social networks (Settings → Social pr
 
 | File | What it is |
 |---|---|
-| [`brand.json`](brand.json) | colors, shapes, sizes, and every place: a sign (`dash`, `tilde`, `plus`, `star`, `prompt`, `check`, `lens`, `eye`) or a word; `repos`: which icons each repository uses |
+| [`brand.json`](brand.json) | colors, shapes, sizes, and every place: a sign (`dash`, `tilde`, `plus`, `star`, `prompt`, `check`, `lens`, `eye`, `book`) or a word; `repos`: which icons each repository uses |
 | [`icon.svg.th`](icon.svg.th) | the logo as a Thymeleaf fragment; a natural template: opened as it is, it shows the plain `&#91;( - )]` |
 | [`one.svg.th`](one.svg.th), [`icons.svg.th`](icons.svg.th), [`matrix.svg.th`](matrix.svg.th), [`index.html.th`](index.html.th), [`README.md.th`](README.md.th) | one icon, the sprite, the matrix, the page, this file |
 | [`make-icons.sh`](make-icons.sh) | runs th-tool for all of them (`BG=none` for a transparent background, for one run) |

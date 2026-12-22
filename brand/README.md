@@ -21,6 +21,7 @@ The files are in [`site/brand/`](../site/brand/), published as a page:
 | `icon-visits` | <img src="../site/brand/icon-visits-rounded.svg" height="48" alt="icon-visits-rounded"> | <img src="../site/brand/icon-visits-circle.svg" height="48" alt="icon-visits-circle"> | <img src="../site/brand/icon-visits-square.svg" height="48" alt="icon-visits-square"> | ai-sites-visits: README |
 | `icon-photo` | <img src="../site/brand/icon-photo-rounded.svg" height="48" alt="icon-photo-rounded"> | <img src="../site/brand/icon-photo-circle.svg" height="48" alt="icon-photo-circle"> | <img src="../site/brand/icon-photo-square.svg" height="48" alt="icon-photo-square"> | photo-retouch (private): README |
 | `icon-gh` | <img src="../site/brand/icon-gh-rounded.svg" height="48" alt="icon-gh-rounded"> | <img src="../site/brand/icon-gh-circle.svg" height="48" alt="icon-gh-circle"> | <img src="../site/brand/icon-gh-square.svg" height="48" alt="icon-gh-square"> | gh-ops: README |
+| `icon-book` | <img src="../site/brand/icon-book-rounded.svg" height="48" alt="icon-book-rounded"> | <img src="../site/brand/icon-book-circle.svg" height="48" alt="icon-book-circle"> | <img src="../site/brand/icon-book-square.svg" height="48" alt="icon-book-square"> | ai-litres: README |
 | `icon-krm-demo` | <img src="../site/brand/icon-krm-demo-rounded.svg" height="48" alt="icon-krm-demo-rounded"> |  | <img src="../site/brand/icon-krm-demo-square.svg" height="48" alt="icon-krm-demo-square"> | social preview: krm-demo.org and the krm-demo repositories (the main logo, as icon-github) |
 | `icon-th-tool` | <img src="../site/brand/icon-th-tool-rounded.svg" height="48" alt="icon-th-tool-rounded"> |  | <img src="../site/brand/icon-th-tool-square.svg" height="48" alt="icon-th-tool-square"> | social preview: th-tool-native |
 | `icon-core-utils` | <img src="../site/brand/icon-core-utils-rounded.svg" height="48" alt="icon-core-utils-rounded"> |  | <img src="../site/brand/icon-core-utils-square.svg" height="48" alt="icon-core-utils-square"> | social preview: core-utils |
@@ -34,6 +35,7 @@ The files are in [`site/brand/`](../site/brand/), published as a page:
 | `icon-npm-native` | <img src="../site/brand/icon-npm-native-rounded.svg" height="48" alt="icon-npm-native-rounded"> |  | <img src="../site/brand/icon-npm-native-square.svg" height="48" alt="icon-npm-native-square"> | social preview: npm-native |
 | `icon-pypi-native` | <img src="../site/brand/icon-pypi-native-rounded.svg" height="48" alt="icon-pypi-native-rounded"> |  | <img src="../site/brand/icon-pypi-native-square.svg" height="48" alt="icon-pypi-native-square"> | social preview: pypi-native |
 | `icon-gh-ops` | <img src="../site/brand/icon-gh-ops-rounded.svg" height="48" alt="icon-gh-ops-rounded"> |  | <img src="../site/brand/icon-gh-ops-square.svg" height="48" alt="icon-gh-ops-square"> | social preview: gh-ops |
+| `icon-ai-litres` | <img src="../site/brand/icon-ai-litres-rounded.svg" height="48" alt="icon-ai-litres-rounded"> |  | <img src="../site/brand/icon-ai-litres-square.svg" height="48" alt="icon-ai-litres-square"> | social preview: ai-litres |
 
 ## Where each repository uses them
 
@@ -57,6 +59,7 @@ preview, the card of a link in chats and social networks (Settings → Social pr
 | [`photo-retouch`](https://github.com/krm-demo/photo-retouch) (private) | <img src="../site/brand/icon-photo-rounded.svg" height="32" alt="icon-photo-rounded"> `icon-photo` | <img src="../site/brand/icon-photo-retouch-rounded.svg" height="32" alt="icon-photo-retouch-rounded"> `icon-photo-retouch-rounded-1280x640.png` | private.krm-demo.org/photo-retouch |
 | [`krm-demo-org-tips`](https://github.com/krm-demo/krm-demo-org-tips) (private) | <img src="../site/brand/icon-tips-rounded.svg" height="32" alt="icon-tips-rounded"> `icon-tips` | <img src="../site/brand/icon-krm-demo-org-tips-rounded.svg" height="32" alt="icon-krm-demo-org-tips-rounded"> `icon-krm-demo-org-tips-rounded-1280x640.png` | nowhere on the site: the inbox of tips |
 | [`gh-ops`](https://github.com/krm-demo/gh-ops) | <img src="../site/brand/icon-gh-rounded.svg" height="32" alt="icon-gh-rounded"> `icon-gh` | <img src="../site/brand/icon-gh-ops-rounded.svg" height="32" alt="icon-gh-ops-rounded"> `icon-gh-ops-rounded-1280x640.png` | not linked from the site yet (scripts and skills for GitHub) |
+| [`ai-litres`](https://github.com/krm-demo/ai-litres) | <img src="../site/brand/icon-book-rounded.svg" height="32" alt="icon-book-rounded"> `icon-book` | <img src="../site/brand/icon-ai-litres-rounded.svg" height="32" alt="icon-ai-litres-rounded"> `icon-ai-litres-rounded-1280x640.png` | not linked from the site yet (a personal library over REST and MCP) |
 
 ## Files of each icon
 
@@ -71,7 +74,7 @@ preview, the card of a link in chats and social networks (Settings → Social pr
 
 | File | What it is |
 |---|---|
-| [`brand.json`](brand.json) | colors, shapes, sizes, and every place: a sign (`dash`, `tilde`, `plus`, `star`, `prompt`, `check`, `lens`, `eye`) or a word; `repos`: which icons each repository uses |
+| [`brand.json`](brand.json) | colors, shapes, sizes, and every place: a sign (`dash`, `tilde`, `plus`, `star`, `prompt`, `check`, `lens`, `eye`, `book`) or a word; `repos`: which icons each repository uses |
 | [`icon.svg.th`](icon.svg.th) | the logo as a Thymeleaf fragment; a natural template: opened as it is, it shows the plain `&#91;( - )]` |
 | [`one.svg.th`](one.svg.th), [`icons.svg.th`](icons.svg.th), [`matrix.svg.th`](matrix.svg.th), [`index.html.th`](index.html.th), [`README.md.th`](README.md.th) | one icon, the sprite, the matrix, the page, this file |
 | [`make-icons.sh`](make-icons.sh) | runs th-tool for all of them (`BG=none` for a transparent background, for one run) |

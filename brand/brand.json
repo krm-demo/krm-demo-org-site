@@ -18,7 +18,8 @@
     { "repo": "ai-sites-visits",   "icon": "visits", "preview": "ai-sites-visits",   "seen": "krm-demo.org: page-refresh, visit-counter, the visits page" },
     { "repo": "photo-retouch",     "icon": "photo",  "preview": "photo-retouch",     "seen": "private.krm-demo.org/photo-retouch", "private": true },
     { "repo": "krm-demo-org-tips", "icon": "tips",   "preview": "krm-demo-org-tips", "seen": "nowhere on the site: the inbox of tips", "private": true },
-    { "repo": "gh-ops",            "icon": "gh",     "preview": "gh-ops",            "seen": "not linked from the site yet (scripts and skills for GitHub)" }
+    { "repo": "gh-ops",            "icon": "gh",     "preview": "gh-ops",            "seen": "not linked from the site yet (scripts and skills for GitHub)" },
+    { "repo": "ai-litres",         "icon": "book",   "preview": "ai-litres",         "seen": "not linked from the site yet (a personal library over REST and MCP)" }
   ],
   "variants": [
     { "name": "github",     "sign": "dash",   "color": "#8fc1ff", "use": "GitHub profile of krm-demo; the favicon of krm-demo.org" },
@@ -32,6 +33,7 @@
     { "name": "visits",     "sign": "eye",    "color": "#81E6D9", "use": "ai-sites-visits: README" },
     { "name": "photo",      "sign": "lens",   "color": "#F687B3", "use": "photo-retouch (private): README" },
     { "name": "gh",         "word": "gh",         "color": "#3FB950", "wordSize": 270, "wordFit": 320, "use": "gh-ops: README" },
+    { "name": "book",       "sign": "book",   "color": "#C5F04A", "use": "ai-litres: README" },
     { "name": "krm-demo",   "sign": "dash",       "color": "#8fc1ff", "wide": true, "use": "social preview: krm-demo.org and the krm-demo repositories (the main logo, as icon-github)" },
     { "name": "th-tool",    "word": "th-tool",    "color": "#B794F4", "wide": true, "use": "social preview: th-tool-native" },
     { "name": "core-utils", "word": "cu",         "color": "#ffffff", "wide": true, "use": "social preview: core-utils" },
@@ -44,6 +46,7 @@
     { "name": "linux-native",      "word": "linux",   "color": "#B794F4", "wide": true, "use": "social preview: linux-native" },
     { "name": "npm-native",        "word": "npm",     "color": "#FF6B6B", "wide": true, "use": "social preview: npm-native" },
     { "name": "pypi-native",       "word": "pypi",    "color": "#FFD43B", "wide": true, "use": "social preview: pypi-native" },
-    { "name": "gh-ops",            "word": "gh",      "color": "#3FB950", "wordSize": 270, "wordFit": 320, "wide": true, "use": "social preview: gh-ops" }
+    { "name": "gh-ops",            "word": "gh",      "color": "#3FB950", "wordSize": 270, "wordFit": 320, "wide": true, "use": "social preview: gh-ops" },
+    { "name": "ai-litres",         "sign": "book",    "color": "#C5F04A", "wide": true, "use": "social preview: ai-litres" }
   ]
 }
