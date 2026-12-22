@@ -92,6 +92,10 @@ Every Fibonacci number is about $\varphi$ times the one before it, and the furth
 
 $$\frac{F_{n+1}}{F_n} = \varphi + \frac{(-\alpha)^n}{F_n} \;\longrightarrow\; \varphi \qquad (n \to \infty).$$
 
+The term added to $\varphi$ tends to zero because $0 < \alpha < 1$ and $F_n \ge 1$:
+
+$$\left|\frac{(-\alpha)^n}{F_n}\right| \le \alpha^n \;\longrightarrow\; 0.$$
+
 For example, $\frac{F_{11}}{F_{10}} = \frac{89}{55} \approx 1.61818$, which differs from $\varphi$ by
 $\alpha^{10}/55 \approx 0.00015$.
 
@@ -103,8 +107,7 @@ $1 - \varphi = -\alpha$ and $\alpha\varphi = 1$:
 $$d_n = F_n + F_{n-1} - \varphi F_n = F_{n-1} - \alpha F_n = -\alpha\,(F_n - \varphi F_{n-1}) = -\alpha\, d_{n-1}.$$
 
 Every step multiplies $d_n$ by $-\alpha$, and $d_0 = F_1 - \varphi F_0 = 1$, so $d_n = (-\alpha)^n$. Divide
-$F_{n+1} - \varphi F_n = (-\alpha)^n$ by $F_n$ to get the formula. Since $\alpha < 1$ and $F_n \ge 1$, the extra term
-$(-\alpha)^n / F_n$ tends to zero. ∎
+$F_{n+1} - \varphi F_n = (-\alpha)^n$ by $F_n$ to get the formula; the limit follows from the bound above. ∎
 
 </details>
 

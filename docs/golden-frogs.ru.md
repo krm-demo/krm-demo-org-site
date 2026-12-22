@@ -92,6 +92,10 @@ $1, \alpha, \alpha^2, \dots$ без конца.
 
 $$\frac{F_{n+1}}{F_n} = \varphi + \frac{(-\alpha)^n}{F_n} \;\longrightarrow\; \varphi \qquad (n \to \infty).$$
 
+Добавка к $\varphi$ стремится к нулю, потому что $0 < \alpha < 1$ и $F_n \ge 1$:
+
+$$\left|\frac{(-\alpha)^n}{F_n}\right| \le \alpha^n \;\longrightarrow\; 0.$$
+
 Например, $\frac{F_{11}}{F_{10}} = \frac{89}{55} \approx 1{,}61818$: от $\varphi$ это отличается на
 $\alpha^{10}/55 \approx 0{,}00015$.
 
@@ -103,8 +107,7 @@ $1 - \varphi = -\alpha$ и $\alpha\varphi = 1$:
 $$d_n = F_n + F_{n-1} - \varphi F_n = F_{n-1} - \alpha F_n = -\alpha\,(F_n - \varphi F_{n-1}) = -\alpha\, d_{n-1}.$$
 
 На каждом шаге $d_n$ умножается на $-\alpha$, а $d_0 = F_1 - \varphi F_0 = 1$, поэтому $d_n = (-\alpha)^n$. Делим
-$F_{n+1} - \varphi F_n = (-\alpha)^n$ на $F_n$ и получаем формулу. Так как $\alpha < 1$ и $F_n \ge 1$, добавка
-$(-\alpha)^n / F_n$ стремится к нулю. ∎
+$F_{n+1} - \varphi F_n = (-\alpha)^n$ на $F_n$ и получаем формулу, а предел следует из оценки выше. ∎
 
 </details>
 
