@@ -563,7 +563,7 @@ print(f"ways to roll 35: {round(p[35] * 6**d)}")
 Спектр суммы независимых величин — произведение спектров, а деление величины на $\sqrt n$ растягивает спектр: отсюда $\varphi(t/\sqrt n)^n$. Разложим $\varphi$ около нуля: $\varphi(0) = 1$, $\varphi'(0) = -\mathrm{i}\,\mathbb E X_1 = 0$, $\varphi''(0) = -\mathbb E X_1^2 = -\sigma^2$, поэтому $\varphi(s) = 1 - \sigma^2s^2/2 + o(s^2)$. Тогда
 
 $$
-\varphi(t/\sqrt n)^n = \Bigl(1 - \frac{\sigma^2t^2}{2n} + o\bigl(\tfrac1n\bigr)\Bigr)^n \to e^{-\sigma^2t^2/2} .
+\lim_{n\to\infty}\varphi(t/\sqrt n)^n = \lim_{n\to\infty}\Bigl(1 - \frac{\sigma^2t^2}{2n} + o\bigl(\tfrac1n\bigr)\Bigr)^n = e^{-\sigma^2t^2/2} .
 $$
 
 Что из сходимости спектров следует сходимость самих распределений, утверждает теорема Леви о непрерывности; её доказательство мы опускаем.

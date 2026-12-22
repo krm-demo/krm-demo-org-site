@@ -77,7 +77,17 @@ $$
 2\pi\,\big(1 - e^{-R^2/2}\big) \le I(R)^2 \le 2\pi\,\big(1 - e^{-R^2}\big).
 $$
 
-As $R \to \infty$, both bounds tend to $2\pi$, so $I(R)^2 \to 2\pi$ and $I = \lim I(R) = \sqrt{2\pi}$.
+Both bounds have the same limit:
+
+$$
+\lim_{R\to\infty} 2\pi\,\big(1 - e^{-R^2/2}\big) = \lim_{R\to\infty} 2\pi\,\big(1 - e^{-R^2}\big) = 2\pi .
+$$
+
+The square is squeezed between them, so
+
+$$
+\lim_{R\to\infty} I(R)^2 = 2\pi, \qquad I = \lim_{R\to\infty} I(R) = \sqrt{2\pi} .
+$$
 </details>
 
 ## 2. Normalisation and relatives

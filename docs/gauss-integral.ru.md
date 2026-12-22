@@ -77,7 +77,17 @@ $$
 2\pi\,\big(1 - e^{-R^2/2}\big) \le I(R)^2 \le 2\pi\,\big(1 - e^{-R^2}\big).
 $$
 
-При $R \to \infty$ обе границы стремятся к $2\pi$, значит, $I(R)^2 \to 2\pi$ и $I = \lim I(R) = \sqrt{2\pi}$.
+У обеих границ один и тот же предел:
+
+$$
+\lim_{R\to\infty} 2\pi\,\big(1 - e^{-R^2/2}\big) = \lim_{R\to\infty} 2\pi\,\big(1 - e^{-R^2}\big) = 2\pi .
+$$
+
+Квадрат зажат между ними, значит,
+
+$$
+\lim_{R\to\infty} I(R)^2 = 2\pi, \qquad I = \lim_{R\to\infty} I(R) = \sqrt{2\pi} .
+$$
 </details>
 
 ## 2. Нормировка и родственники

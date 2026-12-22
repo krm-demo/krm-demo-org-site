@@ -563,7 +563,7 @@ There is nothing special about dice. Subtract the mean, and almost any spectrum 
 The spectrum of a sum of independent variables is the product of their spectra, and dividing a variable by $\sqrt n$ stretches its spectrum: hence $\varphi(t/\sqrt n)^n$. Expand $\varphi$ near zero: $\varphi(0) = 1$, $\varphi'(0) = -\mathrm{i}\,\mathbb E X_1 = 0$, $\varphi''(0) = -\mathbb E X_1^2 = -\sigma^2$, so $\varphi(s) = 1 - \sigma^2s^2/2 + o(s^2)$. Then
 
 $$
-\varphi(t/\sqrt n)^n = \Bigl(1 - \frac{\sigma^2t^2}{2n} + o\bigl(\tfrac1n\bigr)\Bigr)^n \to e^{-\sigma^2t^2/2} .
+\lim_{n\to\infty}\varphi(t/\sqrt n)^n = \lim_{n\to\infty}\Bigl(1 - \frac{\sigma^2t^2}{2n} + o\bigl(\tfrac1n\bigr)\Bigr)^n = e^{-\sigma^2t^2/2} .
 $$
 
 That convergence of the spectra implies convergence of the distributions themselves is Lévy's continuity theorem, whose proof we skip.
