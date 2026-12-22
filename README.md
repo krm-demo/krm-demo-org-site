@@ -95,6 +95,8 @@ Sources of https://krm-demo.org.
 - `drafts/` — material being prepared; not part of the site.
 - `.github/workflows/pages.yml` — preview: every push to `main` → GitHub Pages.
 - `.github/workflows/release-aws-s3.yml` — release: every `v*` tag → AWS S3 bucket `krm-demo.org`, then clears the CloudFront cache.
+- `.github/workflows/check.yml` — every pull request: the preview build without publishing; the pages are kept as an artifact for one day, only when it fails.
+- `.github/workflows/clean-artifacts.yml` — a closed pull request: deletes the artifacts of its branch.
 - `.github/workflows/check-site.yml` — manual check of HTTPS, redirects and pages through CloudFront (Actions → Run workflow).
 
 ## Build info in the footer
