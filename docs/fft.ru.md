@@ -42,6 +42,25 @@ $$
 *Парсеваль.* $\sum_k\lvert X_k\rvert^2 = \sum_k\sum_n\sum_m x_n\overline{x_m}\,\omega^{-k(n-m)} = N\sum_n\lvert x_n\rvert^2$ по тому же факту.
 </details>
 
+**То же матрицей.** Определение — это умножение на матрицу $W$ размера $N\times N$, коротко $X = Wx$. Строка отвечает частоте $k$, столбец — отсчёту $n$:
+
+$$
+\underbrace{\begin{pmatrix} X_0\\ X_1\\ X_2\\ \vdots\\ X_k\\ \vdots\\ X_{N-1} \end{pmatrix}}_{X}
+=
+\underbrace{\begin{pmatrix}
+1 & 1 & 1 & \cdots & 1 & \cdots & 1\\
+1 & \omega^{-1} & \omega^{-2} & \cdots & \omega^{-n} & \cdots & \omega^{-(N-1)}\\
+1 & \omega^{-2} & \omega^{-4} & \cdots & \omega^{-2n} & \cdots & \omega^{-2(N-1)}\\
+\vdots & \vdots & \vdots & & \vdots & & \vdots\\
+1 & \omega^{-k} & \omega^{-2k} & \cdots & \omega^{-kn} & \cdots & \omega^{-k(N-1)}\\
+\vdots & \vdots & \vdots & & \vdots & & \vdots\\
+1 & \omega^{-(N-1)} & \omega^{-2(N-1)} & \cdots & \omega^{-(N-1)n} & \cdots & \omega^{-(N-1)^2}
+\end{pmatrix}}_{W}
+\underbrace{\begin{pmatrix} x_0\\ x_1\\ x_2\\ \vdots\\ x_n\\ \vdots\\ x_{N-1} \end{pmatrix}}_{x}
+$$
+
+В ней $N^2$ чисел — отсюда и $N^2$ операций. Обращение тоже записывается коротко: $x = \frac1N W^*X$, где $W^*$ — транспонированная матрица с сопряжёнными элементами.
+
 Значит, ничего не теряется и ничего не добавляется. Числа $X_k$ — те же данные в других координатах: вместо «значения в момент $n$» они дают «количество частоты $k$».
 
 ### 1.1 Как читать результат
@@ -85,6 +104,85 @@ x(t) = \sum_{n=-\infty}^{\infty} x(n\Delta)\,\mathrm{sinc}\left(\frac{t - n\Delt
 $$
 
 Это теорема отсчётов Уиттекера, Котельникова и Шеннона. Следующая заметка, [Сколько точек нужно, чтобы нарисовать Землю?](sampling.ru.md), доказывает её и проходит с ней от прямой до кольца, плоскости и сферы, с историей людей, которые её нашли.
+
+### 1.3 Обрезанное ДПФ — лучшее приближение
+
+Оставим из $N$ частот только $K$ и попробуем приблизить сигнал суммой этих гармоник. Какие взять коэффициенты, чтобы сумма квадратов ошибок была наименьшей? Те же самые, что и в полном ДПФ.
+
+> **Теорема.** Пусть $\mathcal K$ — любой набор частот из $0, \dots, N-1$. Среди всех сумм $s_n = \sum_{k\in\mathcal K} c_k\,\omega^{kn}$ ошибку $\sum_n\lvert x_n - s_n\rvert^2$ минимизирует единственный набор коэффициентов
+> $$c_k = \frac{X_k}{N}, \qquad\text{и при нём}\qquad \sum_{n=0}^{N-1}\lvert x_n - s_n\rvert^2 = \frac1N\sum_{k\notin\mathcal K}\lvert X_k\rvert^2 .$$
+
+<details markdown="1">
+<summary>Доказательство</summary>
+
+По формуле обращения ДПФ последовательности $s_n$ равно $N c_k$ при $k\in\mathcal K$ и нулю при остальных $k$. Применим равенство Парсеваля к разности $x_n - s_n$:
+
+$$
+\sum_n\lvert x_n - s_n\rvert^2 = \frac1N\sum_{k\in\mathcal K}\lvert X_k - Nc_k\rvert^2 + \frac1N\sum_{k\notin\mathcal K}\lvert X_k\rvert^2 .
+$$
+
+Второе слагаемое от $c_k$ не зависит, а первое неотрицательно и равно нулю только при $c_k = X_k/N$.
+</details>
+
+Это метод наименьших квадратов, в котором не пришлось решать систему уравнений. Пусть $\mathcal K = \{k_1, \dots, k_K\}$. Модель $s = Ac$ в развёрнутом виде:
+
+$$
+\underbrace{\begin{pmatrix} s_0\\ s_1\\ \vdots\\ s_n\\ \vdots\\ s_{N-1} \end{pmatrix}}_{s}
+=
+\underbrace{\begin{pmatrix}
+1 & \cdots & 1 & \cdots & 1\\
+\omega^{k_1} & \cdots & \omega^{k_j} & \cdots & \omega^{k_K}\\
+\vdots & & \vdots & & \vdots\\
+\omega^{k_1n} & \cdots & \omega^{k_jn} & \cdots & \omega^{k_Kn}\\
+\vdots & & \vdots & & \vdots\\
+\omega^{k_1(N-1)} & \cdots & \omega^{k_j(N-1)} & \cdots & \omega^{k_K(N-1)}
+\end{pmatrix}}_{A}
+\underbrace{\begin{pmatrix} c_{k_1}\\ \vdots\\ c_{k_j}\\ \vdots\\ c_{k_K} \end{pmatrix}}_{c}
+$$
+
+Гармоники на равномерной сетке ортогональны, поэтому в нормальных уравнениях $A^*A\,c = A^*x$ слева стоит диагональная матрица, а справа — готовые коэффициенты ДПФ:
+
+$$
+\underbrace{\begin{pmatrix}
+N & 0 & \cdots & 0\\
+0 & N & \cdots & 0\\
+\vdots & \vdots & \ddots & \vdots\\
+0 & 0 & \cdots & N
+\end{pmatrix}}_{A^*A \,=\, N I}
+\underbrace{\begin{pmatrix} c_{k_1}\\ c_{k_2}\\ \vdots\\ c_{k_K} \end{pmatrix}}_{c}
+=
+\underbrace{\begin{pmatrix} X_{k_1}\\ X_{k_2}\\ \vdots\\ X_{k_K} \end{pmatrix}}_{A^*x}
+$$
+
+Каждая строка — отдельное уравнение $N c_k = X_k$. Общий случай, где система есть, и доказательство минимума для него — в [§0 статьи о полиномах Чебышёва](chebyshev.ru.md#s0).
+
+- **Ошибка — это энергия отброшенных частот.** Лучше всего оставлять частоты с наибольшими $\lvert X_k\rvert$. На этом стоит сжатие с потерями ([§4](#s4)).
+- **Добавили частоту — старые коэффициенты не изменились.** Одного БПФ хватает для всех наборов $\mathcal K$ сразу.
+- **Вещественный сигнал.** Частоты берите парами $k$ и $N-k$, тогда и сумма будет вещественной.
+- **Минимум — в точках сетки.** Между отсчётами он ничего не обещает, если в сигнале есть частоты $f_s/2$ и выше.
+
+```python
+import numpy as np
+
+N, M = 32, 3
+t = np.arange(N) / N                                    # one period, N equally spaced samples
+rng = np.random.default_rng(1)
+x = np.exp(np.sin(2*np.pi*t)) + rng.normal(0, 0.1, N)   # a periodic signal plus noise
+
+k = np.arange(-M, M + 1)                                # keep 7 frequencies out of 32
+X = np.fft.fft(x)
+c = X[k] / N                                            # the theorem: just cut the spectrum
+
+A = np.exp(2j*np.pi * np.outer(t, k))                   # the same fit by general least squares
+c_ls = np.linalg.lstsq(A, x, rcond=None)[0]
+
+error = np.sum(np.abs(x - A @ c)**2)
+dropped = (np.sum(np.abs(X)**2) - np.sum(np.abs(X[k])**2)) / N
+print(f"{np.max(np.abs(c - c_ls)):.0e}  {error:.6f}  {dropped:.6f}")
+# 1e-15  0.222832  0.222832
+```
+
+Семь частот из 32: коэффициенты совпали с общим МНК, а ошибка — с энергией отброшенных частот.
 
 ## 2. БПФ: разделить пополам, преобразовать, собрать
 

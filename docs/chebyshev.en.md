@@ -14,6 +14,67 @@ $$
 
 chosen by least squares: minimise $\sum_i \bigl(y_i - \sum_k c_k \phi_k(x_i)\bigr)^2$. With the $N\times K$ matrix $A_{ik} = \phi_k(x_i)$ this is $\min_c \lVert y - Ac \rVert_2$, solved by the normal equations $A^{\mathsf T}A\,c = A^{\mathsf T}y$ (or, more stably, by a QR factorisation of $A$).
 
+A row of $A$ is one measurement, a column is one function:
+
+$$
+\underbrace{\begin{pmatrix} y_1\\ y_2\\ \vdots\\ y_i\\ \vdots\\ y_N \end{pmatrix}}_{y}
+\approx
+\underbrace{\begin{pmatrix}
+\phi_0(x_1) & \phi_1(x_1) & \cdots & \phi_k(x_1) & \cdots & \phi_{K-1}(x_1)\\
+\phi_0(x_2) & \phi_1(x_2) & \cdots & \phi_k(x_2) & \cdots & \phi_{K-1}(x_2)\\
+\vdots & \vdots & & \vdots & & \vdots\\
+\phi_0(x_i) & \phi_1(x_i) & \cdots & \phi_k(x_i) & \cdots & \phi_{K-1}(x_i)\\
+\vdots & \vdots & & \vdots & & \vdots\\
+\phi_0(x_N) & \phi_1(x_N) & \cdots & \phi_k(x_N) & \cdots & \phi_{K-1}(x_N)
+\end{pmatrix}}_{A}
+\underbrace{\begin{pmatrix} c_0\\ c_1\\ \vdots\\ c_k\\ \vdots\\ c_{K-1} \end{pmatrix}}_{c}
+$$
+
+Call the columns $a_0, \dots, a_{K-1}$. The normal equations $A^{\mathsf T}A\,c = A^{\mathsf T}y$ are then a $K\times K$ system made of dot products of the columns:
+
+$$
+\underbrace{\begin{pmatrix}
+a_0^{\mathsf T}a_0 & \cdots & a_0^{\mathsf T}a_k & \cdots & a_0^{\mathsf T}a_{K-1}\\
+\vdots & & \vdots & & \vdots\\
+a_j^{\mathsf T}a_0 & \cdots & a_j^{\mathsf T}a_k & \cdots & a_j^{\mathsf T}a_{K-1}\\
+\vdots & & \vdots & & \vdots\\
+a_{K-1}^{\mathsf T}a_0 & \cdots & a_{K-1}^{\mathsf T}a_k & \cdots & a_{K-1}^{\mathsf T}a_{K-1}
+\end{pmatrix}}_{A^{\mathsf T}A}
+\underbrace{\begin{pmatrix} c_0\\ \vdots\\ c_k\\ \vdots\\ c_{K-1} \end{pmatrix}}_{c}
+=
+\underbrace{\begin{pmatrix} a_0^{\mathsf T}y\\ \vdots\\ a_j^{\mathsf T}y\\ \vdots\\ a_{K-1}^{\mathsf T}y \end{pmatrix}}_{A^{\mathsf T}y}
+$$
+
+Here $a_j^{\mathsf T}a_k = \sum_i \phi_j(x_i)\,\phi_k(x_i)$ and $a_j^{\mathsf T}y = \sum_i \phi_j(x_i)\,y_i$.
+
+> **Why this is the minimum.** If $\hat c$ solves the normal equations, then for every shift $h$
+> $$\lVert y - A(\hat c + h)\rVert^2 = \lVert y - A\hat c\rVert^2 + \lVert Ah\rVert^2 .$$
+> No other point is better. If the columns of $A$ are linearly independent, every other point is strictly worse, and the minimum is unique.
+
+<details markdown="1">
+<summary>Proof, in two ways</summary>
+
+Let $S(c) = \lVert y - Ac\rVert^2$. Its gradient $\nabla S(c) = 2A^{\mathsf T}(Ac - y)$ is zero exactly when the normal equations hold. But a zero gradient is not yet a minimum: $u^2 - v^2$ has a saddle at zero.
+
+*Comparison with any other point.* Let $r = y - A\hat c$ be the vector of errors. The normal equations say that $A^{\mathsf T}r = 0$. Therefore
+
+$$
+S(\hat c + h) = \lVert r - Ah\rVert^2 = \lVert r\rVert^2 - 2\,h^{\mathsf T}\underbrace{A^{\mathsf T}r}_{=\,0} + \lVert Ah\rVert^2 = S(\hat c) + \lVert Ah\rVert^2 .
+$$
+
+The equality $S(\hat c + h) = S(\hat c)$ requires $Ah = 0$, and for independent columns that means $h = 0$. Geometrically this is the Pythagorean theorem: $r$ is perpendicular to every column of $A$, and $A\hat c$ is the projection of $y$ onto their span.
+
+*Through the Hessian matrix.* It is constant: $H = 2A^{\mathsf T}A$. For independent columns $h^{\mathsf T}Hh = 2\lVert Ah\rVert^2 > 0$ for all $h \ne 0$, so $H$ is positive definite. The function $S$ is quadratic, so its Taylor formula stops at the second term and is exact for every $h$, not only a small one:
+
+$$
+S(\hat c + h) = S(\hat c) + \underbrace{\nabla S(\hat c)^{\mathsf T}h}_{=\,0} + \tfrac12\,h^{\mathsf T}Hh > S(\hat c), \qquad h \ne 0 .
+$$
+
+So the minimum is not only local but global. Both ways say the same thing: $\tfrac12 h^{\mathsf T}Hh = \lVert Ah\rVert^2$.
+</details>
+
+If the columns $a_k$ are orthogonal as well, everything off the diagonal of $A^{\mathsf T}A$ is zero, and there is no system to solve: each parameter is found on its own, $\hat c_k = a_k^{\mathsf T}y / \lVert a_k\rVert^2$. Below this happens twice: on the interval ([§1.4](#s1-4)) and on the circle ([§2](#s2)).
+
 Two choices are ours: the **functions** $\phi_k$ and, sometimes, the **points** $x_i$. They do different jobs and are easy to mix up, so we start by separating them.
 
 ## 1. The interval $[-1, 1]$: Chebyshev polynomials and Chebyshev points
@@ -178,6 +239,8 @@ $$
 
 with equality only for $t = S_Mf$. The error formula is Parseval's identity applied to $f - S_Mf = \sum_{m>M}(\dots)$.
 </details>
+
+The same holds for $N$ samples: the truncated DFT gives the smallest sum of squared errors at the grid points ([§1.3 of the note on the DFT](fft.en.md#s1-3)).
 
 **How fast do the coefficients fall off?** "Smooth implies exponential decay" is a common shorthand, and it is too strong. The precise statements:
 
