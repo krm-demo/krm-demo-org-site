@@ -54,7 +54,7 @@ The last line is the ratio of two neighbouring answers. It already agrees with $
 ## 2. The golden ratio: a number whose fractional part is its reciprocal
 
 Why does the ratio of neighbouring Fibonacci numbers tend to $\varphi$? If $F_{n+1}/F_n \to x$, then
-$F_{n+1} = F_n + F_{n-1}$ gives $x = 1 + \frac1x$, that is
+$F_{n+1} = F_n + F_{n-1}$ gives $x = 1 + \frac1x$ (that the limit exists is proved in [§3](#s3)), that is
 
 $$x^2 = x + 1, \qquad \varphi = \frac{1 + \sqrt5}{2} \approx 1.6180339887.$$
 
@@ -88,24 +88,33 @@ every rung is made of its two neighbours with nothing left over.
 
 ## 3. How fast the Fibonacci numbers grow
 
-The Fibonacci numbers grow like the powers of $\varphi$. The exact formula (Binet's):
+Every Fibonacci number is about $\varphi$ times the one before it, and the further you go, the more exactly:
 
-$$F_n = \frac{\varphi^n - (-\alpha)^n}{\sqrt5}.$$
+$$\frac{F_{n+1}}{F_n} = \varphi + \frac{(-\alpha)^n}{F_n} \;\longrightarrow\; \varphi \qquad (n \to \infty).$$
 
-The second term is below $\frac12$ from $n \ge 1$ on and melts away fast, so $F_n$ is simply $\varphi^n / \sqrt5$
-rounded to the nearest integer. For example, $\varphi^{10}/\sqrt5 \approx 55.004$ and $F_{10} = 55$. This is also
-where the $\varphi^N$ calls of the naive recursion come from: their number grows like the Fibonacci numbers
-themselves.
+For example, $\frac{F_{11}}{F_{10}} = \frac{89}{55} \approx 1.61818$, which differs from $\varphi$ by
+$\alpha^{10}/55 \approx 0.00015$.
 
-<details markdown="1"><summary>Proof of Binet's formula</summary>
+<details markdown="1"><summary>Proof</summary>
 
-Both $\varphi$ and $-\alpha = \frac{1 - \sqrt5}{2}$ are roots of $x^2 = x + 1$. So the sequences $\varphi^n$ and
-$(-\alpha)^n$ both follow the rule $L_{n+1} = L_n + L_{n-1}$: multiply $x^2 = x + 1$ by $x^{n-1}$. So does their
-difference divided by $\sqrt5$. Check the start: $n = 0$ gives $0$, $n = 1$ gives
-$\frac{\varphi + \alpha}{\sqrt5} = \frac{\sqrt5}{\sqrt5} = 1$. The same start and the same rule as $F_n$, so
-everything else agrees too. ∎
+Let $d_n = F_{n+1} - \varphi F_n$ and $F_0 = 0$. Substitute $F_{n+1} = F_n + F_{n-1}$ and recall that
+$1 - \varphi = -\alpha$ and $\alpha\varphi = 1$:
+
+$$d_n = F_n + F_{n-1} - \varphi F_n = F_{n-1} - \alpha F_n = -\alpha\,(F_n - \varphi F_{n-1}) = -\alpha\, d_{n-1}.$$
+
+Every step multiplies $d_n$ by $-\alpha$, and $d_0 = F_1 - \varphi F_0 = 1$, so $d_n = (-\alpha)^n$. Divide
+$F_{n+1} - \varphi F_n = (-\alpha)^n$ by $F_n$ to get the formula. Since $\alpha < 1$ and $F_n \ge 1$, the extra term
+$(-\alpha)^n / F_n$ tends to zero. ∎
 
 </details>
+
+The Fibonacci numbers themselves are squeezed between neighbouring powers of $\varphi$:
+
+$$\varphi^{n-2} \le F_n \le \varphi^{n-1} \qquad (n \ge 1).$$
+
+For $n = 1$ and $n = 2$ this is plain, and from there on add two neighbouring inequalities, because
+$\varphi^{n-2} + \varphi^{n-1} = \varphi^n$. This is also where the roughly $\varphi^N$ calls of the
+naive recursion come from: their number grows like the Fibonacci numbers themselves.
 
 ## 4. How to spread tasks over time without peaks
 
@@ -399,9 +408,8 @@ $\frac1\varphi \approx 0.6180340$. In 1609 Kepler wrote that the ratios of neigh
 13, … come closer and closer to the divine proportion, and in 1611, in his treatise on the six-cornered snowflake, he
 linked the sequence to five-petalled flowers.
 
-**Simson, de Moivre, Binet: 1718–1843.** Robert Simson proved in 1753 that the ratio of neighbours tends to $\varphi$.
-The explicit formula of [§3](#s3) was found by Abraham de Moivre in 1718, Euler knew it, and it is named after Jacques
-Binet, who derived it again in 1843.
+**Simson, 1753.** Robert Simson proved that the ratio of neighbours tends to $\varphi$; a short proof is in
+[§3](#s3).
 
 **Names, 1835–1914.** The words "golden section" (der goldene Schnitt) first appear in print in 1835, in a textbook by
 Martin Ohm. In 1854 Adolf Zeising declared the golden section the law of all nature and art, and people have searched
