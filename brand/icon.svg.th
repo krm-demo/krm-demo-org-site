@@ -45,6 +45,9 @@
         <g th:case="'eye'" opacity="0" th:attr="opacity=1" stroke-width="22">
           <path d="M206 256Q256 206 306 256Q256 306 206 256Z"/>
           <circle cx="256" cy="256" r="12" th:attr="fill=${v.color}" fill="#81E6D9"/>
+        </g><g th:case="'book'" opacity="0" stroke-width="18"
+           th:attr="opacity=1, transform=${wide ? 'translate(256 256) scale(1.45) translate(-256 -256)' : null}">
+          <path d="M256 228C242 215 226 211 208 213V289C226 287 242 291 256 304C270 291 286 287 304 289V213C286 211 270 215 256 228V304"/>
         </g>
       </g>
     </g>
