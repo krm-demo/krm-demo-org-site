@@ -42,6 +42,25 @@ $$
 *Parseval.* $\sum_k\lvert X_k\rvert^2 = \sum_k\sum_n\sum_m x_n\overline{x_m}\,\omega^{-k(n-m)} = N\sum_n\lvert x_n\rvert^2$, by the same fact.
 </details>
 
+**The same as a matrix.** The definition is multiplication by the $N\times N$ matrix $W$, in short $X = Wx$. A row belongs to a frequency $k$, a column to a sample $n$:
+
+$$
+\underbrace{\begin{pmatrix} X_0\\ X_1\\ X_2\\ \vdots\\ X_k\\ \vdots\\ X_{N-1} \end{pmatrix}}_{X}
+=
+\underbrace{\begin{pmatrix}
+1 & 1 & 1 & \cdots & 1 & \cdots & 1\\
+1 & \omega^{-1} & \omega^{-2} & \cdots & \omega^{-n} & \cdots & \omega^{-(N-1)}\\
+1 & \omega^{-2} & \omega^{-4} & \cdots & \omega^{-2n} & \cdots & \omega^{-2(N-1)}\\
+\vdots & \vdots & \vdots & & \vdots & & \vdots\\
+1 & \omega^{-k} & \omega^{-2k} & \cdots & \omega^{-kn} & \cdots & \omega^{-k(N-1)}\\
+\vdots & \vdots & \vdots & & \vdots & & \vdots\\
+1 & \omega^{-(N-1)} & \omega^{-2(N-1)} & \cdots & \omega^{-(N-1)n} & \cdots & \omega^{-(N-1)^2}
+\end{pmatrix}}_{W}
+\underbrace{\begin{pmatrix} x_0\\ x_1\\ x_2\\ \vdots\\ x_n\\ \vdots\\ x_{N-1} \end{pmatrix}}_{x}
+$$
+
+It holds $N^2$ numbers, hence the $N^2$ operations. The inversion is short too: $x = \frac1N W^*X$, where $W^*$ is the transposed matrix with conjugated entries.
+
 So nothing is lost and nothing is added. The $X_k$ are the same data in other coordinates: instead of "the value at moment $n$" they give "the amount of frequency $k$".
 
 ### 1.1 Reading the output
@@ -105,7 +124,37 @@ $$
 The second term does not depend on $c_k$; the first is non-negative and vanishes only at $c_k = X_k/N$.
 </details>
 
-This is least squares with no system of equations to solve: harmonics are orthogonal on a uniform grid. The general case, where there is a system, and the proof of the minimum for it are in [§0 of the article on Chebyshev polynomials](chebyshev.en.md#s0).
+This is least squares with no system of equations to solve. Let $\mathcal K = \{k_1, \dots, k_K\}$. The model $s = Ac$ written out:
+
+$$
+\underbrace{\begin{pmatrix} s_0\\ s_1\\ \vdots\\ s_n\\ \vdots\\ s_{N-1} \end{pmatrix}}_{s}
+=
+\underbrace{\begin{pmatrix}
+1 & \cdots & 1 & \cdots & 1\\
+\omega^{k_1} & \cdots & \omega^{k_j} & \cdots & \omega^{k_K}\\
+\vdots & & \vdots & & \vdots\\
+\omega^{k_1n} & \cdots & \omega^{k_jn} & \cdots & \omega^{k_Kn}\\
+\vdots & & \vdots & & \vdots\\
+\omega^{k_1(N-1)} & \cdots & \omega^{k_j(N-1)} & \cdots & \omega^{k_K(N-1)}
+\end{pmatrix}}_{A}
+\underbrace{\begin{pmatrix} c_{k_1}\\ \vdots\\ c_{k_j}\\ \vdots\\ c_{k_K} \end{pmatrix}}_{c}
+$$
+
+Harmonics are orthogonal on a uniform grid, so in the normal equations $A^*A\,c = A^*x$ the matrix on the left is diagonal, and the right-hand side is the DFT coefficients, ready to use:
+
+$$
+\underbrace{\begin{pmatrix}
+N & 0 & \cdots & 0\\
+0 & N & \cdots & 0\\
+\vdots & \vdots & \ddots & \vdots\\
+0 & 0 & \cdots & N
+\end{pmatrix}}_{A^*A \,=\, N I}
+\underbrace{\begin{pmatrix} c_{k_1}\\ c_{k_2}\\ \vdots\\ c_{k_K} \end{pmatrix}}_{c}
+=
+\underbrace{\begin{pmatrix} X_{k_1}\\ X_{k_2}\\ \vdots\\ X_{k_K} \end{pmatrix}}_{A^*x}
+$$
+
+Each row is a separate equation $N c_k = X_k$. The general case, where there is a system, and the proof of the minimum for it are in [§0 of the article on Chebyshev polynomials](chebyshev.en.md#s0).
 
 - **The error is the energy of the dropped frequencies.** It is best to keep the frequencies with the largest $\lvert X_k\rvert$. Lossy compression rests on this ([§4](#s4)).
 - **Add a frequency, and the old coefficients stay the same.** One FFT is enough for all sets $\mathcal K$ at once.

@@ -42,6 +42,25 @@ $$
 *Парсеваль.* $\sum_k\lvert X_k\rvert^2 = \sum_k\sum_n\sum_m x_n\overline{x_m}\,\omega^{-k(n-m)} = N\sum_n\lvert x_n\rvert^2$ по тому же факту.
 </details>
 
+**То же матрицей.** Определение — это умножение на матрицу $W$ размера $N\times N$, коротко $X = Wx$. Строка отвечает частоте $k$, столбец — отсчёту $n$:
+
+$$
+\underbrace{\begin{pmatrix} X_0\\ X_1\\ X_2\\ \vdots\\ X_k\\ \vdots\\ X_{N-1} \end{pmatrix}}_{X}
+=
+\underbrace{\begin{pmatrix}
+1 & 1 & 1 & \cdots & 1 & \cdots & 1\\
+1 & \omega^{-1} & \omega^{-2} & \cdots & \omega^{-n} & \cdots & \omega^{-(N-1)}\\
+1 & \omega^{-2} & \omega^{-4} & \cdots & \omega^{-2n} & \cdots & \omega^{-2(N-1)}\\
+\vdots & \vdots & \vdots & & \vdots & & \vdots\\
+1 & \omega^{-k} & \omega^{-2k} & \cdots & \omega^{-kn} & \cdots & \omega^{-k(N-1)}\\
+\vdots & \vdots & \vdots & & \vdots & & \vdots\\
+1 & \omega^{-(N-1)} & \omega^{-2(N-1)} & \cdots & \omega^{-(N-1)n} & \cdots & \omega^{-(N-1)^2}
+\end{pmatrix}}_{W}
+\underbrace{\begin{pmatrix} x_0\\ x_1\\ x_2\\ \vdots\\ x_n\\ \vdots\\ x_{N-1} \end{pmatrix}}_{x}
+$$
+
+В ней $N^2$ чисел — отсюда и $N^2$ операций. Обращение тоже записывается коротко: $x = \frac1N W^*X$, где $W^*$ — транспонированная матрица с сопряжёнными элементами.
+
 Значит, ничего не теряется и ничего не добавляется. Числа $X_k$ — те же данные в других координатах: вместо «значения в момент $n$» они дают «количество частоты $k$».
 
 ### 1.1 Как читать результат
@@ -105,7 +124,37 @@ $$
 Второе слагаемое от $c_k$ не зависит, а первое неотрицательно и равно нулю только при $c_k = X_k/N$.
 </details>
 
-Это метод наименьших квадратов, в котором не пришлось решать систему уравнений: гармоники на равномерной сетке ортогональны. Общий случай, где система есть, и доказательство минимума для него — в [§0 статьи о полиномах Чебышёва](chebyshev.ru.md#s0).
+Это метод наименьших квадратов, в котором не пришлось решать систему уравнений. Пусть $\mathcal K = \{k_1, \dots, k_K\}$. Модель $s = Ac$ в развёрнутом виде:
+
+$$
+\underbrace{\begin{pmatrix} s_0\\ s_1\\ \vdots\\ s_n\\ \vdots\\ s_{N-1} \end{pmatrix}}_{s}
+=
+\underbrace{\begin{pmatrix}
+1 & \cdots & 1 & \cdots & 1\\
+\omega^{k_1} & \cdots & \omega^{k_j} & \cdots & \omega^{k_K}\\
+\vdots & & \vdots & & \vdots\\
+\omega^{k_1n} & \cdots & \omega^{k_jn} & \cdots & \omega^{k_Kn}\\
+\vdots & & \vdots & & \vdots\\
+\omega^{k_1(N-1)} & \cdots & \omega^{k_j(N-1)} & \cdots & \omega^{k_K(N-1)}
+\end{pmatrix}}_{A}
+\underbrace{\begin{pmatrix} c_{k_1}\\ \vdots\\ c_{k_j}\\ \vdots\\ c_{k_K} \end{pmatrix}}_{c}
+$$
+
+Гармоники на равномерной сетке ортогональны, поэтому в нормальных уравнениях $A^*A\,c = A^*x$ слева стоит диагональная матрица, а справа — готовые коэффициенты ДПФ:
+
+$$
+\underbrace{\begin{pmatrix}
+N & 0 & \cdots & 0\\
+0 & N & \cdots & 0\\
+\vdots & \vdots & \ddots & \vdots\\
+0 & 0 & \cdots & N
+\end{pmatrix}}_{A^*A \,=\, N I}
+\underbrace{\begin{pmatrix} c_{k_1}\\ c_{k_2}\\ \vdots\\ c_{k_K} \end{pmatrix}}_{c}
+=
+\underbrace{\begin{pmatrix} X_{k_1}\\ X_{k_2}\\ \vdots\\ X_{k_K} \end{pmatrix}}_{A^*x}
+$$
+
+Каждая строка — отдельное уравнение $N c_k = X_k$. Общий случай, где система есть, и доказательство минимума для него — в [§0 статьи о полиномах Чебышёва](chebyshev.ru.md#s0).
 
 - **Ошибка — это энергия отброшенных частот.** Лучше всего оставлять частоты с наибольшими $\lvert X_k\rvert$. На этом стоит сжатие с потерями ([§4](#s4)).
 - **Добавили частоту — старые коэффициенты не изменились.** Одного БПФ хватает для всех наборов $\mathcal K$ сразу.

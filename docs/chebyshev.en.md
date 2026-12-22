@@ -14,6 +14,39 @@ $$
 
 chosen by least squares: minimise $\sum_i \bigl(y_i - \sum_k c_k \phi_k(x_i)\bigr)^2$. With the $N\times K$ matrix $A_{ik} = \phi_k(x_i)$ this is $\min_c \lVert y - Ac \rVert_2$, solved by the normal equations $A^{\mathsf T}A\,c = A^{\mathsf T}y$ (or, more stably, by a QR factorisation of $A$).
 
+A row of $A$ is one measurement, a column is one function:
+
+$$
+\underbrace{\begin{pmatrix} y_1\\ y_2\\ \vdots\\ y_i\\ \vdots\\ y_N \end{pmatrix}}_{y}
+\approx
+\underbrace{\begin{pmatrix}
+\phi_0(x_1) & \phi_1(x_1) & \cdots & \phi_k(x_1) & \cdots & \phi_{K-1}(x_1)\\
+\phi_0(x_2) & \phi_1(x_2) & \cdots & \phi_k(x_2) & \cdots & \phi_{K-1}(x_2)\\
+\vdots & \vdots & & \vdots & & \vdots\\
+\phi_0(x_i) & \phi_1(x_i) & \cdots & \phi_k(x_i) & \cdots & \phi_{K-1}(x_i)\\
+\vdots & \vdots & & \vdots & & \vdots\\
+\phi_0(x_N) & \phi_1(x_N) & \cdots & \phi_k(x_N) & \cdots & \phi_{K-1}(x_N)
+\end{pmatrix}}_{A}
+\underbrace{\begin{pmatrix} c_0\\ c_1\\ \vdots\\ c_k\\ \vdots\\ c_{K-1} \end{pmatrix}}_{c}
+$$
+
+Call the columns $a_0, \dots, a_{K-1}$. The normal equations $A^{\mathsf T}A\,c = A^{\mathsf T}y$ are then a $K\times K$ system made of dot products of the columns:
+
+$$
+\underbrace{\begin{pmatrix}
+a_0^{\mathsf T}a_0 & \cdots & a_0^{\mathsf T}a_k & \cdots & a_0^{\mathsf T}a_{K-1}\\
+\vdots & & \vdots & & \vdots\\
+a_j^{\mathsf T}a_0 & \cdots & a_j^{\mathsf T}a_k & \cdots & a_j^{\mathsf T}a_{K-1}\\
+\vdots & & \vdots & & \vdots\\
+a_{K-1}^{\mathsf T}a_0 & \cdots & a_{K-1}^{\mathsf T}a_k & \cdots & a_{K-1}^{\mathsf T}a_{K-1}
+\end{pmatrix}}_{A^{\mathsf T}A}
+\underbrace{\begin{pmatrix} c_0\\ \vdots\\ c_k\\ \vdots\\ c_{K-1} \end{pmatrix}}_{c}
+=
+\underbrace{\begin{pmatrix} a_0^{\mathsf T}y\\ \vdots\\ a_j^{\mathsf T}y\\ \vdots\\ a_{K-1}^{\mathsf T}y \end{pmatrix}}_{A^{\mathsf T}y}
+$$
+
+Here $a_j^{\mathsf T}a_k = \sum_i \phi_j(x_i)\,\phi_k(x_i)$ and $a_j^{\mathsf T}y = \sum_i \phi_j(x_i)\,y_i$.
+
 > **Why this is the minimum.** If $\hat c$ solves the normal equations, then for every shift $h$
 > $$\lVert y - A(\hat c + h)\rVert^2 = \lVert y - A\hat c\rVert^2 + \lVert Ah\rVert^2 .$$
 > No other point is better. If the columns of $A$ are linearly independent, every other point is strictly worse, and the minimum is unique.
@@ -40,7 +73,7 @@ $$
 So the minimum is not only local but global. Both ways say the same thing: $\tfrac12 h^{\mathsf T}Hh = \lVert Ah\rVert^2$.
 </details>
 
-If the columns $a_k$ of $A$ are orthogonal as well, there is no system to solve: each parameter is found on its own, $\hat c_k = a_k^{\mathsf T}y / \lVert a_k\rVert^2$. Below this happens twice: on the interval ([§1.4](#s1-4)) and on the circle ([§2](#s2)).
+If the columns $a_k$ are orthogonal as well, everything off the diagonal of $A^{\mathsf T}A$ is zero, and there is no system to solve: each parameter is found on its own, $\hat c_k = a_k^{\mathsf T}y / \lVert a_k\rVert^2$. Below this happens twice: on the interval ([§1.4](#s1-4)) and on the circle ([§2](#s2)).
 
 Two choices are ours: the **functions** $\phi_k$ and, sometimes, the **points** $x_i$. They do different jobs and are easy to mix up, so we start by separating them.
 
