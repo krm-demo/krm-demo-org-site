@@ -9,6 +9,8 @@ site's figures. GitHub shows a notebook with its saved outputs; in Colab, change
 | --- | --- | --- |
 | [The area under the bell curve, through the volume of a bell](https://krm-demo.org/gauss-integral.en.html) | [gauss-integral.en.ipynb](gauss-integral.en.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/krm-demo/krm-demo-org-site/blob/main/notebooks/gauss-integral.en.ipynb) |
 | [Площадь под гауссианой через объём колокола](https://krm-demo.org/gauss-integral.ru.html) | [gauss-integral.ru.ipynb](gauss-integral.ru.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/krm-demo/krm-demo-org-site/blob/main/notebooks/gauss-integral.ru.ipynb) |
+| [DFT and FFT: Fourier for people in a hurry](https://krm-demo.org/fft.en.html) | [fft.en.ipynb](fft.en.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/krm-demo/krm-demo-org-site/blob/main/notebooks/fft.en.ipynb) |
+| [ДПФ и БПФ: Фурье для тех, кому некогда](https://krm-demo.org/fft.ru.html) | [fft.ru.ipynb](fft.ru.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/krm-demo/krm-demo-org-site/blob/main/notebooks/fft.ru.ipynb) |
 
 ## Locally
 
