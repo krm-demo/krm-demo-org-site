@@ -651,6 +651,8 @@ print(f"ways to roll 35: {round(p[35] * 6**d)}")
 
 *Figure 5.* The sum of ten dice (bars) and the bell curve with mean 35 and variance $10\cdot35/12$ (line). The number of ways to roll 35, 4 395 456 out of $6^{10}$, comes from rounding, like the digits in [§3](#s3), and agrees with direct counting.
 
+The same bell grows out of coins: that is how de Moivre found it in 1733. That story, and the reason the denominator holds exactly $\sqrt{2\pi}$, are in the article [The area under the bell curve, through the volume of a bell](gauss-integral.en.md#s3).
+
 There is nothing special about dice. Subtract the mean, and almost any spectrum near zero frequency looks like $1 - \sigma^2 t^2/2$. Multiply many such spectra, rescale, and you get $e^{-\sigma^2t^2/2}$, a bell. The distribution is then a bell as well, because a bell turns into a bell ([§5.1](#s5-1)).
 
 > **Central limit theorem.** Let $X_1, X_2, \dots$ be independent, identically distributed, with mean 0 and variance $\sigma^2$, and let $\varphi(t) = \mathbb E\,e^{-\mathrm{i}tX_1}$ be the spectrum of their distribution (its *characteristic function*). Then the spectrum of $(X_1 + \dots + X_n)/\sqrt n$ is $\varphi(t/\sqrt n)^n$, and as $n \to \infty$ it tends to $e^{-\sigma^2t^2/2}$, the spectrum of the normal distribution.
