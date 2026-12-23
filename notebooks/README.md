@@ -11,6 +11,8 @@ site's figures. GitHub shows a notebook with its saved outputs; in Colab, change
 | [Площадь под гауссианой через объём колокола](https://krm-demo.org/gauss-integral.ru.html) | [gauss-integral.ru.ipynb](gauss-integral.ru.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/krm-demo/krm-demo-org-site/blob/main/notebooks/gauss-integral.ru.ipynb) |
 | [DFT and FFT: Fourier for people in a hurry](https://krm-demo.org/fft.en.html) | [fft.en.ipynb](fft.en.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/krm-demo/krm-demo-org-site/blob/main/notebooks/fft.en.ipynb) |
 | [ДПФ и БПФ: Фурье для тех, кому некогда](https://krm-demo.org/fft.ru.html) | [fft.ru.ipynb](fft.ru.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/krm-demo/krm-demo-org-site/blob/main/notebooks/fft.ru.ipynb) |
+| [Chebyshev polynomials: cosines in disguise](https://krm-demo.org/chebyshev.en.html) | [chebyshev.en.ipynb](chebyshev.en.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/krm-demo/krm-demo-org-site/blob/main/notebooks/chebyshev.en.ipynb) |
+| [Полиномы Чебышёва: переодетые косинусы](https://krm-demo.org/chebyshev.ru.html) | [chebyshev.ru.ipynb](chebyshev.ru.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/krm-demo/krm-demo-org-site/blob/main/notebooks/chebyshev.ru.ipynb) |
 
 ## Locally
 
