@@ -19,8 +19,8 @@
     }
   },
   "summary": {
-    "en": "Why the area under $e^{-x^2/2}$ is $\\sqrt{2\\pi}$: square the integral and compute the volume of a bell by slices and by cylindrical walls. Why the gamma function takes values like $\\sqrt{\\pi}/2$, $3\\sqrt{\\pi}/4$ and $-2\\sqrt{\\pi}$ at every half-integer, and what the Gaussian bell sounds like.",
-    "ru": "Почему площадь под $e^{-x^2/2}$ равна $\\sqrt{2\\pi}$: интеграл возводят в квадрат и считают объём колокола срезами и цилиндрическими стенками. Почему гамма-функция во всех полуцелых точках равна $\\sqrt{\\pi}/2$, $3\\sqrt{\\pi}/4$, $-2\\sqrt{\\pi}$ и другим кратным $\\sqrt{\\pi}$ и как звучит колокол Гаусса."
+    "en": "Why the area under $e^{-x^2/2}$ is $\\sqrt{2\\pi}$: Poisson's trick is to square the integral and compute the volume of a bell by slices and by cylindrical walls. Why the gamma function takes values like $\\sqrt{\\pi}/2$, $3\\sqrt{\\pi}/4$ and $-2\\sqrt{\\pi}$ at every half-integer, and what the Gaussian bell sounds like. With de Moivre, Euler, Laplace and Gauss along the way.",
+    "ru": "Почему площадь под $e^{-x^2/2}$ равна $\\sqrt{2\\pi}$: по приёму Пуассона интеграл возводят в квадрат и считают объём колокола срезами и цилиндрическими стенками. Почему гамма-функция во всех полуцелых точках равна $\\sqrt{\\pi}/2$, $3\\sqrt{\\pi}/4$, $-2\\sqrt{\\pi}$ и другим кратным $\\sqrt{\\pi}$ и как звучит колокол Гаусса. По дороге встретятся Муавр, Эйлер, Лаплас и Гаусс."
   },
   "icon": {
     "large": "icons/gauss-integral.svg",
