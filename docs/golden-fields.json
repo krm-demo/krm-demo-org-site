@@ -22,6 +22,16 @@
     "en": "Why one golden formula for both axes puts every point on the diagonal, how the Fibonacci lattice and the sunflower fill a square and a disc with bumps no higher than $\\log N$, what makes them cleaner than white noise, and how to build a rough surface with a chosen height, width and smoothness on a square, a disc, a ring, a sphere, a cylinder or a dish.",
     "ru": "Почему одна золотая формула на обе оси кладёт все точки на диагональ, как решётка Фибоначчи и подсолнух заполняют квадрат и круг с пупырышками не выше $\\log N$, чем они чище белого шума и как построить шероховатую поверхность заданной высоты, ширины и гладкости на квадрате, круге, кольце, сфере, цилиндре или тарелке."
   },
+  "search": {
+    "en": {
+      "title": "Fibonacci lattice, golden points and rough surfaces",
+      "description": "The Fibonacci lattice and the golden ratio spread points evenly over a square, a disc and a sphere. How they compare with white noise, and how to generate random rough surfaces in Python with NumPy."
+    },
+    "ru": {
+      "title": "Решётка Фибоначчи, золотые точки и шероховатые поверхности",
+      "description": "Решётка Фибоначчи и золотое сечение равномерно раскладывают точки по квадрату, кругу и сфере. Чем они лучше белого шума и как построить случайную шероховатую поверхность на Python с NumPy."
+    }
+  },
   "icon": {
     "large": "icons/golden-fields.svg",
     "small": "icons/golden-fields.svg"

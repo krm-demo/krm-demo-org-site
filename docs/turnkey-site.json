@@ -22,6 +22,16 @@
     "en": "Everything in the order worth doing it: the business's own mailbox, GitHub organization, AWS account and domain, a private bucket behind CloudFront, four languages, publishing on every push without a single stored key, a visit counter and search engines. Who presses which buttons, and what changes for other domains.",
     "ru": "Всё в том порядке, в каком стоит делать: свой почтовый ящик, организация GitHub, аккаунт AWS и домен бизнеса, закрытый бакет за CloudFront, четыре языка, публикация по каждому push без единого сохранённого ключа, счётчик посещений и поисковики. Кто какие кнопки нажимает и что меняется для других доменов."
   },
+  "search": {
+    "en": {
+      "title": "A static website on AWS, step by step: S3, CloudFront, GitHub",
+      "description": "How to set up a static website on AWS: domain, certificate, a private S3 bucket behind CloudFront, publishing from GitHub Actions without stored keys (OIDC), a visit counter and search engines."
+    },
+    "ru": {
+      "title": "Статический сайт на AWS по шагам: S3, CloudFront, GitHub",
+      "description": "Как сделать статический сайт на AWS: домен, сертификат, закрытый бакет S3 за CloudFront, публикация из GitHub Actions без сохранённых ключей (OIDC), счётчик посещений и поисковики."
+    }
+  },
   "icon": {
     "large": "icons/turnkey-site.svg",
     "small": "icons/turnkey-site.svg"

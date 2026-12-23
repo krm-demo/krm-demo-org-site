@@ -98,7 +98,7 @@ public final class Article {
 
     /**
      * @param stub the stub being rendered: build/pages/&lt;name&gt;[.&lt;lang&gt;].html.th
-     * @return the pieces of the page, ready to print: lang, title, description, head (canonical, alternates, math),
+     * @return the pieces of the page, ready to print: lang, title, description, head (canonical, alternates, {@link #searchHead}, math),
      *     source, section, home, switcher, dates, body, toc, layoutClass, tip (the link to the tips page, {@link #tipLink})
      */
     public static Map<String, Object> page(File stub) {
@@ -163,7 +163,13 @@ public final class Article {
             plain = plain.substring(0, 200);
             plain = plain.substring(0, Math.max(0, plain.lastIndexOf(' ')));
         }
-        String description = escape(plain);
+        // what search engines and link previews show: "search" of the profile, else the heading and the first paragraph
+        Path profilePath = DOCS.resolve(name + ".json");
+        JsonNode search = (Files.isRegularFile(profilePath) ? readJson(profilePath) : JSON.missingNode())
+            .path("search").path(lang);
+        String heading = StringEscapeUtils.unescapeHtml4(title);
+        String searchTitle = search.path("title").asText(heading);
+        String description = search.path("description").asText(plain);
 
         // translations: docs/<name>.<lang>.md next to this one
         List<String> langs = new ArrayList<>();
@@ -194,6 +200,7 @@ public final class Article {
                 .append(items).append("</span>");
         }
         String head = "    <link rel=\"canonical\" href=\"" + SITE_URL + base + ".html\">\n" + alternates
+            + searchHead(name, lang, SITE_URL + base + ".html", heading, searchTitle, description)
             + (r.formulas == 0 ? "" : r.mathInBrowser ? MATH_HEAD_BROWSER : MATH_HEAD_STATIC);
 
         if (name.equals(TIPS_PAGE)) {
@@ -217,8 +224,8 @@ public final class Article {
 
         Map<String, Object> page = new LinkedHashMap<>();
         page.put("lang", lang);
-        page.put("title", escape(title));
-        page.put("description", description);
+        page.put("title", escape(searchTitle));
+        page.put("description", escape(description));
         page.put("head", head);
         page.put("source", "docs/" + base + ".md");
         page.put("section", ui.get("section"));
@@ -235,6 +242,46 @@ public final class Article {
         page.put("layoutClass", tocList.isEmpty() ? " no-toc" : "");
         page.put("tip", tipLink(name, lang));
         return page;
+    }
+
+    // ---------------------------------------------------------------------------------- search and previews ---
+
+    /**
+     * Open Graph tags (the preview of a shared link) and schema.org data (JSON-LD: what the page is, its language and
+     * dates). The author is "krm-demo": no personal name on the site.
+     */
+    static String searchHead(String name, String lang, String url, String heading, String title, String description) {
+        ObjectNode ld = JSON.createObjectNode();
+        ld.put("@context", "https://schema.org").put("@type", name.equals(TIPS_PAGE) ? "WebPage" : "Article");
+        ld.put("headline", heading);
+        if (!title.equals(heading)) {
+            ld.put("alternativeHeadline", title);
+        }
+        ld.put("description", description).put("inLanguage", lang).put("url", url).put("mainEntityOfPage", url);
+        PathHistory git = PathHistory.of(new File("."), "v", "docs/" + name + "{.json,.md,.*.md}");
+        PathHistory text = PathHistory.of(new File("."), "v", "docs/" + name + "{.md,.*.md}");
+        if (git.isKnown() && git.tag() != null) {
+            ld.put("datePublished", iso(git.tagged()));
+            if (text.isKnown() && text.last().isAfter(git.tagged())) {
+                ld.put("dateModified", iso(text.last()));
+            }
+        }
+        for (String role : List.of("author", "publisher")) {
+            ld.putObject(role).put("@type", "Organization").put("name", "krm-demo").put("url", SITE_URL);
+        }
+        StringBuilder sb = new StringBuilder();
+        Map<String, String> og = new LinkedHashMap<>();
+        og.put("type", name.equals(TIPS_PAGE) ? "website" : "article");
+        og.put("site_name", "krm-demo");
+        og.put("title", title);
+        og.put("description", description);
+        og.put("url", url);
+        og.put("locale", pick(lang, "en_US", "ru_RU"));
+        og.forEach((k, v) -> sb.append("    <meta property=\"og:").append(k).append("\" content=\"").append(escape(v))
+            .append("\">\n"));
+        // "<" escaped, so that no text can close the script element
+        return sb.append("    <script type=\"application/ld+json\">").append(ld.toString().replace("<", "\\u003c"))
+            .append("</script>\n").toString();
     }
 
     // ------------------------------------------------------------------------------------------------ tips ---

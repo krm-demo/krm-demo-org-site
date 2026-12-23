@@ -23,6 +23,16 @@
     "ru": "Создать, прочитать, обновить с проверкой версии, найти и удалить на H2, встроенных Postgres, MongoDB и MySQL, Aurora PostgreSQL и MySQL, DynamoDB, MongoDB Atlas, S3 и S3 Express, в 1–256 потоков: латентность одной операции, пропускная способность и ускорение, где параллельность перестаёт помогать, и две ошибки оптимистичной блокировки, найденные по дороге."
   },
   "badge": "bench",
+  "search": {
+    "en": {
+      "title": "Aurora vs DynamoDB, MongoDB and S3: a CRUD benchmark",
+      "description": "A CRUD benchmark of eleven storages: Aurora Serverless v2 (PostgreSQL and MySQL), DynamoDB, MongoDB Atlas, S3, S3 Express and local databases. Latency and throughput on 1 to 256 threads."
+    },
+    "ru": {
+      "title": "Aurora, DynamoDB, MongoDB и S3: бенчмарк CRUD",
+      "description": "Бенчмарк CRUD на одиннадцати хранилищах: Aurora Serverless v2 (PostgreSQL и MySQL), DynamoDB, MongoDB Atlas, S3, S3 Express и локальные базы. Латентность и пропускная способность в 1–256 потоков."
+    }
+  },
   "icon": {
     "large": "icons/crud-benchmark.svg",
     "small": "icons/crud-benchmark.svg"

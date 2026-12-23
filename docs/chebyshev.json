@@ -22,6 +22,16 @@
     "en": "Fitting data on an interval and on a circle: why Chebyshev's polynomials beat plain powers, how they dodge the Gibbs phenomenon, and what Watt's steam engine has to do with it.",
     "ru": "Приближение данных на отрезке и на окружности: чем полиномы Чебышёва лучше простых степеней, как они обходят эффект Гиббса и при чём тут паровая машина Уатта."
   },
+  "search": {
+    "en": {
+      "title": "Chebyshev polynomials and approximation: cosines in disguise",
+      "description": "Chebyshev polynomials, Chebyshev points and Fourier series with proofs: how to approximate a function on an interval, avoid the Runge and Gibbs phenomena, and continue a curve to a periodic one."
+    },
+    "ru": {
+      "title": "Полиномы Чебышёва и приближение функций: переодетые косинусы",
+      "description": "Полиномы (многочлены) Чебышёва, узлы Чебышёва и ряд Фурье с доказательствами: как приблизить функцию на отрезке, обойти эффекты Рунге и Гиббса и замкнуть непериодическую кривую."
+    }
+  },
   "icon": {
     "large": "icons/chebyshev.svg",
     "small": "icons/chebyshev.svg"

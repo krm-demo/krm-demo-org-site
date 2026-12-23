@@ -23,6 +23,16 @@
     "ru": "Одна маленькая утилита на Java, превращающая JSON в таблицу, девять рантаймов, три платформы и матрица GitHub Actions: зачем нужен GraalVM, когда Джексон обгоняет jq и почему все медали всё равно забрал Go."
   },
   "badge": "bench",
+  "search": {
+    "en": {
+      "title": "Jackson vs jq: a JSON benchmark of Java, GraalVM and Go",
+      "description": "Jackson against jq at turning JSON into a table: a benchmark of the JVM, GraalVM native image, Go and other runtimes on three platforms with GitHub Actions, and what GraalVM is for."
+    },
+    "ru": {
+      "title": "Jackson против jq: бенчмарк JSON на Java, GraalVM и Go",
+      "description": "Jackson против jq в превращении JSON в таблицу: бенчмарк JVM, GraalVM native image, Go и других рантаймов на трёх платформах в GitHub Actions, и зачем нужен GraalVM."
+    }
+  },
   "icon": {
     "large": "icons/jackson-vs-jq.svg",
     "small": "icons/jackson-vs-jq.svg"
