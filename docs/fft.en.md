@@ -20,7 +20,10 @@ The last row is 36 years against 32 seconds. Digital sound, images, radio and ra
 
 > **Definition.** Let $\omega = e^{2\pi\mathrm{i}/N}$. The DFT of $x_0, \dots, x_{N-1}$ is
 > $$X_k = \sum_{n=0}^{N-1} x_n\,\omega^{-kn}, \qquad k = 0, 1, \dots, N-1 .$$
-> **Inversion.** $\displaystyle x_n = \frac1N\sum_{k=0}^{N-1} X_k\,\omega^{kn}$. **Parseval.** $\displaystyle\sum_{n}\lvert x_n\rvert^2 = \frac1N\sum_{k}\lvert X_k\rvert^2$.
+> **Inversion.**
+> $$x_n = \frac1N\sum_{k=0}^{N-1} X_k\,\omega^{kn} .$$
+> **Parseval.**
+> $$\sum_{n}\lvert x_n\rvert^2 = \frac1N\sum_{k}\lvert X_k\rvert^2 .$$
 
 <details markdown="1">
 <summary>Proof</summary>
@@ -389,8 +392,10 @@ The convolution entries are whole numbers, recovered by rounding. With decimal d
 
 The DFT treats its $N$ samples as one period of an endless repeating signal: the last sample is glued to the first. A row of a photograph rarely ends at the brightness it started with, so the glue line is a jump. A jump means coefficients that fall off only like $1/k$, and ringing around it. That is the Gibbs phenomenon of [§3 of the Chebyshev article](chebyshev.en.md#s3), and the cure is the same as there: turn the seam into a turning point. Read the samples forwards and then backwards, $x_0, \dots, x_{N-1}, x_{N-1}, \dots, x_0$, and the repeating signal has no jump at all.
 
-> **The cosine transform (DCT-II).** $\displaystyle C_k = \sum_{n=0}^{N-1} x_n\cos\frac{\pi k(2n+1)}{2N}$, $k = 0, \dots, N-1$.
-> If $y$ is the mirrored signal of length $2N$ and $Y$ its DFT, then $Y_k = 2e^{\mathrm{i}\pi k/(2N)}\,C_k$.
+> **The cosine transform (DCT-II).**
+> $$C_k = \sum_{n=0}^{N-1} x_n\cos\frac{\pi k(2n+1)}{2N}, \qquad k = 0, \dots, N-1 .$$
+> If $y$ is the mirrored signal of length $2N$ and $Y$ its DFT, then
+> $$Y_k = 2e^{\mathrm{i}\pi k/(2N)}\,C_k .$$
 
 <details markdown="1">
 <summary>Proof</summary>
@@ -463,7 +468,9 @@ A narrow bell ($a$ small) becomes a wide one, and the other way round. No functi
 
 A bell curve sampled at $N$ points is almost unchanged by the DFT. One small adjustment makes that exact: repeat the bell with period $N$ and add up the copies.
 
-> **Theorem.** For $s > 0$ let $\displaystyle g^{(s)}_n = \sum_{m\in\mathbb Z} e^{-\pi s(n+mN)^2/N}$. Then
+> **Theorem.** For $s > 0$ let
+> $$g^{(s)}_n = \sum_{m\in\mathbb Z} e^{-\pi s(n+mN)^2/N} .$$
+> Then
 > $$\frac{1}{\sqrt N}\sum_{n=0}^{N-1} g^{(s)}_n\,\omega^{-kn} = \frac{1}{\sqrt s}\,g^{(1/s)}_k .$$
 > In particular $g^{(1)}$ is returned unchanged by the DFT divided by $\sqrt N$.
 

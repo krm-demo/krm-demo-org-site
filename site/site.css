@@ -467,6 +467,8 @@ html[data-skin="scientific"] article details { background: none; border-left: 1p
 
 /* Math (KaTeX, rendered when the site is built) */
 article .katex { font-size: 1.05em; }
+/* A formula with the punctuation after it (scripts/Article.java): a long formula still breaks at its <wbr>, but never before the punctuation. */
+.math-punct { white-space: nowrap; }
 article .katex-display { margin: 1rem 0; padding: 0.15rem 0; overflow-x: auto; overflow-y: hidden; }
 
 /* Figures: SVG drawn into the page, so the lines take the skin's colours. The caption is the next paragraph. */

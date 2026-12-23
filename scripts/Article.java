@@ -84,8 +84,9 @@ public final class Article {
         """.indent(4).replace("\n    \n", "\n");
 
     private static final ObjectMapper JSON = new ObjectMapper();
-    private static final Pattern MATH = Pattern.compile(
-        "<div class=\"math display\">(.*?)</div>|<span class=\"math (inline|display)\">(.*?)</span>", Pattern.DOTALL);
+    /** A formula; group 4 is the punctuation right after an inline one, kept on the same line with it. */
+    private static final Pattern MATH = Pattern.compile("<div class=\"math display\">(.*?)</div>"
+        + "|<span class=\"math (inline|display)\">(.*?)</span>([.,;:!?)»”]*)", Pattern.DOTALL);
     private static final Pattern CODE = Pattern.compile(
         "<pre><code(?: class=\"language-([\\w+-]+)\")?>(.*?)</code></pre>", Pattern.DOTALL);
     private static final Pattern HEADING = Pattern.compile("<h([1-6])(?: id=\"[^\"]*\")?>(.*?)</h\\1>", Pattern.DOTALL);
@@ -358,17 +359,19 @@ public final class Article {
         int[] i = {0, 0};
         String withMath = MATH.matcher(html).replaceAll(m -> {
             int k = i[0]++;
+            String punct = m.group(4) == null ? "" : m.group(4);
             if (inBrowser) {
                 String tex = m.group(1) != null ? m.group(1) : m.group(3);
                 boolean display = m.group(1) != null || "display".equals(m.group(2));
                 boolean alone = m.group(1) != null && html.lastIndexOf("<p>", m.start()) <= html.lastIndexOf("</p>", m.start());
                 return Matcher.quoteReplacement(display ? (alone ? "<p>$$" + tex + "$$</p>" : "$$" + tex + "$$")
-                    : "$" + tex + "$");
+                    : "$" + tex + "$") + Matcher.quoteReplacement(punct);
             }
             String k2 = out.path("math").path(k).asText();
             // a display formula alone in its paragraph stands in a <p> of its own, as Python-Markdown had it
             boolean alone = m.group(1) != null && html.lastIndexOf("<p>", m.start()) <= html.lastIndexOf("</p>", m.start());
-            return Matcher.quoteReplacement(alone ? "<p>" + k2 + "</p>" : k2);
+            return Matcher.quoteReplacement(alone ? "<p>" + k2 + "</p>"
+                : punct.isEmpty() ? k2 : "<span class=\"math-punct\">" + breakable(k2) + punct + "</span>");
         });
         String withCode = CODE.matcher(withMath).replaceAll(m -> {
             int k = i[1]++;
@@ -378,6 +381,12 @@ public final class Article {
                 + (m.group(1) != null ? " class=\"language-" + m.group(1) + "\"" : "") + ">" + inner + "</code></pre></div>");
         });
         return new Rendered(withCode, math.size(), inBrowser);
+    }
+
+    /** A drawn formula that may still break between its parts inside "white-space: nowrap" (.math-punct in site.css). */
+    private static String breakable(String katex) {
+        String part = "<span class=\"base\">";
+        return katex.replace("</span>" + part, "</span><wbr>" + part);
     }
 
     /** Runs scripts/node-render.js: {math: [html] or null (no KaTeX), code: [html or null]}; {} without Node. */
