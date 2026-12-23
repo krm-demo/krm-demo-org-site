@@ -22,6 +22,16 @@
     "en": "Why a million samples cost twenty million operations instead of a trillion, how JPEG folds a picture into cosines, and the bell curve that the transform leaves untouched.",
     "ru": "Почему миллион отсчётов стоит двадцать миллионов операций, а не триллион, как JPEG раскладывает картинку на косинусы и какой колокол преобразование оставляет нетронутым."
   },
+  "search": {
+    "en": {
+      "title": "DFT and FFT: the fast Fourier transform for people in a hurry",
+      "description": "The discrete Fourier transform and the FFT algorithm with proofs and code in Python, TypeScript and Java: convolution, the cosine transform inside JPEG, and the Gaussian bell curve."
+    },
+    "ru": {
+      "title": "ДПФ и БПФ: быстрое преобразование Фурье для тех, кому некогда",
+      "description": "Дискретное преобразование Фурье и алгоритм БПФ (FFT) с доказательствами и кодом на Python, TypeScript и Java: свёртка, косинус-преобразование внутри JPEG и гауссов колокол."
+    }
+  },
   "icon": {
     "large": "icons/fft.svg",
     "small": "icons/fft.svg"

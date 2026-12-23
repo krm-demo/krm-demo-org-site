@@ -22,6 +22,16 @@
     "en": "Lisbon between flights, the still unfinished Sagrada Família, Palma, the Tramuntana mountains, three days on a catamaran to Cabrera and Cala Pi, a sunset at Cap Blanc and the Bernabéu: ten photo albums, one per day.",
     "ru": "Лиссабон между рейсами, всё ещё недостроенная Саграда Фамилия, Пальма, горы Трамунтана, три дня на катамаране до Кабреры и Кала-Пи, закат на Кап-Блан и Бернабеу: десять фотоальбомов, по одному на день."
   },
+  "search": {
+    "en": {
+      "title": "Mallorca by catamaran: Palma, Sóller and Cabrera in November",
+      "description": "A trip to Mallorca in November 2026, day by day with photos: Palma, Sóller and the Tramuntana mountains, three days on a catamaran to Cabrera and Cala Pi, with stops in Lisbon, Barcelona and Madrid."
+    },
+    "ru": {
+      "title": "Мальорка на катамаране: Пальма, Сольер и Кабрера в ноябре",
+      "description": "Поездка на Мальорку (Майорку) в ноябре 2026 года по дням, с фотографиями: Пальма, Сольер и горы Трамунтана, три дня на катамаране до Кабреры и Кала-Пи, а также Лиссабон, Барселона и Мадрид."
+    }
+  },
   "icon": {
     "large": "icons/mallorca-2026.svg",
     "small": "icons/mallorca-2026.svg"

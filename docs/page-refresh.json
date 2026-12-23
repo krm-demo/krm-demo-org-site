@@ -15,6 +15,12 @@
   "summary": {
     "en": "A static site tells its open pages about a fresh build by polling one small file. What that costs, and the steps from there to a live dashboard."
   },
+  "search": {
+    "en": {
+      "title": "How a static site notices a new version: polling and beyond",
+      "description": "How open pages of a static website learn about a new version: polling one small JSON file, what it costs, and the alternatives: ETag, long polling, server-sent events and WebSockets."
+    }
+  },
   "icon": {
     "large": "icons/page-refresh.svg",
     "small": "icons/page-refresh.svg"

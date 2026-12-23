@@ -15,6 +15,12 @@
   "summary": {
     "en": "The network that serves these pages already counts every request. What that number means, what it hides, and how to turn it into an honest counter with no script and no cookie."
   },
+  "search": {
+    "en": {
+      "title": "Counting website visits from CloudFront logs, without a tracker",
+      "description": "How to count visits to a static website from Amazon CloudFront access logs, without a cookie: what a request says about a reader, what it hides, and how the counter of this site is set up."
+    }
+  },
   "icon": {
     "large": "icons/visit-counter.svg",
     "small": "icons/visit-counter.svg"

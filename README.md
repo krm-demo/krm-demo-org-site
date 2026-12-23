@@ -272,6 +272,7 @@ Projects have a profile and a `link` instead of Markdown. A bad profile stops th
   "private": { "url": "https://private.krm-demo.org/<repo>/…", "repo": "<repo>" },   // optional: a private article, see below
   "title": { "en": { "full": "…", "medium": "…", "short": "…" }, "ru": { … } },
   "summary": { "en": "…", "ru": "…" },
+  "search": { "en": { "title": "…", "description": "…" }, "ru": { … } },   // what search engines show, see below
   "icon": { "large": "icons/fft.svg", "small": "icons/fft.svg" },   // SVG in docs/icons/, stroke="currentColor"
   "badge": "bench",                  // optional: a brand icon in the corner of the article's icon (bench: the μ of the benchmarks)
   "createdAt": "2026-11-18T15:43:15-05:00",
@@ -283,6 +284,11 @@ Projects have a profile and a `link` instead of Markdown. A bad profile stops th
 - `title.full` is shown in Current Exhibition, `title.medium` in The Collection; `short` is for tight places (tabs, chips).
 - `summary` may contain formulas in `$...$`, as in the articles (in JSON a backslash is doubled: `"$\\sqrt{2\\pi}$"`); the build
   draws them with KaTeX, and one that does not parse fails the build.
+- `search` names the topic in the words people type into a search engine ("Fibonacci numbers", "Gaussian integral"), so the
+  visible heading is free to joke. `title` (up to about 65 characters) becomes the page's `<title>` and `description` (one or two
+  sentences, about 200 characters, no formulas) its `<meta name="description">`; both also go into the Open Graph tags and
+  the schema.org data of the page (`searchHead()` in `scripts/Article.java`). Without `search` a page uses its heading and
+  the start of its first paragraph. Name only what the article really covers.
 - `icon.large` is drawn about 120×68, `icon.small` about 56×32; both may point to the same file until a simpler small drawing is worth making.
 - Current Exhibition = `featured` plus everything updated in the last 45 days, newest first, at most 4 (constants in `scripts/Home.java`).
 - Publish dates: each article page shows, in small type under the navigation, when it first reached the preview and krm-demo.org (first commit of its files, first `v*` tag containing it; `scripts/Article.java`); The Collection shows the date of the last change and when it went live ("preview only" before the first release containing it). Both builds therefore check out the full history with tags.
@@ -310,7 +316,7 @@ on krm-demo.org there is only a public teaser; the full text never comes into th
   `"note"` and `"guest"` (`{ "en": …, "ru": … }`) replace the words of the closing block, and
   `"origin": { "href": "https://github.com/…" or "https://private.krm-demo.org/…", "en": …, "ru": … }` adds a line with the GitHub mark under it.
 - `docs/<id>.<lang>.md` is the teaser: two or three paragraphs without the details, and the summary of the profile
-  says nothing more. The guest and the signed-in reader see the same public page, so it shows exactly what a guest sees.
+  says nothing more, and there is no `search` with the real topic. The guest and the signed-in reader see the same public page, so it shows exactly what a guest sees.
 - The build adds the same block at the end of every private article, "The rest of the story is for invited readers.
   Sign in with GitHub to read →", linking to `url` (`scripts/Article.java`, `privateMore()`). The home page puts a lock
   after its title.

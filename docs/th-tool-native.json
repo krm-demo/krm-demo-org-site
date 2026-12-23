@@ -22,6 +22,16 @@
     "en": "How th-tool starts in 41 ms instead of 570: GraalVM native binaries for five systems, built in a repository of their own from the jars on Maven Central and checked with every example of the help; the chain from a release of core-utils to brew, scoop, apt and dnf, started by a GitHub App with schedules as a safety net; what went wrong on the way; and what each workflow of core-utils puts on its GitHub Pages.",
     "ru": "Как th-tool запускается за 41 мс вместо 570: нативные бинарники GraalVM для пяти систем, собранные в отдельном репозитории из джарников с Maven Central и проверенные всеми примерами справки; цепочка от релиза core-utils до brew, scoop, apt и dnf, которую запускает GitHub App, а расписания страхуют; что ломалось по дороге; и что каждый воркфлоу core-utils кладёт на свои GitHub Pages."
   },
+  "search": {
+    "en": {
+      "title": "th-tool: a Java CLI as a GraalVM native image, 41 ms to start",
+      "description": "How a Java command-line tool became a GraalVM native image that starts in 41 ms instead of 570: binaries for five systems, GitHub Actions, and publishing to Homebrew, Scoop, apt and dnf."
+    },
+    "ru": {
+      "title": "th-tool: Java-утилита как нативный бинарник GraalVM за 41 мс",
+      "description": "Как утилита командной строки на Java стала нативным бинарником GraalVM (native image) и запускается за 41 мс вместо 570: сборка для пяти систем, GitHub Actions, Homebrew, Scoop, apt и dnf."
+    }
+  },
   "icon": {
     "large": "icons/th-tool-native.svg",
     "small": "icons/th-tool-native.svg"

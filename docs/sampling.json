@@ -22,6 +22,16 @@
     "en": "Samples on a line, a ring, a plane and a sphere: why sin x / x fills the gaps, why bees sample 13.4% better than squares, and why the Earth needs about twice as many dots as there are numbers to know.",
     "ru": "Отсчёты на прямой, кольце, плоскости и сфере: почему промежутки заполняет sin x / x, почему пчёлы считают на 13,4% лучше квадратов и почему Земле нужно примерно вдвое больше точек, чем чисел, которые надо узнать."
   },
+  "search": {
+    "en": {
+      "title": "The sampling theorem on a line, a plane and the Earth's sphere",
+      "description": "The Nyquist–Shannon sampling theorem with proofs and Python code: sin x / x on a line, periodic signals on a ring, hexagonal sampling on a plane, and how many points a sphere like the Earth needs."
+    },
+    "ru": {
+      "title": "Теорема Котельникова: отсчёты на прямой, плоскости и сфере",
+      "description": "Теорема Котельникова (Найквиста–Шеннона) с доказательствами и кодом на Python: sin x / x на прямой, периодический сигнал на кольце, шестиугольная сетка на плоскости и сколько точек нужно сфере."
+    }
+  },
   "icon": {
     "large": "icons/sampling.svg",
     "small": "icons/sampling.svg"
