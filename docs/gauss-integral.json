@@ -32,6 +32,7 @@
       "description": "Интеграл Гаусса, он же интеграл Эйлера–Пуассона: почему площадь под кривой нормального распределения равна корню из 2π. Приём Пуассона, гамма-функция и история от Муавра до Гаусса."
     }
   },
+  "related": ["fft", "chebyshev", "golden-fields"],
   "icon": {
     "large": "icons/gauss-integral.svg",
     "small": "icons/gauss-integral.svg"

@@ -105,8 +105,8 @@ public final class Home {
 
     /**
      * The entries of sitemap.xml (the template site/sitemap.xml): the home page, then every page built from
-     * docs/*.md, by name and language. Each: "loc", "lastmod" (the UTC day of updatedAt of docs/&lt;name&gt;.json; the
-     * home page: the latest of them; null without one) and "alternates" ([{"hreflang", "href"}], the translations and
+     * docs/*.md, by name and language. Each: "loc", "lastmod" (the UTC day of the last change of docs/&lt;name&gt;.*
+     * in git, or updatedAt of the profile without git; the home page: the latest of them; null without one) and "alternates" ([{"hreflang", "href"}], the translations and
      * x-default, empty for a page in one language).
      */
     public static List<Map<String, Object>> sitemap() {
@@ -125,7 +125,10 @@ public final class Home {
         Map<String, String> updated = new LinkedHashMap<>();
         for (String name : pages.keySet()) {
             Path profile = DOCS.resolve(name + ".json");
-            if (Files.isRegularFile(profile)) {
+            PathHistory git = PathHistory.of(new File("."), "v", "docs/" + name + "{.json,.md,.*.md}");
+            if (git.isKnown()) {
+                updated.put(name, git.last().atZoneSameInstant(ZoneId.of("UTC")).toLocalDate().toString());
+            } else if (Files.isRegularFile(profile)) {
                 String stamp = read(profile).path("updatedAt").asText("");
                 if (!stamp.isEmpty()) {
                     updated.put(name, OffsetDateTime.parse(stamp).atZoneSameInstant(ZoneId.of("UTC")).toLocalDate().toString());

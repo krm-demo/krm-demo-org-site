@@ -32,6 +32,7 @@
       "description": "Как сделать статический сайт на AWS: домен, сертификат, закрытый бакет S3 за CloudFront, публикация из GitHub Actions без сохранённых ключей (OIDC), счётчик посещений и поисковики."
     }
   },
+  "related": ["visit-counter", "visitors", "page-refresh"],
   "icon": {
     "large": "icons/turnkey-site.svg",
     "small": "icons/turnkey-site.svg"

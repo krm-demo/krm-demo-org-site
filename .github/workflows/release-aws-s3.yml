@@ -44,6 +44,11 @@ jobs:
       - name: Build
         run: scripts/build.sh aws-s3
 
+      # The pages that differ from the live ones, for the last step.
+      - name: List the changed pages
+        continue-on-error: true
+        run: scripts/indexnow.sh changed | tee "$RUNNER_TEMP/changed-pages.txt"
+
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -82,3 +87,9 @@ jobs:
           cmp /tmp/index.html dist/index.html && echo "Live index.html matches the build."
           curl -fsS "${SITE_URL}build-site.json" | jq -e --arg sha "$GITHUB_SHA" '.sha == $sha' \
             && echo "Live build-site.json is this build."
+
+      # Bing, Yandex and the other engines of IndexNow (not Google) hear about the changed pages. The site is already
+      # live here, so a failure does not fail the release.
+      - name: Tell the search engines
+        continue-on-error: true
+        run: scripts/indexnow.sh submit "$RUNNER_TEMP/changed-pages.txt"
