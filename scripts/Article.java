@@ -87,6 +87,8 @@ public final class Article {
     /** A formula; group 4 is the punctuation right after an inline one, kept on the same line with it. */
     private static final Pattern MATH = Pattern.compile("<div class=\"math display\">(.*?)</div>"
         + "|<span class=\"math (inline|display)\">(.*?)</span>([.,;:!?)»”]*)", Pattern.DOTALL);
+    /** An inline formula of at most so many characters, or one in \displaystyle, never breaks across lines. */
+    private static final int WHOLE_FORMULA = 20;
     private static final Pattern CODE = Pattern.compile(
         "<pre><code(?: class=\"language-([\\w+-]+)\")?>(.*?)</code></pre>", Pattern.DOTALL);
     private static final Pattern HEADING = Pattern.compile("<h([1-6])(?: id=\"[^\"]*\")?>(.*?)</h\\1>", Pattern.DOTALL);
@@ -370,8 +372,12 @@ public final class Article {
             String k2 = out.path("math").path(k).asText();
             // a display formula alone in its paragraph stands in a <p> of its own, as Python-Markdown had it
             boolean alone = m.group(1) != null && html.lastIndexOf("<p>", m.start()) <= html.lastIndexOf("</p>", m.start());
-            return Matcher.quoteReplacement(alone ? "<p>" + k2 + "</p>"
-                : punct.isEmpty() ? k2 : "<span class=\"math-punct\">" + breakable(k2) + punct + "</span>");
+            if (alone || m.group(1) != null || "display".equals(m.group(2))) {
+                return Matcher.quoteReplacement(alone ? "<p>" + k2 + "</p>" : k2);
+            }
+            boolean whole = m.group(3).contains("\\displaystyle") || glyphs(k2) <= WHOLE_FORMULA;
+            return Matcher.quoteReplacement(!whole && punct.isEmpty() ? k2
+                : "<span class=\"math-line\">" + (whole ? k2 : breakable(k2)) + punct + "</span>");
         });
         String withCode = CODE.matcher(withMath).replaceAll(m -> {
             int k = i[1]++;
@@ -383,10 +389,16 @@ public final class Article {
         return new Rendered(withCode, math.size(), inBrowser);
     }
 
-    /** A drawn formula that may still break between its parts inside "white-space: nowrap" (.math-punct in site.css). */
+    /** A drawn formula that may still break between its parts inside "white-space: nowrap" (.math-line in site.css). */
     private static String breakable(String katex) {
         String part = "<span class=\"base\">";
         return katex.replace("</span>" + part, "</span><wbr>" + part);
+    }
+
+    /** The number of visible characters of a drawn formula. */
+    private static int glyphs(String katex) {
+        String drawn = katex.substring(katex.indexOf("<span class=\"katex-html\""));
+        return StringEscapeUtils.unescapeHtml4(drawn.replaceAll("<[^>]*>", "")).replaceAll("[\\s\\u200b]", "").length();
     }
 
     /** Runs scripts/node-render.js: {math: [html] or null (no KaTeX), code: [html or null]}; {} without Node. */
