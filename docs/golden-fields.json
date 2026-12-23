@@ -32,6 +32,7 @@
       "description": "Решётка Фибоначчи и золотое сечение равномерно раскладывают точки по квадрату, кругу и сфере. Чем они лучше белого шума и как построить случайную шероховатую поверхность на Python с NumPy."
     }
   },
+  "related": ["golden-frogs", "sampling", "fft"],
   "icon": {
     "large": "icons/golden-fields.svg",
     "small": "icons/golden-fields.svg"

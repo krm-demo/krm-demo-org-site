@@ -32,6 +32,7 @@
       "description": "Теорема Котельникова (Найквиста–Шеннона) с доказательствами и кодом на Python: sin x / x на прямой, периодический сигнал на кольце, шестиугольная сетка на плоскости и сколько точек нужно сфере."
     }
   },
+  "related": ["fft", "chebyshev", "golden-fields"],
   "icon": {
     "large": "icons/sampling.svg",
     "small": "icons/sampling.svg"

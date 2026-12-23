@@ -32,6 +32,7 @@
       "description": "Как утилита командной строки на Java стала нативным бинарником GraalVM (native image) и запускается за 41 мс вместо 570: сборка для пяти систем, GitHub Actions, Homebrew, Scoop, apt и dnf."
     }
   },
+  "related": ["jackson-vs-jq", "crud-benchmark"],
   "icon": {
     "large": "icons/th-tool-native.svg",
     "small": "icons/th-tool-native.svg"

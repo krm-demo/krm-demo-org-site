@@ -32,6 +32,7 @@
       "description": "Дискретное преобразование Фурье и алгоритм БПФ (FFT) с доказательствами и кодом на Python, TypeScript и Java: свёртка, косинус-преобразование внутри JPEG и гауссов колокол."
     }
   },
+  "related": ["chebyshev", "sampling", "gauss-integral"],
   "icon": {
     "large": "icons/fft.svg",
     "small": "icons/fft.svg"

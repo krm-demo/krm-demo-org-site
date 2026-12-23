@@ -32,6 +32,7 @@
       "description": "Одна ночь журналов доступа CloudFront небольшого сайта, построчно: краулер под видом айфона, сканеры входа в WordPress, проверяльщики ссылок, забытая вкладка и несколько настоящих читателей."
     }
   },
+  "related": ["visit-counter", "page-refresh", "turnkey-site"],
   "icon": {
     "large": "icons/visitors.svg",
     "small": "icons/visitors.svg"

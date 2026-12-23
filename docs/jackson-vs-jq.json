@@ -33,6 +33,7 @@
       "description": "Jackson против jq в превращении JSON в таблицу: бенчмарк JVM, GraalVM native image, Go и других рантаймов на трёх платформах в GitHub Actions, и зачем нужен GraalVM."
     }
   },
+  "related": ["th-tool-native", "crud-benchmark"],
   "icon": {
     "large": "icons/jackson-vs-jq.svg",
     "small": "icons/jackson-vs-jq.svg"

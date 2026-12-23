@@ -21,6 +21,7 @@
       "description": "How to count visits to a static website from Amazon CloudFront access logs, without a cookie: what a request says about a reader, what it hides, and how the counter of this site is set up."
     }
   },
+  "related": ["visitors", "page-refresh", "turnkey-site"],
   "icon": {
     "large": "icons/visit-counter.svg",
     "small": "icons/visit-counter.svg"

@@ -33,6 +33,7 @@
       "description": "Бенчмарк CRUD на одиннадцати хранилищах: Aurora Serverless v2 (PostgreSQL и MySQL), DynamoDB, MongoDB Atlas, S3, S3 Express и локальные базы. Латентность и пропускная способность в 1–256 потоков."
     }
   },
+  "related": ["jackson-vs-jq", "th-tool-native", "turnkey-site"],
   "icon": {
     "large": "icons/crud-benchmark.svg",
     "small": "icons/crud-benchmark.svg"

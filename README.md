@@ -50,9 +50,11 @@ Sources of https://krm-demo.org.
 - `scripts/build.sh <target>` — the build used by both workflows: copies `site/` to `dist/`, generates the article pages,
   copies KaTeX's stylesheet and fonts to `dist/vendor/katex/`, and writes `dist/build-site.json`.
 - Search engines: `site/robots.txt` points to `sitemap.xml`, which the th-tool template `site/sitemap.xml` becomes during the build
-  (the home page and every page from `docs/*.md`, `<lastmod>` from the profile's `updatedAt`; not in the preview, whose
+  (the home page and every page from `docs/*.md`, `<lastmod>` from the last change of the article's files in git; not in the preview, whose
   robots.txt is not at the root of its host). Every article page has a canonical link and `hreflang` links to its
   translations, all absolute on `https://krm-demo.org/`, so the preview counts as a copy of the live site.
+  A release also tells Bing, Yandex and the other engines of [IndexNow](https://www.indexnow.org/) which pages changed
+  (`scripts/indexnow.sh`; the key is the public file `site/<32 hex digits>.txt`). Google does not take part: it reads the sitemap.
   Only "krm-demo" and "krm-demo.org" are public names: no personal name on any page or in any metadata.
 - `scripts/th-tool.sh` — runs th-tool with `scripts/Home.java`; th-tool comes from `$TH_TOOL_HOME`, or is built from a clone
   of krm-demo/core-utils in `../core-utils` (Java 25). The workflows build it with `.github/actions/th-tool`.
@@ -273,6 +275,7 @@ Projects have a profile and a `link` instead of Markdown. A bad profile stops th
   "title": { "en": { "full": "…", "medium": "…", "short": "…" }, "ru": { … } },
   "summary": { "en": "…", "ru": "…" },
   "search": { "en": { "title": "…", "description": "…" }, "ru": { … } },   // what search engines show, see below
+  "related": ["chebyshev", "sampling"],   // optional: "Read next" under the article, ids of two or three other articles
   "icon": { "large": "icons/fft.svg", "small": "icons/fft.svg" },   // SVG in docs/icons/, stroke="currentColor"
   "badge": "bench",                  // optional: a brand icon in the corner of the article's icon (bench: the μ of the benchmarks)
   "createdAt": "2026-11-18T15:43:15-05:00",

@@ -21,6 +21,7 @@
       "description": "How open pages of a static website learn about a new version: polling one small JSON file, what it costs, and the alternatives: ETag, long polling, server-sent events and WebSockets."
     }
   },
+  "related": ["visit-counter", "visitors", "turnkey-site"],
   "icon": {
     "large": "icons/page-refresh.svg",
     "small": "icons/page-refresh.svg"

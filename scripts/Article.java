@@ -62,13 +62,15 @@ public final class Article {
     static final String REPO_URL = "https://github.com/krm-demo/krm-demo-org-site";
     /** Canonical and hreflang links name the live site, also in the preview: search engines index krm-demo.org. */
     static final String SITE_URL = "https://krm-demo.org/";
+    /** The picture of a shared link (Open Graph), 1280x640: the site icon. */
+    static final String PREVIEW_IMAGE = SITE_URL + "brand/icon-krm-demo-square-1280x640.png";
     static final Path DOCS = Path.of("docs");
     static final Map<String, String> LANG_NAMES = Map.of("en", "English", "ru", "Русский");
     static final Map<String, Map<String, String>> UI = Map.of(
         "en", Map.of("home", "Home", "section", "The Collection", "versions", "Read in", "contents", "Contents",
-            "anchor", "Link to this section"),
+            "anchor", "Link to this section", "related", "Read next"),
         "ru", Map.of("home", "Главная", "section", "Запасники", "versions", "Читать на", "contents", "Содержание",
-            "anchor", "Ссылка на этот раздел"));
+            "anchor", "Ссылка на этот раздел", "related", "Читайте дальше"));
     static final List<String> REFERENCE_HEADINGS = List.of("references", "литература", "источники");
 
     /** Math already drawn: only the stylesheet (copied into dist/vendor/katex by scripts/build.sh). */
@@ -240,6 +242,7 @@ public final class Article {
         page.put("body", body);
         page.put("toc", tocHtml);
         page.put("layoutClass", tocList.isEmpty() ? " no-toc" : "");
+        page.put("related", related(name, lang));
         page.put("tip", tipLink(name, lang));
         return page;
     }
@@ -276,12 +279,39 @@ public final class Article {
         og.put("title", title);
         og.put("description", description);
         og.put("url", url);
+        og.put("image", PREVIEW_IMAGE);
         og.put("locale", pick(lang, "en_US", "ru_RU"));
         og.forEach((k, v) -> sb.append("    <meta property=\"og:").append(k).append("\" content=\"").append(escape(v))
             .append("\">\n"));
         // "<" escaped, so that no text can close the script element
         return sb.append("    <script type=\"application/ld+json\">").append(ld.toString().replace("<", "\\u003c"))
             .append("</script>\n").toString();
+    }
+
+    /**
+     * "Read next" under the article: the articles that "related" of its profile names, each in this language if it has
+     * it, linked by the search title, which says what the page is about.
+     */
+    static String related(String name, String lang) {
+        Path profilePath = DOCS.resolve(name + ".json");
+        JsonNode ids = Files.isRegularFile(profilePath) ? readJson(profilePath).path("related") : JSON.missingNode();
+        StringBuilder items = new StringBuilder();
+        for (JsonNode id : ids) {
+            Path other = DOCS.resolve(id.asText() + ".json");
+            if (id.asText().equals(name) || !Files.isRegularFile(other)) {
+                throw new IllegalStateException(profilePath + ": related '" + id.asText() + "' is not another article");
+            }
+            JsonNode p = readJson(other);
+            List<String> langs = new ArrayList<>();
+            p.path("languages").forEach(l -> langs.add(l.asText()));
+            String l = langs.contains(lang) ? lang : langs.get(0);
+            String text = p.path("search").path(l).path("title").asText(Home.title(p, l, "full"));
+            items.append("<li><a href=\"").append(Home.url(id.asText(), null, langs, l)).append("\" hreflang=\"").append(l)
+                .append("\" lang=\"").append(l).append("\">").append(escape(text)).append("</a></li>");
+        }
+        return items.isEmpty() ? "" : "        <nav class=\"related\" aria-labelledby=\"related\"><h2 id=\"related\""
+            + both(lang, "text", "related") + ">" + UI.getOrDefault(lang, UI.get("en")).get("related") + "</h2><ul>" + items
+            + "</ul></nav>\n";
     }
 
     // ------------------------------------------------------------------------------------------------ tips ---
