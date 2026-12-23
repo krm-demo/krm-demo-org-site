@@ -467,6 +467,7 @@ html[data-skin="scientific"] article details { background: none; border-left: 1p
 
 /* Math (KaTeX, rendered when the site is built) */
 article .katex { font-size: 1.05em; }
+.entry .katex { font-size: 1.05em; }
 /* An inline formula with the punctuation after it (scripts/Article.java): only a long one breaks, at its <wbr>, and never before the punctuation. */
 .math-line { white-space: nowrap; }
 article .katex-display { margin: 1rem 0; padding: 0.15rem 0; overflow-x: auto; overflow-y: hidden; }

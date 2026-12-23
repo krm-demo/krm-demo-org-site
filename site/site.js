@@ -7,7 +7,8 @@
 // - Pages marked <html data-i18n> (all of them) show the site's texts in the reader's language, switching in place:
 //   every element with data-ru-text gets that text
 //   in Russian (the English is kept in data-en-text), data-ru-placeholder / data-ru-label / data-ru-title do the same
-//   for the placeholder, aria-label and title, and a link's data-ru replaces its href. Other scripts hear the change through
+//   for the placeholder, aria-label and title, data-ru-html for a text with drawn formulas (written by the build), and a
+//   link's data-ru replaces its href. Other scripts hear the change through
 //   the "krm:lang" event on document and read the language from <html lang>.
 // - An article keeps its own language (<html data-article-lang>, lang on .article-body). The switch means the same as on
 //   the home page, "my language": it opens the translation when there is one (<link rel="alternate" hreflang>);
@@ -113,6 +114,8 @@
     };
     swap('[data-ru-text]', 'data-ru-text', 'data-en-text',
       function (n) { return n.textContent; }, function (n, v) { n.textContent = v; });
+    swap('[data-ru-html]', 'data-ru-html', 'data-en-html',
+      function (n) { return n.innerHTML; }, function (n, v) { n.innerHTML = v; });
     swap('[data-ru-placeholder]', 'data-ru-placeholder', 'data-en-placeholder',
       function (n) { return n.placeholder; }, function (n, v) { n.placeholder = v; });
     swap('[data-ru-label]', 'data-ru-label', 'data-en-label',
