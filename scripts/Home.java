@@ -15,6 +15,8 @@ import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 /**
@@ -40,6 +42,10 @@ public final class Home {
     private static final Path DOCS = Path.of("docs");
     static final String SITE_URL = "https://krm-demo.org/";
 
+    /** A formula in a summary. */
+    private static final Pattern SUMMARY_MATH = Pattern.compile("\\$([^$]+)\\$");
+
+    private static String mathHead = "";
     private static List<Map<String, Object>> categories;
     private static List<Map<String, Object>> items;
 
@@ -234,8 +240,9 @@ public final class Home {
             m.put("title" + suffix + "Ru", p.path("title").has("ru") ? ru(title(p, "ru", size), en) : null);
         }
         String summaryEn = p.path("summary").path("en").asText("");
-        m.put("summaryEn", summaryEn);
-        m.put("summaryRu", ru(p.path("summary").path("ru").asText(null), summaryEn));
+        String summaryRu = ru(p.path("summary").path("ru").asText(null), summaryEn);
+        m.put("summaryEn", summaryHtml(summaryEn, file));
+        m.put("summaryRu", summaryRu == null ? null : summaryHtml(summaryRu, file));
         m.put("glyph", badged(p, icon(p, "large", "glyph", name), name));
         m.put("itemIcon", badged(p, icon(p, "small", "item-icon", name), name));
         m.put("changed", changed);
@@ -263,9 +270,29 @@ public final class Home {
         m.put("langs", langs);
         StringBuilder search = new StringBuilder(category);
         p.path("title").forEach(t -> t.forEach(v -> search.append(' ').append(v.asText())));
-        p.path("summary").forEach(v -> search.append(' ').append(v.asText()));
+        // a formula is searched by its words: $\log N$ as "log n"
+        p.path("summary").forEach(v -> search.append(' ').append(SUMMARY_MATH.matcher(v.asText())
+            .replaceAll(f -> Matcher.quoteReplacement(f.group(1).replaceAll("[\\\\{}]+", " ").strip()))));
         m.put("search", search.toString().toLowerCase());
         return m;
+    }
+
+    /** A summary as HTML: the text escaped, the formulas ($...$, as in the articles) drawn with KaTeX. */
+    static String summaryHtml(String text, Path file) {
+        String html = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
+        html = SUMMARY_MATH.matcher(html)
+            .replaceAll(f -> Matcher.quoteReplacement("<span class=\"math inline\">" + f.group(1) + "</span>"));
+        Article.Rendered r = Article.render(html, file);
+        if (r.formulas() > 0) {
+            mathHead = r.mathInBrowser() ? Article.MATH_HEAD_BROWSER : Article.MATH_HEAD_STATIC;
+        }
+        return r.html();
+    }
+
+    /** What the formulas of the summaries need in the head of the home page; empty when there are none. */
+    public static synchronized String mathHead() {
+        load();
+        return mathHead;
     }
 
     /** Where the entry opens in a language: its own link, or id.lang.html, or id.html for a one-language article. */

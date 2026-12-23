@@ -281,6 +281,8 @@ Projects have a profile and a `link` instead of Markdown. A bad profile stops th
 ```
 
 - `title.full` is shown in Current Exhibition, `title.medium` in The Collection; `short` is for tight places (tabs, chips).
+- `summary` may contain formulas in `$...$`, as in the articles (in JSON a backslash is doubled: `"$\\sqrt{2\\pi}$"`); the build
+  draws them with KaTeX, and one that does not parse fails the build.
 - `icon.large` is drawn about 120×68, `icon.small` about 56×32; both may point to the same file until a simpler small drawing is worth making.
 - Current Exhibition = `featured` plus everything updated in the last 45 days, newest first, at most 4 (constants in `scripts/Home.java`).
 - Publish dates: each article page shows, in small type under the navigation, when it first reached the preview and krm-demo.org (first commit of its files, first `v*` tag containing it; `scripts/Article.java`); The Collection shows the date of the last change and when it went live ("preview only" before the first release containing it). Both builds therefore check out the full history with tags.
