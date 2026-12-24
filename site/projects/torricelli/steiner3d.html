@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кратчайшие сети в пространстве</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-light-32x32.png">
+<link rel="stylesheet" href="../../kit/v1/head.css">
+<script src="../../kit/v1/head.js"></script>
+<style>
+/* Two turning drawings for docs/torricelli.*.md §10: the shortest network of a cube's corners, and of nine cities by
+   straight tunnels inside the Earth. No libraries: a 2D canvas each. The networks and the coastline come from
+   steiner-data.js (scripts/steiner_networks.js). Language from #ru / #en. In the article each one is an iframe:
+   ?embed hides everything but the drawing, &fig=cube|earth chooses it; the colours then follow the article's skin. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14181f);--ink:light-dark(#18212c,#dfe5ee);--mute:light-dark(#5d6878,#97a3b6);--rule:light-dark(#d6dde7,#303a49);--a:light-dark(#1456b8,#8fc1ff);--b:light-dark(#c2410c,#ffb27a)}
+:root[data-skin=light],:root[data-skin=scientific],:root[data-skin=pulp]{color-scheme:light}:root[data-skin=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:16px max(3vw,16px) 32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+@media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0;position:relative}
+canvas{display:block;width:100%;aspect-ratio:1/1;cursor:grab;touch-action:pan-y;border-radius:8px}
+canvas:active{cursor:grabbing}
+canvas:focus-visible,button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+figcaption{font-size:15px;color:var(--mute);margin-top:8px}
+.bar{position:absolute;right:0;top:0;display:flex;gap:6px}
+button{font:inherit;font-size:14px;min-width:40px;height:40px;padding:0 11px;border-radius:9px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.embed .krm-head,.embed figcaption{display:none}
+.embed body{background:transparent;overflow:hidden}
+.embed .wrap{display:block;padding:0;max-width:none}
+.embed canvas{height:100vh;aspect-ratio:auto}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<header class="krm-head"><div class="krm-head-row"><span class="krm-brand"><a class="krm-br" href="https://krm-demo.org/" aria-label="krm-demo.org">[(</a><a class="krm-name" href="../../">krm-demo</a><span class="krm-sep" aria-hidden="true">/</span><a class="krm-page" href="./steiner3d.html" data-t="title">Кратчайшие сети в пространстве</a><a class="krm-br" href="https://krm-demo.org/" aria-hidden="true" tabindex="-1">)]</a></span><a class="krm-aside" id="back" href="../../torricelli.ru.html#s10" data-t="back">← К статье</a></div></header>
+<div class="wrap">
+<figure id="cube"><canvas tabindex="0" role="img"></canvas><div class="bar"><button type="button" id="next"></button><button type="button" class="play"></button></div><figcaption data-t="cubeCap"></figcaption></figure>
+<figure id="earth"><canvas tabindex="0" role="img"></canvas><div class="bar"><button type="button" class="play"></button></div><figcaption data-t="earthCap"></figcaption></figure>
+</div>
+<script src="steiner-data.js"></script>
+<script>
+const TEXT={
+ ru:{title:'Кратчайшие сети в пространстве',back:'← К статье',play:'Вращать',pause:'Остановить',next:'Сеть',nextTitle:'Следующая из 12 кратчайших сетей',
+  cube:'Вращающийся прозрачный куб и кратчайшая сеть, соединяющая его вершины',earth:'Вращающийся полупрозрачный глобус и сеть прямых тоннелей между девятью городами',
+  cubeCap:'Кратчайшая сеть для вершин куба со стороной 1: длина 1 + 3√3 ≈ 6,196, шесть развилок. Таких сетей 12. Куб можно поворачивать мышью, пальцем или стрелками.',
+  earthCap:'Кратчайшая сеть прямых тоннелей между девятью городами: 37 667 км, шесть развилок по 120°. Пунктирный круг — ядро Земли. Глобус можно поворачивать мышью, пальцем или стрелками.',
+  oceans:['Тихий океан','Атлантический океан','Индийский океан','Северный Ледовитый океан','Южный океан']},
+ en:{title:'Shortest networks in space',back:'← Back to the article',play:'Turn',pause:'Stop',next:'Network',nextTitle:'The next of the 12 shortest networks',
+  cube:'A turning transparent cube and the shortest network joining its corners',earth:'A turning translucent globe and the network of straight tunnels between nine cities',
+  cubeCap:'The shortest network for the corners of a cube with side 1: length 1 + 3√3 ≈ 6.196, six junctions. There are 12 such networks. Turn the cube with the mouse, a finger or the arrow keys.',
+  earthCap:'The shortest network of straight tunnels between nine cities: 37,667 km, six junctions at 120°. The dashed circle is the Earth’s core. Turn the globe with the mouse, a finger or the arrow keys.',
+  oceans:['Pacific Ocean','Atlantic Ocean','Indian Ocean','Arctic Ocean','Southern Ocean']}};
+const query=new URLSearchParams(location.search),embed=query.has('embed'),root=document.documentElement;
+if(embed)root.classList.add('embed');
+if(query.has('fig'))document.querySelectorAll('figure').forEach(f=>{f.hidden=f.id!==query.get('fig')});
+let lang='en',t=TEXT.en;
+const colours={};
+/** The colours of the skin: the article's own when the page is embedded in it. */
+function readColours(){
+  let up=null;try{if(embed&&parent!==window)up=parent.getComputedStyle(parent.document.documentElement)}catch(e){}
+  if(up)for(const[k,v]of[['--ink','--fig-ink'],['--mute','--ink-soft'],['--rule','--rule'],['--a','--fig-a'],['--b','--fig-b'],['--bg','--bg']]){const c=up.getPropertyValue(v).trim();if(c)root.style.setProperty(k,c)}
+  if(up)root.style.colorScheme=up.colorScheme;
+  const probe=document.createElement('i');document.body.append(probe);
+  for(const k of['ink','mute','rule','a','b','bg']){probe.style.color=`var(--${k})`;const m=getComputedStyle(probe).color.match(/[\d.]+/g);colours[k]=m.slice(0,3).map(Number)}
+  probe.remove();
+  colours.dark=colours.bg[0]+colours.bg[1]+colours.bg[2]<380;
+  colours.sea=colours.dark?[70,140,215]:[60,135,205];colours.land=colours.dark?[120,165,115]:[105,140,85];
+}
+const rgba=(c,a)=>`rgba(${c[0]},${c[1]},${c[2]},${a})`;
+const mix=(p,q,k)=>p.map((x,i)=>x+(q[i]-x)*k);
+
+/** A drawing that turns: yaw by itself or by dragging, pitch by dragging. Asks draw(ctx, size, matrix) for each frame. */
+class Turning{
+  constructor(id,yaw,pitch,draw){
+    this.fig=document.getElementById(id);this.cv=this.fig.querySelector('canvas');this.ctx=this.cv.getContext('2d');
+    this.button=this.fig.querySelector('.play');Object.assign(this,{yaw,pitch,draw,seen:false,last:0,drag:null});
+    this.on=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.button.addEventListener('click',()=>{this.on=!this.on;this.label();this.wake()});
+    this.cv.addEventListener('pointerdown',e=>{this.drag=[e.clientX,e.clientY];this.cv.setPointerCapture(e.pointerId)});
+    this.cv.addEventListener('pointermove',e=>{if(!this.drag)return;const k=2.4/this.cv.clientWidth;
+      this.turn((e.clientX-this.drag[0])*k,(e.clientY-this.drag[1])*k);this.drag=[e.clientX,e.clientY]});
+    for(const x of['pointerup','pointercancel'])this.cv.addEventListener(x,()=>{this.drag=null;this.wake()});
+    this.cv.addEventListener('keydown',e=>{const d={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]}[e.key];if(d){e.preventDefault();this.turn(...d)}});
+    new IntersectionObserver(e=>{this.seen=e[e.length-1].isIntersecting;this.wake()}).observe(this.cv);
+    new ResizeObserver(()=>this.paint()).observe(this.cv);
+  }
+  label(){this.button.textContent=this.on?'❚❚':'▶';this.button.title=this.on?t.pause:t.play;this.button.setAttribute('aria-label',this.button.title);this.cv.setAttribute('aria-label',t[this.fig.id])}
+  turn(dx,dy){this.yaw+=dx;this.pitch=Math.max(-1.4,Math.min(1.4,this.pitch+dy));this.paint()}
+  wake(){if(this.frame||!this.on||!this.seen||this.drag)return;this.last=0;const step=now=>{this.frame=0;if(!this.on||!this.seen||this.drag)return;
+    if(this.last)this.yaw+=Math.min(now-this.last,100)*2*Math.PI/48000;this.last=now;this.paint();this.frame=requestAnimationFrame(step)};this.frame=requestAnimationFrame(step)}
+  /** Rows of the matrix: to the right, up, towards the reader (the axis z of the data points up). */
+  paint(){
+    const w=this.cv.clientWidth,h=this.cv.clientHeight;if(!w||!h||!colours.ink)return;
+    const dpr=Math.min(devicePixelRatio||1,2.5),W=Math.round(w*dpr),H=Math.round(h*dpr);
+    if(this.cv.width!==W||this.cv.height!==H){this.cv.width=W;this.cv.height=H}
+    const c=Math.cos(this.yaw),s=Math.sin(this.yaw),C=Math.cos(this.pitch),S=Math.sin(this.pitch);
+    const m=[[c,-s,0],[S*s,S*c,C],[C*-s,C*-c,S]];
+    this.ctx.setTransform(dpr,0,0,dpr,0,0);this.ctx.clearRect(0,0,w,h);this.draw(this.ctx,w,h,m);
+  }
+}
+const apply=(m,p)=>m.map(r=>r[0]*p[0]+r[1]*p[1]+r[2]*p[2]);
+
+/** The roads of a network, far pieces first: thinner and paler with depth. */
+function drawNetwork(ctx,pts,edges,at,width,depth){
+  const parts=[];
+  for(const[a,b]of edges)for(let i=0,n=12;i<n;i++){const u=k=>pts[a].map((x,c)=>x+(pts[b][c]-x)*k);const p=u(i/n),q=u((i+1)/n);parts.push({z:(p[2]+q[2])/2,p,q})}
+  parts.sort((x,y)=>x.z-y.z);ctx.lineCap='round';
+  for(const{z,p,q}of parts){const k=Math.max(0,Math.min(1,(z/depth+1)/2)),A=at(p),B=at(q),w=width*(.6+.6*k);
+    ctx.lineWidth=w;ctx.strokeStyle=rgba(mix(mix(colours.b,colours.bg,.5),colours.b,.25+.75*k),1);ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.stroke()}
+}
+function ball(ctx,p,r,fill,ring){ctx.beginPath();ctx.arc(p[0],p[1],r,0,7);ctx.fillStyle=fill;ctx.fill();if(ring){ctx.lineWidth=1.5;ctx.strokeStyle=ring;ctx.stroke()}}
+
+// ---- The cube
+let which=0;
+const FACES=[[0,1,3,2],[4,5,7,6],[0,1,5,4],[2,3,7,6],[0,2,6,4],[1,3,7,5]];
+const cube=new Turning('cube',.5,.38,(ctx,w,h,m)=>{
+  const net=STEINER.cube[which],k=Math.min(w,h)*.55,far=6,size=Math.min(w,h);
+  const pts=net.pts.map(p=>apply(m,p.map(x=>x-.5)));
+  const at=p=>{const f=far/(far-p[2]);return[w/2+p[0]*k*f,h/2-p[1]*k*f]};
+  const c=pts.slice(0,8);
+  const edges=[];for(let i=0;i<8;i++)for(const b of[1,2,4])if(!(i&b))edges.push([i,i|b]);
+  const side=f=>f.reduce((s,i)=>s+c[i][2],0),path=f=>{ctx.beginPath();f.forEach((i,j)=>{const p=at(c[i]);j?ctx.lineTo(...p):ctx.moveTo(...p)});ctx.closePath()};
+  const hidden=Math.min(...c.map(p=>p[2])),back=c.findIndex(p=>p[2]===hidden);
+  const line=([a,b])=>{ctx.beginPath();ctx.moveTo(...at(c[a]));ctx.lineTo(...at(c[b]));ctx.stroke()};
+  const paint=front=>{for(const f of FACES)if(side(f)>0===front){path(f);ctx.fillStyle=rgba(colours.a,front?.035:.05);ctx.fill()}
+    ctx.lineWidth=1.2;ctx.setLineDash(front?[]:[4,4]);ctx.strokeStyle=rgba(colours.mute,front?.75:.55);edges.filter(e=>e.includes(back)!==front).forEach(line);ctx.setLineDash([])};
+  paint(false);
+  drawNetwork(ctx,pts,net.edges,at,size*.017,.87);
+  pts.map((p,i)=>[p,i]).sort((a,b)=>a[0][2]-b[0][2]).forEach(([p,i])=>i<8?ball(ctx,at(p),size*.014,rgba(colours.ink,1),rgba(colours.bg,1)):ball(ctx,at(p),size*.016,rgba(colours.b,1),rgba(colours.bg,1)));
+  paint(true);
+});
+
+// ---- The Earth
+const TW=1440,TH=720;
+/** Land (1) or sea (0) on a grid of quarters of a degree, from the coastline. */
+const mask=(()=>{const cv=document.createElement('canvas');cv.width=TW;cv.height=TH;const x=cv.getContext('2d',{willReadFrequently:true});x.beginPath();
+  // a ring that crosses the 180th meridian is unrolled and drawn on both sides; one around the pole is closed below it
+  for(const r of STEINER.land){const p=[];let shift=0;for(let i=0;i<r.length;i+=2){if(i&&Math.abs(r[i]-r[i-2])>1800)shift+=r[i]<0?3600:-3600;p.push([r[i]+shift,r[i+1]])}
+    if(Math.abs(p[0][0]-p[p.length-1][0])>1800)p.push([p[p.length-1][0],-900],[p[0][0],-900]);
+    for(const d of[-3600,0,3600]){p.forEach((q,i)=>x[i?'lineTo':'moveTo'](((q[0]+d)/10+180)*4,(90-q[1]/10)*4));x.closePath()}}
+  x.fill('evenodd');const d=x.getImageData(0,0,TW,TH).data,out=new Uint8Array(TW*TH);for(let i=0;i<out.length;i++)out[i]=d[i*4+3];return out})();
+const onSphere=(lon,lat)=>{const a=lat*Math.PI/180,o=lon*Math.PI/180;return[Math.cos(a)*Math.cos(o),Math.cos(a)*Math.sin(o),Math.sin(a)]};
+const coast=STEINER.land.map(r=>{const o=[];for(let i=0;i<r.length;i+=2)o.push(r[i+1]<=-899||Math.abs(r[i])>=1799?null:onSphere(r[i]/10,r[i+1]/10));return o});
+const grid=[];for(let l=-60;l<=60;l+=30)grid.push(Array.from({length:91},(_,i)=>onSphere(i*4,l)));for(let l=0;l<360;l+=30)grid.push(Array.from({length:46},(_,i)=>onSphere(l,i*4-90)));
+const OCEANS=[[-150,5],[-32,28],[78,-18],[0,88],[20,-60]].map(p=>onSphere(...p));
+const layers=[0,1].map(()=>document.createElement('canvas'));
+/** Sea and land of the far half and of the near half, pixel by pixel. */
+function paintHalves(m,N){
+  const im=layers.map(l=>{if(l.width!==N)l.width=l.height=N;return l.getContext('2d').createImageData(N,N)});
+  const alpha=colours.dark?[[.2,.3],[.13,.4]]:[[.24,.32],[.13,.4]],K=180/Math.PI*4;
+  for(let j=0,o=0;j<N;j++)for(let i=0;i<N;i++,o+=4){const x=(i+.5)*2/N-1,y=1-(j+.5)*2/N,q=x*x+y*y;if(q>=1)continue;const z=Math.sqrt(1-q),edge=Math.min(1,(1-Math.sqrt(q))*N/2);
+    for(let s=0;s<2;s++){const Z=s?z:-z,X=m[0][0]*x+m[1][0]*y+m[2][0]*Z,Y=m[0][1]*x+m[1][1]*y+m[2][1]*Z,U=m[0][2]*x+m[1][2]*y+m[2][2]*Z;
+      const u=Math.min(TW-1,(Math.atan2(Y,X)*K+TW/2)|0),v=Math.min(TH-1,((90-Math.asin(U)*180/Math.PI)*4)|0),g=mask[v*TW+u]>127?1:0;
+      const c=g?colours.land:colours.sea,lit=s?.8+.35*Math.max(0,-.45*x+.55*y+.7*z):.85,D=im[s].data;
+      D[o]=c[0]*lit;D[o+1]=c[1]*lit;D[o+2]=c[2]*lit;D[o+3]=255*edge*(alpha[s][g]+(s?.22*(1-z)*(1-z):0))}}
+  im.forEach((d,s)=>layers[s].getContext('2d').putImageData(d,0,0));
+}
+const earth=new Turning('earth',-1.95,.42,(ctx,w,h,m)=>{
+  const size=Math.min(w,h),r=size*.44,cx=w/2,cy=h/2,at=p=>[cx+p[0]*r,cy-p[1]*r],net=STEINER.earth,n=net.cities.length;
+  paintHalves(m,Math.min(320,Math.round(r*2)));
+  const lines=(sets,front,style,lw)=>{ctx.beginPath();for(const s of sets){let pen=false;for(const p of s){if(!p){pen=false;continue}const q=apply(m,p);if(q[2]>0!==front){pen=false;continue}const a=at(q);pen?ctx.lineTo(...a):ctx.moveTo(...a);pen=true}}
+    ctx.lineWidth=lw;ctx.strokeStyle=style;ctx.lineJoin='round';ctx.stroke()};
+  const half=s=>{ctx.drawImage(layers[s],cx-r,cy-r,2*r,2*r);lines(grid,!!s,rgba(colours.sea,s?.22:.12),.8);lines(coast,!!s,rgba(mix(colours.land,colours.ink,.35),s?.75:.22),s?1.1:.8)};
+  half(0);
+  ctx.beginPath();ctx.arc(cx,cy,r*3480/6371,0,7);ctx.fillStyle=rgba(colours.b,.05);ctx.fill();ctx.setLineDash([3,5]);ctx.lineWidth=1;ctx.strokeStyle=rgba(colours.mute,.7);ctx.stroke();ctx.setLineDash([]);
+  const pts=net.pts.map(p=>apply(m,p));
+  const font=(px,extra='')=>`${extra}${px}px system-ui,-apple-system,"Segoe UI",sans-serif`;
+  half(1);
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=font(Math.max(10,size*.021),'italic ');
+  OCEANS.forEach((p,i)=>{const q=apply(m,p);if(q[2]<.45)return;const[x,y]=at(q);ctx.fillStyle=rgba(mix(colours.sea,colours.ink,.45),Math.min(1,(q[2]-.45)*3)*.8);t.oceans[i].split(/ (?=\S+$)/).forEach((s,j,a)=>ctx.fillText(s,x,y+(j-(a.length-1)/2)*size*.025))});
+  drawNetwork(ctx,pts,net.edges,at,size*.012,1);
+  for(let i=n;i<pts.length;i++)ball(ctx,at(pts[i]),size*.0105,rgba(colours.b,1),rgba(colours.bg,1));
+  ctx.textAlign='left';ctx.font=font(Math.max(12,size*.027),'600 ');ctx.lineJoin='round';
+  pts.slice(0,n).map((p,i)=>[p,i]).sort((a,b)=>a[0][2]-b[0][2]).forEach(([p,i])=>{const near=Math.max(0,Math.min(1,(p[2]+.25)/.5)),a=.3+.7*near,q=at(p),name=net.cities[i][lang],tw=ctx.measureText(name).width;
+    ball(ctx,q,size*.0095,rgba(mix(mix(colours.ink,colours.bg,.5),colours.ink,near),1),rgba(colours.bg,1));
+    let x=q[0]+size*.018,y=q[1]-size*.012;if(p[0]<0&&x-size*.036-tw>2||x+tw>w-2)x=q[0]-size*.018-tw;
+    ctx.lineWidth=3.5;ctx.strokeStyle=rgba(colours.bg,.75*a);ctx.strokeText(name,x,y);ctx.fillStyle=rgba(colours.ink,a);ctx.fillText(name,x,y)});
+});
+
+function setLang(){const h=location.hash.slice(1);lang=TEXT[h]?h:(navigator.language||'').startsWith('ru')?'ru':'en';t=TEXT[lang];root.lang=lang;document.title=t.title;
+  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t[e.dataset.t]});document.getElementById('back').href=`../../torricelli.${lang}.html#s10`;label();paint()}
+function label(){const b=document.getElementById('next');b.textContent=`${t.next} ${which+1}/${STEINER.cube.length}`;b.title=t.nextTitle;cube.label();earth.label()}
+function paint(){readColours();cube.paint();earth.paint()}
+document.getElementById('next').addEventListener('click',()=>{which=(which+1)%STEINER.cube.length;label();cube.paint()});
+addEventListener('hashchange',setLang);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint);
+try{if(embed&&parent!==window)new MutationObserver(paint).observe(parent.document.documentElement,{attributes:true,attributeFilter:['data-skin']})}catch(e){}
+setLang();
+</script>
+</body>
+</html>

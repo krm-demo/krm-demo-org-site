@@ -1,8 +1,8 @@
 # The Torricelli point: the shortest road between three towns
 
-*A problem Fermat sent to Torricelli in a letter around 1640, and three solutions: one from physics, one with areas, one by rotating the plane. Along the way: how this point differs from the other notable points of a triangle, what Napoleon has to do with it, why a square has exactly two solutions, and where it all leads when there are more than three towns. Proofs are folded under "Proof".*
+*A problem Fermat sent to Torricelli in a letter around 1640, and three solutions: one from physics, one with areas, one by rotating the plane. Along the way: how this point differs from the other notable points of a triangle, what Napoleon has to do with it, why a square has exactly two solutions, where it all leads when there are more than three towns, and which tunnels moles would dig between them. Proofs and digressions are folded: click a heading to open one.*
 
-**In short.** Join three points $A$, $B$, $C$ by a road network of the least total length. If every angle of the triangle is less than $120^\circ$, there is a point $T$ inside from which each side is seen at $120^\circ$, and the best network is the three segments $TA$, $TB$, $TC$. If one angle is $120^\circ$ or more, the two sides meeting at that vertex are enough. Below are three solutions: weights on strings, an equilateral triangle and areas, a rotation by $60^\circ$. You can drag the vertices on the [interactive drawing](https://krm-demo.org/projects/torricelli/demo.html#en): the point $T$ and the lengths follow along.
+**In short.** Join three points $A$, $B$, $C$ by a road network of the least total length. If every angle of the triangle is less than $120^\circ$, there is a point $T$ inside from which each side is seen at $120^\circ$, and the best network is the three segments $TA$, $TB$, $TC$. If one angle is $120^\circ$ or more, the two sides meeting at that vertex are enough. Below are three solutions: weights on strings, an equilateral triangle and areas, a rotation by $60^\circ$. In §10 a cube and the Earth turn with their own shortest networks inside. You can drag the vertices of the triangle on the [interactive drawing](https://krm-demo.org/projects/torricelli/demo.html#en): the point $T$ and the lengths follow along.
 
 ## 0. The problem and the answer
 
@@ -42,7 +42,7 @@ The key fact behind Torricelli's solution is known today as **Viviani's theorem*
 
 ## 2. Physics
 
-Weights on strings, the balance of forces and an inequality that turns balance into a minimum.
+Weights on strings and the balance of forces.
 
 Take a horizontal table and drill three holes at $A$, $B$, $C$. Tie three strings of length $L$ in a knot $P$ on the table, pass the free ends through the holes and hang an equal weight of mass $m$ on each. Ignore friction.
 
@@ -56,7 +56,7 @@ $$
 U(P) = -mg\,(h_A + h_B + h_C) = \text{const} + mg\,(r_A + r_B + r_C) = \text{const} + mg\,f(P).
 $$
 
-This is an identity: lowering the weights and shortening the network on the table are the same thing. A physicist would add that a system seeks the minimum of its energy, but that claim itself needs a proof (it is in the note below). We do without it: from physics we take only the balance of forces, and prove the minimum with an inequality.
+Lowering the weights and shortening the network on the table are the same thing. From physics we take only the balance of forces, and prove the minimum with an inequality.
 
 **Forces.** Three tensions act on the knot, each equal to $mg$ and pointing to its hole. Let $\mathbf e_A$, $\mathbf e_B$, $\mathbf e_C$ be the unit vectors from the knot to the holes. In equilibrium the forces add up to zero:
 
@@ -70,7 +70,10 @@ Three vectors of equal length with zero sum, put head to tail, close into an equ
 
 Left: the forces acting on the knot. Right: the same vectors head to tail; the triangle closes, so the sum is zero.
 
-**From balance to minimum.** Let the forces balance at a point $T$: $\mathbf e_A + \mathbf e_B + \mathbf e_C = \mathbf 0$, where $\mathbf e_X$ is the unit vector from $T$ to $X$. Take any other point $P$. The projection of a segment onto a line is no longer than the segment:
+<details markdown="1">
+<summary>Proof: why the balance is a minimum</summary>
+
+Let the forces balance at a point $T$: $\mathbf e_A + \mathbf e_B + \mathbf e_C = \mathbf 0$, where $\mathbf e_X$ is the unit vector from $T$ to $X$. Take any other point $P$. The projection of a segment onto a line is no longer than the segment:
 
 $$
 |PA| \ge \mathbf e_A\cdot(A - P), \qquad |PB| \ge \mathbf e_B\cdot(B - P), \qquad |PC| \ge \mathbf e_C\cdot(C - P).
@@ -89,6 +92,8 @@ The last equality holds because $\mathbf e_A$ points along $TA$, so $\mathbf e_A
 Red arrows: unit vectors with zero sum. Blue dashes: the segments from an arbitrary point $P$ to the vertices; light blue bands: their projections onto the lines $TA$, $TB$, $TC$. Each band is no longer than its dashed segment, and the sum of the bands does not depend on $P$: it is $|TA| + |TB| + |TC|$.
 
 In the language of physics, the right-hand side is the length of the network if the strings kept their directions while the knot moved from $T$ to $P$. In fact the strings turn, and that only makes the network longer.
+
+</details>
 
 <details markdown="1">
 <summary>A note for physicists: why the knot reaches T at all</summary>
@@ -110,7 +115,10 @@ In the language of physics, the right-hand side is the length of the network if 
 
 A soap film between two clear plates with three pins does the same experiment. Surface tension shrinks the film's area, that is, the length of the network, and the films always meet three at a time at $120^\circ$.
 
-**Rollers and a rubber band.** One more version of the experiment, with no table and no weights. Fix three rollers at $A$, $B$, $C$. Take **one** closed rubber band, stretch it over the rollers and thread all its strands through a small ring $P$. There is no friction in the rollers or in the ring.
+<details markdown="1">
+<summary>One more experiment: rollers and one rubber band</summary>
+
+One more version of the experiment, with no table and no weights. Fix three rollers at $A$, $B$, $C$. Take **one** closed rubber band, stretch it over the rollers and thread all its strands through a small ring $P$. There is no friction in the rollers or in the ring.
 
 ![Three rollers, one rubber band and a ring at T](figures/torricelli-pulleys.svg)
 
@@ -125,6 +133,8 @@ k\,(A - P) + k\,(B - P) + k\,(C - P) = 0 \quad\Longrightarrow\quad P = \frac{A +
 $$
 
 That is the **centroid**, where the medians meet. It minimises the sum of *squared* distances $PA^2 + PB^2 + PC^2$, while the Torricelli point minimises the sum of the distances themselves. §6 shows how these points differ.
+
+</details>
 
 ## 3. Applied math
 
@@ -159,7 +169,12 @@ $$
 
 Equality needs each of $PA$, $PB$, $PC$ to be perpendicular to its side of $\Delta$, that is, $P = T$. This is the Torricelli–Viviani proof.
 
-**The same answer by calculus.** The gradient of $|PA|$ is the unit vector pointing from $A$ to $P$. The condition $\nabla f = 0$ says that three unit vectors add up to zero, so the angles are $120^\circ$ again, as for the forces in §2. The function $f$ is convex, so this point is the global minimum. On a computer, $T$ is found by Weiszfeld's iteration: each step is the average of $A$, $B$, $C$ with weights $1/|PA|$, $1/|PB|$, $1/|PC|$.
+<details markdown="1">
+<summary>The same answer by calculus</summary>
+
+The gradient of $|PA|$ is the unit vector pointing from $A$ to $P$. The condition $\nabla f = 0$ says that three unit vectors add up to zero, so the angles are $120^\circ$ again, as for the forces in §2. The function $f$ is convex, so this point is the global minimum. On a computer, $T$ is found by Weiszfeld's iteration: each step is the average of $A$, $B$, $C$ with weights $1/|PA|$, $1/|PB|$, $1/|PC|$.
+
+</details>
 
 ## 4. Pure geometry
 
@@ -249,7 +264,12 @@ All these cases can be tried on the [interactive drawing](https://krm-demo.org/p
 
 The grey circles go around the outer equilateral triangles and all pass through $T$. The blue triangle with vertices at their centres is equilateral.
 
+<details markdown="1">
+<summary>Proof: what the Torricelli point has to do with it</summary>
+
 The theorem is tied directly to the Torricelli point. The centres of the outer triangles are the centres of Torricelli's circles, and all three circles pass through $T$: from every point of each arc the side is seen at $120^\circ$. Two of these circles meet at $T$ and at a shared vertex, say $C$, and the line of their centres is perpendicular to the common chord $TC$. So the sides of the Napoleon triangle are perpendicular to $TA$, $TB$, $TC$ and meet at $180^\circ - 120^\circ = 60^\circ$. It is the picture of §3 again, only smaller.
+
+</details>
 
 **Did Napoleon prove it?** Probably not. Napoleon did love geometry and knew Laplace and Lagrange well. Laplace is said to have told him in 1797: "We expect all things from you, General, except a lesson in geometry." But the earliest known appearance of the theorem in print is a question by William Rutherford in the English almanac *The Ladies' Diary* for 1825, four years after the emperor's death, and Napoleon's name is not there. Similar problems were set in a University of Dublin examination in 1820. The earliest known attribution to Napoleon is in Faifofer's Italian school geometry of 1911.
 
@@ -268,12 +288,17 @@ Protasov's lecture starts with the square too: four villages stand at the corner
 
 Black: three sides and the cross. Orange: the two solutions, the network with a horizontal bridge and the same network turned by $90^\circ$.
 
-That the cross beats three sides is easy to guess. The surprise is that the cross can be improved, and that there are exactly two best solutions. Four observations explain it.
+That the cross beats three sides is easy to guess. The surprise is that the cross can be improved, and that there are exactly two best solutions.
+
+<details markdown="1">
+<summary>Proof: why there are exactly two solutions</summary>
 
 1. **No angle anywhere is below $120^\circ$.** If two roads leave a point at a smaller angle, their beginnings can be replaced by a star with a Torricelli point (§0), and the network gets shorter. So in a shortest network at most three roads meet at any node. The cross, with four roads at $90^\circ$, loses at once: its centre can be split into two junctions.
 2. **One road leaves each corner of the square.** All roads go into the square, and the square's angle is $90^\circ$. Two roads from one corner would be less than $120^\circ$ apart.
 3. **There are exactly two junctions.** The network is a tree with four leaves, the corners, and $k$ junctions of three roads each. The degrees add up to twice the number of edges: $4 + 3k = 2(4 + k - 1)$, so $k = 2$. This is the bound "at most $n - 2$ Steiner points" from §9, reached exactly.
 4. **Each junction serves two neighbouring corners.** Each junction is joined to two corners and to the other junction. The corners split into pairs in three ways: $\{A,B\},\{C,D\}$, $\{B,C\},\{D,A\}$, or along the diagonals. The diagonal split fails: its roads would cross, and a shortest network has no crossings (at a crossing some angle is below $120^\circ$). Two splits into neighbouring pairs remain, and each gives exactly one network.
+
+</details>
 
 <details markdown="1">
 <summary>The length of the square's Steiner network</summary>
@@ -295,6 +320,49 @@ The hard part is elsewhere: there are so many ways to join the points by a tree 
 
 How much shorter can a Steiner network be than the minimum spanning tree, the network without extra junctions? The Gilbert–Pollak conjecture (1968) says: by no more than the same $13.4\%$ as for the equilateral triangle. A proof published in 1990 turned out to have a gap, so in general the question is considered open.
 
+## 10. A cube, and the Earth for moles
+
+In space the junctions work the same way. Three unit vectors with zero sum always lie in one plane, so every Steiner point still joins three roads at $120^\circ$. Different junctions may lie in different planes.
+
+**A cube.** Join the eight corners of a cube with side 1.
+
+| Network | Length |
+| --- | --- |
+| seven edges | $7$ |
+| four diagonals through the centre | $4\sqrt3 \approx 6.93$ |
+| six junctions at $120^\circ$ | $1 + 3\sqrt3 \approx 6.20$ |
+
+<iframe class="demo demo-3d" src="projects/torricelli/steiner3d.html?embed&amp;fig=cube#en" title="A turning transparent cube and the shortest network joining its corners" loading="lazy"></iframe>
+
+The dots at the corners are the points to join, the dots inside are the junctions. Turn the cube with a finger or the mouse; the button "Network" goes through all 12 solutions. On a [page of their own](https://krm-demo.org/projects/torricelli/steiner3d.html#en) the two pictures of this section stand side by side.
+
+Look at network 1 from above: it is the square's network of §8, except that each of its four side roads forks halfway, to the upper corner and to the lower one. The bridge in the middle can run along any of the three edges, and each of its two ends can be turned by $90^\circ$ independently. That makes $3\cdot 2\cdot 2 = 12$ networks of the same length.
+
+<details markdown="1">
+<summary>The length of the cube's network, and how we know nothing is shorter</summary>
+
+In network 1 all six junctions lie in the middle plane of the cube. The bridge is the same as for the square in §8: $1 - \tfrac{1}{\sqrt3}$. Four roads lead from its ends to the junctions halfway, each of length $\tfrac{1}{2\sqrt3}$. From those junctions eight roads go to the corners. Each moves by $\tfrac{1}{2\sqrt3}$ horizontally and by $\tfrac12$ vertically, so its length is $\sqrt{\tfrac1{12} + \tfrac14} = \tfrac{1}{\sqrt3}$. In total:
+
+$$
+\Bigl(1 - \frac{1}{\sqrt3}\Bigr) + 4\cdot\frac{1}{2\sqrt3} + 8\cdot\frac{1}{\sqrt3} = 1 + \frac{9}{\sqrt3} = 1 + 3\sqrt3 \approx 6.196 .
+$$
+
+That nothing is shorter, and that there are exactly 12 such networks, comes from a numerical search, not from a proof on paper. For $n$ points there are $(2n-5)!! = 1\cdot 3\cdot 5\cdots(2n-5)$ full schemes, $10\,395$ for the eight corners. For each scheme the length is a convex function of the junctions, and its minimum is found by iteration, like Weiszfeld's in §3. The program: [steiner_networks.js](https://github.com/krm-demo/krm-demo-org-site/blob/main/scripts/steiner_networks.js).
+</details>
+
+**The Earth for moles.** Roads on the surface go round the globe. If we were all moles, we would dig straight tunnels instead. This is the shortest network of such tunnels between Moscow, New York, Beijing, Delhi, Johannesburg, London, Istanbul, Rio de Janeiro and Sydney.
+
+<iframe class="demo demo-3d" src="projects/torricelli/steiner3d.html?embed&amp;fig=earth#en" title="A turning translucent globe and the network of straight tunnels between nine cities" loading="lazy"></iframe>
+
+The named dots are the cities, the others are junctions underground, and the dashed circle is the Earth's core. The globe can be turned too.
+
+- **The length** of the whole network is $37\,667$ km. Digging only from city to city, without junctions, takes at least $39\,653$ km. Six junctions save $5\,\%$, almost two thousand kilometres.
+- **The longest tunnel** runs from Sydney to a junction under China: $7\,667$ km.
+- **The deepest place** is under the Atlantic, $2\,157$ km down. The moles never reach the core (at about $2\,900$ km): the whole network stays in the crust and the mantle. People have got to $12$ km so far, in the Kola Superdeep Borehole.
+- **The shallowest junction** is $60$ km from Moscow, $36$ km down. If the roads to the west and to the east met in the city itself, the angle between them would be slightly less than $120^\circ$. So they meet nearby, and a short tunnel of its own leads to Moscow.
+
+The Earth here is a ball of radius $6\,371$ km. Nine cities already have $135\,135$ full schemes, and every new city multiplies them: this is the difficulty from §9. The shortest network of roads on the surface of a sphere is a different problem, with surprises of its own.
+
 ## References
 
 - V. Yu. Protasov. [Algorithms for choosing roads and networks. Steiner networks](https://habr.com/ru/companies/yandex/articles/215931/) — a lecture at Yandex; article and video on Habr (in Russian).
@@ -303,5 +371,6 @@ How much shorter can a Steiner network be than the minimum spanning tree, the ne
 - [Viviani Polytopes and Fermat Points](https://arxiv.org/abs/1008.1236) — arXiv:1008.1236; what exactly Viviani proved.
 - [Napoleon's Theorem](https://mathpages.com/home/kmath270/kmath270.htm) — MathPages; the theorem's history, Rutherford and Faifofer.
 - R. Courant, H. Robbins. What Is Mathematics? Ch. VII, §5: Steiner's problem.
+- W. D. Smith. How to find Steiner minimal trees in Euclidean *d*-space. Algorithmica, 1992: the search through schemes that found the networks of §10.
 - V. I. Arnold. Mathematical Methods of Classical Mechanics. Ch. 5: equilibrium, stability and oscillations (the Lagrange–Dirichlet theorem).
 - J. P. LaSalle. Some extensions of Liapunov's second method. IRE Transactions on Circuit Theory, 1960: the invariance principle.
