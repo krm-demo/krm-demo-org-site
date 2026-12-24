@@ -15,8 +15,8 @@ Sources of https://krm-demo.org.
 
 - `site/` — the hand-written pages and assets: `index.html`, `error.html`, `site.css` (layout and the skins), `site.js` (skin switcher),
   `build-site-info.js` (footer), `home.js` (category chips and search on the home page). No CSS framework is used.
-- Home page sections: **Current Exhibition** (new or featured), **The Collection** (everything, with a search box),
-  **Guestbook** (placeholder). The first two are generated from the profiles below: `site/index.html` is a [th-tool](https://github.com/krm-demo/core-utils) template, and `scripts/Home.java` gives it the lists (`cu.home`).
+- Home page sections: **Projects** (direct links to the projects with a site of their own, written by hand in `site/index.html`), **Current Exhibition** (new or featured), **The Collection** (everything, with a search box),
+  **Guestbook** (placeholder). The Exhibition and the Collection are generated from the profiles below: `site/index.html` is a [th-tool](https://github.com/krm-demo/core-utils) template, and `scripts/Home.java` gives it the lists (`cu.home`).
 - `docs/*.md` — the articles. Each one also needs a profile `docs/<name>.json` (see "Article profiles"). The build turns each one into a page; the pages are not committed.
   - Translations are named `<name>.<lang>.md` (`chebyshev.en.md`, `chebyshev.ru.md`); each page links to the others.
   - A heading that starts with a number gets the same id in every language (`## 3. …` → `s3`, `### 1.4 …` → `s1-4`).
