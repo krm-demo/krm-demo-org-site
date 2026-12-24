@@ -555,6 +555,9 @@ public final class Article {
         return sb.append("</ol>").toString();
     }
 
+    /** A figure bigger than this stays a file of its own, loaded when the reader comes to it; build.sh copies the same ones. */
+    static final int BIG_FIGURE = 300 * 1024;
+
     /** A figure alone in a paragraph, &lt;img src="figures/x.svg"&gt;, becomes a &lt;figure&gt; with the SVG in it. */
     static String inlineFigures(String body) {
         return Pattern.compile("<p>(<img [^>]*src=\"figures/[^\"]+\\.svg\"[^>]*/?>)</p>").matcher(body).replaceAll(m -> {
@@ -563,6 +566,12 @@ public final class Article {
             src.find();
             Matcher alt = Pattern.compile("alt=\"([^\"]*)\"").matcher(tag);
             String svg = read(DOCS.resolve(src.group(1))).replaceAll("<\\?xml.*?\\?>", "").strip();
+            if (svg.length() > BIG_FIGURE) {
+                Matcher box = Pattern.compile("^<svg[^>]*?\\swidth=\"(\\d+)\" height=\"(\\d+)\"").matcher(svg);
+                String size = box.find() ? " width=\"" + box.group(1) + "\" height=\"" + box.group(2) + "\"" : "";
+                return Matcher.quoteReplacement("<figure><img src=\"" + src.group(1) + "\" alt=\""
+                    + (alt.find() ? alt.group(1) : "") + "\"" + size + " loading=\"lazy\"></figure>");
+            }
             svg = svg.replaceFirst("\\s(width|height)=\"\\d+\"", "").replaceFirst("\\s(width|height)=\"\\d+\"", "");
             String label = alt.find() && !alt.group(1).isEmpty() ? " aria-label=\"" + alt.group(1) + "\"" : "";
             return Matcher.quoteReplacement("<figure role=\"img\"" + label + ">\n" + svg + "\n</figure>");

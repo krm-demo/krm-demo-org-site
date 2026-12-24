@@ -30,6 +30,10 @@ for md in docs/*.md; do
 done
 scripts/th-tool.sh process build/pages/*.html.th --output dist/
 
+# Big figures (long animations) are not put into the page: Article.java links those over 300 KB (BIG_FIGURE)
+mkdir -p dist/figures
+find docs/figures -name '*.svg' -size +307200c -exec cp {} dist/figures/ \;
+
 # Sitemap for search engines (site/robots.txt points to it): the th-tool template site/sitemap.xml, the entries from
 # scripts/Home.java (cu.home.sitemap()). It lists krm-demo.org, so the preview has none.
 if [ "$TARGET" = "gh-pages" ]; then

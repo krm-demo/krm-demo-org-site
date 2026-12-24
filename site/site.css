@@ -509,6 +509,7 @@ html[data-skin="dark"] article video.anim-dark { display: block; }
 /* The parts of a triple of gap lengths, in the colours of the figures. */
 .g-short { color: var(--fig-b); } .g-medium { color: var(--fig-c, #0a8f6a); } .g-long { color: var(--fig-a); }
 article figure svg { display: block; width: 100%; height: auto; max-width: 40rem; margin: 0 auto; font-family: var(--font-body); }
+article figure img { display: block; width: 100%; height: auto; max-width: 40rem; margin: 0 auto; }
 article figure + p { margin-bottom: 1.75rem; font-size: 0.875em; line-height: 1.5; color: var(--ink-soft); text-align: left; }
 
 @media print {

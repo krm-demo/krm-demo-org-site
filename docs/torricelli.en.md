@@ -2,7 +2,7 @@
 
 *A problem Fermat sent to Torricelli in a letter around 1640, and three solutions: one from physics, one with areas, one by rotating the plane. Along the way: how this point differs from the other notable points of a triangle, what Napoleon has to do with it, why a square has exactly two solutions, where it all leads when there are more than three towns, and which tunnels moles would dig between them. Proofs and digressions are folded: click a heading to open one.*
 
-**In short.** Join three points $A$, $B$, $C$ by a road network of the least total length. If every angle of the triangle is less than $120^\circ$, there is a point $T$ inside from which each side is seen at $120^\circ$, and the best network is the three segments $TA$, $TB$, $TC$. If one angle is $120^\circ$ or more, the two sides meeting at that vertex are enough. Below are three solutions: weights on strings, an equilateral triangle and areas, a rotation by $60^\circ$. In §10 a cube and the Earth turn with their own shortest networks inside. You can drag the vertices of the triangle on the [interactive drawing](https://krm-demo.org/projects/torricelli/demo.html#en): the point $T$ and the lengths follow along.
+**In short.** Join three points $A$, $B$, $C$ by a road network of the least total length. If every angle of the triangle is less than $120^\circ$, there is a point $T$ inside from which each side is seen at $120^\circ$, and the best network is the three segments $TA$, $TB$, $TC$. If one angle is $120^\circ$ or more, the two sides meeting at that vertex are enough. Below are three solutions: weights on strings, an equilateral triangle and areas, a rotation by $60^\circ$. In §10 and §11 a cube and the Earth turn with their own shortest networks inside. You can drag the vertices of the triangle on the [interactive drawing](https://krm-demo.org/projects/torricelli/demo.html#en): the point $T$ and the lengths follow along.
 
 ## 0. The problem and the answer
 
@@ -320,11 +320,11 @@ The hard part is elsewhere: there are so many ways to join the points by a tree 
 
 How much shorter can a Steiner network be than the minimum spanning tree, the network without extra junctions? The Gilbert–Pollak conjecture (1968) says: by no more than the same $13.4\%$ as for the equilateral triangle. A proof published in 1990 turned out to have a gap, so in general the question is considered open.
 
-## 10. A cube, and the Earth for moles
+## 10. A cube: twelve equally good answers
 
 In space the junctions work the same way. Three unit vectors with zero sum always lie in one plane, so every Steiner point still joins three roads at $120^\circ$. Different junctions may lie in different planes.
 
-**A cube.** Join the eight corners of a cube with side 1.
+Join the eight corners of a cube with side 1.
 
 | Network | Length |
 | --- | --- |
@@ -332,16 +332,34 @@ In space the junctions work the same way. Three unit vectors with zero sum alway
 | four diagonals through the centre | $4\sqrt3 \approx 6.93$ |
 | six junctions at $120^\circ$ | $1 + 3\sqrt3 \approx 6.20$ |
 
-<iframe class="demo demo-3d" src="projects/torricelli/steiner3d.html?embed&amp;fig=cube#en" title="A turning transparent cube and the shortest network joining its corners" loading="lazy"></iframe>
+![A turning glass cube and the shortest network joining its corners](figures/torricelli-cube.svg)
 
-The dots at the corners are the points to join, the dots inside are the junctions. Turn the cube with a finger or the mouse; the button "Network" goes through all 12 solutions. On a [page of their own](https://krm-demo.org/projects/torricelli/steiner3d.html#en) the two pictures of this section stand side by side.
+The dark dots are the corners of the cube, the light ones inside are the junctions. The hatching shows the planes in which the junctions are joined to the edges.
 
-Look at network 1 from above: it is the square's network of §8, except that each of its four side roads forks halfway, to the upper corner and to the lower one. The bridge in the middle can run along any of the three edges, and each of its two ends can be turned by $90^\circ$ independently. That makes $3\cdot 2\cdot 2 = 12$ networks of the same length.
+Look at this network from above: it is the square's network of §8, except that each of its four side roads forks halfway, to the upper corner and to the lower one. The bridge in the middle can run along any of the three edges, and each of its two ends can be turned by $90^\circ$ independently. That makes $3\cdot 2\cdot 2 = 12$ networks of the same length.
+
+![All twelve shortest networks of a cube](figures/torricelli-cubes.svg)
+
+All twelve solutions: in each row the bridge runs along its own edge, and within a row the turns of its ends change. On a [page of its own](https://krm-demo.org/projects/torricelli/steiner3d.html#en) you can turn the cube yourself.
+
+**Where the junctions are.** Put the origin at the centre of a cube with side $a$. Let $\vec e$ be the direction of the bridge, one of the three axes. The ends of the bridge are
+
+$$
+P_\pm = \pm\, a\Bigl(\frac12 - \frac{1}{2\sqrt3}\Bigr)\vec e .
+$$
+
+Each end has an axis $\vec u_\pm$ of its own, one of the two that are left. Two junctions part along it:
+
+$$
+Q_\pm = \pm\, a\Bigl(\frac12 - \frac{1}{4\sqrt3}\Bigr)\vec e \;\pm'\; \frac a4\,\vec u_\pm .
+$$
+
+The sign $\pm'$ is chosen separately: it gives the two junctions at one end of the bridge.
 
 <details markdown="1">
 <summary>The length of the cube's network, and how we know nothing is shorter</summary>
 
-In network 1 all six junctions lie in the middle plane of the cube. The bridge is the same as for the square in §8: $1 - \tfrac{1}{\sqrt3}$. Four roads lead from its ends to the junctions halfway, each of length $\tfrac{1}{2\sqrt3}$. From those junctions eight roads go to the corners. Each moves by $\tfrac{1}{2\sqrt3}$ horizontally and by $\tfrac12$ vertically, so its length is $\sqrt{\tfrac1{12} + \tfrac14} = \tfrac{1}{\sqrt3}$. In total:
+In the first of these networks all six junctions lie in the middle plane of the cube. The bridge is the same as for the square in §8: $1 - \tfrac{1}{\sqrt3}$. Four roads lead from its ends to the junctions halfway, each of length $\tfrac{1}{2\sqrt3}$. From those junctions eight roads go to the corners. Each moves by $\tfrac{1}{2\sqrt3}$ horizontally and by $\tfrac12$ vertically, so its length is $\sqrt{\tfrac1{12} + \tfrac14} = \tfrac{1}{\sqrt3}$. In total:
 
 $$
 \Bigl(1 - \frac{1}{\sqrt3}\Bigr) + 4\cdot\frac{1}{2\sqrt3} + 8\cdot\frac{1}{\sqrt3} = 1 + \frac{9}{\sqrt3} = 1 + 3\sqrt3 \approx 6.196 .
@@ -350,18 +368,27 @@ $$
 That nothing is shorter, and that there are exactly 12 such networks, comes from a numerical search, not from a proof on paper. For $n$ points there are $(2n-5)!! = 1\cdot 3\cdot 5\cdots(2n-5)$ full schemes, $10\,395$ for the eight corners. For each scheme the length is a convex function of the junctions, and its minimum is found by iteration, like Weiszfeld's in §3. The program: [steiner_networks.js](https://github.com/krm-demo/krm-demo-org-site/blob/main/scripts/steiner_networks.js).
 </details>
 
-**The Earth for moles.** Roads on the surface go round the globe. If we were all moles, we would dig straight tunnels instead. This is the shortest network of such tunnels between Moscow, New York, Beijing, Delhi, Johannesburg, London, Istanbul, Rio de Janeiro and Sydney.
+## 11. The Earth for moles
 
-<iframe class="demo demo-3d" src="projects/torricelli/steiner3d.html?embed&amp;fig=earth#en" title="A turning translucent globe and the network of straight tunnels between nine cities" loading="lazy"></iframe>
+Roads on the surface go round the globe. A mole does not have to: it digs straight. If people were moles with drilling rigs and a good knowledge of mathematics, this is the network they would dig between Moscow, New York, Beijing, Delhi, Johannesburg, London, Istanbul, Rio de Janeiro, Sydney and Honolulu.
 
-The named dots are the cities, the others are junctions underground, and the dashed circle is the Earth's core. The globe can be turned too.
+![The turning transparent Earth and the shortest network of straight tunnels between ten cities](figures/torricelli-earth.svg)
 
-- **The length** of the whole network is $37\,667$ km. Digging only from city to city, without junctions, takes at least $39\,653$ km. Six junctions save $5\,\%$, almost two thousand kilometres.
-- **The longest tunnel** runs from Sydney to a junction under China: $7\,667$ km.
-- **The deepest place** is under the Atlantic, $2\,157$ km down. The moles never reach the core (at about $2\,900$ km): the whole network stays in the crust and the mantle. People have got to $12$ km so far, in the Kola Superdeep Borehole.
-- **The shallowest junction** is $60$ km from Moscow, $36$ km down. If the roads to the west and to the east met in the city itself, the angle between them would be slightly less than $120^\circ$. So they meet nearby, and a short tunnel of its own leads to Moscow.
+The orange lines are the tunnels. Imagine a lamp at the centre of the Earth: the dark arcs are the shadows of the tunnels on the surface, and the thin lines are ventilation shafts dug from a tunnel straight up. We look from the plane of the ecliptic, so the Earth's axis is tilted.
 
-The Earth here is a ball of radius $6\,371$ km. Nine cities already have $135\,135$ full schemes, and every new city multiplies them: this is the difficulty from §9. The shortest network of roads on the surface of a sphere is a different problem, with surprises of its own.
+- **The length** of the whole network is $43\,093$ km, a little more than the equator. Digging only from city to city, without junctions, takes at least $46\,511$ km. Six junctions save $7\,\%$, almost three and a half thousand kilometres.
+- **The longest tunnel** runs from Johannesburg to a junction under the South Atlantic: $4\,898$ km.
+- **The deepest place** is under the Atlantic, $2\,157$ km down. The tunnels never reach the core (at about $2\,900$ km): the whole network stays in the crust and the mantle. People have got to $12$ km so far, in the Kola Superdeep Borehole.
+- **The deepest junction** is under the Pacific, $1\,967$ km down. The tunnels from Honolulu, from Sydney and from the side of Beijing meet there.
+- **The shallowest junction** joins Moscow, London and Istanbul. It is under the west of Ukraine, $120$ km down.
+
+The Earth here is a ball of radius $6\,371$ km. Ten cities already have $2\,027\,025$ full schemes, and every new city multiplies them: this is the difficulty from §9. The answer is computed, not proved on paper.
+
+**Try your own cities.** The network is built by `CuSteiner` of the library [core-utils](https://github.com/krm-demo/core-utils){: .tech}: points in space, or latitudes and longitudes, go in; junctions, lines and the length come out. The same library drew the globe and the cube. In the [notebook](https://github.com/krm-demo/core-utils/blob/main/examples/th-tool/notebooks/steiner-networks.ipynb) ([open in Colab](https://colab.research.google.com/github/krm-demo/core-utils/blob/main/examples/th-tool/notebooks/steiner-networks.ipynb)) you can put in up to ten cities of your own, or any points, and see the network at once. The Java program of this drawing is [GlobeTunnels.java](https://github.com/krm-demo/core-utils/blob/main/examples/jbang/GlobeTunnels.java).
+
+We began with three towns and one junction, and ended with a network through the whole planet. Yet the rule at each of its junctions is the one Torricelli found: three roads, three angles of $120^\circ$.
+
+The shortest network of roads on the surface of a sphere is a different problem, with surprises of its own.
 
 ## References
 
@@ -371,6 +398,6 @@ The Earth here is a ball of radius $6\,371$ km. Nine cities already have $135\,1
 - [Viviani Polytopes and Fermat Points](https://arxiv.org/abs/1008.1236) — arXiv:1008.1236; what exactly Viviani proved.
 - [Napoleon's Theorem](https://mathpages.com/home/kmath270/kmath270.htm) — MathPages; the theorem's history, Rutherford and Faifofer.
 - R. Courant, H. Robbins. What Is Mathematics? Ch. VII, §5: Steiner's problem.
-- W. D. Smith. How to find Steiner minimal trees in Euclidean *d*-space. Algorithmica, 1992: the search through schemes that found the networks of §10.
+- W. D. Smith. How to find Steiner minimal trees in Euclidean *d*-space. Algorithmica, 1992: the search through schemes that found the networks of §10 and §11.
 - V. I. Arnold. Mathematical Methods of Classical Mechanics. Ch. 5: equilibrium, stability and oscillations (the Lagrange–Dirichlet theorem).
 - J. P. LaSalle. Some extensions of Liapunov's second method. IRE Transactions on Circuit Theory, 1960: the invariance principle.

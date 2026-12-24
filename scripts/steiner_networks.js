@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The shortest networks in space for docs/torricelli.*.md §10: the corners of a cube, and nine cities joined by
+// The shortest networks in space for docs/torricelli.*.md §10 and §11: the corners of a cube, and ten cities joined by
 // straight tunnels inside the Earth. Writes site/projects/torricelli/steiner-data.js, read by steiner3d.html there.
 // Plain Node, no packages; run by hand, the result is committed:
 //
@@ -129,7 +129,7 @@ const CITIES = [   // latitude, longitude, ru, en
   [55.76, 37.62, 'Москва', 'Moscow'], [40.71, -74.01, 'Нью-Йорк', 'New York'], [39.90, 116.41, 'Пекин', 'Beijing'],
   [28.61, 77.21, 'Дели', 'Delhi'], [-26.20, 28.05, 'Йоханнесбург', 'Johannesburg'], [51.51, -0.13, 'Лондон', 'London'],
   [41.01, 28.98, 'Стамбул', 'Istanbul'], [-22.91, -43.17, 'Рио-де-Жанейро', 'Rio de Janeiro'],
-  [-33.87, 151.21, 'Сидней', 'Sydney'],
+  [-33.87, 151.21, 'Сидней', 'Sydney'], [21.31, -157.86, 'Гонолулу', 'Honolulu'],
 ];
 const xyz = (lat, lon) => {
   const a = lat * Math.PI / 180, o = lon * Math.PI / 180;

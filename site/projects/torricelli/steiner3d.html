@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../../kit/v1/head.css">
 <script src="../../kit/v1/head.js"></script>
 <style>
-/* Two turning drawings for docs/torricelli.*.md §10: the shortest network of a cube's corners, and of nine cities by
+/* Two turning drawings for docs/torricelli.*.md §10 and §11: the shortest network of a cube's corners, and of ten cities by
    straight tunnels inside the Earth. No libraries: a 2D canvas each. The networks and the coastline come from
    steiner-data.js (scripts/steiner_networks.js). Language from #ru / #en. In the article each one is an iframe:
    ?embed hides everything but the drawing, &fig=cube|earth chooses it; the colours then follow the article's skin. */
@@ -42,14 +42,14 @@ button{font:inherit;font-size:14px;min-width:40px;height:40px;padding:0 11px;bor
 <script>
 const TEXT={
  ru:{title:'Кратчайшие сети в пространстве',back:'← К статье',play:'Вращать',pause:'Остановить',next:'Сеть',nextTitle:'Следующая из 12 кратчайших сетей',
-  cube:'Вращающийся прозрачный куб и кратчайшая сеть, соединяющая его вершины',earth:'Вращающийся полупрозрачный глобус и сеть прямых тоннелей между девятью городами',
+  cube:'Вращающийся прозрачный куб и кратчайшая сеть, соединяющая его вершины',earth:'Вращающийся полупрозрачный глобус и сеть прямых тоннелей между десятью городами',
   cubeCap:'Кратчайшая сеть для вершин куба со стороной 1: длина 1 + 3√3 ≈ 6,196, шесть развилок. Таких сетей 12. Куб можно поворачивать мышью, пальцем или стрелками.',
-  earthCap:'Кратчайшая сеть прямых тоннелей между девятью городами: 37 667 км, шесть развилок по 120°. Пунктирный круг — ядро Земли. Глобус можно поворачивать мышью, пальцем или стрелками.',
+  earthCap:'Кратчайшая сеть прямых тоннелей между десятью городами: 43 093 км, шесть развилок по 120°. Пунктирный круг — ядро Земли. Глобус можно поворачивать мышью, пальцем или стрелками.',
   oceans:['Тихий океан','Атлантический океан','Индийский океан','Северный Ледовитый океан','Южный океан']},
  en:{title:'Shortest networks in space',back:'← Back to the article',play:'Turn',pause:'Stop',next:'Network',nextTitle:'The next of the 12 shortest networks',
-  cube:'A turning transparent cube and the shortest network joining its corners',earth:'A turning translucent globe and the network of straight tunnels between nine cities',
+  cube:'A turning transparent cube and the shortest network joining its corners',earth:'A turning translucent globe and the network of straight tunnels between ten cities',
   cubeCap:'The shortest network for the corners of a cube with side 1: length 1 + 3√3 ≈ 6.196, six junctions. There are 12 such networks. Turn the cube with the mouse, a finger or the arrow keys.',
-  earthCap:'The shortest network of straight tunnels between nine cities: 37,667 km, six junctions at 120°. The dashed circle is the Earth’s core. Turn the globe with the mouse, a finger or the arrow keys.',
+  earthCap:'The shortest network of straight tunnels between ten cities: 43,093 km, six junctions at 120°. The dashed circle is the Earth’s core. Turn the globe with the mouse, a finger or the arrow keys.',
   oceans:['Pacific Ocean','Atlantic Ocean','Indian Ocean','Arctic Ocean','Southern Ocean']}};
 const query=new URLSearchParams(location.search),embed=query.has('embed'),root=document.documentElement;
 if(embed)root.classList.add('embed');
