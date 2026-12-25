@@ -242,8 +242,6 @@ html[data-skin="pulp"] .projects-head button { border-width: 2px; color: var(--a
 .project-list small { margin-top: 0.15rem; font-size: 0.8125rem; color: var(--ink-soft); }
 html[data-skin="pulp"] .project-list a { border-width: 3px; border-radius: 0; }
 html[data-skin="scientific"] .project-list a { border-radius: 2px; }
-/* Without room for the whole row: no chips for empty categories. */
-@media (max-width: 50rem) { .chip[disabled] { display: none; } }
 /* Narrow screens: "Projects" is only an icon, and its list, a plain column of icons and names, stands above the chips. */
 @media (max-width: 40rem) {
     .home-bar { grid-template: "list head" auto "chips chips" auto / minmax(0, 1fr) auto; column-gap: 0.5rem; }
@@ -305,7 +303,6 @@ html[data-skin="scientific"] .home h2 { font-variant: small-caps; }
     color: var(--link);
     box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 18%, transparent), inset 0 1px 0 color-mix(in srgb, #fff 55%, transparent);
 }
-.chip[disabled] { opacity: 0.45; cursor: default; border-style: dashed; background: transparent; box-shadow: none; color: var(--ink-soft); }
 .chip-count { font-size: 0.8em; font-weight: 600; opacity: 0.65; font-variant-numeric: tabular-nums; }
 
 .chip-all {

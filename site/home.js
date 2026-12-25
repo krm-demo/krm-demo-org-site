@@ -8,7 +8,7 @@
 // so that a category added later shows up switched on. Where stats.json exists, The Collection also
 // shows how many times each page was opened (the same numbers as the badge on the articles).
 (function () {
-  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip:not([disabled])'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
   var all = document.getElementById('all-categories');
   var search = document.getElementById('collection-search');
   if (!all) return;
