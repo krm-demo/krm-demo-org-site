@@ -15,8 +15,8 @@ Sources of https://krm-demo.org.
 
 - `site/` — the hand-written pages and assets: `index.html`, `error.html`, `site.css` (layout and the skins), `site.js` (skin switcher),
   `build-site-info.js` (footer), `home.js` (category chips and search on the home page). No CSS framework is used.
-- Home page sections: **Current Exhibition** (new or featured), **The Collection** (everything, with a search box),
-  **Guestbook** (placeholder). The first two are generated from the profiles below: `site/index.html` is a [th-tool](https://github.com/krm-demo/core-utils) template, and `scripts/Home.java` gives it the lists (`cu.home`).
+- Home page sections: **Projects** (folded at the right end of the category chips: direct links to the projects with a site of their own, written by hand in `site/index.html`), **Current Exhibition** (new or featured), **The Collection** (everything, with a search box),
+  **Guestbook** (placeholder). The Exhibition and the Collection are generated from the profiles below: `site/index.html` is a [th-tool](https://github.com/krm-demo/core-utils) template, and `scripts/Home.java` gives it the lists (`cu.home`).
 - `docs/*.md` — the articles. Each one also needs a profile `docs/<name>.json` (see "Article profiles"). The build turns each one into a page; the pages are not committed.
   - Translations are named `<name>.<lang>.md` (`chebyshev.en.md`, `chebyshev.ru.md`); each page links to the others.
   - A heading that starts with a number gets the same id in every language (`## 3. …` → `s3`, `### 1.4 …` → `s1-4`).
@@ -102,6 +102,25 @@ Sources of https://krm-demo.org.
 - `.github/workflows/pages.yml` — preview: every push to `main` → GitHub Pages.
 - `.github/workflows/release-aws-s3.yml` — release: every `v*` tag → AWS S3 bucket `krm-demo.org`, then clears the CloudFront cache.
 - `.github/workflows/check-site.yml` — manual check of HTTPS, redirects and pages through CloudFront (Actions → Run workflow).
+
+## Projects and their sites: the words we use
+
+- A **project** is a GitHub repository of krm-demo other than this one (`krm-demo-org-site`).
+- The **site of a project** is whatever the GitHub workflow of that repository generates and publishes, to GitHub Pages
+  or to AWS S3: `https://krm-demo.github.io/ai-benchmarks/`, `https://private.krm-demo.org/ai-plans-instr/`. The page of
+  the repository on github.com is its sources, not its site.
+- This repository has two sites of its own: krm-demo.org is the **final site**, and
+  https://krm-demo.github.io/krm-demo-org-site/ is the **preview site**. The word "project" is implied for them and not used.
+
+Where the links go:
+
+| Link | Goes to |
+|---|---|
+| an entry of **Projects** on the home page | the root page of the site of the project |
+| the door of an article about one part of a project (`private.url`) | the page of that part, not the root page: `swept-amount-math` opens `plans-math/` (Cash-Sweep-Math) |
+| a line with the GitHub mark (`private.origin`) | the repository on github.com |
+
+When a link or a text contradicts these rules, correct it, or change the rules here first.
 
 ## Build info in the footer
 
@@ -306,7 +325,7 @@ Projects have a profile and a `link` instead of Markdown. A bad profile stops th
   the article, or the general one) and the page the reader came from as `item_number`. The PayPal account (its public
   Merchant ID, not an email), the amounts and the general wish are in `docs/tips/tips.json`.
 - `docs/categories.json` lists the category chips in order; each has `title.en`/`title.ru` and an `icon` (not used yet).
-  Chips for empty categories are shown greyed out. The square button in the top right corner (Bootstrap Icons "check-all", MIT) switches all of them; the chips flow around it.
+  Chips for empty categories are shown greyed out. The square button after them (Bootstrap Icons "check-all", MIT) switches all of them. On narrow screens the empty ones are hidden.
 - `stats` is reserved. The live numbers are in `stats.json` (hourly, from the CloudFront logs) and are not committed:
   writing counters into git every hour would fill the history with noise and rebuild the preview each time.
   The Collection shows `total` from `stats.json` where it exists. `lastSeenAt` and `uniqueVisitors` need a change to the

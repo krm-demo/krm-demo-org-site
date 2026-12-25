@@ -81,6 +81,15 @@
   if (search) search.addEventListener('input', apply);
   apply();
 
+  // "Projects" at the right end of the chips opens and folds the list under them; a link to #projects opens it.
+  var projects = document.getElementById('projects-toggle');
+  if (projects) {
+    if (location.hash === '#projects') projects.setAttribute('aria-expanded', 'true');
+    projects.addEventListener('click', function () {
+      projects.setAttribute('aria-expanded', String(projects.getAttribute('aria-expanded') !== 'true'));
+    });
+  }
+
   // Visit counts in The Collection, when stats.json is there (production only).
   // Russian: 1 открытие, 2–4 открытия, 5+ открытий (11–14 also "открытий").
   function opened(n) {
