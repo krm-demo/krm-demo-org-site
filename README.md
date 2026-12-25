@@ -99,6 +99,25 @@ Sources of https://krm-demo.org.
 - `.github/workflows/release-aws-s3.yml` — release: every `v*` tag → AWS S3 bucket `krm-demo.org`, then clears the CloudFront cache.
 - `.github/workflows/check-site.yml` — manual check of HTTPS, redirects and pages through CloudFront (Actions → Run workflow).
 
+## Projects and their sites: the words we use
+
+- A **project** is a GitHub repository of krm-demo other than this one (`krm-demo-org-site`).
+- The **site of a project** is whatever the GitHub workflow of that repository generates and publishes, to GitHub Pages
+  or to AWS S3: `https://krm-demo.github.io/ai-benchmarks/`, `https://private.krm-demo.org/ai-plans-instr/`. The page of
+  the repository on github.com is its sources, not its site.
+- This repository has two sites of its own: krm-demo.org is the **final site**, and
+  https://krm-demo.github.io/krm-demo-org-site/ is the **preview site**. The word "project" is implied for them and not used.
+
+Where the links go:
+
+| Link | Goes to |
+|---|---|
+| an entry of **Projects** on the home page | the root page of the site of the project |
+| the door of an article about one part of a project (`private.url`) | the page of that part, not the root page: `swept-amount-math` opens `plans-math/` (Cash-Sweep-Math) |
+| a line with the GitHub mark (`private.origin`) | the repository on github.com |
+
+When a link or a text contradicts these rules, correct it, or change the rules here first.
+
 ## Build info in the footer
 
 Every build writes `build-site.json` (build number, tag/branch, commit, workflow run, time, target).
