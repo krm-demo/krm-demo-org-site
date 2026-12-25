@@ -8,28 +8,28 @@
   ],
   "title": {
     "en": {
-      "full": "The Torricelli point: the shortest road between three towns",
-      "medium": "The Torricelli point",
-      "short": "Torricelli"
+      "full": "The shortest road: from three towns to moles with drilling rigs",
+      "medium": "The shortest road",
+      "short": "Shortest road"
     },
     "ru": {
-      "full": "Точка Торричелли: самая короткая дорога между тремя городами",
-      "medium": "Точка Торричелли",
-      "short": "Торричелли"
+      "full": "Самая короткая дорога: от трёх городов до мышек-шахтёров",
+      "medium": "Самая короткая дорога",
+      "short": "Короткая дорога"
     }
   },
   "summary": {
-    "en": "How to join three points by the shortest network: a problem from Fermat's letter to Torricelli, solved three ways (physics, applied math, pure geometry), how this point differs from the other centres of a triangle, why a square has exactly two solutions, and Napoleon's theorem on the side.",
-    "ru": "Как соединить три точки кратчайшей сетью: задача из письма Ферма к Торричелли и три её решения (физика, прикладная математика, чистая геометрия), чем эта точка отличается от других центров треугольника, почему у квадрата ровно два решения, а заодно теорема Наполеона."
+    "en": "How to join three points by the shortest network: a problem from Fermat's letter to Torricelli, solved three ways (physics, applied math, pure geometry), how this point differs from the other centres of a triangle, why a square has exactly two solutions, and Napoleon's theorem on the side. Plus a turning cube and the Earth with tunnels dug by moles.",
+    "ru": "Как соединить три точки кратчайшей сетью: задача из письма Ферма к Торричелли и три её решения (физика, прикладная математика, чистая геометрия), чем эта точка отличается от других центров треугольника, почему у квадрата ровно два решения, а заодно теорема Наполеона. А ещё вращаются куб и Земля с тоннелями, прорытыми кротами."
   },
   "search": {
     "en": {
       "title": "Torricelli point (Fermat point) of a triangle: the shortest road",
-      "description": "The Fermat–Torricelli point of a triangle has the smallest sum of distances to the three vertices. Three proofs, the construction, Napoleon's theorem, and Steiner networks for a square and more points."
+      "description": "The Fermat–Torricelli point of a triangle has the smallest sum of distances to the three vertices. Three proofs, the construction, Napoleon's theorem, and Steiner networks for a square, a cube and cities on the globe."
     },
     "ru": {
       "title": "Точка Торричелли (точка Ферма) треугольника: кратчайшая дорога",
-      "description": "Точка Ферма–Торричелли: сумма расстояний от неё до трёх вершин треугольника наименьшая. Три доказательства, построение, теорема Наполеона и сети Штейнера для квадрата и большего числа точек."
+      "description": "Точка Ферма–Торричелли: сумма расстояний от неё до трёх вершин треугольника наименьшая. Три доказательства, построение, теорема Наполеона и сети Штейнера для квадрата, куба и городов на глобусе."
     }
   },
   "related": ["golden-frogs", "sampling", "chebyshev"],
@@ -44,7 +44,7 @@
     }
   },
   "createdAt": "2026-11-30T00:45:00+01:00",
-  "updatedAt": "2026-12-04T07:50:00+01:00",
+  "updatedAt": "2026-12-25T01:00:00+01:00",
   "stats": {
     "lastSeenAt": null,
     "visitors": null,
