@@ -40,9 +40,31 @@
     <!-- A th-tool template (scripts/build.sh): the lists come from the profiles docs/<id>.json through
          scripts/Home.java (cu.home); edit the profiles, not the lists. home.js makes the chips and the search work. -->
 
-    <!-- Category chips: each one switches its category on or off. The square button after them
-         switches every one (on, or off when all are on). Icon: Bootstrap Icons "check-all" (MIT). -->
+    <!-- The first row: the projects and the category chips. site.css places them: the chips on the left and the button
+         "Projects" in the right corner; when it is open, the list stands to the right of the chips, on phones above them. -->
     <div class="home-bar">
+        <!-- Opens the list of projects (home.js; without scripts the list is always open). On phones only the icon is seen. -->
+        <h2 class="projects-head" id="projects"><button type="button" id="projects-toggle" aria-expanded="false" aria-controls="project-list" title="Projects" data-ru-title="Проекты"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M1 1h4v4H1zM6 1h4v4H6zM11 1h4v4h-4zM1 6h4v4H1zM6 6h4v4H6zM11 6h4v4h-4zM1 11h4v4H1zM6 11h4v4H6zM11 11h4v4h-4z"/></svg><span class="projects-word" data-ru-text="Проекты">Projects</span></button></h2>
+
+        <!-- Projects: direct links to the projects with a site of their own. Written by hand, not from the profiles; the
+             category chips do not filter it. A private project: "private-link", the lock and only its public words. -->
+        <ul class="project-list" id="project-list" aria-labelledby="projects">
+            <li><a href="https://krm-demo.github.io/ai-benchmarks/" rel="external">
+                <img src="brand/icon-bench-rounded.svg" alt="" width="48" height="48">
+                <span><b data-ru-text="Бенчмарки">Benchmarks</b>
+                <small data-ru-text="JSON и одиннадцать хранилищ под секундомером">JSON tools and eleven storages against the clock</small></span></a></li>
+            <li><a href="https://books.krm-demo.org/" rel="external">
+                <img src="brand/icon-book-rounded.svg" alt="" width="48" height="48">
+                <span><b data-ru-text="Книги">Books</b>
+                <small data-ru-text="Личная библиотека с поиском по месту и времени">A personal library, searched by place and time</small></span></a></li>
+            <li><a href="https://private.krm-demo.org/ai-plans-instr/" class="private-link" title="For invited readers: sign in with GitHub" data-ru-title="Для приглашённых читателей: вход через GitHub">
+                <img src="icons/project-romances.svg" alt="" width="48" height="48">
+                <span><b><span data-ru-text="Балансы поют романсы">Balances sing romances</span><span class="private-mark"><svg class="lock" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2m3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2"/></svg></span></b>
+                <small data-ru-text="Вход по приглашениям">Guests only</small></span></a></li>
+        </ul>
+
+        <!-- Category chips: each one switches its category on or off. The square button after them
+             switches every one (on, or off when all are on). Icon: Bootstrap Icons "check-all" (MIT). -->
         <div class="filters" role="group" aria-label="Categories" data-ru-label="Категории">
             <button th:each="c : ${cu.home.categories()}" type="button" class="chip" th:attr="data-category=${c.id}"
                 aria-pressed="true" th:disabled="${c.count == 0}"><span th:attr="data-ru-text=${c.ru}" th:text="${c.en}">Math</span>
@@ -50,26 +72,7 @@
             <button type="button" class="chip-all" id="all-categories" aria-pressed="true"
                 aria-label="All categories" title="All categories" data-ru-label="Все категории" data-ru-title="Все категории"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L2.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093L8.95 4.992zm-.92 5.14.92.92a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 1 0-1.091-1.028L9.477 9.417l-.485-.486z"/></svg></button>
         </div>
-        <!-- At the right end of the row: opens the list of projects below it (home.js; without scripts the list is always open). -->
-        <h2 class="projects-head" id="projects"><button type="button" id="projects-toggle" aria-expanded="false" aria-controls="project-list"><span data-ru-text="Проекты">Projects</span></button></h2>
     </div>
-
-    <!-- Projects: direct links to the projects with a site of their own. Written by hand, not from the profiles; the
-         category chips do not filter it. A private project: "private-link", the lock and only its public words. -->
-    <ul class="project-list" id="project-list" aria-labelledby="projects">
-        <li><a href="https://krm-demo.github.io/ai-benchmarks/" rel="external">
-            <img src="brand/icon-bench-rounded.svg" alt="" width="48" height="48">
-            <span><b data-ru-text="Бенчмарки">Benchmarks</b>
-            <small data-ru-text="JSON и одиннадцать хранилищ под секундомером">JSON tools and eleven storages against the clock</small></span></a></li>
-        <li><a href="https://books.krm-demo.org/" rel="external">
-            <img src="brand/icon-book-rounded.svg" alt="" width="48" height="48">
-            <span><b data-ru-text="Книги">Books</b>
-            <small data-ru-text="Личная библиотека с поиском по месту и времени">A personal library, searched by place and time</small></span></a></li>
-        <li><a href="https://private.krm-demo.org/ai-plans-instr/" class="private-link" title="For invited readers: sign in with GitHub" data-ru-title="Для приглашённых читателей: вход через GitHub">
-            <img src="icons/project-romances.svg" alt="" width="48" height="48">
-            <span><b><span data-ru-text="Балансы поют романсы">Balances sing romances</span><span class="private-mark"><svg class="lock" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2m3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2"/></svg></span></b>
-            <small data-ru-text="Вход по приглашениям">Guests only</small></span></a></li>
-    </ul>
 
     <!-- Current Exhibition: what is new or worth seeing now. -->
     <section aria-labelledby="exhibition">
