@@ -212,11 +212,20 @@ html[data-skin="pulp"] .site-foot { border-top-width: 4px; }
 .home h2 { font-size: clamp(2rem, 6vw, 3.25rem); margin: 0; letter-spacing: -0.01em; }
 .section-note { margin: 0.4rem 0 2rem; color: var(--ink-soft); font-style: italic; }
 
-/* Projects: a section that folds, with one card per project (site/index.html). */
-.projects { margin: 0 0 1.5rem; }
-.projects summary { cursor: pointer; width: fit-content; color: var(--ink-soft); }
-.projects summary h2 { display: inline; font-size: 1.25rem; }
-.project-list { list-style: none; margin: 0.6rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+/* The first row of the home page: the category chips and the "all" button, and at the right end "Projects", which opens
+   the list of projects under the row. When the row wraps, "Projects" stays at the right end of the last line. */
+.home-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.3rem; margin: 0 0 2.25rem; }
+.home .projects-head { margin: 0 0 0 auto; font-size: 1.25rem; line-height: 1.2; }
+.projects-head button {
+    display: inline-flex; align-items: center; gap: 0.45em; padding: 0.2em 0; border: 0; background: none;
+    color: var(--ink-soft); font: inherit; letter-spacing: inherit; text-transform: inherit; font-variant: inherit; cursor: pointer;
+}
+.projects-head button::before { content: ""; border: solid transparent; border-width: 0.3em 0 0.3em 0.5em; border-left-color: currentColor; transition: transform 0.15s; }
+.projects-head button[aria-expanded="true"]::before { transform: rotate(90deg); }
+.projects-head button:hover { color: var(--link); }
+html[data-skin="pulp"] .projects-head button { color: var(--accent); }
+.project-list { list-style: none; margin: -1.25rem 0 2.25rem; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+.js .home-bar:has([aria-expanded="false"]) + .project-list { display: none; }
 .project-list a {
     display: flex; align-items: center; gap: 0.8rem; height: 100%; box-sizing: border-box; padding: 0.7rem 0.8rem;
     border: 1px solid var(--rule); border-radius: 0.5rem; color: var(--ink); text-decoration: none;
@@ -227,7 +236,14 @@ html[data-skin="pulp"] .site-foot { border-top-width: 4px; }
 .project-list small { margin-top: 0.15rem; font-size: 0.8125rem; color: var(--ink-soft); }
 html[data-skin="pulp"] .project-list a { border-width: 3px; border-radius: 0; }
 html[data-skin="scientific"] .project-list a { border-radius: 2px; }
-@media (max-width: 40rem) { .project-list { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; } }
+/* Without room for the whole row: no chips for empty categories. */
+@media (max-width: 50rem) { .chip[disabled] { display: none; } }
+/* Narrow screens: the projects are a plain column of icons and names. */
+@media (max-width: 40rem) {
+    .project-list { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: -1.5rem; }
+    .project-list a, html[data-skin="pulp"] .project-list a { padding: 0.35rem 0; border: 0; }
+    .project-list small { display: none; }
+}
 
 .reading-list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--rule); }
 .entry {
@@ -263,12 +279,11 @@ html[data-skin="scientific"] .home h2 { font-variant: small-caps; }
 .empty-note { margin: 1rem 0 0; color: var(--ink-soft); font-style: italic; }
 
 /* Category chips. Pressed = shown: lifted (light-to-tint gradient, faint shadow); not pressed = a soft outline.
-   The square "all" button floats in the top right corner and the chips flow around it, wrapping as text does. */
-.filters { margin: 0 0 2.25rem; }
-.filters::after { content: ""; display: block; clear: both; }
+   The square "all" button follows them. The group has no box of its own: its buttons are items of .home-bar. */
+.filters { display: contents; }
 .chip {
     display: inline-flex; align-items: center; gap: 0.4em; vertical-align: middle;
-    margin: 0 0.15rem 0.5rem 0; padding: 0.25em 0.8em;
+    margin: 0; padding: 0.25em 0.8em;
     border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); border-radius: 999px;
     background: transparent; color: var(--ink-soft);
     font: inherit; font-size: 0.85rem; line-height: 1.35; white-space: nowrap; cursor: pointer;
@@ -285,8 +300,8 @@ html[data-skin="scientific"] .home h2 { font-variant: small-caps; }
 .chip-count { font-size: 0.8em; font-weight: 600; opacity: 0.65; font-variant-numeric: tabular-nums; }
 
 .chip-all {
-    float: right; display: inline-flex; align-items: center; justify-content: center;
-    width: 2.15rem; height: 2.15rem; margin: 0 0 0.4rem 1rem; padding: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 2.15rem; height: 2.15rem; margin: 0 0 0 0.3rem; padding: 0;
     border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); border-radius: 0.45rem;
     background: transparent; color: var(--link); cursor: pointer;
     transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
