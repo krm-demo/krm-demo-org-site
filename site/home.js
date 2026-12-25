@@ -8,7 +8,7 @@
 // so that a category added later shows up switched on. Where stats.json exists, The Collection also
 // shows how many times each page was opened (the same numbers as the badge on the articles).
 (function () {
-  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip:not([disabled])'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
   var all = document.getElementById('all-categories');
   var search = document.getElementById('collection-search');
   if (!all) return;
@@ -81,7 +81,7 @@
   if (search) search.addEventListener('input', apply);
   apply();
 
-  // "Projects" at the right end of the chips opens and folds the list under them; a link to #projects opens it.
+  // "Projects" in the right corner of the first row opens and folds the list of projects; a link to #projects opens it.
   var projects = document.getElementById('projects-toggle');
   if (projects) {
     if (location.hash === '#projects') projects.setAttribute('aria-expanded', 'true');
