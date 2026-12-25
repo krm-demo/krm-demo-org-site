@@ -374,7 +374,9 @@ Roads on the surface go round the globe. A mole does not have to: it digs straig
 
 ![The turning transparent Earth and the shortest network of straight tunnels between ten cities](figures/torricelli-earth.svg)
 
-The orange lines are the tunnels. Imagine a lamp at the centre of the Earth: the dark arcs are the shadows of the tunnels on the surface, and the thin lines are ventilation shafts dug from a tunnel straight up. We look from the plane of the ecliptic, so the Earth's axis is tilted.
+The orange lines are the tunnels. Imagine a lamp at the centre of the Earth: the dark arcs are the shadows of the tunnels on the surface, and the thin lines are ventilation shafts dug from a tunnel straight up. The dashed lines are the Earth's axis, the tropics and the polar circles.
+
+We look from the Sun, and one turn is one day, 12 April. On that day in 1961 Yuri Gagarin was the first to go round the Earth, though on the outside. The same network on the equinoxes and solstices is in the [gallery of core-utils](https://krm-demo.github.io/core-utils/main/gallery/index.html#tunnels).
 
 - **The length** of the whole network is $43\,093$ km, a little more than the equator. Digging only from city to city, without junctions, takes at least $46\,511$ km. Six junctions save $7\,\%$, almost three and a half thousand kilometres.
 - **The longest tunnel** runs from Johannesburg to a junction under the South Atlantic: $4\,898$ km.
