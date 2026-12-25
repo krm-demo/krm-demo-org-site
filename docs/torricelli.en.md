@@ -1,4 +1,4 @@
-# The Torricelli point: the shortest road between three towns
+# The shortest road: from three towns to moles with drilling rigs
 
 *A problem Fermat sent to Torricelli in a letter around 1640, and three solutions: one from physics, one with areas, one by rotating the plane. Along the way: how this point differs from the other notable points of a triangle, what Napoleon has to do with it, why a square has exactly two solutions, where it all leads when there are more than three towns, and which tunnels moles would dig between them. Proofs and digressions are folded: click a heading to open one.*
 
@@ -386,7 +386,7 @@ We look from the Sun, and one turn is one day, 12 April. On that day in 1961 Yur
 
 The Earth here is a ball of radius $6\,371$ km. Ten cities already have $2\,027\,025$ full schemes, and every new city multiplies them: this is the difficulty from §9. The answer is computed, not proved on paper.
 
-**Try your own cities.** The network is built by `CuSteiner` of the library [core-utils](https://github.com/krm-demo/core-utils){: .tech}: points in space, or latitudes and longitudes, go in; junctions, lines and the length come out. The same library drew the globe and the cube. In the [notebook](https://github.com/krm-demo/core-utils/blob/main/examples/th-tool/notebooks/steiner-networks.ipynb) ([open in Colab](https://colab.research.google.com/github/krm-demo/core-utils/blob/main/examples/th-tool/notebooks/steiner-networks.ipynb)) you can put in up to ten cities of your own, or any points, and see the network at once. The Java program of this drawing is [GlobeTunnels.java](https://github.com/krm-demo/core-utils/blob/main/examples/jbang/GlobeTunnels.java).
+**Try your own cities.** The network is built by `CuSteiner` of the library [core-utils](https://github.com/krm-demo/core-utils){: .tech}: points in space, or latitudes and longitudes, go in; junctions, lines and the length come out. The same library drew the globe and the cube. In the [notebook](https://github.com/krm-demo/core-utils/blob/main/examples/th-tool/notebooks/steiner-networks.ipynb) ([open in Colab](https://colab.research.google.com/github/krm-demo/core-utils/blob/main/examples/th-tool/notebooks/steiner-networks.ipynb)) you can put in up to ten cities of your own, or any points, and see the network at once. How the algorithm works, how long it takes and what other programs can do is [in the documentation](https://github.com/krm-demo/core-utils/blob/main/docs/steiner.md). The Java program of this drawing is [GlobeTunnels.java](https://github.com/krm-demo/core-utils/blob/main/examples/jbang/GlobeTunnels.java).
 
 We began with three towns and one junction, and ended with a network through the whole planet. Yet the rule at each of its junctions is the one Torricelli found: three roads, three angles of $120^\circ$.
 

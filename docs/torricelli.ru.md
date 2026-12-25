@@ -1,4 +1,4 @@
-# Точка Торричелли: самая короткая дорога между тремя городами
+# Самая короткая дорога: от трёх городов до мышек-шахтёров
 
 *Задача, которую Ферма около 1640 года отправил в письме Торричелли, и три её решения: физическое, через площади и поворотом плоскости. Попутно — чем эта точка отличается от других замечательных точек треугольника, при чём тут Наполеон, почему у квадрата ровно два решения, куда всё это ведёт, если городов больше трёх, и какие тоннели прорыли бы между ними кроты. Доказательства и отступления свёрнуты: их открывает щелчок по заголовку.*
 
@@ -386,7 +386,7 @@ $$
 
 Земля здесь — шар радиусом $6\,371$ км. Для десяти городов полных схем уже $2\,027\,025$, и с каждым новым городом их становится в разы больше: это та самая трудность из §9. Ответ найден вычислением, а не доказан на бумаге.
 
-**Попробуйте свои города.** Сеть строит функция `CuSteiner` библиотеки [core-utils](https://github.com/krm-demo/core-utils){: .tech}: на вход идут точки в пространстве или широта и долгота, на выходе развилки, линии и длина. Она же нарисовала глобус и куб. В [ноутбуке](https://github.com/krm-demo/core-utils/blob/main/examples/th-tool/notebooks/steiner-networks.ipynb) ([открыть в Colab](https://colab.research.google.com/github/krm-demo/core-utils/blob/main/examples/th-tool/notebooks/steiner-networks.ipynb)) можно вписать до десяти своих городов или любые точки и сразу увидеть сеть. Программа этого рисунка на Java — [GlobeTunnels.java](https://github.com/krm-demo/core-utils/blob/main/examples/jbang/GlobeTunnels.java).
+**Попробуйте свои города.** Сеть строит функция `CuSteiner` библиотеки [core-utils](https://github.com/krm-demo/core-utils){: .tech}: на вход идут точки в пространстве или широта и долгота, на выходе развилки, линии и длина. Она же нарисовала глобус и куб. В [ноутбуке](https://github.com/krm-demo/core-utils/blob/main/examples/th-tool/notebooks/steiner-networks.ipynb) ([открыть в Colab](https://colab.research.google.com/github/krm-demo/core-utils/blob/main/examples/th-tool/notebooks/steiner-networks.ipynb)) можно вписать до десяти своих городов или любые точки и сразу увидеть сеть. Как устроен алгоритм, сколько ему нужно времени и что умеют другие программы, рассказано [в документации](https://github.com/krm-demo/core-utils/blob/main/docs/steiner.md). Программа этого рисунка на Java — [GlobeTunnels.java](https://github.com/krm-demo/core-utils/blob/main/examples/jbang/GlobeTunnels.java).
 
 Начали мы с трёх городов и одной развилки, а закончили сетью сквозь всю планету. Но правило в каждой её развилке то же, что нашёл Торричелли: три дороги, три угла по $120^\circ$.
 
