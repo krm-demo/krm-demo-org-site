@@ -37,6 +37,10 @@ jobs:
             --screenshot="$RUNNER_TEMP/kit-nojs.png" "file://$RUNNER_TEMP/kit-nojs.html"
           java scripts/CheckKit.java dist/kit/v1 "$RUNNER_TEMP/kit-nojs.png"
 
+      # From every page with a tip line the tips page leads back to it.
+      - name: Tips page, the way back
+        run: node scripts/check-tips.js dist
+
       - name: Home page text, preview vs. this build
         run: |
           text() { node -e '

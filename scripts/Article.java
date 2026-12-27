@@ -359,7 +359,7 @@ public final class Article {
      */
     static String tipBack() {
         ObjectNode pages = JSON.createObjectNode();
-        backTo(pages, "visits", "visits.html#tip", "Visits", "visits.html#tip", "Посещения");
+        backTo(pages, "visits", "visits.html", "Visits", "visits.html", "Посещения");
         backTo(pages, "books", "https://books.krm-demo.org/", "Books", "https://books.krm-demo.org/", "Книги");
         backTo(pages, "bookshelf", "https://bookshelf.krm-demo.org/", "Bookshelf", "https://bookshelf.krm-demo.org/", "Полка");
         try (Stream<Path> files = Files.list(DOCS)) {
@@ -368,8 +368,9 @@ public final class Article {
                 JsonNode p = readJson(f);
                 List<String> langs = new ArrayList<>();
                 p.path("languages").forEach(l -> langs.add(l.asText()));
-                if (langs.isEmpty() || !Files.isRegularFile(DOCS.resolve(Home.url(id, null, langs, langs.get(0)).replaceFirst("html$", "md")))) {
-                    continue;   // not an article page of this site
+                if (tipLink(id, "en").isEmpty() || langs.isEmpty()
+                    || !Files.isRegularFile(DOCS.resolve(Home.url(id, null, langs, langs.get(0)).replaceFirst("html$", "md")))) {
+                    continue;   // no tip line, or not an article page of this site
                 }
                 String en = langs.contains("en") ? "en" : langs.get(0), ru = langs.contains("ru") ? "ru" : langs.get(0);
                 backTo(pages, id, Home.url(id, null, langs, en) + "#tip", Home.title(p, "en", "medium"),
