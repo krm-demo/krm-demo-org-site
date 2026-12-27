@@ -8,9 +8,11 @@
 <link rel="stylesheet" href="../../kit/v1/head.css">
 <script src="../../kit/v1/head.js"></script>
 <style>
-/* Interactive drawing for docs/torricelli.*.md. Self-contained; language from #ru / #en (default: browser).
+/* Interactive drawing for docs/torricelli.*.md. Self-contained; language from #ru / #en (default: the cookie "lang", then the browser).
    The vertices move over 24 equally spaced points of a fixed circumcircle, so every angle is a multiple of 7.5°. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--mute:light-dark(#5d5a66,#a3a1b3);--rule:light-dark(#e3e3ea,#262838);--blue:light-dark(#1456b8,#8fc1ff);--blueSoft:light-dark(#eef3fb,#16213a);--red:light-dark(#c2410c,#ffb27a);--gold:light-dark(#9a6b00,#e3b74a);--panel:light-dark(#f6f7fa,#141625)}
+/* the chosen skin wins over the system's light or dark setting */
+:root[data-skin=light],:root[data-skin=scientific],:root[data-skin=pulp]{color-scheme:light}:root[data-skin=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 a{color:var(--blue)}
@@ -92,7 +94,7 @@ const LANGS={
        at:v=>`Angle ${v} is 120° or more: T coincides with ${v}, and the best network is the two sides there.`,
        is120:v=>` Angle ${v} is exactly 120°: T has reached ${v}, the saving is zero.`}}};
 let L10N=LANGS.ru;
-function setLang(){const h=location.hash.slice(1);const lang=LANGS[h]?h:((navigator.language||'').startsWith('ru')?'ru':'en');L10N=LANGS[lang];
+function setLang(){const h=location.hash.slice(1);const lang=LANGS[h]?h:(document.cookie.match(/(?:^|; )lang=(en|ru)(?:;|$)/)||[])[1]||((navigator.language||'').startsWith('ru')?'ru':'en');L10N=LANGS[lang];
   document.documentElement.lang=lang;document.title=L10N.title;
   document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=L10N[e.dataset.t]});
   document.getElementById('back').href='../../torricelli.'+lang+'.html';

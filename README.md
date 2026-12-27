@@ -71,7 +71,8 @@ Sources of https://krm-demo.org.
 - `site/icons/`, `site/favicon.ico`, `site/manifest.json` — the site icon `[(-)]` in every skin and size (the size is in each file name).
   Drawn by `scripts/Favicons.java` (Java and core-utils: `java -cp "$TH_TOOL_HOME/lib/*" scripts/Favicons.java`; run by hand, results committed).
   `site.js` swaps the tab icon, the touch icon and `theme-color` (the phone's address bar) when the skin changes.
-- Cookies (all for a year, no tracking): `skin`, `lang` (en / ru; without it, the browser's language) and `cats-off`
+- Cookies (all for a year, no tracking): `skin` and `lang` (en / ru; without it, the browser's language), both for the
+  whole domain `krm-demo.org`, so the last choice on any of its sites opens everywhere, and `cats-off`
   (the category chips switched off, so a new category shows up switched on).
 - Language: the EN / RU switch in the header. The home page (`<html data-i18n>`) switches in place: Russian texts sit
   in `data-ru-text` / `data-ru-placeholder` / `data-ru-label` attributes (written by hand in `index.html`, generated from
@@ -160,10 +161,11 @@ to the others, and its name in `site/site.js` and `head.js`.
 
 There are two languages, and they are kept apart:
 
-- **The reader's language** (English or Russian) is the cookie `lang`; without it, the browser's language. All the site's own
-  texts follow it on every page: the header, the date line and the contents of an article, the tip line, the footer. The
-  switch in the header changes it. Opening an article that exists in both languages also sets it (reading the Russian
-  version means choosing Russian); an article in one language never changes it.
+- **The reader's language** (English or Russian) is the cookie `lang` of the whole domain; without it, the browser's
+  language. The interactive pages under `site/projects/` follow it too, unless their address names one (`#ru`, `#en`).
+  All the site's own texts follow it on every page: the header, the date line and the contents of an article, the tip
+  line, the footer. The switch in the header changes it. Opening an article that exists in both languages also sets it
+  (reading the Russian version means choosing Russian); an article in one language never changes it.
 - **The article's language** is its file (`x.ru.md` → `x.ru.html`) and never changes; its text carries it (`lang` on
   `.article-body`). In the header, the switch opens the translation when there is one. Without one, the site's texts
   switch and a note above the article says that it exists only in English (or only in Russian).
