@@ -35,8 +35,9 @@
   }
 
   // On krm-demo.org the cookie belongs to the whole domain, so the pages of the projects on its subdomains
-  // (private.krm-demo.org, ...) see the reader's skin too (the header kit, kit/v1/head.js). An older cookie of this
-  // host alone would hide the shared one, so it is removed.
+  // (private.krm-demo.org, books.krm-demo.org, ...) see the reader's skin and language too (the header kit,
+  // kit/v1/head.js), and a choice made there counts here. An older cookie of this host alone would hide the shared one,
+  // so it is removed; the shared one is always the later choice, and without it the older one becomes shared.
   var SHARED = /(^|\.)krm-demo\.org$/.test(location.hostname) ? '; Domain=krm-demo.org' : '';
 
   // ---------- sign-in hint: is the reader signed in to private.krm-demo.org? ----------
@@ -63,12 +64,21 @@
     document.cookie = name + '=' + encodeURIComponent(value) + '; Max-Age=31536000; Path=/; SameSite=Lax' + SHARED;
   }
 
-  function initialSkin() {
-    var saved = readCookie('skin');
-    if (SKINS.indexOf(saved) >= 0) {
-      if (SHARED) writeCookie('skin', saved);   // a cookie of this host alone becomes the shared one
-      return saved;
+  // The reader's last choice on any site of krm-demo.org, or null; reading it keeps it for another year.
+  function savedChoice(name, allowed) {
+    var saved = readCookie(name);
+    if (SHARED && saved !== null) {
+      document.cookie = name + '=; Max-Age=0; Path=/; SameSite=Lax';
+      saved = readCookie(name) || saved;
     }
+    if (allowed.indexOf(saved) < 0) return null;
+    if (SHARED) writeCookie(name, saved);
+    return saved;
+  }
+
+  function initialSkin() {
+    var saved = savedChoice('skin', SKINS);
+    if (saved) return saved;
     return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
 
@@ -91,8 +101,8 @@
       writeCookie('lang', articleLang);
       return articleLang;
     }
-    var saved = readCookie('lang');
-    if (LANGS.indexOf(saved) >= 0) return saved;
+    var saved = savedChoice('lang', LANGS);
+    if (saved) return saved;
     return (navigator.language || '').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en';
   }
 

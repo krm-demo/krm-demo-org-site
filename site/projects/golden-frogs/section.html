@@ -81,7 +81,8 @@ let L = T.ru;
 const $ = id => document.getElementById(id), D = window.SectionDevices;
 const figs = [...document.querySelectorAll('figure')];
 function lang() {
-  const h = location.hash.slice(1), k = T[h] ? h : ((navigator.language || '').startsWith('ru') ? 'ru' : 'en');
+  const h = location.hash.slice(1), k = T[h] ? h : (document.cookie.match(/(?:^|; )lang=(en|ru)(?:;|$)/) || [])[1]
+      || ((navigator.language || '').startsWith('ru') ? 'ru' : 'en');
   L = T[k]; document.documentElement.lang = k; document.title = L.title;
   document.querySelectorAll('[data-t]').forEach(e => { e.textContent = L[e.dataset.t]; });
   $('back').href = '../../golden-frogs.' + k + '.html#s6';
