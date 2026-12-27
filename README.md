@@ -324,6 +324,10 @@ Projects have a profile and a `link` instead of Markdown. A bad profile stops th
   plain form that opens PayPal in a new tab: the amount, the reader's wish as `item_name` (left empty: the suggested wish of
   the article, or the general one) and the page the reader came from as `item_number`. The PayPal account (its public
   Merchant ID, not an email), the amounts and the general wish are in `docs/tips/tips.json`.
+  The link at the top of the tips page leads back to the page named by `?from=`, with that page's name on it: an article (to its tip
+  line, in the reader's language), the visits page, books.krm-demo.org (`books`) or the closed shelf (`bookshelf`). The
+  build writes the possible addresses into the page (`tipBack()`), so the URL cannot send the reader to another site;
+  anything else means Home. A new site that links to the tips page needs a line in `tipBack()`.
 - `docs/categories.json` lists the category chips in order; each has `title.en`/`title.ru` and an `icon` (not used yet).
   A category without articles has no chip; it appears with its first article. The square button after them (Bootstrap Icons "check-all", MIT) switches all of them.
 - `stats` is reserved. The live numbers are in `stats.json` (hourly, from the CloudFront logs) and are not committed:

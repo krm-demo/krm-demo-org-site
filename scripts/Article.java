@@ -101,7 +101,8 @@ public final class Article {
     /**
      * @param stub the stub being rendered: build/pages/&lt;name&gt;[.&lt;lang&gt;].html.th
      * @return the pieces of the page, ready to print: lang, title, description, head (canonical, alternates, {@link #searchHead}, math),
-     *     source, section, home, switcher, dates, body, toc, layoutClass, tip (the link to the tips page, {@link #tipLink})
+     *     source, section, home, switcher, dates, body, toc, layoutClass, tip (the link to the tips page, {@link #tipLink}),
+     *     back (only on the tips page: where its link at the top may lead, {@link #tipBack})
      */
     public static Map<String, Object> page(File stub) {
         String base = stub.getName().replaceFirst("\\.html(\\.th)?$", "");
@@ -244,6 +245,7 @@ public final class Article {
         page.put("layoutClass", tocList.isEmpty() ? " no-toc" : "");
         page.put("related", related(name, lang));
         page.put("tip", tipLink(name, lang));
+        page.put("back", name.equals(TIPS_PAGE) ? tipBack() : null);
         return page;
     }
 
@@ -345,9 +347,44 @@ public final class Article {
         }
         String l = tipLang(lang);
         String en = TIPS_PAGE + ".en.html?from=" + name, ru = TIPS_PAGE + ".ru.html?from=" + name;
-        return "<p class=\"tip-line\"><a href=\"" + pick(l, en, ru) + "\" data-en=\"" + en + "\" data-ru=\"" + ru + "\""
+        return "<p class=\"tip-line\" id=\"tip\"><a href=\"" + pick(l, en, ru) + "\" data-en=\"" + en + "\" data-ru=\"" + ru + "\""
             + pair("text", l, TIP_UI.get("en").get("link"), TIP_UI.get("ru").get("link")) + ">" + TIP_UI.get(l).get("link")
             + "</a></p>\n";
+    }
+
+    /**
+     * Where the link at the top of the tips page may lead, by the value of ?from= (site/site.js, initTipBack()): JSON
+     * {from: {"en": [address, text], "ru": [address, text]}}. Every page with a tip line is here and nothing else, so an
+     * address never comes from the reader's URL. A new site that links to the tips page gets its line here.
+     */
+    static String tipBack() {
+        ObjectNode pages = JSON.createObjectNode();
+        backTo(pages, "visits", "visits.html#tip", "Visits", "visits.html#tip", "Посещения");
+        backTo(pages, "books", "https://books.krm-demo.org/", "Books", "https://books.krm-demo.org/", "Книги");
+        backTo(pages, "bookshelf", "https://bookshelf.krm-demo.org/", "Bookshelf", "https://bookshelf.krm-demo.org/", "Полка");
+        try (Stream<Path> files = Files.list(DOCS)) {
+            for (Path f : files.filter(x -> x.toString().endsWith(".json")).sorted().toList()) {
+                String id = f.getFileName().toString().replaceFirst("\\.json$", "");
+                JsonNode p = readJson(f);
+                List<String> langs = new ArrayList<>();
+                p.path("languages").forEach(l -> langs.add(l.asText()));
+                if (langs.isEmpty() || !Files.isRegularFile(DOCS.resolve(Home.url(id, null, langs, langs.get(0)).replaceFirst("html$", "md")))) {
+                    continue;   // not an article page of this site
+                }
+                String en = langs.contains("en") ? "en" : langs.get(0), ru = langs.contains("ru") ? "ru" : langs.get(0);
+                backTo(pages, id, Home.url(id, null, langs, en) + "#tip", Home.title(p, "en", "medium"),
+                    Home.url(id, null, langs, ru) + "#tip", Home.title(p, "ru", "medium"));
+            }
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+        return pages.toString();
+    }
+
+    private static void backTo(ObjectNode pages, String from, String en, String enText, String ru, String ruText) {
+        ObjectNode page = pages.putObject(from);
+        page.putArray("en").add(en).add(enText);
+        page.putArray("ru").add(ru).add(ruText);
     }
 
     /**

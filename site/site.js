@@ -245,6 +245,7 @@
     buildLangSwitch();
     buildSwitcher();
     markPrivateLinks();
+    initTipBack();
     if (inPlace) translatePage();
     markLangNote();
 
@@ -261,6 +262,43 @@
     for (var k = 0; k < own.length; k++) {
       own[k].addEventListener('click', function () { writeCookie('lang', this.getAttribute('hreflang')); });
     }
+  }
+
+  // The link at the top of the tips page leads back to the page the reader came from. ?from= only picks one of the
+  // addresses the build has put into data-back (scripts/Article.java, tipBack()): no address is taken from the URL, so
+  // nobody can make this link lead to another site. Without a known ?from= it stays "Home". The reader's language picks
+  // the address and the words (translatePage()), and switching it keeps ?from=.
+  // The library has thousands of pages: its tip link lets the browser name the exact one (document.referrer), and that
+  // page is used, for this tab only, when it really is a page of the library. The closed shelf names nothing.
+  var LIBRARY = 'https://books.krm-demo.org';
+
+  function initTipBack() {
+    var link = document.querySelector('.article-nav a[data-back]');
+    if (!link) return;
+    var from = new URLSearchParams(location.search).get('from') || '';
+    var pages = JSON.parse(link.getAttribute('data-back'));
+    if (!Object.prototype.hasOwnProperty.call(pages, from)) return;
+    var page = pages[from], exact = from === 'books' ? libraryPage() : null;
+    var words = link.querySelector('span');
+    ['en', 'ru'].forEach(function (code) {
+      link.setAttribute('data-' + code, exact || page[code][0]);
+      words.setAttribute('data-' + code + '-text', page[code][1]);
+    });
+  }
+
+  // The page of the library the reader came from, or null. Switching the language opens the tips page again, with the
+  // tips page itself as the referrer: the library's page is then the one remembered in this tab.
+  function libraryPage() {
+    var KEY = 'krm-tips-back', url = null;
+    try { url = new URL(document.referrer); } catch (e) { /* no referrer */ }
+    var again = url && url.origin === location.origin && url.pathname.split('/').pop().indexOf('tips.') === 0;
+    var exact = url && url.origin === LIBRARY ? LIBRARY + url.pathname + url.search + '#tip' : null;
+    try {
+      if (again) exact = sessionStorage.getItem(KEY);
+      else if (exact) sessionStorage.setItem(KEY, exact);
+      else sessionStorage.removeItem(KEY);
+    } catch (e) { /* storage blocked: only the language switch forgets the page */ }
+    return exact;
   }
 
   // The tip form of the tips page (scripts/Article.java, tipForm()). ?from=<page> names the page the reader came from:
