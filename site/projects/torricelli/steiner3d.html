@@ -178,7 +178,7 @@ const earth=new Turning('earth',-1.95,.42,(ctx,w,h,m)=>{
     ctx.lineWidth=3.5;ctx.strokeStyle=rgba(colours.bg,.75*a);ctx.strokeText(name,x,y);ctx.fillStyle=rgba(colours.ink,a);ctx.fillText(name,x,y)});
 });
 
-function setLang(){const h=location.hash.slice(1);lang=TEXT[h]?h:(navigator.language||'').startsWith('ru')?'ru':'en';t=TEXT[lang];root.lang=lang;document.title=t.title;
+function setLang(){const h=location.hash.slice(1);lang=TEXT[h]?h:(document.cookie.match(/(?:^|; )lang=(en|ru)(?:;|$)/)||[])[1]||((navigator.language||'').startsWith('ru')?'ru':'en');t=TEXT[lang];root.lang=lang;document.title=t.title;
   document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t[e.dataset.t]});document.getElementById('back').href=`../../torricelli.${lang}.html#s10`;label();paint()}
 function label(){const b=document.getElementById('next');b.textContent=`${t.next} ${which+1}/${STEINER.cube.length}`;b.title=t.nextTitle;cube.label();earth.label()}
 function paint(){readColours();cube.paint();earth.paint()}
