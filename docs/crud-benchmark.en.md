@@ -242,9 +242,9 @@ The same updates once more, now one graph behind another and with an ordinary sc
 - **Spanner** grows up to 16 threads and then stops: 278 updates a second on 100 threads, and one update takes 359 ms instead of 140. New orders stop at 334 a second, deletes at 179. This is the limit of its smallest size.
 - **Aurora PostgreSQL** gives 941 updates a second on 128 threads, half of the ideal growth: $E \approx 0.5$. This is a machine of 2 ACU. Atlas with its 2 vCPU still holds $E \approx 0.8$ on 100 threads.
 
-**How long do the slowest wait?** The median does not show them. Half of the requests are faster than p50, and one in a hundred is slower than p99. One update, in milliseconds:
+**How long do the slowest wait?** The median does not show them. Half of the requests are faster than p50, and one in a hundred is slower than p99. One update, in milliseconds, on 64 threads and at the thread limit:
 
-| | 64 threads, p50 | 64 threads, p99 | at the thread limit, p50 | at the thread limit, p99 | K |
+| | 64: p50 | 64: p99 | limit: p50 | limit: p99 | K |
 | --- | --: | --: | --: | --: | --: |
 | Aurora PostgreSQL | 76 | 102 | 101 | 388 | 128 |
 | DynamoDB | 71 | 76 | 70 | 81 | 256 |
@@ -258,6 +258,8 @@ The same updates once more, now one graph behind another and with an ordinary sc
 The two limits look different from the inside. In Aurora PostgreSQL the median grows from 76 ms on 64 threads to 101 on 128, but one update in a hundred waits 388 ms or longer: a few pay for all. In Spanner everybody waits: the median itself has grown from 140 ms on one thread to 359, and p99 is not far above it, 411. DynamoDB shows nothing of the kind even on 256 threads: 70 and 81.
 
 Reads by key stay even at the thread limit too, with one clear exception: in S3 Express on 256 threads the median is 74 ms and p99 is 299.
+
+The longest wait among the four operations is a delete in Spanner: p99 is 1 696 ms on 64 threads and 1 825 on 100, with medians of 293 and 506.
 
 <details markdown="1"><summary>Create, load, update and delete: p50, p95 and p99</summary>
 
@@ -608,3 +610,4 @@ The measurement is easy to repeat and to extend: a new storage is one more class
 13. Under the storages: [Introducing the Aurora Storage Engine](https://aws.amazon.com/blogs/database/introducing-the-aurora-storage-engine), [Cloud SQL: About high availability](https://docs.cloud.google.com/sql/docs/postgres/high-availability), [Spanner: Compute capacity](https://docs.cloud.google.com/spanner/docs/compute-capacity), [S3Configuration](https://docs.aws.amazon.com/java/api/latest/software/amazon/awssdk/services/s3/S3Configuration.html) of the AWS SDK for Java.
 14. [GitHub-hosted runners](https://docs.github.com/en/actions/concepts/runners/github-hosted-runners): the clouds they run in. GitHub Docs.
 15. [Claude Code](https://claude.com/product/claude-code) by Anthropic, the AI that helped to write the benchmark and to analyze its results. Which model it was, the co-author line of [each commit](https://github.com/krm-demo/krm-demo-org-site/commits/main/docs/crud-benchmark.en.md) says.
+16. [Gemini Helium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/) by Google read an earlier version of this article, with the numbers of December 7, and commented on it in December 2026. Its remarks led to the box "How to read the numbers", to the table of the slowest requests in section 5 and to the opening of section 12.

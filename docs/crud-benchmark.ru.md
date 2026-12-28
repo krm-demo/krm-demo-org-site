@@ -242,9 +242,9 @@ $$S(K) = \frac{X(K)}{X(1)}, \qquad E(K) = \frac{S(K)}{K}.$$
 - **Spanner** растёт до 16 потоков, а потом останавливается: 278 обновлений в секунду на 100 потоках, и одно обновление занимает 359 мс вместо 140. Новых заказов — не больше 334 в секунду, удалений — 179. Это предел его самого маленького размера.
 - **Aurora PostgreSQL** даёт 941 обновление в секунду на 128 потоках, половину идеального роста: $E \approx 0.5$. Это машина в 2 ACU. Atlas со своими 2 vCPU на 100 потоках ещё держит $E \approx 0.8$.
 
-**Сколько ждут самые медленные?** Медиана их не показывает. Половина запросов быстрее p50, а один из ста медленнее p99. Одно обновление, в миллисекундах:
+**Сколько ждут самые медленные?** Медиана их не показывает. Половина запросов быстрее p50, а один из ста медленнее p99. Одно обновление, в миллисекундах, на 64 потоках и при лимите потоков:
 
-| | 64 потока, p50 | 64 потока, p99 | при лимите потоков, p50 | при лимите потоков, p99 | K |
+| | 64: p50 | 64: p99 | лимит: p50 | лимит: p99 | K |
 | --- | --: | --: | --: | --: | --: |
 | Aurora PostgreSQL | 76 | 102 | 101 | 388 | 128 |
 | DynamoDB | 71 | 76 | 70 | 81 | 256 |
@@ -255,9 +255,11 @@ $$S(K) = \frac{X(K)}{X(1)}, \qquad E(K) = \frac{S(K)}{K}.$$
 | S3 Express | 140 | 146 | 141 | 160 | 256 |
 | S3 Standard | 176 | 228 | 176 | 238 | 256 |
 
-Изнутри эти два предела выглядят по-разному. В Aurora PostgreSQL медиана растёт с 76 мс на 64 потоках до 101 на 128, зато одно обновление из ста ждёт 388 мс и дольше: за всех расплачиваются немногие. В Spanner ждут все: сама медиана выросла со 140 мс в один поток до 359, и p99 ненамного выше, 411. У DynamoDB ничего похожего нет и на 256 потоках: 70 и 81.
+Изнутри эти два предела выглядят по-разному. В Aurora PostgreSQL медиана растёт с 76 мс на 64 потоках до 101 на 128, и при этом одно обновление из ста ждёт 388 мс и дольше: за всех расплачиваются немногие. В Spanner ждут все: сама медиана выросла со 140 мс в один поток до 359, и p99 ненамного выше, 411. У DynamoDB ничего похожего нет и на 256 потоках: 70 и 81.
 
 Чтение по ключу и при лимите потоков идёт ровно, с одним заметным исключением: в S3 Express на 256 потоках медиана 74 мс, а p99 — 299.
+
+Дольше всего из четырёх операций ждёт удаление в Spanner: p99 — 1 696 мс на 64 потоках и 1 825 на 100 при медианах 293 и 506.
 
 <details markdown="1"><summary>Create, load, update и delete: p50, p95 и p99</summary>
 
@@ -608,3 +610,4 @@ MySQL нужны три дороги, и две из них строки ост�
 13. Что внутри хранилищ: [Introducing the Aurora Storage Engine](https://aws.amazon.com/blogs/database/introducing-the-aurora-storage-engine), [Cloud SQL: About high availability](https://docs.cloud.google.com/sql/docs/postgres/high-availability), [Spanner: Compute capacity](https://docs.cloud.google.com/spanner/docs/compute-capacity), [S3Configuration](https://docs.aws.amazon.com/java/api/latest/software/amazon/awssdk/services/s3/S3Configuration.html) в AWS SDK для Java.
 14. [GitHub-hosted runners](https://docs.github.com/en/actions/concepts/runners/github-hosted-runners): в каких облаках они работают. GitHub Docs.
 15. [Claude Code](https://claude.com/product/claude-code) от Anthropic — ИИ, который помогал писать benchmark и разбирать его результаты. Какая это была модель, говорит строка соавтора в [каждом коммите](https://github.com/krm-demo/krm-demo-org-site/commits/main/docs/crud-benchmark.ru.md).
+16. [Gemini Helium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/) от Google в декабре 2026 года прочитал прежнюю версию этой статьи, ещё с числами от 7 декабря, и прислал замечания. Благодаря им появились врезка «Как читать эти числа», таблица самых медленных запросов в разделе 5 и начало раздела 12.
