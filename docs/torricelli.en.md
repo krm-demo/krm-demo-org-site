@@ -33,14 +33,11 @@ Build an equilateral triangle $ABC'$ outward on the side $AB$ and draw the circl
 
 ![The circle around the equilateral triangle ABC′ meets the segment C′C at T](figures/torricelli-existence.svg)
 
-1. **The segment $C'C$ crosses the side $AB$.** In the quadrilateral $AC'BC$ the angles at $A$ and $B$ are $\angle A + 60^\circ$ and $\angle B + 60^\circ$. The angles $A$ and $B$ are less than $120^\circ$, so both sums are less than $180^\circ$. Hence the quadrilateral is convex, and its diagonals $C'C$ and $AB$ cross. Call their common point $K$.
-2. **The vertex $C$ lies outside the circle.** On the side of $AB$ where $C$ is, there runs an arc whose points see the segment $AB$ at $180^\circ - 60^\circ = 120^\circ$. Points between this arc and the segment $AB$ see it at a larger angle, points beyond the arc at a smaller one. The angle $C$ is less than $120^\circ$, so $C$ lies beyond the arc.
-3. **The point $T$.** The point $K$ is inside the circle and $C$ is outside, so the segment $KC$ crosses the arc. Call the crossing $T$. It lies inside the triangle, and $\angle ATB = 120^\circ$.
-4. **The other two angles.** The inscribed angles $ATC'$ and $ABC'$ stand on the same arc $AC'$, so $\angle ATC' = \angle ABC' = 60^\circ$. In the same way $\angle BTC' = \angle BAC' = 60^\circ$. The point $T$ lies on the segment $C'C$, so $\angle CTA = 180^\circ - 60^\circ = 120^\circ$ and $\angle BTC = 180^\circ - 60^\circ = 120^\circ$.
+1. **There is a point.** The angles $A$ and $B$ are less than $120^\circ$, so the angles $C'AC = \angle A + 60^\circ$ and $C'BC = \angle B + 60^\circ$ are less than a straight angle, and the segment $C'C$ crosses the side $AB$. The points of the arc $AB$ on the same side as $C$ see the side $AB$ at $120^\circ$. The angle $C$ is less than $120^\circ$, so $C$ lies beyond this arc, and the segment $C'C$ crosses the arc inside the triangle. This is the point $T$.
+2. **The angles are $120^\circ$.** Inscribed angles on the same arc are equal: $\angle ATC' = \angle ABC' = 60^\circ$ and $\angle BTC' = \angle BAC' = 60^\circ$. Their supplements $CTA$ and $BTC$ are $120^\circ$, and $\angle ATB = 60^\circ + 60^\circ = 120^\circ$.
+3. **There is only one.** The segments $TA$, $TB$, $TC$ cut the triangle into three. Any other inner point $P$ falls into one of them, say $ATB$, and then the angle $APB$ is larger than the angle $ATB$, that is, larger than $120^\circ$.
 
-**Where the angles below $120^\circ$ are needed.** The condition on $A$ and $B$ was used in step 1, the condition on $C$ in step 2. Without it there really is no such point: every point inside the triangle sees the side $AB$ at an angle larger than $C$, so for $\angle C \ge 120^\circ$ it can never be exactly $120^\circ$.
-
-**Why there is only one.** The inequality of §2 holds for any point that sees the sides at $120^\circ$: the sum of its distances to the vertices is strictly smaller than for every other point. If there were two such points, each would beat the other. That is why the lines $AA'$ and $BB'$, built in the same way as $CC'$, pass through the same point $T$.
+The condition on the angles is needed: every point inside the triangle sees the side $AB$ at an angle larger than $C$, so for $\angle C \ge 120^\circ$ there is no point $T$. And the lines $AA'$ and $BB'$, built in the same way as $CC'$, pass through the same point $T$, because it is the only one.
 
 </details>
 

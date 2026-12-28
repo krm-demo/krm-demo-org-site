@@ -20,8 +20,6 @@
 <text x="138.1" y="17.1" text-anchor="middle" style="fill:var(--fig-ink,#222);font-size:17px;font-style:italic">C</text>
 <circle cx="214.8" cy="507.1" r="4" style="fill:var(--fig-a,#1456b8);stroke:var(--fig-a,#1456b8);stroke-width:1.5"/>
 <text x="216.1" y="533.1" text-anchor="middle" style="fill:var(--fig-a,#1456b8);font-size:17px;font-style:italic">C′</text>
-<circle cx="174.1" cy="230.0" r="3.5" style="fill:var(--fig-a,#1456b8);stroke:var(--fig-a,#1456b8);stroke-width:1.5"/>
-<text x="187.1" y="248.0" text-anchor="middle" style="fill:var(--fig-a,#1456b8);font-size:17px;font-style:italic">K</text>
 <circle cx="161.7" cy="145.4" r="5" style="fill:var(--fig-b,#c2410c);stroke:var(--fig-b,#c2410c);stroke-width:1.5"/>
 <text x="177.7" y="135.4" text-anchor="middle" style="fill:var(--fig-b,#c2410c);font-size:18px;font-style:italic">T</text>
 </g>
