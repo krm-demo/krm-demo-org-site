@@ -242,9 +242,9 @@ The same updates once more, now one graph behind another and with an ordinary sc
 - **Spanner** grows up to 16 threads and then stops: 278 updates a second on 100 threads, and one update takes 359 ms instead of 140. New orders stop at 334 a second, deletes at 179. This is the limit of its smallest size.
 - **Aurora PostgreSQL** gives 941 updates a second on 128 threads, half of the ideal growth: $E \approx 0.5$. This is a machine of 2 ACU. Atlas with its 2 vCPU still holds $E \approx 0.8$ on 100 threads.
 
-**How long do the slowest wait?** The median does not show them. Half of the requests are faster than p50, and one in a hundred is slower than p99. One update, in milliseconds:
+**How long do the slowest wait?** The median does not show them. Half of the requests are faster than p50, and one in a hundred is slower than p99. One update, in milliseconds, on 64 threads and at the thread limit:
 
-| | 64 threads, p50 | 64 threads, p99 | at the thread limit, p50 | at the thread limit, p99 | K |
+| | 64: p50 | 64: p99 | limit: p50 | limit: p99 | K |
 | --- | --: | --: | --: | --: | --: |
 | Aurora PostgreSQL | 76 | 102 | 101 | 388 | 128 |
 | DynamoDB | 71 | 76 | 70 | 81 | 256 |
