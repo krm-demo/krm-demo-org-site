@@ -255,7 +255,7 @@ $$S(K) = \frac{X(K)}{X(1)}, \qquad E(K) = \frac{S(K)}{K}.$$
 | S3 Express | 140 | 146 | 141 | 160 | 256 |
 | S3 Standard | 176 | 228 | 176 | 238 | 256 |
 
-Изнутри эти два предела выглядят по-разному. В Aurora PostgreSQL медиана растёт с 76 мс на 64 потоках до 101 на 128, зато одно обновление из ста ждёт 388 мс и дольше: за всех расплачиваются немногие. В Spanner ждут все: сама медиана выросла со 140 мс в один поток до 359, и p99 ненамного выше, 411. У DynamoDB ничего похожего нет и на 256 потоках: 70 и 81.
+Изнутри эти два предела выглядят по-разному. В Aurora PostgreSQL медиана растёт с 76 мс на 64 потоках до 101 на 128, и при этом одно обновление из ста ждёт 388 мс и дольше: за всех расплачиваются немногие. В Spanner ждут все: сама медиана выросла со 140 мс в один поток до 359, и p99 ненамного выше, 411. У DynamoDB ничего похожего нет и на 256 потоках: 70 и 81.
 
 Чтение по ключу и при лимите потоков идёт ровно, с одним заметным исключением: в S3 Express на 256 потоках медиана 74 мс, а p99 — 299.
 
@@ -608,4 +608,4 @@ MySQL нужны три дороги, и две из них строки ост�
 13. Что внутри хранилищ: [Introducing the Aurora Storage Engine](https://aws.amazon.com/blogs/database/introducing-the-aurora-storage-engine), [Cloud SQL: About high availability](https://docs.cloud.google.com/sql/docs/postgres/high-availability), [Spanner: Compute capacity](https://docs.cloud.google.com/spanner/docs/compute-capacity), [S3Configuration](https://docs.aws.amazon.com/java/api/latest/software/amazon/awssdk/services/s3/S3Configuration.html) в AWS SDK для Java.
 14. [GitHub-hosted runners](https://docs.github.com/en/actions/concepts/runners/github-hosted-runners): в каких облаках они работают. GitHub Docs.
 15. [Claude Code](https://claude.com/product/claude-code) от Anthropic — ИИ, который помогал писать benchmark и разбирать его результаты. Какая это была модель, говорит строка соавтора в [каждом коммите](https://github.com/krm-demo/krm-demo-org-site/commits/main/docs/crud-benchmark.ru.md).
-16. [Gemini Helium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/) от Google в декабре 2026 года прочитал прежнюю версию этой статьи, ещё с числами от 7 декабря, и прислал замечания. Из них выросли врезка «Как читать эти числа», самые медленные запросы в разделе 5 и начало раздела 12.
+16. [Gemini Helium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/) от Google в декабре 2026 года прочитал прежнюю версию этой статьи, ещё с числами от 7 декабря, и прислал замечания. Благодаря им появились врезка «Как читать эти числа», таблица самых медленных запросов в разделе 5 и начало раздела 12.
