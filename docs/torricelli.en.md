@@ -20,7 +20,7 @@ $$
 
 ![Equilateral triangles on the sides, the Simpson lines and the point T](figures/torricelli-construction.svg)
 
-An equilateral triangle is built outward on each side. The dashed lines $AA'$, $BB'$, $CC'$ meet at $T$, which sees every side at $120^\circ$. The red star $TA + TB + TC$ is the shortest network.
+An equilateral triangle is built outward on each side. The dashed lines $AA'$, $BB'$, $CC'$ meet at $T$, which sees every side at $120^\circ$. The thick star $TA + TB + TC$ is the shortest network.
 
 ### 0.1. Why there is such a point
 
@@ -111,7 +111,7 @@ The last equality holds because $\mathbf e_A$ points along $TA$, so $\mathbf e_A
 
 ![The unit vectors at T and the projections of PA, PB, PC onto the lines TA, TB, TC](figures/torricelli-projection.svg)
 
-Red arrows: unit vectors with zero sum. Blue dashes: the segments from an arbitrary point $P$ to the vertices; light blue bands: their projections onto the lines $TA$, $TB$, $TC$. Each band is no longer than its dashed segment, and the sum of the bands does not depend on $P$: it is $|TA| + |TB| + |TC|$.
+Arrows: unit vectors with zero sum. Dashed lines from an arbitrary point $P$ to the vertices: the segments $PA$, $PB$, $PC$; wide bands: their projections onto the lines $TA$, $TB$, $TC$. Each band is no longer than its dashed segment, and the sum of the bands does not depend on $P$: it is $|TA| + |TB| + |TC|$.
 
 In the language of physics, the right-hand side is the length of the network if the strings kept their directions while the knot moved from $T$ to $P$. In fact the strings turn, and that only makes the network longer.
 
@@ -181,7 +181,7 @@ For a point outside the triangle the same equality holds with signed distances: 
 
 ![The equilateral triangle around ABC and the distances from a point P to its sides](figures/torricelli-areas.svg)
 
-Red: the distances from $T$ to the sides of the large triangle, which are also the roads. Blue dashes: the distances from an arbitrary point $P$ to the same sides.
+Thick segments: the distances from $T$ to the sides of the large triangle, which are also the roads. Dashed lines: the distances from an arbitrary point $P$ to the same sides.
 
 **The estimate.** The distance from $P$ to the vertex $A$ is at least the distance from $P$ to the line through $A$. Adding up and applying the lemma to $P$ and to $T$ gives, for every point $P$,
 
@@ -210,7 +210,7 @@ $$
 
 ![A rotation by 60° about B turns the sum of distances into the broken line C′P′PC](figures/torricelli-rotation.svg)
 
-The red broken line $C'P'PC$ has length $PA + PB + PC$ and is no shorter than the grey dashed segment $C'C$, which does not depend on $P$.
+The thick broken line $C'P'PC$ has length $PA + PB + PC$ and is no shorter than the dashed segment $C'C$, which does not depend on $P$.
 
 Equality holds when $C'$, $P'$, $P$, $C$ lie on one line in this order. Then $\angle BPC = 180^\circ - \angle BPP' = 120^\circ$, and likewise $\angle BP'C' = 120^\circ$, that is, $\angle BPA = 120^\circ$. This is the point $T$. Conversely, for the point $T$ of [§0.1](#s0-1) the angles $120^\circ$ and $60^\circ$ at each corner add up to $180^\circ$, the broken line straightens, and equality is reached. So $T$ lies on the segment $C'C$, a Simpson line.
 
@@ -269,7 +269,7 @@ A triangle has many notable points, and the Torricelli point is easy to confuse 
 
 ![Five notable points in a scalene, an isosceles and an equilateral triangle](figures/torricelli-centers.svg)
 
-Blue marks: $G$ a dot, $I$ a ring, $H$ a square, $O$ a cross. The orange dot with three segments is $T$. The dashed line is the Euler line in the first drawing and the axis of symmetry in the second.
+Marks: $G$ a dot, $I$ a ring, $H$ a square, $O$ a cross. The dot with three segments coming out of it is $T$. The dashed line is the Euler line in the first drawing and the axis of symmetry in the second.
 
 - **A scalene triangle.** All five points differ. $H$, $G$ and $O$ lie on one line, the Euler line, while $T$ and $I$ lie off it. In an obtuse triangle $H$ and $O$ move outside, while $T$ stays inside as long as the angle is below $120^\circ$.
 - **An isosceles triangle.** All five points lie on the axis of symmetry, each in its own place. In a tall, sharp triangle they go $H$, $T$, $I$, $G$, $O$ from bottom to top. As the apex angle grows, the points change places, and at $120^\circ$ the point $T$ reaches the apex.
@@ -284,7 +284,7 @@ All these cases can be tried on the [interactive drawing](https://krm-demo.org/p
 
 ![Torricelli's circles through T and the Napoleon triangle of their centres](figures/torricelli-napoleon.svg)
 
-The grey circles go around the outer equilateral triangles and all pass through $T$. The blue triangle with vertices at their centres is equilateral.
+The circles go around the outer equilateral triangles and all pass through $T$. The triangle with vertices at their centres is equilateral.
 
 <details markdown="1">
 <summary>Proof: what the Torricelli point has to do with it</summary>
@@ -308,7 +308,7 @@ Protasov's lecture starts with the square too: four villages stand at the corner
 
 ![Networks for the corners of a square: three sides, the cross and the two Steiner networks](figures/torricelli-square.svg)
 
-Black: three sides and the cross. Orange: the two solutions, the network with a horizontal bridge and the same network turned by $90^\circ$.
+On the left, three sides and the cross. On the right, the two solutions: the network with a horizontal bridge and the same network turned by $90^\circ$.
 
 That the cross beats three sides is easy to guess. The surprise is that the cross can be improved, and that there are exactly two best solutions.
 
@@ -356,7 +356,7 @@ Join the eight corners of a cube with side 1.
 
 ![A turning glass cube and the shortest network joining its corners](figures/torricelli-cube.svg)
 
-The dark dots are the corners of the cube, the light ones inside are the junctions. The hatching shows the planes in which the junctions are joined to the edges.
+The dots are the corners of the cube, the rings inside are the junctions. The hatching shows the planes in which the junctions are joined to the edges.
 
 Look at this network from above: it is the square's network of §8, except that each of its four side roads forks halfway, to the upper corner and to the lower one. The bridge in the middle can run along any of the three edges, and each of its two ends can be turned by $90^\circ$ independently. That makes $3\cdot 2\cdot 2 = 12$ networks of the same length.
 
