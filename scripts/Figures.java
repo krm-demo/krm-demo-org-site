@@ -469,19 +469,20 @@ public class Figures {
     }
 
     // ---- Что тебе снится, крейсер Аврора? (docs/crud-benchmark.*.md) --------------------------------------------
-    // Run 47753846452 of krm-demo/ai-benchmarks (2026-12-07), a table of 10 000 orders, ops/s by threads K
-    // (each target up to its own most: Aurora PostgreSQL 128, MongoDB Atlas 100, DynamoDB 256).
+    // Run 52305879391 of krm-demo/ai-benchmarks (2026-12-28), a table of 10 000 orders, ops/s by threads K
+    // (each target up to its own most: Aurora PostgreSQL 128, MongoDB Atlas and Spanner 100, DynamoDB 256).
 
     static final double[] CRUD_K = {1, 4, 16, 64};
-    static final double[] CRUD_DDB_UPDATE = {16.4, 65.4, 261.5, 1022.7, 3882.3};
-    static final double[] CRUD_PG_UPDATE = {16.9, 65.8, 266.2, 845.8, 1424.5};
-    static final double[] CRUD_PG_NEWEST = {8.5, 19.2, 24.6, 25.9, 26.5};
-    static final double[] CRUD_ATLAS_UPDATE = {16.8, 67.1, 257.7, 898.0, 1280.9};
-    static final double[] CRUD_ATLAS_NEWEST = {6.6, 19.8, 26.9, 38.4, 38.2};
+    static final double[] CRUD_DDB_UPDATE = {14.0, 56.2, 220.5, 869.8, 3305.8};
+    static final double[] CRUD_PG_UPDATE = {15.0, 57.8, 226.7, 781.8, 941.4};
+    static final double[] CRUD_PG_NEWEST = {8.1, 14.5, 15.9, 19.0, 17.2};
+    static final double[] CRUD_ATLAS_UPDATE = {13.9, 53.2, 212.7, 811.9, 1158.8};
+    static final double[] CRUD_SPANNER_UPDATE = {7.1, 27.7, 108.2, 259.7, 278.1};
+    static final double[] CRUD_ATLAS_NEWEST = {5.7, 16.3, 26.3, 36.0, 35.1};
 
     /** ops/s against threads, both axes logarithmic: the dotted line is K times one thread (Little's law), DynamoDB
-     *  update (b) follows it to 256, Aurora PostgreSQL (a) and MongoDB Atlas (ink) updates bend after 64, their query
-     *  over the whole table (dashed, hollow) stays flat. */
+     *  update (b) follows it to 256, Aurora PostgreSQL (a) and MongoDB Atlas (ink) updates bend after 64, Spanner
+     *  update (b, hollow) after 16, the query over the whole table (dashed, hollow) stays flat. */
     static void crudThreads() {
         double x0 = 70, y0 = 20, w = 560, h = 300;
         DoubleUnaryOperator lx = k -> x0 + log2(k) / 8 * w;
@@ -502,10 +503,11 @@ public class Figures {
         parts.add(text(x0 + w + 14, y0 + h + 5, "K", "start", INK, 15, true));
         record Series(double[] ks, double[] vs, String color, String dash, boolean hollow, boolean dots) {}
         List<Series> all = List.of(
-            new Series(new double[] {1, 256}, new double[] {16.4, 16.4 * 256}, INK, "2 6", false, false),
+            new Series(new double[] {1, 256}, new double[] {14.0, 14.0 * 256}, INK, "2 6", false, false),
             new Series(withLast(CRUD_K, 256), CRUD_DDB_UPDATE, B, null, false, true),
             new Series(withLast(CRUD_K, 128), CRUD_PG_UPDATE, A, null, false, true),
             new Series(withLast(CRUD_K, 100), CRUD_ATLAS_UPDATE, INK, null, false, true),
+            new Series(withLast(CRUD_K, 100), CRUD_SPANNER_UPDATE, B, null, true, true),
             new Series(withLast(CRUD_K, 128), CRUD_PG_NEWEST, A, "6 5", true, true),
             new Series(withLast(CRUD_K, 100), CRUD_ATLAS_NEWEST, INK, "6 5", true, true));
         for (Series s : all) {
