@@ -22,6 +22,28 @@ $$
 
 An equilateral triangle is built outward on each side. The dashed lines $AA'$, $BB'$, $CC'$ meet at $T$, which sees every side at $120^\circ$. The red star $TA + TB + TC$ is the shortest network.
 
+### 0.1. Why there is such a point
+
+All the solutions below rely on the point $T$, so let us first make sure that it exists. If every angle of a triangle is less than $120^\circ$, there is a point inside that sees each side at $120^\circ$, and only one.
+
+<details markdown="1">
+<summary>Proof: the point T exists and is unique</summary>
+
+Build an equilateral triangle $ABC'$ outward on the side $AB$ and draw the circle around it.
+
+![The circle around the equilateral triangle ABC′ meets the segment C′C at T](figures/torricelli-existence.svg)
+
+1. **The segment $C'C$ crosses the side $AB$.** In the quadrilateral $AC'BC$ the angles at $A$ and $B$ are $\angle A + 60^\circ$ and $\angle B + 60^\circ$. The angles $A$ and $B$ are less than $120^\circ$, so both sums are less than $180^\circ$. Hence the quadrilateral is convex, and its diagonals $C'C$ and $AB$ cross. Call their common point $K$.
+2. **The vertex $C$ lies outside the circle.** On the side of $AB$ where $C$ is, there runs an arc whose points see the segment $AB$ at $180^\circ - 60^\circ = 120^\circ$. Points between this arc and the segment $AB$ see it at a larger angle, points beyond the arc at a smaller one. The angle $C$ is less than $120^\circ$, so $C$ lies beyond the arc.
+3. **The point $T$.** The point $K$ is inside the circle and $C$ is outside, so the segment $KC$ crosses the arc. Call the crossing $T$. It lies inside the triangle, and $\angle ATB = 120^\circ$.
+4. **The other two angles.** The inscribed angles $ATC'$ and $ABC'$ stand on the same arc $AC'$, so $\angle ATC' = \angle ABC' = 60^\circ$. In the same way $\angle BTC' = \angle BAC' = 60^\circ$. The point $T$ lies on the segment $C'C$, so $\angle CTA = 180^\circ - 60^\circ = 120^\circ$ and $\angle BTC = 180^\circ - 60^\circ = 120^\circ$.
+
+**Where the angles below $120^\circ$ are needed.** The condition on $A$ and $B$ was used in step 1, the condition on $C$ in step 2. Without it there really is no such point: every point inside the triangle sees the side $AB$ at an angle larger than $C$, so for $\angle C \ge 120^\circ$ it can never be exactly $120^\circ$.
+
+**Why there is only one.** The inequality of §2 holds for any point that sees the sides at $120^\circ$: the sum of its distances to the vertices is strictly smaller than for every other point. If there were two such points, each would beat the other. That is why the lines $AA'$ and $BB'$, built in the same way as $CC'$, pass through the same point $T$.
+
+</details>
+
 ## 1. A letter that went round
 
 Around 1640 Pierre de Fermat, a lawyer in Toulouse and a mathematician by vocation, put this problem to Evangelista Torricelli. Fermat often sent colleagues problems and results without the solutions.
@@ -73,7 +95,7 @@ Left: the forces acting on the knot. Right: the same vectors head to tail; the t
 <details markdown="1">
 <summary>Proof: why the balance is a minimum</summary>
 
-Let the forces balance at a point $T$: $\mathbf e_A + \mathbf e_B + \mathbf e_C = \mathbf 0$, where $\mathbf e_X$ is the unit vector from $T$ to $X$. Take any other point $P$. The projection of a segment onto a line is no longer than the segment:
+Let $T$ be the point that sees the sides at $120^\circ$ (it exists, [§0.1](#s0-1)). The forces balance there: $\mathbf e_A + \mathbf e_B + \mathbf e_C = \mathbf 0$, where $\mathbf e_X$ is the unit vector from $T$ to $X$. Take any other point $P$. The projection of a segment onto a line is no longer than the segment:
 
 $$
 |PA| \ge \mathbf e_A\cdot(A - P), \qquad |PB| \ge \mathbf e_B\cdot(B - P), \qquad |PC| \ge \mathbf e_C\cdot(C - P).
@@ -138,7 +160,7 @@ That is the **centroid**, where the medians meet. It minimises the sum of *squar
 
 ## 3. Applied math
 
-Areas and an equilateral triangle drawn around ours. Here we do not look for $T$; we check directly that it beats every other point.
+Areas and an equilateral triangle drawn around ours. Here we do not look for $T$ (it exists, [§0.1](#s0-1)); we check directly that it beats every other point.
 
 > **Lemma (Viviani).** For every point $P$ inside an equilateral triangle of height $h$, the distances from $P$ to its three sides add up to $h$.
 
@@ -180,17 +202,17 @@ The gradient of $|PA|$ is the unit vector pointing from $A$ to $P$. The conditio
 
 No physics and no areas: just a rotation by $60^\circ$. The idea: turn part of the path so that the sum of three segments becomes the length of one broken line, and a broken line is never shorter than a straight one.
 
-Rotate the plane by $60^\circ$ about $B$ so that $A$ goes to a point $A'$ on the other side of $AB$ from $C$. Let $P$ go to $P'$. Triangle $BPP'$ is isosceles with a $60^\circ$ apex angle, hence equilateral, so $PB = PP'$. A rotation keeps lengths, so $PA = P'A'$. Therefore
+Rotate the plane by $60^\circ$ about $B$ so that $A$ goes to a point $C'$ on the other side of $AB$ from $C$. This is the apex of the equilateral triangle $ABC'$ of the drawing in §0. Let $P$ go to $P'$. Triangle $BPP'$ is isosceles with a $60^\circ$ apex angle, hence equilateral, so $PB = PP'$. A rotation keeps lengths, so $PA = P'C'$. Therefore
 
 $$
-PA + PB + PC = A'P' + P'P + PC \;\ge\; A'C .
+PA + PB + PC = C'P' + P'P + PC \;\ge\; C'C .
 $$
 
-![A rotation by 60° about B turns the sum of distances into the broken line A′P′PC](figures/torricelli-rotation.svg)
+![A rotation by 60° about B turns the sum of distances into the broken line C′P′PC](figures/torricelli-rotation.svg)
 
-The red broken line $A'P'PC$ has length $PA + PB + PC$ and is no shorter than the grey dashed segment $A'C$, which does not depend on $P$.
+The red broken line $C'P'PC$ has length $PA + PB + PC$ and is no shorter than the grey dashed segment $C'C$, which does not depend on $P$.
 
-Equality holds when $A'$, $P'$, $P$, $C$ lie on one line. Then $\angle BPC = 180^\circ - \angle BPP' = 120^\circ$, and likewise $\angle BP'A' = 120^\circ$, that is, $\angle BPA = 120^\circ$. This is the point $T$, and it lies on the segment $A'C$, a Simpson line.
+Equality holds when $C'$, $P'$, $P$, $C$ lie on one line in this order. Then $\angle BPC = 180^\circ - \angle BPP' = 120^\circ$, and likewise $\angle BP'C' = 120^\circ$, that is, $\angle BPA = 120^\circ$. This is the point $T$. Conversely, for the point $T$ of [§0.1](#s0-1) the angles $120^\circ$ and $60^\circ$ at each corner add up to $180^\circ$, the broken line straightens, and equality is reached. So $T$ lies on the segment $C'C$, a Simpson line.
 
 > **Pompeiu's theorem.** For an equilateral triangle $ABC$ and any point $M$ of the plane, $MA + MB \ge MC$, with equality when $M$ lies on the arc $AB$ of the circumcircle, that is, when $\angle AMB = 120^\circ$.
 
@@ -200,7 +222,7 @@ It is proved by the same $60^\circ$ rotation about a vertex. This solution is wo
 
 **With compass and ruler.** Build equilateral triangles $ABC'$ and $BCA'$ outward on $AB$ and $BC$. The lines $CC'$ and $AA'$ meet at $T$. Or intersect the circles around those triangles, as Torricelli did.
 
-**The length of the network.** By §4 it equals $A'C$. The law of cosines then gives, for a triangle with sides $a$, $b$, $c$ and area $S$,
+**The length of the network.** By §4 it equals $C'C$. The law of cosines then gives, for a triangle with sides $a$, $b$, $c$ and area $S$,
 
 $$
 (TA + TB + TC)^2 = \frac{a^2 + b^2 + c^2}{2} + 2\sqrt3\,S .
@@ -209,14 +231,14 @@ $$
 <details markdown="1">
 <summary>Proof</summary>
 
-In triangle $A'BC$ the sides are $BA' = BA = c$ and $BC = a$, and the angle at $B$ is $\angle B + 60^\circ$. By the law of cosines
+In triangle $C'BC$ the sides are $BC' = BA = c$ and $BC = a$, and the angle at $B$ is $\angle B + 60^\circ$. By the law of cosines
 
 $$
-A'C^2 = a^2 + c^2 - 2ac\cos(B + 60^\circ) = a^2 + c^2 - ac\cos B + \sqrt3\,ac\sin B .
+C'C^2 = a^2 + c^2 - 2ac\cos(B + 60^\circ) = a^2 + c^2 - ac\cos B + \sqrt3\,ac\sin B .
 $$
 
 Substitute $2ac\cos B = a^2 + c^2 - b^2$ and $ac\sin B = 2S$:
-$A'C^2 = a^2 + c^2 - \tfrac12(a^2 + c^2 - b^2) + 2\sqrt3\,S = \tfrac12(a^2+b^2+c^2) + 2\sqrt3\,S$.
+$C'C^2 = a^2 + c^2 - \tfrac12(a^2 + c^2 - b^2) + 2\sqrt3\,S = \tfrac12(a^2+b^2+c^2) + 2\sqrt3\,S$.
 </details>
 
 **An angle of $120^\circ$ or more.** If $\angle C \ge 120^\circ$, no point inside sees the sides at $120^\circ$. The Simpson lines still meet, but outside the triangle, and the formula above does not apply. The minimum of $f$ is at the vertex $C$ itself, and the best network is the two sides $CA$ and $CB$.
@@ -239,11 +261,11 @@ A triangle has many notable points, and the Torricelli point is easy to confuse 
 
 | Point | Where lines meet | What it does |
 | --- | --- | --- |
-| $G$, centroid | medians | minimises $PA^2 + PB^2 + PC^2$ |
+| $G$, centroid | medians | gives the smallest sum $GA^2 + GB^2 + GC^2$ of all points of the plane |
 | $I$, incentre | angle bisectors | equally far from the sides |
 | $O$, circumcentre | perpendicular bisectors | equally far from the vertices |
 | $H$, orthocentre | altitudes | lies with $G$ and $O$ on the Euler line |
-| $T$, Torricelli point | Simpson lines $AA'$, $BB'$, $CC'$ | minimises $PA + PB + PC$, sees the sides at $120^\circ$ |
+| $T$, Torricelli point | Simpson lines $AA'$, $BB'$, $CC'$ | gives the smallest sum $TA + TB + TC$ of all points of the plane, sees the sides at $120^\circ$ |
 
 ![Five notable points in a scalene, an isosceles and an equilateral triangle](figures/torricelli-centers.svg)
 
