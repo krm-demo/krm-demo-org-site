@@ -37,16 +37,27 @@ A separate check is **the race**: 16 threads update the same order from the same
 
 ## 2. Eleven storages
 
+**How the cloud ones are chosen.** All six stand in one cloud, AWS: the Atlas cluster runs there too. A cloud storage may take part when it meets all six conditions:
+
+1. **Managed.** It is a service: there is no server of ours to install and look after.
+2. **Reachable.** A GitHub runner gets to it over the internet.
+3. **Cheap.** A run costs cents, and between runs the storage costs little or can be deleted.
+4. **Refuses a stale update itself.** The condition on the version travels with the write, as in section 1.
+5. **Open to publishing.** Its terms of use let us show the numbers.
+6. **Adds a comparison.** It is a new kind of storage, another engine or storage class of a kind that is already here, or a direct rival from another cloud.
+
+The rule says who may take part, not who already does. Section 9 goes through those who are not here: some do not pass, others pass and have not been measured yet.
+
 **In the cloud**, us-east-1:
 
 - [Aurora Serverless v2](https://aws.amazon.com/rds/aurora/serverless/){: .tech} **PostgreSQL** — managed Postgres, 0–2 ACU, asleep after 15 idle minutes;
 - **Aurora Serverless v2 MySQL** — the same on MySQL;
 - [Amazon DynamoDB](https://aws.amazon.com/dynamodb/){: .tech} — key–value, paid per request;
-- [MongoDB Atlas](https://www.mongodb.com/atlas){: .tech} — an M10 cluster (three nodes of 2 vCPU and 2 GB) in the same AWS region. It is created for the run and deleted after it. AWS's own DocumentDB is reachable only from inside a VPC, and a GitHub runner cannot get to it;
+- [MongoDB Atlas](https://www.mongodb.com/atlas){: .tech} — an M10 cluster (three nodes of 2 vCPU and 2 GB) in the same AWS region. It is created for the run and deleted after it;
 - [Amazon S3](https://aws.amazon.com/s3/){: .tech} — one JSON object per order, no search at all;
 - [S3 Express One Zone](https://aws.amazon.com/s3/storage-classes/express-one-zone/){: .tech} — the same S3 API, in one availability zone.
 
-**Locally**, on the same runner, for tests:
+**Locally**, on the same runner, for tests. The rule is not about them: each is a twin of a cloud storage, so that the same code runs without the cloud. Only H2 is nobody's twin: it is the simplest SQL database inside the JVM.
 
 - [H2](https://h2database.com/){: .tech} in the JVM of the test;
 - embedded [PostgreSQL](https://www.postgresql.org/){: .tech} ([Zonky](https://github.com/zonkyio/embedded-postgres){: .tech}) with the same code and the same schema as on Aurora: JSONB, one `schema.sql`;
@@ -170,13 +181,26 @@ The throughput stands still, and the wait grows to seconds: the queries just que
 - **MongoDB Atlas** — the document model: nested documents, indexes on any field, aggregations, a document of up to 16 MB. On a par with Aurora PostgreSQL in speed: the same 1–3 ms a write, the same thousand operations a second on 64 threads. You pay for the hours of the cluster, not per request.
 - **S3** is for large objects that change rarely, not for records updated every second: a write costs 60–90 ms above the network. Express is much faster on reads, but not on writes.
 - **A heavy query over the whole table** cannot be sped up with threads in any database. Capacity, an index or an answer computed in advance can.
-- **What is not here.**
+- **What is not here.** The six conditions are in section 2.
 
-    - **Oracle and Microsoft SQL Server** are old-timers that charge a lot for their years of service: their licences cost more than everything else in this article put together, while the open PostgreSQL and MySQL, which are here, do the same in the cloud. We did not measure them.
-    - **[SQLite](https://sqlite.org/){: .tech}** is not here either: from Java the embedded database here is [H2](https://h2database.com/){: .tech}, written in Java itself, while SQLite goes to its native library through a JDBC driver. We expect no miracles from it in Java, but we did not measure that either.
-    - **[Apache Cassandra](https://cassandra.apache.org/){: .tech}** (and its serverless twin in AWS, [Amazon Keyspaces](https://aws.amazon.com/keyspaces/){: .tech}) and **[Apache Ignite](https://ignite.apache.org/){: .tech}** can store such records, but they are unlikely to show anything new next to the eleven above, and every cloud storage costs money on every run.
+    **Do not pass:**
 
-    The measurement is easy to repeat and to extend: a new storage is one more class next to the others, and the workflow runs on any GitHub account with its own AWS account. If you want to see one of them, measure it yourself or ask us: we will gladly add it, with the cloud bill of those runs paid by whoever asks. This is not an advertisement, only a door left open.
+    - **[Amazon DocumentDB](https://aws.amazon.com/documentdb/){: .tech}** is reachable only from inside a VPC, and a GitHub runner cannot get to it (condition 2).
+    - **[Oracle Database](https://www.oracle.com/database/){: .tech}** can be rented by the hour, licence included, but the terms do not let us publish benchmark results: neither Oracle's own nor those for Oracle in Amazon RDS (condition 5).
+    - **[Apache Cassandra](https://cassandra.apache.org/){: .tech}** and **[Apache Ignite](https://ignite.apache.org/){: .tech}** on their own are programs for your own servers (condition 1). Ignite as a service, [GridGain Nebula](https://www.gridgain.com/docs/nebula/about/overview){: .tech}, starts at about \$2 an hour, several times the price of our whole run (condition 3).
+
+    **Pass, but are not measured yet,** so there are no numbers for them here:
+
+    - **[Firestore](https://cloud.google.com/firestore){: .tech}** and **[Spanner](https://cloud.google.com/spanner){: .tech}** from Google are the next candidates. Firestore is a direct rival of DynamoDB. Spanner is a kind that is missing here: an SQL database spread over many machines.
+    - **[Azure Cosmos DB](https://azure.microsoft.com/products/cosmos-db){: .tech}** is a rival of DynamoDB from Microsoft.
+    - **[Azure SQL Database](https://azure.microsoft.com/products/azure-sql/database){: .tech}** is Microsoft SQL Server as a service, and it can fall asleep after 15 idle minutes, like Aurora. SQL Server on a server of your own does not pass: its licence asks for Microsoft's approval before benchmark results are published.
+    - **[Amazon Keyspaces](https://aws.amazon.com/keyspaces/){: .tech}** is Cassandra as a service in AWS, paid per request.
+    - **[AlloyDB Express](https://docs.cloud.google.com/alloydb/docs/express-overview){: .tech}** from Google is the closest rival of Aurora PostgreSQL, but it is still a preview.
+    - **[Google Cloud Storage](https://cloud.google.com/storage){: .tech}** is a rival of S3, but it takes about one write a second to the same object: our race would measure that limit.
+
+    **[SQLite](https://sqlite.org/){: .tech}** would be a local storage, not a cloud one. That place is taken: from Java the embedded database here is [H2](https://h2database.com/){: .tech}, written in Java itself, while SQLite goes to its native library through a JDBC driver.
+
+    The measurement is easy to repeat and to extend: a new storage is one more class next to the others, and the workflow runs on any GitHub account with its own AWS account. Every cloud storage costs money on every run. If you want to see one of those that pass, measure it yourself or ask us: we will gladly add it, with the cloud bill of those runs paid by whoever asks. This is not an advertisement, only a door left open.
 
 ## References
 
@@ -188,3 +212,4 @@ The throughput stands still, and the wait grows to seconds: the queries just que
 6. [Aurora Serverless v2: scaling to zero ACUs](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html). Amazon Aurora User Guide.
 7. [ANALYZE](https://www.postgresql.org/docs/current/sql-analyze.html). PostgreSQL Documentation.
 8. [Atlas Administration API](https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2) and [Service Accounts](https://www.mongodb.com/docs/atlas/api/service-accounts/generate-oauth2-token/). MongoDB Atlas Documentation.
+9. Terms on publishing benchmarks: [AWS Service Terms](https://aws.amazon.com/service-terms/) (1.8 on AWS itself, 10.3.1 on Oracle in RDS), [Oracle Cloud Services Agreement](https://www.oracle.com/contracts/docs/cloud_csa_online_v062223_us_eng.pdf) (1.3), [Google Cloud Service Specific Terms](https://cloud.google.com/terms/service-terms) (7), [SQL Server 2022 License Terms](https://microsoft.com/en-us/Useterms/Retail/SQLServer2022/SQLServer2022DeveloperExpressEvaluation/Useterms_Retail_SQLServer2022_SQLServer2022DeveloperExpressEvaluation_English.htm), [Microsoft Product Terms for Online Services](https://www.microsoft.com/licensing/terms/product/ForOnlineServices/all).
