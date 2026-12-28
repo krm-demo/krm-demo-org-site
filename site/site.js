@@ -17,7 +17,7 @@
   var SKINS = ['light', 'dark', 'scientific', 'pulp'];
   var NAMES = {
     en: { light: 'Light', dark: 'Dark', scientific: 'Scientific', pulp: 'Pulp', group: 'Skin' },
-    ru: { light: 'Светлая', dark: 'Тёмная', scientific: 'Научная', pulp: 'Бульварная', group: 'Оформление' }
+    ru: { light: 'Светлая', dark: 'Тёмная', scientific: 'Научная', pulp: 'Чтиво', group: 'Оформление' }
   };
   var LANGS = ['en', 'ru'];
   var LANG_NAMES = { en: 'English', ru: 'Русский' };
