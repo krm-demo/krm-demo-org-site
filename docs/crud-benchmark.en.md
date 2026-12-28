@@ -183,22 +183,30 @@ Firestore is the exception. Alone it is the slowest, 0.4 s a query, but on 100 t
 
 ## 7. The pollers: a full table, everyone at once
 
-This is the greatest demand there can be on a queue of orders. The table is full, all 10 000 orders are ready, and all pollers start at the same moment, each with its own connection. To *take* an order is to delete it and get it back in one atomic step. SQL and Spanner take up to ten orders at a time, the others one.
+This is the greatest demand there can be on a queue of orders. The table is full, all 10 000 orders are ready, and all pollers start at the same moment, each with its own connection. To *take* an order is to delete it and get it back in one atomic step:
 
-| | how an order is taken | pollers | one alone, orders/s | all, orders/s | S | table empty after |
-| --- | --- | --: | --: | --: | --: | --: |
-| DynamoDB | its own part of a `Scan`, `DeleteItem` with a condition | 256 | 14 | **2 862** | 206× | **3.5 s** |
-| Aurora MySQL | `FOR UPDATE SKIP LOCKED`, `DELETE`, commit | 64 | 47 | 2 361 | 50× | 4.2 s |
-| Aurora PostgreSQL | `FOR UPDATE SKIP LOCKED` inside `DELETE … RETURNING` | 128 | 147 | 1 607 | 11× | 5.9 s |
-| Aurora PostgreSQL | the same without `SKIP LOCKED` | 128 | 147 | 789 | 5× | 12 s |
-| MongoDB Atlas | `findOneAndDelete` | 100 | 14 | 788 | 58× | 13 s |
-| Spanner | its own part of the ids, `DELETE … THEN RETURN`, commit | 100 | 72 | 509 | 7× | 19 s |
-| S3 Standard | `LIST`, `GET`, `DELETE` with `If-Match` | 256 | 5 | 406 | 77× | 25 s |
-| S3 Express | the same | 256 | 7 | 371 | 52× | 27 s |
-| Aurora MySQL | the same without `SKIP LOCKED` | 64 | 48 | 71 | 1.5× | stopped: 9 210 taken in 129 s |
-| Firestore | `findOneAndDelete` | 100 | 13 | 65 | 5× | stopped: 7 775 taken in 120 s |
+- **Aurora** — `SELECT … FOR UPDATE SKIP LOCKED` and `DELETE`, up to ten orders at a time. PostgreSQL does it in one statement, MySQL in three requests with the commit;
+- **Spanner** — a read of ids, `DELETE … THEN RETURN` and the commit, also up to ten at a time;
+- **MongoDB and Firestore** — `findOneAndDelete`, one order at a time;
+- **DynamoDB** — a `Scan` for the keys, then `DeleteItem` with a condition, one at a time;
+- **S3** — `LIST`, `GET` and `DELETE` with `If-Match`, one at a time.
 
-No order was taken twice, and none was lost. A race that is not over in two minutes is stopped, so the last two rows are unfinished races, and their speed is that of the part that was done.
+Orders a second, taken by one poller alone and by all of them together:
+
+| | pollers | one | all | S | table empty |
+| --- | --: | --: | --: | --: | --: |
+| DynamoDB | 256 | 14 | **2 862** | 206× | **3.5 s** |
+| Aurora MySQL | 64 | 47 | 2 361 | 50× | 4.2 s |
+| Aurora PostgreSQL | 128 | 147 | 1 607 | 11× | 5.9 s |
+| Aurora PostgreSQL, without `SKIP LOCKED` | 128 | 147 | 789 | 5× | 12 s |
+| MongoDB Atlas | 100 | 14 | 788 | 58× | 13 s |
+| Spanner | 100 | 72 | 509 | 7× | 19 s |
+| S3 Standard | 256 | 5 | 406 | 77× | 25 s |
+| S3 Express | 256 | 7 | 371 | 52× | 27 s |
+| Aurora MySQL, without `SKIP LOCKED` | 64 | 48 | 71 | 1.5× | not in 129 s |
+| Firestore | 100 | 13 | 65 | 5× | not in 120 s |
+
+No order was taken twice, and none was lost. A race that is not over in two minutes is stopped, so the last two rows are unfinished races: Aurora MySQL had handed out 9 210 orders by then, Firestore 7 775. Their speed is that of the part that was done.
 
 - **`SKIP LOCKED`** lets a poller pass the rows that another one holds. Without it everyone waits for the first. In Aurora MySQL the lock is held for two trips over the network, the `DELETE` and the commit, about 140 ms for ten orders. Hence about 70 orders a second, however many pollers there are. PostgreSQL does everything in one statement, and there waiting costs only half of the speed.
 - **DynamoDB, S3 and Spanner** can only refuse the one who came too late. So each poller starts with its own part of the table and then helps the others. In DynamoDB 1 136 attempts were in vain, in Spanner 5 131.
@@ -236,7 +244,7 @@ All numbers here come from one run of 49 minutes, and it cost about **\$0.78**. 
 | S3 Standard | 24 500 `PUT` and 3 040 `LIST` at \$5 per million, 25 970 `GET` and `HEAD` at \$0.40 per million | 0.148 |
 | S3 Express | 24 500 `PUT` and 2 950 `LIST` at \$1.13 per million, 25 720 `GET` and `HEAD` at \$0.03 per million | 0.032 |
 | MongoDB Atlas | an M10 for an hour | 0.080 |
-| Firestore | 151 740 write units at \$0.26 per million, 0.63 to 2.38 million read units at \$0.05 per million | 0.071 to 0.158 |
+| Firestore | 151 740 write units at \$0.26 per million, 0.63 to 2.38 million read units at \$0.05 per million | 0.071–0.158 |
 | Spanner | 100 processing units for an hour | 0.090 |
 | **together**, with Firestore at its most | | **0.78** |
 
@@ -247,16 +255,16 @@ The [report of the run](projects/crud-benchmark/summary.md) itself says \$0.75. 
 - **Firestore** is a range, because we don't see how it counts the reads of a query over the whole table: by the document or by 4 KB. That one query may have taken up to \$0.11 of the \$0.16.
 - **Deleting** in S3 is free, but a `LIST` costs as much as a `PUT`. The network out of AWS, some tens of megabytes, fits into its free 100 GB a month.
 
-Where the money went, stage by stage, in dollars:
+Where the money went, in dollars: filling the table, all operations on 1–256 threads, the race of updates, the pollers and cleaning up:
 
-| | filling the table | all operations, 1–256 threads | the race of updates | the pollers | cleaning up |
+| | filling | operations | race | pollers | cleaning |
 | --- | --: | --: | --: | --: | --: |
-| Aurora PostgreSQL | 0.002 | 0.010 | under 0.001 | 0.002 | 0 |
-| Aurora MySQL | 0.002 | 0.009 | under 0.001 | 0.010 | under 0.001 |
-| DynamoDB | 0.019 | 0.045 | under 0.001 | 0.023 | 0 |
+| Aurora PostgreSQL | 0.002 | 0.010 | &lt; 0.001 | 0.002 | 0 |
+| Aurora MySQL | 0.002 | 0.009 | &lt; 0.001 | 0.010 | &lt; 0.001 |
+| DynamoDB | 0.019 | 0.045 | &lt; 0.001 | 0.023 | 0 |
 | S3 Standard | 0.050 | 0.077 | 0.002 | 0.020 | 0 |
-| S3 Express | 0.011 | 0.016 | under 0.001 | 0.004 | 0 |
-| Firestore | 0.013 | 0.045 to 0.132 | under 0.001 | 0.011 | 0.003 |
+| S3 Express | 0.011 | 0.016 | &lt; 0.001 | 0.004 | 0 |
+| Firestore | 0.013 | 0.045–0.132 | &lt; 0.001 | 0.011 | 0.003 |
 
 For Aurora this is the time of the stage at the full 2 ACU, with both ways of polling together. The rest of its sum, \$0.07–0.08 for each of the two, is the time before the tests and the wait for sleep. Atlas and Spanner are not here: they are paid for as long as they exist, whatever they do.
 
