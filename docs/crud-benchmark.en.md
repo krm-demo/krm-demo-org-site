@@ -499,7 +499,7 @@ All numbers here come from one run of 49 minutes, and it cost about **\$0.78**. 
 | MongoDB Atlas | an M10 for an hour | 0.080 |
 | Firestore | 151 740 write units at \$0.26 per million, 0.63 to 2.38 million read units at \$0.05 per million | 0.071–0.158 |
 | Spanner | 100 processing units for an hour | 0.090 |
-| **together**, with Firestore at its most | | **0.78** |
+| **together** | with Firestore at its most | **0.78** |
 
 The [report of the run](projects/crud-benchmark/summary.md) itself says \$0.75. It is written right after the tests and leaves out two things: the minutes of Aurora between its creation and its first use, and in DynamoDB the orders that a poller reads while it helps the others and that someone else takes.
 
