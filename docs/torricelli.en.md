@@ -374,7 +374,7 @@ Roads on the surface go round the globe. A mole does not have to: it digs straig
 
 ![The turning transparent Earth and the shortest network of straight tunnels between ten cities](figures/torricelli-earth.svg)
 
-The orange lines are the tunnels. Imagine a lamp at the centre of the Earth: the dark arcs are the shadows of the tunnels on the surface, and the thin lines are ventilation shafts dug from a tunnel straight up. The dashed lines are the Earth's axis, the tropics and the polar circles.
+The orange lines are the tunnels. Imagine a lamp at the centre of the Earth: the dark arcs are the shadows of the tunnels on the surface, and the thin lines are ventilation shafts dug from a tunnel straight up. The rod through the poles is the Earth's axis. The dashed lines are the tropics and the polar circles.
 
 We look from the Sun, and one turn is one day, 12 April. On that day in 1961 Yuri Gagarin was the first to go round the Earth, though on the outside. The same network on the equinoxes and solstices is in the [gallery of core-utils](https://krm-demo.github.io/core-utils/main/gallery/index.html#tunnels).
 
