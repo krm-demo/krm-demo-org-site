@@ -552,7 +552,7 @@ So a run costs \$0.78 and writing it cost some sixty times more. That is why it 
 - **What you will pay a month.** \$0.78 is the price of the run. An application also pays for stored data, for hours and for its own mix of requests.
 - **Which of the last two to take.** When two are left, run the same test in your own region, with your own data and table size (section 10).
 
-What the run does show, storage by storage:
+What the run does show:
 
 - **A relational database (Aurora PostgreSQL)** — when you need queries, transactions and SQL. Writes as cheap as in DynamoDB, plus searches on any index. Keep the connection limit and `ANALYZE` after a load in mind. Aurora MySQL adds a few milliseconds more to a write.
 - **DynamoDB** — to store and fetch by key, a lot and in parallel. Fast writes, linear growth to hundreds of threads, costs nothing idle. The limits: queries only on keys planned in advance, and an item of at most 400 KB.
