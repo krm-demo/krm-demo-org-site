@@ -1,15 +1,17 @@
 # What does the cruiser Aurora dream of?
 
-*Aurora Serverless v2 falls asleep when nobody works with it and wakes up at the first connection. While it is awake, we give it and twelve other storages the same work: create, load, update with a version check, search and delete an order, first on one thread, then on 4, 16, 64 and more. At the end everyone empties the full table at once. And we look at what one operation costs and how many of them fit into a second.*
+*Aurora Serverless v2 falls asleep when nobody works with it and wakes up at the first connection. While it is awake, we give it and twelve other storages the same work: create, load, update with a version check, search and delete an order, and take the next ones out of a queue, first on one thread, then on 4, 16, 64 and more. At the end a crowd of pollers empties the full table at once. And we look at what one operation costs and how many of them fit into a second.*
 
 **The short version.** The network to the cloud costs 62–77 ms a request, and most storages hardly show next to it:
 
 - **Aurora PostgreSQL, DynamoDB and MongoDB Atlas** add 1–4 ms to a write and almost nothing to a read.
 - **Aurora MySQL** adds about 7 ms to a write.
 - **Spanner and Firestore** add 5–9 ms to a new order, but their update with a version check is two requests, and that adds 73–85 ms.
-- **S3 Express and S3 Standard** add 72–100 ms to a write.
+- **S3 Express and S3 Standard** add 72–100 ms to a write, and most of it is a second trip over the network too.
 
-Reads by key scale almost linearly on all eight cloud storages: as many times more threads, as many times more operations a second. Two limits did show. Spanner at its smallest size takes no more than about 300 writes a second, and one heavy query over the whole table hardly gains from threads anywhere but in Firestore. When all pollers empty a table of 10 000 orders at once, DynamoDB is done in 3.5 seconds, Aurora in 4–6. The whole run cost about \$0.78, and section 10 counts it storage by storage. The full report of the run: [summary.md](projects/crud-benchmark/summary.md) and [results.json](projects/crud-benchmark/results.json). Charts, tables and every run: [krm-demo.github.io/ai-benchmarks](https://krm-demo.github.io/ai-benchmarks/#crud). The code and how to run it: [krm-demo/ai-benchmarks](https://github.com/krm-demo/ai-benchmarks#readme).
+So from afar the winner is not the faster disk or the bigger cloud, but the storage that does the job in one trip. Section 8 looks at Google against Amazon from there.
+
+Reads by key scale almost linearly on all eight cloud storages: as many times more threads, as many times more operations a second. Two limits did show. Spanner at its smallest size takes no more than about 300 writes a second, and one heavy query over the whole table hardly gains from threads anywhere but in Firestore. When all pollers empty a queue of 10 000 orders at once, DynamoDB is done in 3.5 seconds, Aurora in 4–6, and Firestore is not done in two minutes. The whole run cost about \$0.78, and section 11 counts it storage by storage. The full report of the run: [summary.md](projects/crud-benchmark/summary.md) and [results.json](projects/crud-benchmark/results.json). Charts, tables and every run: [krm-demo.github.io/ai-benchmarks](https://krm-demo.github.io/ai-benchmarks/#crud). The code and how to run it: [krm-demo/ai-benchmarks](https://github.com/krm-demo/ai-benchmarks#readme).
 
 ## 1. What is measured
 
@@ -23,7 +25,10 @@ The operations are the same on every storage:
 - **update** — a new version of the order, only if the stored version is the one that was read;
 - **searches** — by owner (the newest order of a type, all orders, the active ones) and by account;
 - **newest per user** — one query over the whole table: the newest order of every owner;
-- **delete** — delete by key.
+- **delete** — delete by key;
+- **take** — the next orders of the queue, up to ten at a time, so that nobody else gets them. This is what a *poller* does, a worker that comes to the table again and again and asks: is there anything for me?
+
+The last one is missing from the letters of CRUD, but sooner or later almost every table of orders gets it: somebody has to carry the orders out. It is a read and a delete in one atomic step, and not every storage has such a step. SQL has `SELECT … FOR UPDATE SKIP LOCKED`, MongoDB and Firestore can take one order at a time, and in DynamoDB, Spanner and S3 it has to be put together from other operations. Section 7 is about how that works.
 
 How each storage refuses a stale update:
 
@@ -34,11 +39,11 @@ How each storage refuses a stale update:
 | MongoDB | `updateOne` filtered by `{_id, version}` |
 | S3 | `PUT` with the header `If-Match: <ETag>` |
 
-Firestore speaks the protocol of MongoDB and takes the same `updateOne`, but in a transaction (section 8). Spanner is SQL.
+Firestore speaks the protocol of MongoDB and takes the same `updateOne`, but in a transaction (section 9). Spanner is SQL.
 
-A separate check is **the race**: 16 threads update the same order from the same version at the same moment, 20 rounds. Exactly one may win. All thirteen storages passed it, two of them not at the first attempt (section 8).
+A separate check is **the race**: 16 threads update the same order from the same version at the same moment, 20 rounds. Exactly one may win. All thirteen storages passed it, two of them not at the first attempt (section 9).
 
-And the last one is **the pollers**: the table is full, and all threads take orders out of it at once until it is empty. Each order must go to exactly one of them (section 7).
+And *take* has a race of its own: the table is full, and all pollers take orders out of it at once until it is empty. Each order must go to exactly one of them (sections 5 and 7).
 
 ## 2. Thirteen storages
 
@@ -47,11 +52,11 @@ And the last one is **the pollers**: the table is full, and all threads take ord
 1. **Managed.** It is a service: there is no server of ours to install and look after.
 2. **Reachable.** A GitHub runner gets to it over the internet.
 3. **Cheap.** A run costs cents, and between runs the storage costs little or can be deleted.
-4. **Refuses a stale update itself.** The condition on the version travels with the write, as in section 1. [Firestore](https://cloud.google.com/firestore){: .tech} passes only with its update in a transaction (section 8).
+4. **Refuses a stale update itself.** The condition on the version travels with the write, as in section 1. [Firestore](https://cloud.google.com/firestore){: .tech} passes only with its update in a transaction (section 9).
 5. **Open to publishing.** Its terms of use let us show the numbers.
 6. **Adds a comparison.** It is a new kind of storage, another engine or storage class of a kind that is already here, or a direct rival from another cloud.
 
-The rule says who may take part, not who already does. Section 11 goes through those who are not here: some do not pass, others pass and have not been measured yet.
+The rule says who may take part, not who already does. Section 12 goes through those who are not here: some do not pass, others pass and have not been measured yet.
 
 **In the cloud:**
 
@@ -74,6 +79,8 @@ The rule says who may take part, not who already does. Section 11 goes through t
 
 Where a storage cannot do an operation honestly — DynamoDB has no `DISTINCT ON`, S3 has no queries at all — the tables show a dash, not a number obtained by scanning everything.
 
+**Queues are not here.** Kafka, Amazon SQS and their kind know how to *take* better than anyone, but they do not do the rest of the list. Section 7 says more about them.
+
 ## 3. Latency and throughput
 
 These are two different things:
@@ -93,26 +100,60 @@ While $E \approx 1$, the storage serves $K$ threads as if each were alone. When 
 
 That is why the benchmark builds a matrix. On a table of 10 000 orders every operation runs on $K$ = 1, 4, 16, 64 threads and on the most the target takes, $\max(100, 20K)$ times in each cell. The most is 128 threads for Aurora PostgreSQL, 64 for MySQL, 100 for Atlas, Firestore and Spanner, 256 for DynamoDB and both S3. The column $K = 1$ is the latency, the others the throughput.
 
-## 4. One operation: what the storage itself adds
+## 4. One operation: count the trips
 
-The median (p50) of one operation on one thread minus the median of *ping* of the same storage, in milliseconds. This is the time of the storage itself, without the network:
+The median (p50) of one operation on one thread minus the median of *ping* of the same storage, in milliseconds. This is what the storage adds to one trip over the network:
 
-| | ping | create | load | update | search | delete |
-| --- | --: | --: | --: | --: | --: | --: |
-| Aurora PostgreSQL | 64.8 | +3.6 | −1.3 | +1.1 | +1.6 | +3.9 |
-| DynamoDB | 69.3 | +1.8 | +0.7 | +1.8 | +1.6 | +1.5 |
-| MongoDB Atlas | 68.9 | +2.8 | +0.3 | +2.9 | +0.7 | +2.7 |
-| Aurora MySQL | 68.1 | +6.6 | −1.4 | +6.7 | +0.7 | +6.7 |
-| Spanner | 66.7 | +4.6 | +0.3 | **+73.2** | +2.8 | +74.4 |
-| Firestore | 62.5 | +8.8 | +5.6 | **+85.1** | +13.1 | +12.0 |
-| S3 Express | 70.4 | +72.5 | +2.8 | +72.5 | — | +1.8 |
-| S3 Standard | 77.3 | **+82.3** | +13.8 | **+100.2** | — | +7.9 |
+| | ping | create | load | update | delete | search | take |
+| --- | --: | --: | --: | --: | --: | --: | --: |
+| 1 Aurora PostgreSQL | 64.8 | +3.6 | −1.3 | +1.1 | +3.9 | +1.6 | +3 |
+| 2 DynamoDB | 69.3 | +1.8 | +0.7 | +1.8 | +1.5 | +1.6 | +3 |
+| 3 MongoDB Atlas | 68.9 | +2.8 | +0.3 | +2.9 | +2.7 | +0.7 | +5 |
+| 4 Aurora MySQL | 68.1 | +6.6 | −1.4 | +6.7 | +6.7 | +0.7 | **+144** |
+| 5 Spanner | 66.7 | +4.6 | +0.3 | **+73.2** | **+74.4** | +2.8 | **+72** |
+| 6 Firestore | 62.5 | +8.8 | +5.6 | **+85.1** | +12.0 | +13.1 | +16 |
+| 7 S3 Express | 70.4 | **+72.5** | +2.8 | **+72.5** | +1.8 | — | **+69** |
+| 8 S3 Standard | 77.3 | **+82.3** | +13.8 | **+100.2** | +7.9 | — | **+111** |
 
-- **A read by key** is almost free: the differences up to 1–2 ms, the negative ones included, are noise. Only Firestore (+6 ms) and S3 Standard (+14 ms) stand out.
-- **A write** is where they differ. PostgreSQL, DynamoDB and Atlas stay within 1–4 ms, MySQL takes about 7. Writes cost both S3 72–100 ms.
-- **An update in Firestore and Spanner** is two requests, the statement and the commit, so a second trip over the network is in the number: 62 of the 85 ms in Firestore, 67 of the 73 in Spanner. The same goes for delete in Spanner.
-- **A search by index** costs up to 4 ms, in Firestore 10–13.
-- The ping is about the same for all, because the GitHub runner stood far from Virginia. So compare the row minus the ping. In the run of December 7 the ping was 56–66 ms, and the differences between the storages were nearly the same. Only an update in Aurora MySQL cost 13.5 ms then and 6.7 now.
+*Take* is one poller alone, on average: up to ten orders in one go in both Aurora and in Spanner, one order in the others.
+
+![A town of columns seen from the side: most are flat as tiles, and a few stand as towers, all of them about as high as one more ping or two](figures/crud-benchmark-city-3d.svg)
+
+*Fig. 1.* The same table as a town. Along the front the operations: C create, R load, U update, D delete, Q search, T take. Going back the storages by their numbers from the table, the height is milliseconds above the ping. Blue is AWS, orange Google, black Atlas, which stands in AWS but is not Amazon's.
+
+There are hardly any houses of middle height. Either an operation is a tile, or it is a tower about as high as one more ping, and take in MySQL as two more. The towers are not slow disks. They are **trips over the network**. Here is how many trips one operation takes, without those that only look for candidates:
+
+| | C | R | U | D | Q | T | orders per take |
+| --- | --: | --: | --: | --: | --: | --: | --: |
+| Aurora PostgreSQL | 1 | 1 | 1 | 1 | 1 | 1 | 10 |
+| DynamoDB | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| MongoDB Atlas | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| Aurora MySQL | 1 | 1 | 1 | 1 | 1 | **3** | 10 |
+| Spanner | 1 | 1 | **2** | **2** | 1 | **2** | 10 |
+| Firestore | 1 | 1 | **2** | 1 | 1 | 1 | 1 |
+| both S3 | **2** | 1 | **2** | 1 | — | **2** | 1 |
+
+- **An update in Firestore and Spanner** is the statement and the commit. Take a second ping away, and Spanner itself needs 6.5 ms and Firestore 23.
+- **A write to S3** is one request, but it travels twice. The AWS client for Java sends the headers first with `Expect: 100-continue` and waits for a "go on" before it sends the body. That saves traffic when S3 refuses a large file. For an order of half a kilobyte it is a trip for nothing (section 9).
+- **MySQL takes ten orders in three requests**: `SELECT … FOR UPDATE`, `DELETE`, commit. PostgreSQL packs the same into one statement.
+- **What is left is the work of the storage.** One write costs 1–4 ms in PostgreSQL, DynamoDB and Atlas and about 7 in MySQL. A read by key is almost free: differences of 1–2 ms, the negative ones included, are noise.
+
+**How do we know that these are trips?** The runner moves. GitHub places every run anew, and we cannot choose where. In our four complete runs it stood in four different regions of [Microsoft Azure](https://azure.microsoft.com/){: .tech}, while the databases stayed in Virginia:
+
+| the run | where the runner stood | ping to AWS, ms |
+| --- | --- | --: |
+| December 6 | East US 2, Virginia | 5–16 |
+| December 7, the first | Central US, Iowa | 24–43 |
+| December 7, the second | West US 3, Arizona | 56–66 |
+| December 28, this article | West US, California | 65–77 |
+
+If a write were slow by itself, it would add the same milliseconds in Virginia and in California. If it is a second trip, it grows with the distance:
+
+![An update in milliseconds against the ping in milliseconds: some storages lie along the dotted ray of one ping, the others along or above the ray of two pings](figures/crud-benchmark-trips.svg)
+
+*Fig. 2.* One update (up) against the ping (to the right), both in milliseconds, in the four runs. The dotted rays are one ping and two. PostgreSQL (1), DynamoDB (2) and Atlas (3) lie on the first ray, MySQL (4) a little above it. S3 Express (7) lies almost exactly on the second ray: 17 ms next door, 143 across the country. S3 Standard (8) runs above it by its own work. Spanner (5) and Firestore (6), which have been in one run only, stand at the second ray too.
+
+Next door to the database, a trip costs 5 ms and nobody counts them. Across a continent, the number of trips is the main thing to know about a storage.
 
 The local storages answer in tens to hundreds of microseconds. Their numbers are for tests, not for a choice.
 
@@ -148,7 +189,7 @@ Operations a second on $K$ threads. The column 64 is the same for all: there the
 
 ![Operations a second against the number of threads, both axes logarithmic: three solid lines follow the dotted line of ideal growth, two of them fall behind at the end; a line with hollow dots runs lower and bends in the middle; two dashed lines lie almost flat](figures/crud-benchmark-threads.svg)
 
-*Fig. 1.* Operations a second against the number of threads $K$, both axes logarithmic:
+*Fig. 3.* Operations a second against the number of threads $K$, both axes logarithmic:
 
 - the dotted line is the ideal growth $X(1) \cdot K$;
 - the orange line is update in DynamoDB: it follows the dotted line up to 256 threads;
@@ -156,12 +197,35 @@ Operations a second on $K$ threads. The column 64 is the same for all: there the
 - the orange line with hollow dots is update in Spanner: it starts lower, because an update is two requests there, and bends after 16 threads;
 - the dashed lines with hollow dots are the query "the newest order of every owner" in Aurora PostgreSQL (blue) and in Atlas (black): they hardly grow.
 
+**take**, all pollers at a full table until it is empty, in orders a second:
+
+| | 1 | most | K | S | empty in |
+| --- | --: | --: | --: | --: | --: |
+| Aurora PostgreSQL | **147** | 1 607 | 128 | 11× | 5.9 s |
+| DynamoDB | 14 | **2 862** | 256 | 206× | **3.5 s** |
+| MongoDB Atlas | 14 | 788 | 100 | 58× | 13 s |
+| Aurora MySQL | 47 | 2 361 | 64 | 50× | 4.2 s |
+| Spanner | 72 | 509 | 100 | 7× | 19 s |
+| Firestore | 13 | 65 | 100 | 5× | &gt; 120 s |
+| S3 Express | 7 | 371 | 256 | 52× | 27 s |
+| S3 Standard | 5 | 406 | 256 | 77× | 25 s |
+
+No order was taken twice, and none was lost. A race that is not over in two minutes is stopped: Firestore had handed out 7 775 orders by then, and its speed is that of the part that was done.
+
+The same updates once more, now one graph behind another and with an ordinary scale upwards. Here a straight line up means nothing special, but it shows who gives how much:
+
+![Eight upright graphs one behind another, like curtains on a stage: the two orange ones in front stay low, the last blue one at the back rises far above all](figures/crud-benchmark-update-3d.svg)
+
+*Fig. 4.* Updates a second (up) against the number of threads (to the right), the lowest storage in front. The numbers and colours are those of Fig. 1, the last point of each graph carries its value.
+
 **Reads met no limit.** The speedup is almost the number of threads, and on 64 threads all but S3 Standard give about 900 reads a second. DynamoDB "wins" the last column because it was given 256 threads, not because it is faster. The ceiling here is ours: one runner, 256 threads, 128 connections to PostgreSQL, 100 to Atlas, Firestore and Spanner, 64 to MySQL.
 
 **Writes did, in two places:**
 
 - **Spanner** grows up to 16 threads and then stops: 278 updates a second on 100 threads, and one update takes 359 ms instead of 140. New orders stop at 334 a second, deletes at 179. This is the limit of its smallest size.
 - **Aurora PostgreSQL** gives 941 updates a second on 128 threads, half of the ideal growth: $E \approx 0.5$. This is a machine of 2 ACU. Atlas with its 2 vCPU still holds $E \approx 0.8$ on 100 threads.
+
+**Take is the hardest test of the three.** Updates went to different orders, while pollers all want the same ones, the next in the queue. Alone, PostgreSQL is ten times faster than DynamoDB, because it takes ten orders in one trip. In a crowd DynamoDB overtakes it, because its pollers do not meet. Firestore, which grew 96 times on updates, grows only 5 times here. Section 7 explains why.
 
 For choosing a storage this gives a simple rule. If the client can keep many requests in flight, the network latency almost stops being a problem. How many operations a second you get is decided by the number of requests in flight and by the price of one write from section 4.
 
@@ -177,50 +241,152 @@ For choosing a storage this gives a simple rule. If the client can keep many req
 | Firestore | 2.6 | 29 | 87 | 100 | 0.8 s |
 | Spanner | 6.4 | 38 | 22 | 100 | 1.3 s |
 
+![Five upright graphs one behind another: four stay low, and the orange one at the back climbs to the top](figures/crud-benchmark-newest-3d.svg)
+
+*Fig. 5.* The same query, times a second (up) against the number of threads. From the front: Aurora PostgreSQL (1), Spanner (5), Aurora MySQL (4), Atlas (3) and Firestore (6).
+
 In the first three and in Spanner the throughput stands still or even falls, and the wait grows to seconds: the queries just queue up for the processor. This is what a real limit looks like. To move it you need capacity, an index or an answer computed in advance, not threads.
 
-Firestore is the exception. Alone it is the slowest, 0.4 s a query, but on 100 threads it gives the most, 87 a second: there is no machine of a fixed size behind it. The price is elsewhere: every query reads all 10 000 orders, and every read is billed (section 10).
+Firestore is the exception. Alone it is the slowest, 0.4 s a query, but on 100 threads it gives the most, 87 a second: there is no machine of a fixed size behind it. The price is elsewhere: every query reads all 10 000 orders, and every read is billed (section 11).
 
-## 7. The pollers: a full table, everyone at once
+## 7. Taking orders: a table as a queue
 
-This is the greatest demand there can be on a queue of orders. The table is full, all 10 000 orders are ready, and all pollers start at the same moment, each with its own connection. To *take* an order is to delete it and get it back in one atomic step:
+An order is written down by one program and carried out by another. The second one runs in many copies, so that one slow order does not hold up the rest and one dead copy does not stop the work. Each copy is a **poller**. It asks the storage for the next orders, does them and comes back. Nobody pushes work at it, so it never gets more than it can carry.
 
-- **Aurora** — `SELECT … FOR UPDATE SKIP LOCKED` and `DELETE`, up to ten orders at a time. PostgreSQL does it in one statement, MySQL in three requests with the commit;
-- **Spanner** — a read of ids, `DELETE … THEN RETURN` and the commit, also up to ten at a time;
-- **MongoDB and Firestore** — `findOneAndDelete`, one order at a time;
-- **DynamoDB** — a `Scan` for the keys, then `DeleteItem` with a condition, one at a time;
-- **S3** — `LIST`, `GET` and `DELETE` with `If-Match`, one at a time.
+The whole difficulty is in one phrase: *the next orders*. Everybody wants the same ones.
 
-Orders a second, taken by one poller alone and by all of them together, and the time in which the table was empty:
+**Attempt one: read, then mark.** `SELECT` ten orders, then `UPDATE` them as taken. Two pollers read the same ten before either has marked them, and one order is carried out twice.
 
-| | pollers | one | all | S | empty in |
-| --- | --: | --: | --: | --: | --: |
-| DynamoDB | 256 | 14 | **2 862** | 206× | **3.5 s** |
-| Aurora MySQL | 64 | 47 | 2 361 | 50× | 4.2 s |
-| Aurora PostgreSQL | 128 | 147 | 1 607 | 11× | 5.9 s |
-| Aurora PostgreSQL, waiting | 128 | 147 | 789 | 5× | 12 s |
-| MongoDB Atlas | 100 | 14 | 788 | 58× | 13 s |
-| Spanner | 100 | 72 | 509 | 7× | 19 s |
-| S3 Standard | 256 | 5 | 406 | 77× | 25 s |
-| S3 Express | 256 | 7 | 371 | 52× | 27 s |
-| Aurora MySQL, waiting | 64 | 48 | 71 | 1.5× | &gt; 129 s |
-| Firestore | 100 | 13 | 65 | 5× | &gt; 120 s |
+**Attempt two: lock.** `SELECT … FOR UPDATE` locks the rows it reads. Now nobody gets an order twice, but the second poller stops at the first locked row and waits. Then the third one waits for the second. A hundred pollers work like one.
 
-No order was taken twice, and none was lost. A race that is not over in two minutes is stopped, so the last two rows are unfinished races: Aurora MySQL had handed out 9 210 orders by then, Firestore 7 775. Their speed is that of the part that was done.
+**Attempt three: step over.** `SKIP LOCKED` tells the database not to wait for a locked row but to look at the next one. Every poller gets ten orders of its own at once. In PostgreSQL the whole *take* is one statement and one trip:
 
-- **`SKIP LOCKED`** lets a poller pass the rows that another one holds. Without it everyone waits for the first: these are the two rows "waiting". In Aurora MySQL the lock is held for two trips over the network, the `DELETE` and the commit, about 140 ms for ten orders. Hence about 70 orders a second, however many pollers there are. PostgreSQL does everything in one statement, and there waiting costs only half of the speed.
-- **DynamoDB, S3 and Spanner** can only refuse the one who came too late. So each poller starts with its own part of the table and then helps the others. In DynamoDB 1 136 attempts were in vain, in Spanner 5 131.
-- **Firestore** hands out one order at a time, and it seems that everyone reaches for the same first ones. By the time of its answers only about five of the hundred pollers were at work at any moment, the others were waiting.
+```sql
+WITH next AS (
+    SELECT id AS next_id FROM orders
+    ORDER BY id LIMIT 10
+    FOR UPDATE SKIP LOCKED
+)
+DELETE FROM orders USING next
+WHERE id = next_id
+RETURNING *;
+```
 
-## 8. Three findings on the way
+![On the left six rows with one block each, going down like stairs, and dashed lines in front of the blocks; on the right six rows, each full of blocks from the start](figures/crud-benchmark-skip-locked.svg)
+
+*Fig. 6.* A sketch, not a measurement: six pollers, time to the right. On the left `FOR UPDATE`: one works, the others wait (dashed). On the right `FOR UPDATE SKIP LOCKED`: everybody works.
+
+The PostgreSQL manual warns that skipping gives an inconsistent view of the data and names the one place where that is fine: a table that serves as a queue. How much it is worth, we measured by running both ways, in orders a second:
+
+| | pollers | skipping | waiting |
+| --- | --: | --: | --: |
+| Aurora PostgreSQL | 128 | **1 607** | 789 |
+| Aurora MySQL | 64 | **2 361** | 71 |
+
+MySQL needs three trips, and the rows stay locked for two of them, about 140 ms for ten orders. Hence about 70 orders a second for those who wait, however many pollers there are: 9 210 orders in the two minutes that we allowed. PostgreSQL locks for the time of one short statement, and there waiting costs only half of the speed.
+
+**Those who have no such step** get by in different ways:
+
+- **MongoDB and Firestore** have `findOneAndDelete`: take one order and get it back. In Atlas the pollers part ways inside the server. In Firestore it seems that everyone reaches for the same first orders: by the time of its answers only about five of the hundred were at work at any moment.
+- **DynamoDB, S3 and Spanner** can only refuse the one who came too late. A poller looks for candidates without a lock (`Scan`, `LIST`, `SELECT`) and then deletes on the condition that the order is still there. So that they do not all crowd at the same end, each begins with its own part of the table and then helps the others. In DynamoDB 1 136 attempts were in vain, in Spanner 5 131.
+
+**To take is to delete.** That is how we did it here: it needs no extra column, and even S3 can take part. But if a poller dies with ten orders in its hands, they are gone. A real queue gives an order out *on lease*: it is hidden for half a minute, say, and comes back by itself unless the poller reports that it is done. In SQL this is one more column, `visible_at`, and an `UPDATE` in place of the `DELETE`, with the same `SKIP LOCKED`.
+
+### An emptied table is not an empty one
+
+A queue has a trap that a test on a fresh table does not show. Fill a table with a million orders, delete them all, and it can be slower than on the day it was created, though there is nothing in it.
+
+In Oracle this is known as the **high-water mark**: the mark on the wall after a flood. A full scan reads all blocks up to the highest one that has ever been in use, the empty ones included, and `DELETE` does not lower the mark. PostgreSQL has no such mark, but it has the same illness, *bloat*. `DELETE` does not remove a row, it only marks it as dead, because an older transaction may still need it. Until `VACUUM` comes by, the dead rows stay in the table and in the index. And a poller that asks for the oldest orders starts at exactly the end where all the dead ones lie. MySQL also marks first and cleans up later, and its manual warns of the same.
+
+What helps:
+
+- let the cleaning keep up: set `autovacuum` for a queue table to come much earlier than the default, and keep no transaction open for long, since it holds back the cleaning for everyone;
+- when the queue is really empty, `TRUNCATE` puts it back to its first day, while a mass `DELETE` does not;
+- when it has already happened, rebuild: `VACUUM FULL` or `REINDEX` in PostgreSQL, `OPTIMIZE TABLE` in MySQL, `SHRINK SPACE` in Oracle;
+- or cut the table into partitions by day and drop yesterday's whole.
+
+We have not measured this. Our table goes from full to empty once, in seconds. An honest test would fill it and empty it many times and compare the last round with the first.
+
+### Better no crowd at all
+
+Ten thousand orders ready at the same instant is the worst that can happen to a queue. We made it on purpose. In life orders often have a *time slot*: carry them out between two and four at night. Then we may choose when each one is due, and the crowd need not form.
+
+Ten thousand orders spread over two hours are 1.4 orders a second. A single poller would do on any of the eight storages, even on S3 Standard with its 5 a second. The question is only how to spread them. There are three ways, and [an article about frogs](golden-frogs.en.md#s4) goes through them:
+
+- **at random** — simple, but random points clump;
+- **by halving** — $0, \frac12, \frac14, \frac34, \frac18, \dots$, every new one into the middle of a gap;
+- **by the golden ratio** — every next one a step of $0.618\ldots$ of the slot further, around and around.
+
+Let the pollers have 5% of strength to spare, and count how many orders are waiting at each moment:
+
+![Three upright graphs one behind another: two narrow ribbons in front and a jagged mountain range behind them](figures/crud-benchmark-slot-3d.svg)
+
+*Fig. 7.* Orders waiting (up) through a slot of two hours, calculated for 10 000 orders. In front the golden points (1), then halving (2), then random ones (3): one draw, with a peak that is typical of 500 draws.
+
+With golden points and with halving there are always fewer than two. With random ones the queue reaches about 44, and the last in it waits half a minute. All three have the same average load. So before you buy a faster storage for a queue, look at who made the crowd. Why halving pulses while the golden step does not, is in [the sequel](golden-fields.en.md#s1).
+
+### Where are the real queues?
+
+There are systems built for nothing but this, and to compare *take* honestly one would have to measure them:
+
+- [Apache Kafka](https://kafka.apache.org/){: .tech} is a log that is only appended to. A topic is cut into partitions, and in a *consumer group* each partition is read by one consumer, which remembers how far it got. Taking an order deletes nothing, so ten groups can read the same log. Since version 4.2 *share groups* are ready for production too: there several consumers work on one partition and confirm every record by itself, like in a queue.
+- [Amazon SQS](https://aws.amazon.com/sqs/){: .tech} is the queue of AWS as a service. One request takes up to ten messages and hides them from the others, for 30 seconds unless told otherwise. Whoever is done deletes the message.
+- [Google Cloud Pub/Sub](https://cloud.google.com/pubsub){: .tech} does the same in Google Cloud: a message that is not confirmed in time is delivered again.
+- [PGMQ](https://github.com/pgmq/pgmq){: .tech} is a queue inside PostgreSQL. It is not a separate storage but ordinary tables and a set of functions, and its `read` is built on the same `FOR UPDATE SKIP LOCKED` as ours, plus the lease. It would run on the engine that we have measured already.
+
+They are not in our table for one reason: they do one operation of our list brilliantly and most of the others not at all.
+
+| | create | load by id | update | delete | search | take |
+| --- | --- | --- | --- | --- | --- | --- |
+| Kafka | append | — | — | by age | — | **yes** |
+| Amazon SQS | send | — | — | what you took | — | **yes** |
+| Pub/Sub | publish | — | — | confirm | — | **yes** |
+| PGMQ | send | — | — | by id | — | **yes** |
+
+A message is written once and never changed. "What is the status of order 42?" and "cancel it, unless it has changed" are not questions to a queue. That is why the two live side by side: the order in a database, and in the queue only its id. PGMQ is the border case, since its tables lie in PostgreSQL and plain SQL can do anything with them, only past its own functions.
+
+So queues deserve a race of their own, where the rules are theirs: how many messages a second, how long from sending to taking, how many come twice. Perhaps that will be the next benchmark.
+
+## 8. Google against Amazon, and where is Microsoft?
+
+At first sight Amazon wins. In Fig. 4 both of Google's graphs lie in front, at the very bottom, and in the race of pollers Firestore comes last of all. The reason is not the one that comes to mind first.
+
+- **It is not the distance.** Firestore has the shortest ping of all eight, 62.5 ms.
+- **It is not the reading.** On 64 threads Spanner gives 934 reads a second and Firestore 866, Aurora and DynamoDB 889–939.
+- **It is the trips.** Both change an order in a transaction, a statement and a commit. DynamoDB and Aurora PostgreSQL put the condition into the request itself. Take the second trip away, and Spanner is as quick as MySQL. An application that lives in the same region as its database would see 5 ms of difference, not 70.
+- **It is the size we bought.** Spanner stops at 278 updates a second on a tenth of a node. Google itself says that an instance below a whole node is for light work. This is the limit of our wallet and not of Spanner.
+- **It is the queue.** Spanner has no `SKIP LOCKED`, and in Firestore the pollers crowd at the first orders. This one is real: neither is a good queue.
+
+And in one test Google wins by far: the heavy query of section 6 gives 87 answers a second in Firestore, more than twice the second best.
+
+**Besides, we did not compare like with like.** The nearest relative of Spanner at Amazon is Aurora DSQL, not Aurora PostgreSQL. The pairs would be these:
+
+| kind | Amazon | Google | Microsoft |
+| --- | --- | --- | --- |
+| PostgreSQL | **Aurora PostgreSQL** | Cloud SQL, AlloyDB | Azure Database for PostgreSQL |
+| keys and documents | **DynamoDB** | **Firestore** | Cosmos DB |
+| objects | **S3** | Cloud Storage | Blob Storage |
+| queue | SQS | Pub/Sub | Service Bus |
+
+In bold those who are in this article.
+
+**What would [Cloud SQL for PostgreSQL](https://cloud.google.com/sql){: .tech} show?** Very likely almost the same as Aurora PostgreSQL. Our code would not change by a letter: the same SQL, the same planner, the same `SKIP LOCKED`, the same number of trips, and from California the trips are nearly everything. But not *literally* the same, and the difference is more than processor, memory and disk. Aurora took the upper half of PostgreSQL and replaced the lower one. Instead of writing pages to a disk it sends only the log of changes to a storage of its own, six copies in three availability zones. Cloud SQL is an ordinary PostgreSQL on a network disk, with a second copy in another zone if you ask for it. So reads and searches should match, and we would look for a difference where the storage works: in the milliseconds of a commit, in the number of writes a second, and in what happens when a zone fails. This is a forecast, not a measurement.
+
+**And Microsoft?** Our load comes from GitHub, GitHub belongs to Microsoft, and all four runs of section 4 started in Azure. So a database in Azure would play at home? Only by luck. It would have to stand in the same region as the runner, and the runner is in Virginia one day and in California the next. Nor is it always Azure any more: GitHub now runs Linux jobs in Amazon's cloud too, and one of our runs that morning, an unfinished one, did start there, in Oregon. That is why every table here begins with the ping and goes on without it.
+
+[Azure SQL Database](https://azure.microsoft.com/products/azure-sql/database){: .tech}, which is Microsoft SQL Server as a service, [Azure Cosmos DB](https://azure.microsoft.com/products/cosmos-db){: .tech}, [Azure Database for PostgreSQL](https://azure.microsoft.com/products/postgresql){: .tech} and [Azure Blob Storage](https://azure.microsoft.com/products/storage/blobs){: .tech} make a full set for a third cloud in this table. Its queues, [Service Bus](https://azure.microsoft.com/products/service-bus){: .tech} and [Event Hubs](https://azure.microsoft.com/products/event-hubs){: .tech}, which speaks the protocol of Kafka, would go to the race of the queues. Perhaps another benchmark will measure them.
+
+## 9. Four findings on the way
 
 **S3 Standard let two winners through.** An update in S3 is a `PUT` with `If-Match: <ETag>`, and S3 itself refuses it when the object has changed. But the ETag of S3 Standard is the MD5 of the content. At first the version was only in the object's metadata, and metadata is not part of the ETag. When the winner of a race wrote the same order once more (ACTIVE → ACTIVE), the bytes did not change, the ETag stayed the same — and the next thread with the old ETag won too. This is the classic ABA problem: 5 rounds of 20 had two winners each. Now the version is inside the body of the object, and every write changes the bytes. S3 Express was not affected: its ETag is not an MD5. The lesson: `If-Match` is an optimistic lock only when every write changes the content.
 
 **Firestore told several threads that they had won.** The same `updateOne` with the version in its filter that works in MongoDB let up to 16 threads of 16 win a round in Firestore: all were told that their update was done, though only one change was stored. In a transaction exactly one wins, in all 20 rounds. The price is a second request, the commit. The lesson: the same protocol does not mean the same guarantees, so race a compatible storage too.
 
+**S3 asks for permission before every order.** A write to S3 Express cost 72.5 ms above the ping, and the storage that promises single-digit milliseconds looked slow. The run from Virginia gave it away: there the same write cost 10 ms above the ping. A cost that changes with the distance is not the storage but the road. The client we use, the AWS SDK for Java with its Apache HTTP client, sends `Expect: 100-continue` with every `PUT` and waits for the answer. The setting `expectContinueEnabled(false)` should save that trip. We have not run it that way yet, so the tables show what the client does out of the box. The lesson: before you call a storage slow, count the trips.
+
 **PostgreSQL did not know that the table had grown.** On 10 000 orders the searches in the embedded PostgreSQL fell under load to ~350 operations a second, where 1 000 orders had given ~5 000. Right after a bulk insert the planner has no statistics yet and picks the plan for an almost empty table. `ANALYZE` after the load brought back ~16–20 thousand. In real life autovacuum would do it, a little later. If a test or a migration loads data and reads it right away, call `ANALYZE` yourself.
 
-## 9. How it runs
+## 10. How it runs
 
 - **Locally, without the cloud.** `mvn -B verify -Dbench.orders=1000` in the module `aurora-dynamodb-s3` ([Maven](https://maven.apache.org/){: .tech}, Java 21, [JUnit](https://junit.org/){: .tech}). All local storages run, MySQL when Docker is there. The report appears in `target/benchmark/summary.md`.
 - **Everything, the cloud included,** is the workflow `aurora-benchmark` ([GitHub Actions](https://github.com/features/actions){: .tech}), started by hand:
@@ -230,9 +396,9 @@ No order was taken twice, and none was lost. A race that is not over in two minu
     - its very first step asks for an Atlas cluster through the [Atlas Administration API](https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2){: .tech}, while the rest gets ready. The database user and the IP access are made for the run and expire by themselves. The cluster and Spanner are always deleted at the end, even when the run fails;
     - after the run it puts `summary.md` and `results.json` into the [archive on GitHub Pages](https://krm-demo.github.io/ai-benchmarks/).
 - **From a laptop against the same AWS** — the script `scripts/bench-aws.sh`: it opens the ports for its own IP and closes them at the end. Your home internet then goes into the numbers, and writes under load hit your upload bandwidth.
-- **Cost.** Section 10 counts it. A run is worth repeating when something has changed: the code, the region, the capacity, a cloud release.
+- **Cost.** Section 11 counts it. A run is worth repeating when something has changed: the code, the region, the capacity, a cloud release.
 
-## 10. What the run cost
+## 11. What the run cost
 
 All numbers here come from one run of 49 minutes, and it cost about **\$0.78**. This is an estimate and not a bill, at the list prices of December 2026. Aurora's share comes from its measured capacity, DynamoDB's from its measured units: [Amazon CloudWatch](https://aws.amazon.com/cloudwatch/){: .tech} recorded both. The rest is counted from the operations of the run and the time that a storage existed. Free tiers are not subtracted.
 
@@ -273,15 +439,16 @@ For Aurora this is the time of the stage at the full 2 ACU, with both ways of po
 - **Between runs** the AWS resources cost ~\$8 a month while they exist: the public addresses and the passwords of the two Aurora clusters. So we deleted them after the run. The deletion woke both clusters for about ten minutes more, another \$0.06 on top of the sum above. Atlas, Firestore and Spanner cost nothing between runs.
 - **Earlier runs**: the one of December 7, with six cloud storages and no pollers, cost about \$0.55. The first try of Firestore and Spanner, on 1 000 orders, cost about \$0.12.
 
-## 11. What follows
+## 12. What follows
 
 - **A relational database (Aurora PostgreSQL)** — when you need queries, transactions and SQL. Writes as cheap as in DynamoDB, plus searches on any index. Keep the connection limit and `ANALYZE` after a load in mind. Aurora MySQL adds a few milliseconds more to a write.
 - **DynamoDB** — to store and fetch by key, a lot and in parallel. Fast writes, linear growth to hundreds of threads, costs nothing idle. The limits: queries only on keys planned in advance, and an item of at most 400 KB.
 - **MongoDB Atlas** — the document model: nested documents, indexes on any field, aggregations, a document of up to 16 MB. On a par with Aurora PostgreSQL in speed: the same 1–4 ms a write, the same 800–900 operations a second on 64 threads. You pay for the hours of the cluster, not per request.
 - **Firestore** — the same document model without a cluster: paid per request, costs nothing idle. Reads grow linearly to 100 threads. An update with a version check has to go in a transaction, that is, two requests, and a query over the whole table is paid by everything it reads. It is no queue for a crowd of pollers.
 - **Spanner** — SQL that grows by adding machines. At the smallest size it reads on a par with Aurora, but stops at about 300 writes a second: more writes need more processing units. It never sleeps and is paid for as long as it exists.
-- **S3** is for large objects that change rarely, not for records updated every second: a write costs 72–100 ms above the network. Express is much faster on reads, but not much on writes.
-- **A queue of orders** — DynamoDB or a relational database with `SKIP LOCKED`: 10 000 orders in 3.5–6 seconds. Without `SKIP LOCKED` extra pollers mostly wait.
+- **S3** is for large objects that change rarely, not for records updated every second. From afar a write is two trips with the client as it comes; next door S3 Express wrote an order in 17 ms and S3 Standard in 42, against 7 in Aurora PostgreSQL.
+- **A queue of orders** — DynamoDB or a relational database with `SKIP LOCKED`: 10 000 orders in 3.5–6 seconds. Without `SKIP LOCKED` extra pollers mostly wait. Keep the table clean, and spread the orders over the time slot when you may.
+- **Far from the database, count the trips.** One statement that does the whole job beats a faster disk. Better still, put the program next to the database.
 - **A heavy query over the whole table** gains little from threads in a database of a fixed size. Capacity, an index or an answer computed in advance can.
 - **What is not here.** The six conditions are in section 2.
 
@@ -293,11 +460,14 @@ For Aurora this is the time of the stage at the full 2 ACU, with both ways of po
 
     **Pass, but are not measured yet,** so there are no numbers for them here:
 
-    - **[Azure Cosmos DB](https://azure.microsoft.com/products/cosmos-db){: .tech}** is a rival of DynamoDB and Firestore from Microsoft.
-    - **[Azure SQL Database](https://azure.microsoft.com/products/azure-sql/database){: .tech}** is Microsoft SQL Server as a service, and it can fall asleep after 15 idle minutes, like Aurora. SQL Server on a server of your own does not pass: its licence asks for Microsoft's approval before benchmark results are published.
+    - **Cloud SQL for PostgreSQL** from Google is the plain counterpart of Aurora PostgreSQL (section 8).
+    - **Azure Cosmos DB** is a rival of DynamoDB and Firestore from Microsoft.
+    - **Azure SQL Database** is Microsoft SQL Server as a service, and it can fall asleep after 15 idle minutes, like Aurora. SQL Server on a server of your own does not pass: its licence asks for Microsoft's approval before benchmark results are published.
     - **[Amazon Keyspaces](https://aws.amazon.com/keyspaces/){: .tech}** is Cassandra as a service in AWS, paid per request.
     - **[AlloyDB Express](https://docs.cloud.google.com/alloydb/docs/express-overview){: .tech}** from Google is the closest rival of Aurora PostgreSQL, but it is still a preview.
     - **[Google Cloud Storage](https://cloud.google.com/storage){: .tech}** is a rival of S3, but it takes about one write a second to the same object: our race would measure that limit.
+
+    **Another race:** Kafka, Amazon SQS, Google Cloud Pub/Sub and PGMQ are queues. They meet conditions of their own, but not our list of operations (section 7).
 
     **[SQLite](https://sqlite.org/){: .tech}** would be a local storage, not a cloud one. That place is taken: from Java the embedded database here is [H2](https://h2database.com/){: .tech}, written in Java itself, while SQLite goes to its native library through a JDBC driver.
 
@@ -315,3 +485,7 @@ For Aurora this is the time of the stage at the full 2 ACU, with both ways of po
 8. [Atlas Administration API](https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2) and [Service Accounts](https://www.mongodb.com/docs/atlas/api/service-accounts/generate-oauth2-token/). MongoDB Atlas Documentation.
 9. Terms on publishing benchmarks: [AWS Service Terms](https://aws.amazon.com/service-terms/) (1.8 on AWS itself, 10.3.1 on Oracle in RDS), [Oracle Cloud Services Agreement](https://www.oracle.com/contracts/docs/cloud_csa_online_v062223_us_eng.pdf) (1.3), [Google Cloud Service Specific Terms](https://cloud.google.com/terms/service-terms) (7), [SQL Server 2022 License Terms](https://microsoft.com/en-us/Useterms/Retail/SQLServer2022/SQLServer2022DeveloperExpressEvaluation/Useterms_Retail_SQLServer2022_SQLServer2022DeveloperExpressEvaluation_English.htm), [Microsoft Product Terms for Online Services](https://www.microsoft.com/licensing/terms/product/ForOnlineServices/all).
 10. Prices, December 2026: [Aurora](https://aws.amazon.com/rds/aurora/pricing/), [DynamoDB](https://aws.amazon.com/dynamodb/pricing/on-demand/), [S3](https://aws.amazon.com/s3/pricing/), [MongoDB](https://www.mongodb.com/pricing), [Firestore](https://cloud.google.com/firestore/enterprise/pricing), [Spanner](https://cloud.google.com/spanner/pricing).
+11. Queues: [Apache Kafka: Design](https://kafka.apache.org/43/design/design/), [Kafka 4.2.0 Release Announcement](https://kafka.apache.org/blog/2026/02/17/apache-kafka-4.2.0-release-announcement/), [ReceiveMessage](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_ReceiveMessage.html) of Amazon SQS, [Subscription overview](https://docs.cloud.google.com/pubsub/docs/subscription-overview) of Pub/Sub, [the functions of PGMQ](https://pgmq.github.io/pgmq/api/sql/functions).
+12. After the deletes: [Routine Vacuuming](https://www.postgresql.org/docs/current/routine-vacuuming.html), PostgreSQL Documentation; [InnoDB Multi-Versioning](https://dev.mysql.com/doc/refman/8.0/en/innodb-multi-versioning.html), MySQL Reference Manual; [Table High-Water Marks](https://relationaldbdesign.com/advanced-oracle-tuning/module2/table-high-water-marks.php) in Oracle.
+13. Under the storages: [Introducing the Aurora Storage Engine](https://aws.amazon.com/blogs/database/introducing-the-aurora-storage-engine), [Cloud SQL: About high availability](https://docs.cloud.google.com/sql/docs/postgres/high-availability), [Spanner: Compute capacity](https://docs.cloud.google.com/spanner/docs/compute-capacity), [S3Configuration](https://docs.aws.amazon.com/java/api/latest/software/amazon/awssdk/services/s3/S3Configuration.html) of the AWS SDK for Java.
+14. [GitHub-hosted runners](https://docs.github.com/en/actions/concepts/runners/github-hosted-runners): the clouds they run in. GitHub Docs.
