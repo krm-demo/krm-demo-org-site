@@ -2,7 +2,7 @@
 
 *Aurora Serverless v2 falls asleep when nobody works with it and wakes up at the first connection. While it is awake, we give it and twelve other storages the same work: create, load, update with a version check, search and delete an order, and take the next ones out of a queue, first on one thread, then on 4, 16, 64 and more. At the end a crowd of pollers empties the full table at once. And we look at what one operation costs and how many of them fit into a second.*
 
-**The short version.** The network to the cloud costs 62–77 ms a request, and most storages hardly show next to it:
+**The short version.** In the run of December 28, 2026, the network to the cloud cost 62–77 ms a request, and most storages hardly showed next to it:
 
 - **Aurora PostgreSQL, DynamoDB and MongoDB Atlas** add 1–4 ms to a write and almost nothing to a read.
 - **Aurora MySQL** adds about 7 ms to a write.
@@ -11,7 +11,24 @@
 
 So from afar the winner is not the faster disk or the bigger cloud, but the storage that does the job in one trip. Section 8 looks at Google against Amazon from there.
 
-Reads by key scale almost linearly on all eight cloud storages: as many times more threads, as many times more operations a second. Two limits did show. Spanner at its smallest size takes no more than about 300 writes a second, and one heavy query over the whole table hardly gains from threads anywhere but in Firestore. When all pollers empty a queue of 10 000 orders at once, DynamoDB is done in 3.5 seconds, Aurora in 4–6, and Firestore is not done in two minutes. The whole run cost about \$0.78, and section 11 counts it storage by storage. The full report of the run: [summary.md](projects/crud-benchmark/summary.md) and [results.json](projects/crud-benchmark/results.json). Charts, tables and every run: [krm-demo.github.io/ai-benchmarks](https://krm-demo.github.io/ai-benchmarks/#crud). The code and how to run it: [krm-demo/ai-benchmarks](https://github.com/krm-demo/ai-benchmarks#readme).
+**Many threads.** Reads by key scale almost linearly on all eight cloud storages: as many times more threads, as many times more operations a second. The limits showed elsewhere:
+
+- **Spanner** at its smallest size takes no more than about 300 writes a second.
+- **Aurora PostgreSQL** on 128 threads gives half of the ideal growth in updates, and one update in a hundred waits almost four times as long as the median.
+- **One heavy query over the whole table** hardly gains from threads anywhere but in Firestore.
+
+**A table as a queue.** When all pollers take 10 000 orders at once, DynamoDB is done in 3.5 seconds, Aurora in 4–6, and Firestore is not done in two minutes.
+
+**The price.** The whole run cost about \$0.78, and section 11 counts it storage by storage.
+
+> **How to read the numbers**
+>
+> - **One run.** Unless the text says otherwise, every number is from [the run of December 28, 2026](https://github.com/krm-demo/ai-benchmarks/actions/runs/52305879391).
+> - **Compare on 64 threads.** Every cloud storage has a thread limit, and we set it: 64 for Aurora MySQL, 100 for Atlas, Firestore and Spanner, 128 for Aurora PostgreSQL, 256 for DynamoDB and both S3. So the column "at the thread limit" shows what a storage gives at its own limit, not which one is faster.
+> - **A small table.** 10 000 orders test many requests at once, not a lot of data.
+> - **The warm-up is not counted.** Before the first measurement every storage goes through all operations on 8 threads, and those numbers are left out of the tables.
+
+Everything else is open: the full report of the run ([summary.md](projects/crud-benchmark/summary.md) and [results.json](projects/crud-benchmark/results.json)), [charts and tables of every run](https://krm-demo.github.io/ai-benchmarks/#crud), and [the code and how to run it](https://github.com/krm-demo/ai-benchmarks#readme).
 
 ## 1. What is measured
 
@@ -98,7 +115,7 @@ $$S(K) = \frac{X(K)}{X(1)}, \qquad E(K) = \frac{S(K)}{K}.$$
 
 While $E \approx 1$, the storage serves $K$ threads as if each were alone. When $S$ stops growing and the latency under load goes up, a limit is found: of the storage, of the connections, or of whoever makes the load.
 
-That is why the benchmark builds a matrix. On a table of 10 000 orders every operation runs on $K$ = 1, 4, 16, 64 threads and on the most the target takes, $\max(100, 20K)$ times in each cell. The most is 128 threads for Aurora PostgreSQL, 64 for MySQL, 100 for Atlas, Firestore and Spanner, 256 for DynamoDB and both S3. The column $K = 1$ is the latency, the others the throughput.
+That is why the benchmark builds a matrix. On a table of 10 000 orders every operation runs on $K$ = 1, 4, 16, 64 threads and at the thread limit of the storage, $\max(100, 20K)$ times in each cell. The limit is 128 threads for Aurora PostgreSQL, 64 for MySQL, 100 for Atlas, Firestore and Spanner, 256 for DynamoDB and both S3. The column $K = 1$ is the latency, the others the throughput.
 
 ## 4. One operation: count the trips
 
@@ -159,14 +176,14 @@ The local storages answer in tens to hundreds of microseconds. Their numbers are
 
 ## 5. Many threads: throughput
 
-Operations a second on $K$ threads. The column 64 is the same for all: there the storages compare on equal terms. The last two columns are the most $K$ of the target and the speedup $S$ there.
+Operations a second on $K$ threads. Compare the storages by the column 64: it is the same for all. In the column "at the thread limit" each one runs on its own largest $K$. That $K$ and the speedup $S$ on it stand next to it.
 
 **load**, a read by key:
 
-| | 1 | 16 | 64 | most | K | S |
+| | 1 | 16 | 64 | at the thread limit | K | S |
 | --- | --: | --: | --: | --: | --: | --: |
 | Aurora PostgreSQL | 16 | 239 | **939** | 1 847 | 128 | 119× |
-| DynamoDB | 14 | 227 | 904 | **3 561** | 256 | 250× |
+| DynamoDB | 14 | 227 | 904 | 3 561 | 256 | 250× |
 | MongoDB Atlas | 14 | 221 | 899 | 1 402 | 100 | 97× |
 | Aurora MySQL | 15 | 220 | 889 | 889 | 64 | 60× |
 | Spanner | 15 | 233 | 934 | 1 462 | 100 | 99× |
@@ -176,10 +193,10 @@ Operations a second on $K$ threads. The column 64 is the same for all: there the
 
 **update** with the version check:
 
-| | 1 | 16 | 64 | most | K | S |
+| | 1 | 16 | 64 | at the thread limit | K | S |
 | --- | --: | --: | --: | --: | --: | --: |
 | Aurora PostgreSQL | 15 | 227 | 782 | 941 | 128 | 63× |
-| DynamoDB | 14 | 221 | **870** | **3 306** | 256 | 236× |
+| DynamoDB | 14 | 221 | **870** | 3 306 | 256 | 236× |
 | MongoDB Atlas | 14 | 213 | 812 | 1 159 | 100 | 83× |
 | Aurora MySQL | 13 | 202 | 783 | 783 | 64 | 60× |
 | Spanner | 7 | 108 | 260 | 278 | 100 | 39× |
@@ -199,7 +216,7 @@ Operations a second on $K$ threads. The column 64 is the same for all: there the
 
 **take**, all pollers at a full table until it is empty, in orders a second:
 
-| | 1 | most | K | S | empty in |
+| | 1 | at the thread limit | K | S | empty in |
 | --- | --: | --: | --: | --: | --: |
 | Aurora PostgreSQL | **147** | 1 607 | 128 | 11× | 5.9 s |
 | DynamoDB | 14 | **2 862** | 256 | 206× | **3.5 s** |
@@ -218,12 +235,61 @@ The same updates once more, now one graph behind another and with an ordinary sc
 
 *Fig. 4.* Updates a second (up) against the number of threads (to the right), the lowest storage in front. The numbers and colours are those of Fig. 1, the last point of each graph carries its value.
 
-**Reads met no limit.** The speedup is almost the number of threads, and on 64 threads all but S3 Standard give about 900 reads a second. DynamoDB "wins" the last column because it was given 256 threads, not because it is faster. The ceiling here is ours: one runner, 256 threads, 128 connections to PostgreSQL, 100 to Atlas, Firestore and Spanner, 64 to MySQL.
+**Reads met no limit.** The speedup is almost the number of threads, and on 64 threads all but S3 Standard give about 900 reads a second. At the thread limit DynamoDB gives the most because its limit is 256, not because it is faster. The ceiling here is ours: one runner, 256 threads, 128 connections to PostgreSQL, 100 to Atlas, Firestore and Spanner, 64 to MySQL.
 
 **Writes did, in two places:**
 
 - **Spanner** grows up to 16 threads and then stops: 278 updates a second on 100 threads, and one update takes 359 ms instead of 140. New orders stop at 334 a second, deletes at 179. This is the limit of its smallest size.
 - **Aurora PostgreSQL** gives 941 updates a second on 128 threads, half of the ideal growth: $E \approx 0.5$. This is a machine of 2 ACU. Atlas with its 2 vCPU still holds $E \approx 0.8$ on 100 threads.
+
+**How long do the slowest wait?** The median does not show them. Half of the requests are faster than p50, and one in a hundred is slower than p99. One update, in milliseconds:
+
+| | 64 threads, p50 | 64 threads, p99 | at the thread limit, p50 | at the thread limit, p99 | K |
+| --- | --: | --: | --: | --: | --: |
+| Aurora PostgreSQL | 76 | 102 | 101 | 388 | 128 |
+| DynamoDB | 71 | 76 | 70 | 81 | 256 |
+| MongoDB Atlas | 77 | 85 | 83 | 105 | 100 |
+| Aurora MySQL | 80 | 93 | 80 | 93 | 64 |
+| Spanner | 229 | 337 | 359 | 411 | 100 |
+| Firestore | 148 | 175 | 146 | 163 | 100 |
+| S3 Express | 140 | 146 | 141 | 160 | 256 |
+| S3 Standard | 176 | 228 | 176 | 238 | 256 |
+
+The two limits look different from the inside. In Aurora PostgreSQL the median grows from 76 ms on 64 threads to 101 on 128, but one update in a hundred waits 388 ms or longer: a few pay for all. In Spanner everybody waits: the median itself has grown from 140 ms on one thread to 359, and p99 is not far above it, 411. DynamoDB shows nothing of the kind even on 256 threads: 70 and 81.
+
+Reads by key stay even at the thread limit too, with one clear exception: in S3 Express on 256 threads the median is 74 ms and p99 is 299.
+
+<details markdown="1"><summary>Create, load, update and delete: p50, p95 and p99</summary>
+
+Each cell is p50 / p95 / p99 in milliseconds. On one thread there are only 100 operations behind a cell, so a single one of them decides its p99. On 64 threads there are 1 280, and at the thread limit up to 5 120. The other thread counts and the searches are in [results.json](projects/crud-benchmark/results.json).
+
+| | K | create | load | update | delete |
+| --- | --: | --: | --: | --: | --: |
+| Aurora PostgreSQL | 1 | 68 / 70 / 75 | 64 / 64 / 96 | 66 / 67 / 72 | 69 / 71 / 92 |
+| Aurora PostgreSQL | 64 | 102 / 202 / 228 | 64 / 67 / 75 | 76 / 97 / 102 | 70 / 191 / 302 |
+| Aurora PostgreSQL | 128 | 90 / 113 / 121 | 65 / 69 / 83 | 101 / 293 / 388 | 77 / 102 / 147 |
+| DynamoDB | 1 | 71 / 73 / 74 | 70 / 71 / 75 | 71 / 73 / 74 | 71 / 73 / 76 |
+| DynamoDB | 64 | 71 / 73 / 77 | 69 / 71 / 74 | 71 / 73 / 76 | 71 / 72 / 74 |
+| DynamoDB | 256 | 70 / 75 / 80 | 69 / 74 / 80 | 70 / 73 / 81 | 70 / 73 / 76 |
+| MongoDB Atlas | 1 | 72 / 72 / 73 | 69 / 69 / 69 | 72 / 72 / 73 | 72 / 72 / 73 |
+| MongoDB Atlas | 64 | 75 / 78 / 80 | 68 / 70 / 72 | 77 / 83 / 85 | 72 / 79 / 83 |
+| MongoDB Atlas | 100 | 80 / 84 / 86 | 68 / 71 / 72 | 83 / 93 / 105 | 79 / 87 / 92 |
+| Aurora MySQL | 1 | 75 / 93 / 117 | 67 / 67 / 67 | 75 / 100 / 118 | 75 / 82 / 89 |
+| Aurora MySQL | 64 | 86 / 111 / 112 | 68 / 82 / 100 | 80 / 93 / 93 | 88 / 151 / 198 |
+| Spanner | 1 | 71 / 78 / 84 | 67 / 71 / 93 | 140 / 148 / 149 | 141 / 151 / 167 |
+| Spanner | 64 | 201 / 325 / 502 | 66 / 71 / 76 | 229 / 316 / 337 | 293 / 962 / 1 696 |
+| Spanner | 100 | 262 / 488 / 507 | 66 / 75 / 81 | 359 / 397 / 411 | 506 / 889 / 1 825 |
+| Firestore | 1 | 71 / 74 / 75 | 68 / 70 / 72 | 148 / 152 / 155 | 74 / 78 / 90 |
+| Firestore | 64 | 71 / 78 / 86 | 68 / 73 / 84 | 148 / 156 / 175 | 73 / 79 / 96 |
+| Firestore | 100 | 74 / 81 / 117 | 67 / 72 / 77 | 146 / 155 / 163 | 74 / 81 / 100 |
+| S3 Express | 1 | 143 / 144 / 144 | 73 / 74 / 75 | 143 / 144 / 144 | 72 / 73 / 73 |
+| S3 Express | 64 | 140 / 144 / 147 | 72 / 76 / 81 | 140 / 144 / 146 | 71 / 73 / 74 |
+| S3 Express | 256 | 141 / 147 / 153 | 74 / 140 / 299 | 141 / 150 / 160 | 71 / 73 / 79 |
+| S3 Standard | 1 | 160 / 166 / 190 | 91 / 102 / 135 | 178 / 191 / 210 | 85 / 89 / 97 |
+| S3 Standard | 64 | 163 / 180 / 204 | 90 / 100 / 114 | 176 / 196 / 228 | 86 / 96 / 223 |
+| S3 Standard | 256 | 163 / 180 / 199 | 90 / 101 / 116 | 176 / 206 / 238 | 87 / 98 / 227 |
+
+</details>
 
 **Take is the hardest test of the three.** Updates went to different orders, while pollers all want the same ones, the next in the queue. Alone, PostgreSQL is ten times faster than DynamoDB, because it takes ten orders in one trip. In a crowd DynamoDB overtakes it, because its pollers do not meet. Firestore, which grew 96 times on updates, grows only 5 times here. Section 7 explains why.
 
@@ -233,7 +299,7 @@ For choosing a storage this gives a simple rule. If the client can keep many req
 
 "The newest order of every owner" is one query over the whole table: `DISTINCT ON` in PostgreSQL, `ROW_NUMBER() OVER (PARTITION BY …)` in MySQL, `$sort` and `$group` in MongoDB and Firestore, `ANY_VALUE(… HAVING MAX …)` in Spanner. It is not a lookup by key but work for the database's processor:
 
-| | 1 thread | 16 | most | K | p50 at most |
+| | 1 thread | 16 | at the thread limit | K | p50 at the limit |
 | --- | --: | --: | --: | --: | --: |
 | Aurora PostgreSQL | 8.1 | 16 | 17 | 128 | 6.9 s |
 | Aurora MySQL | 9.7 | 26 | 23 | 64 | 1.6 s |
@@ -294,7 +360,9 @@ MySQL needs three trips, and the rows stay locked for two of them, about 140 ms 
 
 ### An emptied table is not an empty one
 
-A queue has a trap that a test on a fresh table does not show. Fill a table with a million orders, delete them all, and it can be slower than on the day it was created, though there is nothing in it.
+A queue has a trap that a test on a fresh table does not show. Fill a table with a million orders, delete them all, and it can be slower than on the day it was created, though there is nothing in it. We have not measured this.
+
+<details markdown="1"><summary>Why this happens and what helps</summary>
 
 In Oracle this is known as the **high-water mark**: the mark on the wall after a flood. A full scan reads all blocks up to the highest one that has ever been in use, the empty ones included, and `DELETE` does not lower the mark. PostgreSQL has no such mark, but it has the same illness, *bloat*. `DELETE` does not remove a row, it only marks it as dead, because an older transaction may still need it. Until `VACUUM` comes by, the dead rows stay in the table and in the index. And a poller that asks for the oldest orders starts at exactly the end where all the dead ones lie. MySQL also marks first and cleans up later, and its manual warns of the same.
 
@@ -305,7 +373,9 @@ What helps:
 - when it has already happened, rebuild: `VACUUM FULL` or `REINDEX` in PostgreSQL, `OPTIMIZE TABLE` in MySQL, `SHRINK SPACE` in Oracle;
 - or cut the table into partitions by day and drop yesterday's whole.
 
-We have not measured this. Our table goes from full to empty once, in seconds. An honest test would fill it and empty it many times and compare the last round with the first.
+Our table goes from full to empty once, in seconds. An honest test would fill it and empty it many times and compare the last round with the first.
+
+</details>
 
 ### Better no crowd at all
 
@@ -485,28 +555,33 @@ So a run costs \$0.78 and writing it cost some sixty times more. That is why it 
 - **A queue of orders** — DynamoDB or a relational database with `SKIP LOCKED`: 10 000 orders in 3.5–6 seconds. Without `SKIP LOCKED` extra pollers mostly wait. Keep the table clean, and spread the orders over the time slot when you may.
 - **Far from the database, count the trips.** One statement that does the whole job beats a faster disk. Better still, put the program next to the database.
 - **A heavy query over the whole table** gains little from threads in a database of a fixed size. Capacity, an index or an answer computed in advance can.
-- **What is not here.** The six conditions are in section 2.
 
-    **Do not pass:**
+**What is not here.** Thirteen storages are far from all. Some of the others do not pass the six conditions of section 2, and some pass but have not been measured yet.
 
-    - **[Amazon DocumentDB](https://aws.amazon.com/documentdb/){: .tech}** is reachable only from inside a VPC, and a GitHub runner cannot get to it (condition 2).
-    - **[Oracle Database](https://www.oracle.com/database/){: .tech}** can be rented by the hour, licence included, but the terms do not let us publish benchmark results: neither Oracle's own nor those for Oracle in Amazon RDS (condition 5).
-    - **[Apache Cassandra](https://cassandra.apache.org/){: .tech}** and **[Apache Ignite](https://ignite.apache.org/){: .tech}** on their own are programs for your own servers (condition 1). Ignite as a service, [GridGain Nebula](https://www.gridgain.com/docs/nebula/about/overview){: .tech}, starts at about \$2 an hour, more than twice the price of our whole run (condition 3).
+<details markdown="1"><summary>Who is missing, and why</summary>
 
-    **Pass, but are not measured yet,** so there are no numbers for them here:
+**Do not pass:**
 
-    - **Cloud SQL for PostgreSQL** from Google is the plain counterpart of Aurora PostgreSQL (section 8).
-    - **Azure Cosmos DB** is a rival of DynamoDB and Firestore from Microsoft.
-    - **Azure SQL Database** is Microsoft SQL Server as a service, and it can fall asleep after 15 idle minutes, like Aurora. SQL Server on a server of your own does not pass: its licence asks for Microsoft's approval before benchmark results are published.
-    - **[Amazon Keyspaces](https://aws.amazon.com/keyspaces/){: .tech}** is Cassandra as a service in AWS, paid per request.
-    - **[AlloyDB Express](https://docs.cloud.google.com/alloydb/docs/express-overview){: .tech}** from Google is the closest rival of Aurora PostgreSQL, but it is still a preview.
-    - **[Google Cloud Storage](https://cloud.google.com/storage){: .tech}** is a rival of S3, but it takes about one write a second to the same object: our race would measure that limit.
+- **[Amazon DocumentDB](https://aws.amazon.com/documentdb/){: .tech}** is reachable only from inside a VPC, and a GitHub runner cannot get to it (condition 2).
+- **[Oracle Database](https://www.oracle.com/database/){: .tech}** can be rented by the hour, licence included, but the terms do not let us publish benchmark results: neither Oracle's own nor those for Oracle in Amazon RDS (condition 5).
+- **[Apache Cassandra](https://cassandra.apache.org/){: .tech}** and **[Apache Ignite](https://ignite.apache.org/){: .tech}** on their own are programs for your own servers (condition 1). Ignite as a service, [GridGain Nebula](https://www.gridgain.com/docs/nebula/about/overview){: .tech}, starts at about \$2 an hour, more than twice the price of our whole run (condition 3).
 
-    **Another race:** Kafka, Amazon SQS, Google Cloud Pub/Sub and PGMQ are queues. They meet conditions of their own, but not our list of operations (section 7).
+**Pass, but are not measured yet,** so there are no numbers for them here:
 
-    **[SQLite](https://sqlite.org/){: .tech}** would be a local storage, not a cloud one. That place is taken: from Java the embedded database here is [H2](https://h2database.com/){: .tech}, written in Java itself, while SQLite goes to its native library through a JDBC driver.
+- **Cloud SQL for PostgreSQL** from Google is the plain counterpart of Aurora PostgreSQL (section 8).
+- **Azure Cosmos DB** is a rival of DynamoDB and Firestore from Microsoft.
+- **Azure SQL Database** is Microsoft SQL Server as a service, and it can fall asleep after 15 idle minutes, like Aurora. SQL Server on a server of your own does not pass: its licence asks for Microsoft's approval before benchmark results are published.
+- **[Amazon Keyspaces](https://aws.amazon.com/keyspaces/){: .tech}** is Cassandra as a service in AWS, paid per request.
+- **[AlloyDB Express](https://docs.cloud.google.com/alloydb/docs/express-overview){: .tech}** from Google is the closest rival of Aurora PostgreSQL, but it is still a preview.
+- **[Google Cloud Storage](https://cloud.google.com/storage){: .tech}** is a rival of S3, but it takes about one write a second to the same object: our race would measure that limit.
 
-    The measurement is easy to repeat and to extend: a new storage is one more class next to the others, and the workflow runs on any GitHub account with its own AWS account; Atlas and Google Cloud can be left out. Every cloud storage costs money on every run. If you want to see one of those that pass, measure it yourself or ask us: we will gladly add it, with the cloud bill of those runs paid by whoever asks. This is not an advertisement, only a door left open.
+**Another race:** Kafka, Amazon SQS, Google Cloud Pub/Sub and PGMQ are queues. They meet conditions of their own, but not our list of operations (section 7).
+
+**[SQLite](https://sqlite.org/){: .tech}** would be a local storage, not a cloud one. That place is taken: from Java the embedded database here is [H2](https://h2database.com/){: .tech}, written in Java itself, while SQLite goes to its native library through a JDBC driver.
+
+</details>
+
+The measurement is easy to repeat and to extend: a new storage is one more class next to the others, and the workflow runs on any GitHub account with its own AWS account; Atlas and Google Cloud can be left out. Every cloud storage costs money on every run. If you want to see one of the storages that pass but are not here, measure it yourself or ask us: we will gladly add it, with the cloud bill of those runs paid by whoever asks. This is not an advertisement, only a door left open.
 
 ## References
 
