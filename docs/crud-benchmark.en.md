@@ -8,7 +8,7 @@
 - **Aurora MySQL** adds 4–14 ms to a write.
 - **S3 Express and S3 Standard** add 60–90 ms to a write.
 
-Under load all six cloud storages scale almost linearly: as many times more threads, as many times more operations a second. We found no storage at its limit anywhere, except for one heavy query over the whole table: there parallelism does not help at all. The whole run cost about \$0.46–0.62, and section 9 counts it storage by storage. The full report of the run: [summary.md](projects/crud-benchmark/summary.md) and [results.json](projects/crud-benchmark/results.json). Charts, tables and every run: [krm-demo.github.io/ai-benchmarks](https://krm-demo.github.io/ai-benchmarks/#crud). The code and how to run it: [krm-demo/ai-benchmarks](https://github.com/krm-demo/ai-benchmarks#readme).
+Under load all six cloud storages scale almost linearly: as many times more threads, as many times more operations a second. We found no storage at its limit anywhere, except for one heavy query over the whole table: there parallelism does not help at all. The whole run cost about \$0.55, and section 9 counts it storage by storage. The full report of the run: [summary.md](projects/crud-benchmark/summary.md) and [results.json](projects/crud-benchmark/results.json). Charts, tables and every run: [krm-demo.github.io/ai-benchmarks](https://krm-demo.github.io/ai-benchmarks/#crud). The code and how to run it: [krm-demo/ai-benchmarks](https://github.com/krm-demo/ai-benchmarks#readme).
 
 ## 1. What is measured
 
@@ -176,19 +176,19 @@ The throughput stands still, and the wait grows to seconds: the queries just que
 
 ## 9. What the run cost
 
-The numbers of sections 4–6 come from one run of 94 minutes, and it cost about **\$0.46–0.62**. This is an estimate and not a bill: the units that each cloud charges for, counted from the operations of the run, times the list prices of December 2026. Free tiers are not subtracted. The [report of the run](projects/crud-benchmark/summary.md) itself says \$0.44, because it left out the cleaning up, the warm-up and the second hour of Atlas.
+The numbers of sections 4–6 come from one run of 94 minutes, and it cost about **\$0.55**. This is an estimate and not a bill, at the list prices of December 2026. Aurora's share comes from its measured capacity, the rest from the units that each cloud charges for, counted from the operations of the run. Free tiers are not subtracted. The [report of the run](projects/crud-benchmark/summary.md) itself says \$0.44, because it left out the cleaning up, the warm-up and the second hour of Atlas.
 
 | storage | what is paid | \$ |
 | --- | --- | --: |
-| Aurora PostgreSQL | 27 minutes awake at 0.5–2 ACU, \$0.12 per ACU-hour | 0.03–0.11 |
-| Aurora MySQL | 28 minutes awake, the same price | 0.03–0.11 |
+| Aurora PostgreSQL | 0.62 ACU-hours in 27 minutes awake, \$0.12 per ACU-hour | 0.074 |
+| Aurora MySQL | 0.64 ACU-hours in 28 minutes awake, the same price | 0.076 |
 | DynamoDB | 124 200 write units at \$0.625 per million, 53 110 read units at \$0.125 per million | 0.084 |
 | S3 Standard | 24 500 `PUT` at \$5 per million, 14 180 `GET` and `HEAD` at \$0.40 per million | 0.128 |
 | S3 Express | 24 500 `PUT` at \$1.13 per million, 14 180 `GET` and `HEAD` at \$0.03 per million | 0.028 |
 | MongoDB Atlas | an M10 for two hours, \$0.08 an hour | 0.16 |
-| **together** | | **0.46–0.62** |
+| **together** | | **0.55** |
 
-- **Aurora** is a range because its capacity moves between 0.5 and 2 ACU by itself. The last 15 of its minutes are idle: that is how long it waits before it falls asleep. Its disk operations, \$0.20 a million, would add a few cents at most.
+- **Aurora** changes its capacity by itself, and [Amazon CloudWatch](https://aws.amazon.com/cloudwatch/){: .tech} recorded it: up to 2 ACU under load, about 0.5 at the end. The last 15 of its minutes are idle: that is how long it waits before it falls asleep. Its disk operations, \$0.20 a million, would add a few cents at most.
 - **DynamoDB** writes every order three times, into the table and into two indexes, so a write costs three units while the order is under 1 KB.
 - **Deleting** in S3 is free. The network out of AWS, some tens of megabytes, fits into its free 100 GB a month.
 
@@ -201,7 +201,7 @@ Where the money for requests went, stage by stage, in dollars:
 | S3 Express | 0.011 | 0.016 | under 0.001 | 0 |
 
 - **The race is almost free**: 20 rounds of 16 updates cost at most a fifth of a cent.
-- **Time is about half of the sum**: Aurora and Atlas are paid by how long they are up. About an hour of the 94 minutes went to cleaning up: 10 000 orders on each of the six storages, deleted one after another over the network. That kept each Aurora awake about ten minutes longer and brought Atlas to its second hour. Now 16 threads clean up at once.
+- **Time is more than half of the sum**: Aurora and Atlas are paid by how long they are up. About an hour of the 94 minutes went to cleaning up: 10 000 orders on each of the six storages, deleted one after another over the network. That kept each Aurora awake about ten minutes longer and brought Atlas to its second hour. Now 16 threads clean up at once.
 - **Between runs** the AWS resources cost ~\$8 a month while they exist: the public addresses and the passwords of the two Aurora clusters. Atlas costs nothing.
 
 Firestore and Spanner were tried once, on 1 000 orders, and that is not to be compared with the table above. The try cost about \$0.12: \$0.09 for Spanner, which bills its first hour in full, and about \$0.03 for Firestore, paid per request.
