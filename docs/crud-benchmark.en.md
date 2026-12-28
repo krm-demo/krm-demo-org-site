@@ -42,7 +42,7 @@ A separate check is **the race**: 16 threads update the same order from the same
 1. **Managed.** It is a service: there is no server of ours to install and look after.
 2. **Reachable.** A GitHub runner gets to it over the internet.
 3. **Cheap.** A run costs cents, and between runs the storage costs little or can be deleted.
-4. **Refuses a stale update itself.** The condition on the version travels with the write, as in section 1.
+4. **Refuses a stale update itself.** The condition on the version travels with the write, as in section 1. [Firestore](https://cloud.google.com/firestore){: .tech} passes only with its update in a transaction (section 9).
 5. **Open to publishing.** Its terms of use let us show the numbers.
 6. **Adds a comparison.** It is a new kind of storage, another engine or storage class of a kind that is already here, or a direct rival from another cloud.
 
@@ -191,7 +191,7 @@ The throughput stands still, and the wait grows to seconds: the queries just que
 
     **Pass, but are not measured yet,** so there are no numbers for them here:
 
-    - **[Firestore](https://cloud.google.com/firestore){: .tech}** and **[Spanner](https://cloud.google.com/spanner){: .tech}** from Google are the next candidates. Firestore is a direct rival of DynamoDB. Spanner is a kind that is missing here: an SQL database spread over many machines.
+    - **Firestore** and **[Spanner](https://cloud.google.com/spanner){: .tech}** from Google are the next candidates. Firestore is a direct rival of DynamoDB. It refuses a stale update only when the update goes in a transaction: without one, several threads of our race were told at once that they had won, though only one change was stored. Spanner is a kind that is missing here: an SQL database spread over many machines.
     - **[Azure Cosmos DB](https://azure.microsoft.com/products/cosmos-db){: .tech}** is a rival of DynamoDB from Microsoft.
     - **[Azure SQL Database](https://azure.microsoft.com/products/azure-sql/database){: .tech}** is Microsoft SQL Server as a service, and it can fall asleep after 15 idle minutes, like Aurora. SQL Server on a server of your own does not pass: its licence asks for Microsoft's approval before benchmark results are published.
     - **[Amazon Keyspaces](https://aws.amazon.com/keyspaces/){: .tech}** is Cassandra as a service in AWS, paid per request.
