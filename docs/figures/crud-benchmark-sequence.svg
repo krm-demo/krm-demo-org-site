@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 462" width="660" height="462" font-family="system-ui, sans-serif">
+<rect x="16.0" y="6.0" width="40.0" height="28.0" rx="7" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:1.4"/>
+<text x="36.0" y="25.2" text-anchor="middle" style="fill:var(--fig-ink,#222);font-size:15px">A</text>
+<line x1="36.0" y1="34.0" x2="36.0" y2="454.0" style="stroke:var(--fig-grid,#ccc);stroke-width:1.4;stroke-dasharray:4 4"/>
+<rect x="114.0" y="6.0" width="40.0" height="28.0" rx="7" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:1.4"/>
+<text x="134.0" y="25.2" text-anchor="middle" style="fill:var(--fig-ink,#222);font-size:15px">B</text>
+<line x1="134.0" y1="34.0" x2="134.0" y2="454.0" style="stroke:var(--fig-grid,#ccc);stroke-width:1.4;stroke-dasharray:4 4"/>
+<rect x="212.0" y="6.0" width="40.0" height="28.0" rx="7" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:1.4"/>
+<text x="232.0" y="25.2" text-anchor="middle" style="fill:var(--fig-ink,#222);font-size:15px">C</text>
+<line x1="232.0" y1="34.0" x2="232.0" y2="454.0" style="stroke:var(--fig-grid,#ccc);stroke-width:1.4;stroke-dasharray:4 4"/>
+<rect x="310.0" y="6.0" width="40.0" height="28.0" rx="7" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:1.4"/>
+<text x="330.0" y="25.2" text-anchor="middle" style="fill:var(--fig-ink,#222);font-size:15px">D</text>
+<line x1="330.0" y1="34.0" x2="330.0" y2="454.0" style="stroke:var(--fig-grid,#ccc);stroke-width:1.4;stroke-dasharray:4 4"/>
+<rect x="408.0" y="6.0" width="40.0" height="28.0" rx="7" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:1.4"/>
+<text x="428.0" y="25.2" text-anchor="middle" style="fill:var(--fig-ink,#222);font-size:15px">E</text>
+<line x1="428.0" y1="34.0" x2="428.0" y2="454.0" style="stroke:var(--fig-grid,#ccc);stroke-width:1.4;stroke-dasharray:4 4"/>
+<rect x="506.0" y="6.0" width="40.0" height="28.0" rx="7" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:1.4"/>
+<text x="526.0" y="25.2" text-anchor="middle" style="fill:var(--fig-ink,#222);font-size:15px">F</text>
+<line x1="526.0" y1="34.0" x2="526.0" y2="454.0" style="stroke:var(--fig-grid,#ccc);stroke-width:1.4;stroke-dasharray:4 4"/>
+<rect x="604.0" y="6.0" width="40.0" height="28.0" rx="7" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:1.4"/>
+<text x="624.0" y="25.2" text-anchor="middle" style="fill:var(--fig-ink,#222);font-size:15px">G</text>
+<line x1="624.0" y1="34.0" x2="624.0" y2="454.0" style="stroke:var(--fig-grid,#ccc);stroke-width:1.4;stroke-dasharray:4 4"/>
+<rect x="129.0" y="52.8" width="10" height="367.2" rx="3" style="fill:var(--fig-a,#1456b8);fill-opacity:0.85"/>
+<rect x="112.0" y="187.1" width="338.0" height="88.4" rx="6" style="fill:var(--fig-b,#c2410c);fill-opacity:0.1;stroke:var(--fig-b,#c2410c);stroke-width:1.4"/>
+<path d="M36.0,63.0 L127.0,63.0" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:1.6"/>
+<polygon points="127.0,63.0 117.0,67.5 117.0,58.5" style="fill:var(--fig-ink,#222)"/>
+<text x="85.0" y="57.0" text-anchor="middle" style="fill:var(--fig-ink,#222);font-size:15px;font-style:italic">1</text>
+<path d="M140.0,97.0 L328.0,97.0" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:1.6"/>
+<polygon points="328.0,97.0 318.0,101.5 318.0,92.5" style="fill:var(--fig-ink,#222)"/>
+<text x="183.0" y="91.0" text-anchor="middle" style="fill:var(--fig-ink,#222);font-size:15px;font-style:italic">2</text>
+<path d="M140.0,131.0 L230.0,131.0" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:1.6"/>
+<polygon points="230.0,131.0 220.0,135.5 220.0,126.5" style="fill:var(--fig-ink,#222)"/>
+<text x="183.0" y="125.0" text-anchor="middle" style="fill:var(--fig-ink,#222);font-size:15px;font-style:italic">3</text>
+<path d="M140.0,165.0 L426.0,165.0" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:1.6"/>
+<polygon points="426.0,165.0 416.0,169.5 416.0,160.5" style="fill:var(--fig-ink,#222)"/>
+<text x="183.0" y="159.0" text-anchor="middle" style="fill:var(--fig-ink,#222);font-size:15px;font-style:italic">4</text>
+<path d="M140.0,210.9 L230.0,210.9" style="fill:none;stroke:var(--fig-b,#c2410c);stroke-width:1.6"/>
+<polygon points="230.0,210.9 220.0,215.4 220.0,206.4" style="fill:var(--fig-b,#c2410c)"/>
+<path d="M230.0,217.9 L141.0,217.9" style="fill:none;stroke:var(--fig-b,#c2410c);stroke-width:1.6;stroke-dasharray:4 3"/>
+<polygon points="141.0,217.9 151.0,213.4 151.0,222.4" style="fill:var(--fig-b,#c2410c)"/>
+<text x="183.0" y="204.9" text-anchor="middle" style="fill:var(--fig-ink,#222);font-size:15px;font-style:italic">5</text>
+<path d="M140.0,234.7 L328.0,234.7" style="fill:none;stroke:var(--fig-b,#c2410c);stroke-width:1.6"/>
+<polygon points="328.0,234.7 318.0,239.2 318.0,230.2" style="fill:var(--fig-b,#c2410c)"/>
+<path d="M328.0,241.7 L141.0,241.7" style="fill:none;stroke:var(--fig-b,#c2410c);stroke-width:1.6;stroke-dasharray:4 3"/>
+<polygon points="141.0,241.7 151.0,237.2 151.0,246.2" style="fill:var(--fig-b,#c2410c)"/>
+<path d="M140.0,258.5 L426.0,258.5" style="fill:none;stroke:var(--fig-b,#c2410c);stroke-width:1.6"/>
+<polygon points="426.0,258.5 416.0,263.0 416.0,254.0" style="fill:var(--fig-b,#c2410c)"/>
+<path d="M426.0,265.5 L141.0,265.5" style="fill:none;stroke:var(--fig-b,#c2410c);stroke-width:1.6;stroke-dasharray:4 3"/>
+<polygon points="141.0,265.5 151.0,261.0 151.0,270.0" style="fill:var(--fig-b,#c2410c)"/>
+<path d="M140.0,301.0 L426.0,301.0" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:1.6"/>
+<polygon points="426.0,301.0 416.0,305.5 416.0,296.5" style="fill:var(--fig-ink,#222)"/>
+<text x="183.0" y="295.0" text-anchor="middle" style="fill:var(--fig-ink,#222);font-size:15px;font-style:italic">6</text>
+<path d="M140.0,335.0 L230.0,335.0" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:1.6"/>
+<polygon points="230.0,335.0 220.0,339.5 220.0,330.5" style="fill:var(--fig-ink,#222)"/>
+<text x="183.0" y="329.0" text-anchor="middle" style="fill:var(--fig-ink,#222);font-size:15px;font-style:italic">7</text>
+<path d="M140.0,369.0 L328.0,369.0" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:1.6"/>
+<polygon points="328.0,369.0 318.0,373.5 318.0,364.5" style="fill:var(--fig-ink,#222)"/>
+<text x="183.0" y="363.0" text-anchor="middle" style="fill:var(--fig-ink,#222);font-size:15px;font-style:italic">8</text>
+<path d="M140.0,403.0 L524.0,403.0" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:1.6"/>
+<polygon points="524.0,403.0 514.0,407.5 514.0,398.5" style="fill:var(--fig-ink,#222)"/>
+<text x="183.0" y="397.0" text-anchor="middle" style="fill:var(--fig-ink,#222);font-size:15px;font-style:italic">9</text>
+<path d="M526.0,437.0 L622.0,437.0" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:1.6"/>
+<polygon points="622.0,437.0 612.0,441.5 612.0,432.5" style="fill:var(--fig-ink,#222)"/>
+<text x="575.0" y="431.0" text-anchor="middle" style="fill:var(--fig-ink,#222);font-size:15px;font-style:italic">10</text>
+</svg>
