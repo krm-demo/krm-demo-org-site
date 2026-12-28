@@ -191,24 +191,24 @@ This is the greatest demand there can be on a queue of orders. The table is full
 - **DynamoDB** — a `Scan` for the keys, then `DeleteItem` with a condition, one at a time;
 - **S3** — `LIST`, `GET` and `DELETE` with `If-Match`, one at a time.
 
-Orders a second, taken by one poller alone and by all of them together:
+Orders a second, taken by one poller alone and by all of them together, and the time in which the table was empty:
 
-| | pollers | one | all | S | table empty |
+| | pollers | one | all | S | empty in |
 | --- | --: | --: | --: | --: | --: |
 | DynamoDB | 256 | 14 | **2 862** | 206× | **3.5 s** |
 | Aurora MySQL | 64 | 47 | 2 361 | 50× | 4.2 s |
 | Aurora PostgreSQL | 128 | 147 | 1 607 | 11× | 5.9 s |
-| Aurora PostgreSQL, without `SKIP LOCKED` | 128 | 147 | 789 | 5× | 12 s |
+| Aurora PostgreSQL, waiting | 128 | 147 | 789 | 5× | 12 s |
 | MongoDB Atlas | 100 | 14 | 788 | 58× | 13 s |
 | Spanner | 100 | 72 | 509 | 7× | 19 s |
 | S3 Standard | 256 | 5 | 406 | 77× | 25 s |
 | S3 Express | 256 | 7 | 371 | 52× | 27 s |
-| Aurora MySQL, without `SKIP LOCKED` | 64 | 48 | 71 | 1.5× | not in 129 s |
-| Firestore | 100 | 13 | 65 | 5× | not in 120 s |
+| Aurora MySQL, waiting | 64 | 48 | 71 | 1.5× | &gt; 129 s |
+| Firestore | 100 | 13 | 65 | 5× | &gt; 120 s |
 
 No order was taken twice, and none was lost. A race that is not over in two minutes is stopped, so the last two rows are unfinished races: Aurora MySQL had handed out 9 210 orders by then, Firestore 7 775. Their speed is that of the part that was done.
 
-- **`SKIP LOCKED`** lets a poller pass the rows that another one holds. Without it everyone waits for the first. In Aurora MySQL the lock is held for two trips over the network, the `DELETE` and the commit, about 140 ms for ten orders. Hence about 70 orders a second, however many pollers there are. PostgreSQL does everything in one statement, and there waiting costs only half of the speed.
+- **`SKIP LOCKED`** lets a poller pass the rows that another one holds. Without it everyone waits for the first: these are the two rows "waiting". In Aurora MySQL the lock is held for two trips over the network, the `DELETE` and the commit, about 140 ms for ten orders. Hence about 70 orders a second, however many pollers there are. PostgreSQL does everything in one statement, and there waiting costs only half of the speed.
 - **DynamoDB, S3 and Spanner** can only refuse the one who came too late. So each poller starts with its own part of the table and then helps the others. In DynamoDB 1 136 attempts were in vain, in Spanner 5 131.
 - **Firestore** hands out one order at a time, and it seems that everyone reaches for the same first ones. By the time of its answers only about five of the hundred pollers were at work at any moment, the others were waiting.
 
