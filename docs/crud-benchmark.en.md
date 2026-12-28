@@ -259,6 +259,8 @@ The two limits look different from the inside. In Aurora PostgreSQL the median g
 
 Reads by key stay even at the thread limit too, with one clear exception: in S3 Express on 256 threads the median is 74 ms and p99 is 299.
 
+The longest wait among the four operations is a delete in Spanner: p99 is 1 696 ms on 64 threads and 1 825 on 100, with medians of 293 and 506.
+
 <details markdown="1"><summary>Create, load, update and delete: p50, p95 and p99</summary>
 
 Each cell is p50 / p95 / p99 in milliseconds. On one thread there are only 100 operations behind a cell, so a single one of them decides its p99. On 64 threads there are 1 280, and at the thread limit up to 5 120. The other thread counts and the searches are in [results.json](projects/crud-benchmark/results.json).
