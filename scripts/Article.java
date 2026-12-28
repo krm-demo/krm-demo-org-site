@@ -596,6 +596,12 @@ public final class Article {
     /** A figure bigger than this stays a file of its own, loaded when the reader comes to it; build.sh copies the same ones. */
     static final int BIG_FIGURE = 300 * 1024;
 
+    /**
+     * The dark blue of names, dots and clocks in the figures drawn by core-utils. Pulp has a color of its own for them:
+     * the variable --fig-label in a figure put into the page, a copy x-pulp.svg of a big one (made by build.sh).
+     */
+    static final String LABELS = "#12304a";
+
     /** A figure alone in a paragraph, &lt;img src="figures/x.svg"&gt;, becomes a &lt;figure&gt; with the SVG in it. */
     static String inlineFigures(String body) {
         return Pattern.compile("<p>(<img [^>]*src=\"figures/[^\"]+\\.svg\"[^>]*/?>)</p>").matcher(body).replaceAll(m -> {
@@ -607,9 +613,16 @@ public final class Article {
             if (svg.length() > BIG_FIGURE) {
                 Matcher box = Pattern.compile("^<svg[^>]*?\\swidth=\"(\\d+)\" height=\"(\\d+)\"").matcher(svg);
                 String size = box.find() ? " width=\"" + box.group(1) + "\" height=\"" + box.group(2) + "\"" : "";
-                return Matcher.quoteReplacement("<figure><img src=\"" + src.group(1) + "\" alt=\""
-                    + (alt.find() ? alt.group(1) : "") + "\"" + size + " loading=\"lazy\"></figure>");
+                String rest = "\" alt=\"" + (alt.find() ? alt.group(1) : "") + "\"" + size + " loading=\"lazy\"";
+                String img = "<img src=\"" + src.group(1) + rest;
+                if (!svg.contains(LABELS)) {
+                    return Matcher.quoteReplacement("<figure>" + img + "></figure>");
+                }
+                // a hidden lazy picture is not loaded: a reader gets only the one of the skin
+                return Matcher.quoteReplacement("<figure>" + img + " class=\"not-pulp\">"
+                    + img.replace(".svg\"", "-pulp.svg\"") + " class=\"only-pulp\"></figure>");
             }
+            svg = svg.replace(LABELS, "var(--fig-label," + LABELS + ")");
             svg = svg.replaceFirst("\\s(width|height)=\"\\d+\"", "").replaceFirst("\\s(width|height)=\"\\d+\"", "");
             String label = alt.find() && !alt.group(1).isEmpty() ? " aria-label=\"" + alt.group(1) + "\"" : "";
             return Matcher.quoteReplacement("<figure role=\"img\"" + label + ">\n" + svg + "\n</figure>");

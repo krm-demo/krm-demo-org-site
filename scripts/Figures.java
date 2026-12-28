@@ -56,6 +56,7 @@ public class Figures {
         figures.put("torricelli-centers", Figures::torricelliCenters);
         figures.put("torricelli-square", Figures::torricelliSquare);
         figures.put("torricelli-construction", Figures::torricelliConstruction);
+        figures.put("torricelli-existence", Figures::torricelliExistence);
         figures.put("torricelli-forces", Figures::torricelliForces);
         figures.put("torricelli-areas", Figures::torricelliAreas);
         figures.put("torricelli-rotation", Figures::torricelliRotation);
@@ -809,6 +810,47 @@ public class Figures {
         saveWide("torricelli-construction.svg", w, h, parts);
     }
 
+    /** Why T exists: the circle around ABC′ meets the segment KC, and T sees AC′ and C′B at 60° each. */
+    static void torricelliExistence() {
+        V a0 = TA, b0 = TB, c0 = TC, d0 = apex(a0, b0, c0), o0 = a0.plus(b0).plus(d0).div(3);
+        double r = o0.minus(a0).norm();
+        V lo = V.min(List.of(o0.minus(v(r, r)), c0)), hi = V.max(List.of(o0.plus(v(r, r)), c0)), shift = v(30, 30).minus(lo);
+        V a = a0.plus(shift), b = b0.plus(shift), c = c0.plus(shift), d = d0.plus(shift), o = o0.plus(shift);
+        V t = meet(a, apex(b, c, a), b, apex(c, a, b)), k = meet(a, b, d, c);
+        int w = (int) (hi.x() - lo.x() + 60), h = (int) (hi.y() - lo.y() + 60);
+        List<String> parts = new ArrayList<>();
+        parts.add("<circle cx=\"" + f1(o.x()) + "\" cy=\"" + f1(o.y()) + "\" r=\"" + f1(r) + "\" style=\"fill:none;stroke:" + GRID + ";stroke-width:1.5\"/>");
+        parts.add("<path d=\"M" + f1(a.x()) + " " + f1(a.y()) + " A" + f1(r) + " " + f1(r) + " 0 0 1 " + f1(b.x()) + " " + f1(b.y())
+            + "\" style=\"fill:none;stroke:" + B + ";stroke-width:1.6;stroke-dasharray:5 4\"/>");
+        parts.add(poly(pts(a, b, d), A, 1, A, 0.08, null));
+        parts.add(poly(pts(a, b, c), INK, 2.2, "none", 1.0, null));
+        parts.add(seg(d, c, A, 1.5, "6 5"));
+        parts.add(seg(t, a, B, 3, null));
+        parts.add(seg(t, b, B, 3, null));
+        parts.add(seg(t, c, B, 3, null));
+        for (V[] side : new V[][] {{d, a}, {b, d}}) {     // the two angles of 60° at T, clockwise on the screen
+            double a1 = Math.atan2(side[0].y() - t.y(), side[0].x() - t.x()), a2 = Math.atan2(side[1].y() - t.y(), side[1].x() - t.x());
+            int q = side[0] == d ? 34 : 28;
+            parts.add("<path d=\"M" + f1(t.x() + q * Math.cos(a1)) + " " + f1(t.y() + q * Math.sin(a1)) + " A" + q + " " + q + " 0 0 1 "
+                + f1(t.x() + q * Math.cos(a2)) + " " + f1(t.y() + q * Math.sin(a2)) + "\" style=\"fill:none;stroke:" + A + ";stroke-width:1.3\"/>");
+            double m = (a1 + a2) / 2;
+            parts.add(text(t.x() + (q + 18) * Math.cos(m), t.y() + (q + 18) * Math.sin(m) + 5, "60°", "middle", A, 13, false));
+        }
+        V g = a.plus(b).plus(c).div(3);
+        List<V> vs = List.of(a, b, c);
+        for (int i = 0; i < 3; i++) {
+            parts.add(dot(vs.get(i), INK, 4, false));
+            parts.add(label(vs.get(i), ABC.substring(i, i + 1), g, INK, 20));
+        }
+        parts.add(dot(d, A, 4, false));
+        parts.add(label(d, "C′", g, A, 20));
+        parts.add(dot(k, A, 3.5, false));
+        parts.add(text(k.x() + 13, k.y() + 18, "K", "middle", A, 17, true));
+        parts.add(dot(t, B, 5, false));
+        parts.add(text(t.x() + 16, t.y() - 10, "T", "middle", B, 18, true));
+        saveWide("torricelli-existence.svg", w, h, parts);
+    }
+
     /** Three equal forces at 120° and, beside them, the same vectors head to tail: a closed equilateral triangle. */
     static void torricelliForces() {
         int w = 600, h = 260, len = 100;
@@ -886,7 +928,7 @@ public class Figures {
         saveWide("torricelli-areas.svg", w, h, parts);
     }
 
-    /** Rotation by 60° about B: PA + PB + PC becomes the broken line A′P′PC, never shorter than A′C. */
+    /** Rotation by 60° about B: PA + PB + PC becomes the broken line C′P′PC, never shorter than C′C. */
     static void torricelliRotation() {
         V a0 = TA, b0 = TB, c0 = TC;
         java.util.function.BiFunction<V, Integer, V> rot = (x, s) -> {
@@ -916,7 +958,7 @@ public class Figures {
             parts.add(label(vs.get(i), ABC.substring(i, i + 1), g, INK, 20));
         }
         parts.add(dot(a2, A, 4, false));
-        parts.add(label(a2, "A′", b, A, 20));
+        parts.add(label(a2, "C′", b, A, 20));
         parts.add(dot(p, B, 4.5, false));
         parts.add(text(p.x() + 10, p.y() + 20, "P", "middle", B, 17, true));
         parts.add(dot(p2, B, 4.5, false));

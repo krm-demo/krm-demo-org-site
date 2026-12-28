@@ -89,7 +89,7 @@ html[data-skin="pulp"] {
     --leading: 1.62;
     --measure: 40rem;
     --head-weight: 400;          /* the face is already heavy */
-    --fig-ink: #1c1814; --fig-grid: #cbbd97; --fig-a: #c62a1d; --fig-b: #1f4e7a;
+    --fig-ink: #1c1814; --fig-grid: #cbbd97; --fig-a: #c62a1d; --fig-b: #1f4e7a; --fig-label: #1c1814;
     --tok-kw: #a51f15; --tok-str: #1f4e7a; --tok-com: #6e6350; --tok-num: #7a4a00; --tok-fn: #1c1814;
 }
 
@@ -548,6 +548,9 @@ html[data-skin="dark"] article video.anim-dark { display: block; }
 .g-short { color: var(--fig-b); } .g-medium { color: var(--fig-c, #0a8f6a); } .g-long { color: var(--fig-a); }
 article figure svg { display: block; width: 100%; height: auto; max-width: 40rem; margin: 0 auto; font-family: var(--font-body); }
 article figure img { display: block; width: 100%; height: auto; max-width: 40rem; margin: 0 auto; }
+/* A big figure of core-utils has a copy for Pulp, with labels in its ink (scripts/build.sh). */
+article figure img.only-pulp, html[data-skin="pulp"] article figure img.not-pulp { display: none; }
+html[data-skin="pulp"] article figure img.only-pulp { display: block; }
 article figure + p { margin-bottom: 1.75rem; font-size: 0.875em; line-height: 1.5; color: var(--ink-soft); text-align: left; }
 
 @media print {

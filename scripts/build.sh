@@ -33,6 +33,11 @@ scripts/th-tool.sh process build/pages/*.html.th --output dist/
 # Big figures (long animations) are not put into the page: Article.java links those over 300 KB (BIG_FIGURE)
 mkdir -p dist/figures
 find docs/figures -name '*.svg' -size +307200c -exec cp {} dist/figures/ \;
+# The names, dots and clocks of core-utils are dark blue (LABELS in Article.java); in Pulp they get the ink of its text
+# and a halo of its paper: a copy x-pulp.svg, shown by site.css in that skin only.
+for svg in $(grep -l '#12304a' dist/figures/*.svg || true); do
+  sed -E -e 's/#12304a/#1c1814/g' -e 's/(\.(name|clock)\{[^}]*stroke:)#fff/\1#f1e7cf/g' "$svg" > "${svg%.svg}-pulp.svg"
+done
 
 # Sitemap for search engines (site/robots.txt points to it): the th-tool template site/sitemap.xml, the entries from
 # scripts/Home.java (cu.home.sitemap()). It lists krm-demo.org, so the preview has none.

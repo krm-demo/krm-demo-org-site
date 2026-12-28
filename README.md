@@ -154,7 +154,7 @@ To get it on another page: add the span and `<script src="build-site-info.js"></
 The switch in the header chooses the look: Light, Dark, Scientific or Pulp. The choice is stored in the cookie `skin` for a year,
 for the whole domain `krm-demo.org`, so the project pages on its subdomains follow it too (the header kit's `head.js`);
 without it the page follows the system's light or dark setting. A skin is one block of CSS variables in `site/site.css`
-(`html[data-skin="…"]`) and one in `site/kit/v1/head.css` (the header); to add one, add both blocks, a swatch rule next
+(`html[data-skin="…"]`; big figures drawn by core-utils get a copy for Pulp with darker labels, see `scripts/build.sh`) and one in `site/kit/v1/head.css` (the header); to add one, add both blocks, a swatch rule next
 to the others, and its name in `site/site.js` and `head.js`.
 
 ## Languages
