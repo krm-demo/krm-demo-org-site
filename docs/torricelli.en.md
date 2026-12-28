@@ -389,18 +389,20 @@ That nothing is shorter, and that there are exactly 12 such networks, comes from
 
 ## 11. The Earth for moles
 
-Roads on the surface go round the globe. A mole does not have to: it digs straight. If people were moles with drilling rigs and a good knowledge of mathematics, this is the network they would dig between Moscow, New York, Beijing, Delhi, Johannesburg, London, Istanbul, Rio de Janeiro, Sydney and Honolulu.
+Roads on the surface go round the globe. A mole does not have to: it digs straight. If people were moles with drilling rigs and a good knowledge of mathematics, this is the network they would dig between Moscow, New York, Tokyo, Delhi, Johannesburg, London, Istanbul, Rio de Janeiro, Sydney and Honolulu.
 
 ![The turning transparent Earth and the shortest network of straight tunnels between ten cities](figures/torricelli-earth.svg)
 
-The orange lines are the tunnels. Imagine a lamp at the centre of the Earth: the dark arcs are the shadows of the tunnels on the surface, and the thin lines are ventilation shafts dug from a tunnel straight up. The rod through the poles is the Earth's axis. The dashed lines are the tropics and the polar circles.
+The orange lines are the tunnels. Imagine a lamp at the centre of the Earth: the dark arcs are the shadows of the tunnels on the surface, and the thin lines are ventilation shafts dug from a tunnel straight up. The dashed circles are the tropics and the polar circles.
+
+The tube through the poles is the Earth's axis. The half-disc that rests on it is the plane of the zero meridian. Five cables start where the meridian crosses the equator, the tropics and the polar circles. They are fixed to the tube at five points, and the points and the cables show that it turns.
 
 We look from the Sun, and one turn is one day, 12 April. On that day in 1961 Yuri Gagarin was the first to go round the Earth, though on the outside. The same network on the equinoxes and solstices is in the [gallery of core-utils](https://krm-demo.github.io/core-utils/main/gallery/index.html#tunnels).
 
-- **The length** of the whole network is $43\,093$ km, a little more than the equator. Digging only from city to city, without junctions, takes at least $46\,511$ km. Six junctions save $7\,\%$, almost three and a half thousand kilometres.
-- **The longest tunnel** runs from Johannesburg to a junction under the South Atlantic: $4\,898$ km.
+- **The length** of the whole network is $43\,434$ km, a little more than the equator. Digging only from city to city, without junctions, takes at least $46\,639$ km. Six junctions save $7\,\%$, more than three thousand kilometres.
+- **The longest tunnel** runs from Sydney to a junction under the Pacific: $5\,056$ km.
 - **The deepest place** is under the Atlantic, $2\,157$ km down. The tunnels never reach the core (at about $2\,900$ km): the whole network stays in the crust and the mantle. People have got to $12$ km so far, in the Kola Superdeep Borehole.
-- **The deepest junction** is under the Pacific, $1\,967$ km down. The tunnels from Honolulu, from Sydney and from the side of Beijing meet there.
+- **The deepest junction** is under the South Atlantic, $1\,821$ km down. The tunnels from Rio de Janeiro, from Johannesburg and from the north, from the junction between New York and London, meet there.
 - **The shallowest junction** joins Moscow, London and Istanbul. It is under the west of Ukraine, $120$ km down.
 
 The Earth here is a ball of radius $6\,371$ km. Ten cities already have $2\,027\,025$ full schemes, and every new city multiplies them: this is the difficulty from §9. The answer is computed, not proved on paper.

@@ -34,9 +34,11 @@ scripts/th-tool.sh process build/pages/*.html.th --output dist/
 mkdir -p dist/figures
 find docs/figures -name '*.svg' -size +307200c -exec cp {} dist/figures/ \;
 # The names, dots and clocks of core-utils are dark blue (LABELS in Article.java); in Pulp they get the ink of its text
-# and a halo of its paper: a copy x-pulp.svg, shown by site.css in that skin only.
+# and a halo of its paper: a copy x-pulp.svg, shown by site.css in that skin only. The zero meridian of a globe (MERIDIAN
+# there) turns redder in Pulp and lighter in the dark skin: a copy x-dark.svg.
 for svg in $(grep -l '#12304a' dist/figures/*.svg || true); do
-  sed -E -e 's/#12304a/#1c1814/g' -e 's/(\.(name|clock)\{[^}]*stroke:)#fff/\1#f1e7cf/g' "$svg" > "${svg%.svg}-pulp.svg"
+  if grep -q '#8e24aa' "$svg"; then sed 's/#8e24aa/#dc9cf5/g' "$svg" > "${svg%.svg}-dark.svg"; fi
+  sed -E -e 's/#12304a/#1c1814/g' -e 's/#8e24aa/#8a2466/g' -e 's/(\.(name|clock)\{[^}]*stroke:)#fff/\1#f1e7cf/g' "$svg" > "${svg%.svg}-pulp.svg"
 done
 
 # Sitemap for search engines (site/robots.txt points to it): the th-tool template site/sitemap.xml, the entries from
