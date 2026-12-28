@@ -602,6 +602,9 @@ public final class Article {
      */
     static final String LABELS = "#12304a";
 
+    /** The plane of the zero meridian of a globe: too dark for the dark skin, which gets a copy x-dark.svg (build.sh). */
+    static final String MERIDIAN = "#8e24aa";
+
     /** A figure alone in a paragraph, &lt;img src="figures/x.svg"&gt;, becomes a &lt;figure&gt; with the SVG in it. */
     static String inlineFigures(String body) {
         return Pattern.compile("<p>(<img [^>]*src=\"figures/[^\"]+\\.svg\"[^>]*/?>)</p>").matcher(body).replaceAll(m -> {
@@ -619,8 +622,10 @@ public final class Article {
                     return Matcher.quoteReplacement("<figure>" + img + "></figure>");
                 }
                 // a hidden lazy picture is not loaded: a reader gets only the one of the skin
-                return Matcher.quoteReplacement("<figure>" + img + " class=\"not-pulp\">"
-                    + img.replace(".svg\"", "-pulp.svg\"") + " class=\"only-pulp\"></figure>");
+                boolean dark = svg.contains(MERIDIAN);
+                return Matcher.quoteReplacement("<figure>" + img + " class=\"not-pulp" + (dark ? " not-dark" : "") + "\">"
+                    + img.replace(".svg\"", "-pulp.svg\"") + " class=\"only-pulp\">"
+                    + (dark ? img.replace(".svg\"", "-dark.svg\"") + " class=\"only-dark\">" : "") + "</figure>");
             }
             svg = svg.replace(LABELS, "var(--fig-label," + LABELS + ")");
             svg = svg.replaceFirst("\\s(width|height)=\"\\d+\"", "").replaceFirst("\\s(width|height)=\"\\d+\"", "");
