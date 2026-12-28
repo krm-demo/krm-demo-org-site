@@ -44,8 +44,10 @@
 <circle cx="482.2" cy="227.6" r="4" style="fill:var(--fig-a,#1456b8);stroke:var(--fig-a,#1456b8);stroke-width:1.5"/>
 <circle cx="534.7" cy="226.0" r="4" style="fill:var(--fig-a,#1456b8);stroke:var(--fig-a,#1456b8);stroke-width:1.5"/>
 <text x="528.7" y="216.0" text-anchor="start" style="fill:var(--fig-a,#1456b8);font-size:15px;font-style:italic">4</text>
+<polyline points="524.9,109.7 567.6,87.6" style="fill:none;stroke:var(--fig-b,#c2410c);stroke-width:2;stroke-linejoin:round"/>
 <circle cx="524.9" cy="109.7" r="4" style="fill:var(--fig-b,#c2410c);stroke:var(--fig-b,#c2410c);stroke-width:1.5"/>
-<text x="522.9" y="130.7" text-anchor="start" style="fill:var(--fig-b,#c2410c);font-size:15px;font-style:italic">5</text>
+<circle cx="567.6" cy="87.6" r="4" style="fill:var(--fig-b,#c2410c);stroke:var(--fig-b,#c2410c);stroke-width:1.5"/>
+<text x="576.6" y="84.6" text-anchor="start" style="fill:var(--fig-b,#c2410c);font-size:15px;font-style:italic">5</text>
 <circle cx="495.5" cy="96.1" r="4" style="fill:var(--fig-b,#c2410c);stroke:var(--fig-b,#c2410c);stroke-width:1.5"/>
 <text x="481.5" y="87.1" text-anchor="start" style="fill:var(--fig-b,#c2410c);font-size:15px;font-style:italic">6</text>
 <polyline points="107.0,329.2 235.8,265.7 469.6,148.3 550.8,104.3" style="fill:none;stroke:var(--fig-a,#1456b8);stroke-width:2;stroke-linejoin:round"/>
@@ -53,7 +55,7 @@
 <circle cx="235.8" cy="265.7" r="4" style="fill:var(--fig-a,#1456b8);stroke:var(--fig-a,#1456b8);stroke-width:1.5"/>
 <circle cx="469.6" cy="148.3" r="4" style="fill:var(--fig-a,#1456b8);stroke:var(--fig-a,#1456b8);stroke-width:1.5"/>
 <circle cx="550.8" cy="104.3" r="4" style="fill:var(--fig-a,#1456b8);stroke:var(--fig-a,#1456b8);stroke-width:1.5"/>
-<text x="560.8" y="107.3" text-anchor="start" style="fill:var(--fig-a,#1456b8);font-size:15px;font-style:italic">7</text>
+<text x="558.8" y="118.3" text-anchor="start" style="fill:var(--fig-a,#1456b8);font-size:15px;font-style:italic">7</text>
 <polyline points="170.0,267.7 356.2,149.6 520.7,81.7 599.1,42.4" style="fill:none;stroke:var(--fig-a,#1456b8);stroke-width:2;stroke-linejoin:round"/>
 <circle cx="170.0" cy="267.7" r="4" style="fill:var(--fig-a,#1456b8);stroke:var(--fig-a,#1456b8);stroke-width:1.5"/>
 <circle cx="356.2" cy="149.6" r="4" style="fill:var(--fig-a,#1456b8);stroke:var(--fig-a,#1456b8);stroke-width:1.5"/>

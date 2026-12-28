@@ -52,6 +52,7 @@ public class Figures {
         figures.put("crud-benchmark-newest-3d", Figures::crudNewest3d);
         figures.put("crud-benchmark-skip-locked", Figures::crudSkipLocked);
         figures.put("crud-benchmark-slot-3d", Figures::crudSlot3d);
+        figures.put("crud-benchmark-sequence", Figures::crudSequence);
         figures.put("th-tool-native-chain", Figures::nativeChain);
         figures.put("th-tool-native-startup", Figures::nativeStartup);
         figures.put("core-utils-workflows", Figures::coreUtilsWorkflows);
@@ -700,7 +701,8 @@ public class Figures {
 
     /** The ping (x) and one update with the version check (y), p50 in ms, in the four runs from four regions of Azure:
      *  Virginia, Iowa, Arizona, California (runs 47711756319, 47731741070, 47753846452, 52305879391). The dotted rays
-     *  are one, two times the ping. Atlas took part in two of the runs, Google's two in one. */
+     *  are one, two times the ping. Atlas took part in two of the runs, Google's two in one;
+     *  Spanner's second point is a small trial from Oregon (run 52286906936). */
     static void crudTrips() {
         double x0 = 58, y0 = 20, w = 560, h = 340, maxX = 80, maxY = 190;
         DoubleUnaryOperator px = v -> x0 + v / maxX * w;
@@ -722,9 +724,9 @@ public class Figures {
         double[][][] runs = {null,
             {{5.3, 7.1}, {24.0, 25.9}, {56.1, 58.1}, {64.8, 66.0}}, {{7.9, 9.6}, {41.3, 43.3}, {59.0, 60.3}, {69.3, 71.1}},
             {{56.8, 59.6}, {68.9, 71.9}}, {{6.1, 14.3}, {24.8, 35.6}, {60.6, 74.0}, {68.1, 74.9}},
-            {{66.7, 139.9}}, {{62.5, 147.5}},
+            {{66.7, 139.9}, {72.8, 152.2}}, {{62.5, 147.5}},
             {{7.0, 17.2}, {25.4, 52.7}, {58.8, 118.3}, {70.4, 142.9}}, {{16.0, 51.6}, {42.6, 117.6}, {66.1, 155.5}, {77.3, 177.5}}};
-        double[][] label = {null, {-2, 19}, {9, 15}, {12, 2}, {-6, -10}, {-2, 21}, {-14, -9}, {10, 3}, {-6, -11}};
+        double[][] label = {null, {-2, 19}, {9, 15}, {12, 2}, {-6, -10}, {9, -3}, {-14, -9}, {8, 14}, {-6, -11}};
         for (int id = 1; id <= 8; id++) {
             double[][] r = runs[id];
             StringBuilder pts = new StringBuilder();
@@ -816,6 +818,41 @@ public class Figures {
         }
         double[] far = s.at(w, 2.5, 0);
         save("crud-benchmark-slot-3d.svg", (int) far[0] + 34, (int) s.oy() + 44, parts);
+    }
+
+    /** One run of the workflow, time downwards. A who starts it, B the runner of GitHub, C AWS, D MongoDB Atlas, E Google
+     *  Cloud, F the archive on GitHub Pages, G the AI. The steps 1-10 are in the caption; the frame is the benchmark. */
+    static void crudSequence() {
+        double x0 = 36, gap = 98, top = 46, step = 34;
+        String[] lanes = {"A", "B", "C", "D", "E", "F", "G"};
+        // from, to, row, number of the step
+        double[][] calls = {{0, 1, 0, 1}, {1, 3, 1, 2}, {1, 2, 2, 3}, {1, 4, 3, 4}, {1, 2, 4.35, 5}, {1, 3, 5.05, 5}, {1, 4, 5.75, 5},
+            {1, 4, 7, 6}, {1, 2, 8, 7}, {1, 3, 9, 8}, {1, 5, 10, 9}, {5, 6, 11, 10}};
+        double bottom = top + 12 * step;
+        List<String> parts = new ArrayList<>();
+        for (int i = 0; i < lanes.length; i++) {
+            double x = x0 + i * gap;
+            parts.addAll(box(x - 20, 6, 40, 28, lanes[i], INK, 15, 1.4));
+            parts.add(seg(x, 34, x, bottom, GRID, 1.4, "4 4"));
+        }
+        double b = x0 + gap;
+        parts.add("<rect x=\"" + f1(b - 5) + "\" y=\"" + f1(top + 0.2 * step) + "\" width=\"10\" height=\"" + f1(10.8 * step)
+            + "\" rx=\"3\" style=\"fill:" + A + ";fill-opacity:0.85\"/>");
+        parts.add("<rect x=\"" + f1(b - 22) + "\" y=\"" + f1(top + 4.15 * step) + "\" width=\"" + f1(3 * gap + 44) + "\" height=\""
+            + f1(2.6 * step) + "\" rx=\"6\" style=\"fill:" + B + ";fill-opacity:0.1;stroke:" + B + ";stroke-width:1.4\"/>");
+        for (double[] c : calls) {
+            double y = top + (c[2] + 0.5) * step, from = x0 + c[0] * gap, to = x0 + c[1] * gap;
+            boolean loop = c[3] == 5;
+            double start = from + (c[0] == 1 ? 6 : 0), end = to - (c[1] == 1 ? 7 : 2);
+            parts.addAll(link(start, y, end, y, loop ? B : INK, null, 0));
+            if (loop) {
+                parts.addAll(link(end, y + 7, start + 1, y + 7, B, "4 3", 0));
+            }
+            if (!loop || c[2] < 5) {
+                parts.add(text(from + gap / 2, y - 6, String.valueOf((int) c[3]), "middle", INK, 15, true));
+            }
+        }
+        save("crud-benchmark-sequence.svg", (int) (x0 + 6 * gap + 36), (int) bottom + 8, parts);
     }
 
     // ---- Native th-tool (docs/th-tool-native.*.md) ----------------------------------------------------------------

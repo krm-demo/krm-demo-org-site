@@ -133,7 +133,7 @@ There are hardly any houses of middle height. Either an operation is a tile, or 
 | Firestore | 1 | 1 | **2** | 1 | 1 | 1 | 1 |
 | both S3 | **2** | 1 | **2** | 1 | — | **2** | 1 |
 
-- **An update in Firestore and Spanner** is the statement and the commit. Take a second ping away, and Spanner itself needs 6.5 ms and Firestore 23.
+- **An update in Firestore and Spanner** is the statement and the commit. Take a second ping away, and Spanner itself needs 6.5 ms and Firestore 23. In a small trial Firestore updated without a transaction, in one trip: only 15 ms above the ping, but wrong (section 9).
 - **A write to S3** is one request, but it travels twice. The AWS client for Java sends the headers first with `Expect: 100-continue` and waits for a "go on" before it sends the body. That saves traffic when S3 refuses a large file. For an order of half a kilobyte it is a trip for nothing (section 9).
 - **MySQL takes ten orders in three requests**: `SELECT … FOR UPDATE`, `DELETE`, commit. PostgreSQL packs the same into one statement.
 - **What is left is the work of the storage.** One write costs 1–4 ms in PostgreSQL, DynamoDB and Atlas and about 7 in MySQL. A read by key is almost free: differences of 1–2 ms, the negative ones included, are noise.
@@ -151,7 +151,7 @@ If a write were slow by itself, it would add the same milliseconds in Virginia a
 
 ![An update in milliseconds against the ping in milliseconds: some storages lie along the dotted ray of one ping, the others along or above the ray of two pings](figures/crud-benchmark-trips.svg)
 
-*Fig. 2.* One update (up) against the ping (to the right), both in milliseconds, in the four runs. The dotted rays are one ping and two. PostgreSQL (1), DynamoDB (2) and Atlas (3) lie on the first ray, MySQL (4) a little above it. S3 Express (7) lies almost exactly on the second ray: 17 ms next door, 143 across the country. S3 Standard (8) runs above it by its own work. Spanner (5) and Firestore (6), which have been in one run only, stand at the second ray too.
+*Fig. 2.* One update (up) against the ping (to the right), both in milliseconds, in the four runs. The dotted rays are one ping and two. PostgreSQL (1), DynamoDB (2) and Atlas (3) lie on the first ray, MySQL (4) a little above it. S3 Express (7) lies almost exactly on the second ray: 17 ms next door, 143 across the country. S3 Standard (8) runs above it by its own work. Spanner (5), which was in this run and in a small trial from Oregon, and Firestore (6) with its only run stand at the second ray too.
 
 Next door to the database, a trip costs 5 ms and nobody counts them. Across a continent, the number of trips is the main thing to know about a storage.
 
@@ -372,7 +372,7 @@ In bold those who are in this article.
 
 **What would [Cloud SQL for PostgreSQL](https://cloud.google.com/sql){: .tech} show?** Very likely almost the same as Aurora PostgreSQL. Our code would not change by a letter: the same SQL, the same planner, the same `SKIP LOCKED`, the same number of trips, and from California the trips are nearly everything. But not *literally* the same, and the difference is more than processor, memory and disk. Aurora took the upper half of PostgreSQL and replaced the lower one. Instead of writing pages to a disk it sends only the log of changes to a storage of its own, six copies in three availability zones. Cloud SQL is an ordinary PostgreSQL on a network disk, with a second copy in another zone if you ask for it. So reads and searches should match, and we would look for a difference where the storage works: in the milliseconds of a commit, in the number of writes a second, and in what happens when a zone fails. This is a forecast, not a measurement.
 
-**And Microsoft?** Our load comes from GitHub, GitHub belongs to Microsoft, and all four runs of section 4 started in Azure. So a database in Azure would play at home? Only by luck. It would have to stand in the same region as the runner, and the runner is in Virginia one day and in California the next. Nor is it always Azure any more: GitHub now runs Linux jobs in Amazon's cloud too, and one of our runs that morning, an unfinished one, did start there, in Oregon. That is why every table here begins with the ping and goes on without it.
+**And Microsoft?** Our load comes from GitHub, GitHub belongs to Microsoft, and all four runs of section 4 started in Azure. So a database in Azure would play at home? Only by luck. It would have to stand in the same region as the runner, and the runner is in Virginia one day and in California the next. Nor is it always Azure any more: GitHub now runs Linux jobs in Amazon's cloud too, and our small trial of Google's two storages, that same morning, did start there, in Oregon: Amazon measured Google. That is why every table here begins with the ping and goes on without it.
 
 [Azure SQL Database](https://azure.microsoft.com/products/azure-sql/database){: .tech}, which is Microsoft SQL Server as a service, [Azure Cosmos DB](https://azure.microsoft.com/products/cosmos-db){: .tech}, [Azure Database for PostgreSQL](https://azure.microsoft.com/products/postgresql){: .tech} and [Azure Blob Storage](https://azure.microsoft.com/products/storage/blobs){: .tech} make a full set for a third cloud in this table. Its queues, [Service Bus](https://azure.microsoft.com/products/service-bus){: .tech} and [Event Hubs](https://azure.microsoft.com/products/event-hubs){: .tech}, which speaks the protocol of Kafka, would go to the race of the queues. Perhaps another benchmark will measure them.
 
@@ -387,6 +387,21 @@ In bold those who are in this article.
 **PostgreSQL did not know that the table had grown.** On 10 000 orders the searches in the embedded PostgreSQL fell under load to ~350 operations a second, where 1 000 orders had given ~5 000. Right after a bulk insert the planner has no statistics yet and picks the plan for an almost empty table. `ANALYZE` after the load brought back ~16–20 thousand. In real life autovacuum would do it, a little later. If a test or a migration loads data and reads it right away, call `ANALYZE` yourself.
 
 ## 10. How it runs
+
+![A sequence diagram: seven participants across, ten numbered steps down; most arrows start at the second one, and a frame in the middle holds the exchange with three clouds](figures/crud-benchmark-sequence.svg)
+
+*Fig. 8.* One run, time goes down. Across: A whoever starts it, B the runner of GitHub, C AWS, D MongoDB Atlas, E Google Cloud, F the archive on GitHub Pages, G the AI that reads the report. The steps:
+
+1. A press of a button starts the workflow on a fresh runner.
+2. The runner asks for an Atlas cluster first, because it takes the longest.
+3. In AWS it creates what is missing and opens the ports to itself alone.
+4. In Google Cloud it creates Spanner. The empty Firestore database is there already.
+5. The benchmark (the frame): every storage in turn, about 290 000 measured operations in the clouds.
+6. Spanner is deleted.
+7. The ports are closed.
+8. The Atlas cluster is deleted. Steps 6–8 happen even when the run fails.
+9. The report goes to the archive.
+10. Only now the AI comes in: it reads the report.
 
 - **Locally, without the cloud.** `mvn -B verify -Dbench.orders=1000` in the module `aurora-dynamodb-s3` ([Maven](https://maven.apache.org/){: .tech}, Java 21, [JUnit](https://junit.org/){: .tech}). All local storages run, MySQL when Docker is there. The report appears in `target/benchmark/summary.md`.
 - **Everything, the cloud included,** is the workflow `aurora-benchmark` ([GitHub Actions](https://github.com/features/actions){: .tech}), started by hand:
@@ -438,6 +453,26 @@ For Aurora this is the time of the stage at the full 2 ACU, with both ways of po
 - **Time is almost half of the sum**: Aurora, Atlas and Spanner are paid by how long they are up, not by what they do.
 - **Between runs** the AWS resources cost ~\$8 a month while they exist: the public addresses and the passwords of the two Aurora clusters. So we deleted them after the run. The deletion woke both clusters for about ten minutes more, another \$0.06 on top of the sum above. Atlas, Firestore and Spanner cost nothing between runs.
 - **Earlier runs**: the one of December 7, with six cloud storages and no pollers, cost about \$0.55. The first try of Firestore and Spanner, on 1 000 orders, cost about \$0.12.
+
+<details markdown="1"><summary>And what did the AI cost?</summary>
+
+The benchmark and this article were written with [Claude Code](https://claude.com/product/claude-code){: .tech}, so here is that bill as well. *Tokens* are the pieces of text that a language model reads and writes. Two sessions of December 28 added Firestore, Spanner and the race of the pollers, started the full run and went through its results:
+
+| session | written | read anew | read again | \$ |
+| --- | --: | --: | --: | --: |
+| Firestore and Spanner | 151 000 | 1.3 million | 42 million | 22.5 |
+| the pollers, the full run, its results | 160 000 | 1.3 million | 42 million | 22.7 |
+| **together** | **310 000** | **2.6 million** | **84 million** | **45.2** |
+
+The dollars are the sessions' own estimate at the price list for programs. With a subscription nobody sends such a bill. Not counted: the first version of the benchmark from the beginning of December, the conversations around it, and this article. Its text and graphs had cost about \$30 more before their last rework.
+
+- **Almost everything is reading again.** At every step the model goes through the whole conversation so far. That is cheap by the piece and adds up.
+- **The run itself took no tokens.** For 49 minutes a script worked, not a model: 290 000 operations, and nobody thinks about any of them. The model gets the finished report, 65 KB. The full log of the run is 557 KB.
+- **It is the script that saves, not GitHub.** The same script on a laptop would save as much. GitHub adds a clean machine every time, a log that anyone can check, and [free minutes](https://docs.github.com/en/billing/concepts/product-billing/github-actions) for a public repository. And the model need not wait: it can be woken when the run is over.
+
+So a run costs \$0.78 and writing it cost some sixty times more. That is why it pays to have the AI write a program that measures, and not to have it measure by hand: the program can be started again tomorrow for the same 78 cents.
+
+</details>
 
 ## 12. What follows
 
