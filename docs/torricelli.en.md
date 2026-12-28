@@ -356,7 +356,7 @@ Join the eight corners of a cube with side 1.
 
 ![A turning glass cube and the shortest network joining its corners](figures/torricelli-cube.svg)
 
-The dots are the corners of the cube, the rings inside are the junctions. The hatching shows the planes in which the junctions are joined to the edges.
+The outer dots are the corners of the cube, the inner ones are the junctions. The hatching shows the planes in which the junctions are joined to the edges.
 
 Look at this network from above: it is the square's network of §8, except that each of its four side roads forks halfway, to the upper corner and to the lower one. The bridge in the middle can run along any of the three edges, and each of its two ends can be turned by $90^\circ$ independently. That makes $3\cdot 2\cdot 2 = 12$ networks of the same length.
 
