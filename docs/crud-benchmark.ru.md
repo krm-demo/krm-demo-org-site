@@ -37,16 +37,27 @@
 
 ## 2. Одиннадцать хранилищ
 
+**Как выбраны облачные.** Все шесть стоят в одном облаке, AWS: кластер Atlas тоже работает там. Облачное хранилище может участвовать, если выполнены все шесть условий:
+
+1. **Управляемое.** Это сервис: ставить и обслуживать свой сервер не нужно.
+2. **Доступное.** Runner GitHub дотягивается до него через интернет.
+3. **Недорогое.** Прогон стоит центы, а между прогонами хранилище стоит немного или его можно удалить.
+4. **Само отклоняет устаревшее обновление.** Условие на версию идёт вместе с записью, как в разделе 1.
+5. **Результаты можно публиковать.** Условия использования разрешают показать числа.
+6. **Добавляет сравнение.** Это новый вид хранилища, другой движок или класс хранения того вида, который здесь уже есть, или прямой соперник из другого облака.
+
+Правило говорит, кто может участвовать, а не кто уже участвует. Раздел 9 разбирает тех, кого здесь нет: одни не проходят, другие проходят, но ещё не измерены.
+
 **В облаке**, us-east-1:
 
 - [Aurora Serverless v2](https://aws.amazon.com/rds/aurora/serverless/){: .tech} **PostgreSQL** — управляемый Postgres, 0–2 ACU, засыпает через 15 минут без работы;
 - **Aurora Serverless v2 MySQL** — то же на MySQL;
 - [Amazon DynamoDB](https://aws.amazon.com/dynamodb/){: .tech} — ключ–значение, оплата за запрос;
-- [MongoDB Atlas](https://www.mongodb.com/atlas){: .tech} — кластер M10 (три узла по 2 vCPU и 2 ГБ) в том же регионе AWS. Он создаётся на время прогона и удаляется после него. Собственный DocumentDB от AWS доступен только изнутри VPC, и runner GitHub до него не дотянется;
+- [MongoDB Atlas](https://www.mongodb.com/atlas){: .tech} — кластер M10 (три узла по 2 vCPU и 2 ГБ) в том же регионе AWS. Он создаётся на время прогона и удаляется после него;
 - [Amazon S3](https://aws.amazon.com/s3/){: .tech} — один JSON-объект на заказ, поиска нет совсем;
 - [S3 Express One Zone](https://aws.amazon.com/s3/storage-classes/express-one-zone/){: .tech} — тот же API S3, но в одной зоне доступности.
 
-**Локально**, на том же runner'е, для тестов:
+**Локально**, на том же runner'е, для тестов. Правило не про них: каждое — близнец облачного, чтобы тот же код работал без облака. Только H2 ничей не близнец: это самая простая SQL-база внутри JVM.
 
 - [H2](https://h2database.com/){: .tech} в JVM теста;
 - встроенный [PostgreSQL](https://www.postgresql.org/){: .tech} ([Zonky](https://github.com/zonkyio/embedded-postgres){: .tech}) с тем же кодом и той же схемой, что на Aurora: JSONB, один `schema.sql`;
@@ -170,13 +181,26 @@ $$S(K) = \frac{X(K)}{X(1)}, \qquad E(K) = \frac{S(K)}{K}.$$
 - **MongoDB Atlas** — документная модель: вложенные документы, индексы по любому полю, агрегации, документ до 16 МБ. По скорости на равных с Aurora PostgreSQL: те же 1–3 мс на запись, та же тысяча операций в секунду при 64 потоках. Платится за часы кластера, а не за запросы.
 - **S3** — для больших и редко меняющихся объектов, а не для записей, которые обновляют каждую секунду: запись стоит 60–90 мс сверх сети. Express заметно быстрее на чтении, но не на записи.
 - **Тяжёлый запрос по всей таблице** потоками не ускорить ни в одной базе. Его решают мощность, индекс или заранее посчитанный ответ.
-- **Чего здесь нет.**
+- **Чего здесь нет.** Шесть условий — в разделе 2.
 
-    - **Oracle и Microsoft SQL Server** — старички, которые берут дорого за выслугу лет: лицензии стоят больше, чем всё остальное в этой статье вместе взятое, а то же самое в облаке делают открытые PostgreSQL и MySQL, которые здесь есть. Мы их не мерили.
-    - **[SQLite](https://sqlite.org/){: .tech}** тоже нет: из Java встроенной базой здесь работает [H2](https://h2database.com/){: .tech}, написанная на самой Java, а SQLite ходит в свою нативную библиотеку через JDBC-драйвер. Чудес от неё из Java мы не ждём, но и это не мерили.
-    - **[Apache Cassandra](https://cassandra.apache.org/){: .tech}** (и её serverless-близнец в AWS, [Amazon Keyspaces](https://aws.amazon.com/keyspaces/){: .tech}) и **[Apache Ignite](https://ignite.apache.org/){: .tech}** хранить такие записи умеют, но вряд ли покажут что-то новое по сравнению с одиннадцатью участниками выше, а каждое облачное хранилище стоит денег на каждом прогоне.
+    **Не проходят:**
 
-    Измерение легко повторить и расширить: новое хранилище — ещё один класс рядом с остальными, а workflow запускается на любом GitHub-аккаунте со своим аккаунтом AWS. Хотите увидеть одно из них — померяйте сами или попросите нас: с радостью добавим, если облачный счёт этих прогонов оплатит тот, кто просит. Это не реклама, а просто открытая дверь.
+    - **[Amazon DocumentDB](https://aws.amazon.com/documentdb/){: .tech}** доступен только изнутри VPC, и runner GitHub до него не дотянется (условие 2).
+    - **[Oracle Database](https://www.oracle.com/database/){: .tech}** можно взять в аренду по часам вместе с лицензией, но публиковать результаты бенчмарков не разрешают ни условия самой Oracle, ни условия для Oracle в Amazon RDS (условие 5).
+    - **[Apache Cassandra](https://cassandra.apache.org/){: .tech}** и **[Apache Ignite](https://ignite.apache.org/){: .tech}** сами по себе — программы для своих серверов (условие 1). Ignite как сервис, [GridGain Nebula](https://www.gridgain.com/docs/nebula/about/overview){: .tech}, стоит примерно от \$2 в час, в несколько раз дороже всего нашего прогона (условие 3).
+
+    **Проходят, но ещё не измерены,** поэтому чисел для них здесь нет:
+
+    - **[Firestore](https://cloud.google.com/firestore){: .tech}** и **[Spanner](https://cloud.google.com/spanner){: .tech}** от Google — следующие кандидаты. Firestore — прямой соперник DynamoDB. Spanner — вид, которого здесь не хватает: SQL-база, распределённая по многим машинам.
+    - **[Azure Cosmos DB](https://azure.microsoft.com/products/cosmos-db){: .tech}** — соперник DynamoDB от Microsoft.
+    - **[Azure SQL Database](https://azure.microsoft.com/products/azure-sql/database){: .tech}** — это Microsoft SQL Server как сервис, и он умеет засыпать через 15 минут без работы, как Aurora. SQL Server на своём сервере не проходит: его лицензия требует одобрения Microsoft, прежде чем публиковать результаты бенчмарков.
+    - **[Amazon Keyspaces](https://aws.amazon.com/keyspaces/){: .tech}** — Cassandra как сервис в AWS, с оплатой за запрос.
+    - **[AlloyDB Express](https://docs.cloud.google.com/alloydb/docs/express-overview){: .tech}** от Google — самый близкий соперник Aurora PostgreSQL, но это пока предварительная версия.
+    - **[Google Cloud Storage](https://cloud.google.com/storage){: .tech}** — соперник S3, но в один и тот же объект он принимает примерно одну запись в секунду: наша гонка измерила бы этот предел.
+
+    **[SQLite](https://sqlite.org/){: .tech}** было бы локальным хранилищем, а не облачным. Это место занято: из Java встроенной базой здесь работает [H2](https://h2database.com/){: .tech}, написанная на самой Java, а SQLite ходит в свою нативную библиотеку через JDBC-драйвер.
+
+    Измерение легко повторить и расширить: новое хранилище — ещё один класс рядом с остальными, а workflow запускается на любом GitHub-аккаунте со своим аккаунтом AWS. Каждое облачное хранилище стоит денег на каждом прогоне. Хотите увидеть одно из тех, что проходят, — померяйте сами или попросите нас: с радостью добавим, если облачный счёт этих прогонов оплатит тот, кто просит. Это не реклама, а просто открытая дверь.
 
 ## Литература
 
@@ -188,3 +212,4 @@ $$S(K) = \frac{X(K)}{X(1)}, \qquad E(K) = \frac{S(K)}{K}.$$
 6. [Aurora Serverless v2: scaling to zero ACUs](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html). Amazon Aurora User Guide.
 7. [ANALYZE](https://www.postgresql.org/docs/current/sql-analyze.html). PostgreSQL Documentation.
 8. [Atlas Administration API](https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2) и [Service Accounts](https://www.mongodb.com/docs/atlas/api/service-accounts/generate-oauth2-token/). MongoDB Atlas Documentation.
+9. Условия о публикации бенчмарков: [AWS Service Terms](https://aws.amazon.com/service-terms/) (1.8 о самой AWS, 10.3.1 об Oracle в RDS), [Oracle Cloud Services Agreement](https://www.oracle.com/contracts/docs/cloud_csa_online_v062223_us_eng.pdf) (1.3), [Google Cloud Service Specific Terms](https://cloud.google.com/terms/service-terms) (7), [SQL Server 2022 License Terms](https://microsoft.com/en-us/Useterms/Retail/SQLServer2022/SQLServer2022DeveloperExpressEvaluation/Useterms_Retail_SQLServer2022_SQLServer2022DeveloperExpressEvaluation_English.htm), [Microsoft Product Terms for Online Services](https://www.microsoft.com/licensing/terms/product/ForOnlineServices/all).
