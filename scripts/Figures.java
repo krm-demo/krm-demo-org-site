@@ -810,13 +810,13 @@ public class Figures {
         saveWide("torricelli-construction.svg", w, h, parts);
     }
 
-    /** Why T exists: the circle around ABC′ meets the segment KC, and T sees AC′ and C′B at 60° each. */
+    /** Why T exists: the circle around ABC′ meets the segment C′C, and T sees AC′ and C′B at 60° each. */
     static void torricelliExistence() {
         V a0 = TA, b0 = TB, c0 = TC, d0 = apex(a0, b0, c0), o0 = a0.plus(b0).plus(d0).div(3);
         double r = o0.minus(a0).norm();
         V lo = V.min(List.of(o0.minus(v(r, r)), c0)), hi = V.max(List.of(o0.plus(v(r, r)), c0)), shift = v(30, 30).minus(lo);
         V a = a0.plus(shift), b = b0.plus(shift), c = c0.plus(shift), d = d0.plus(shift), o = o0.plus(shift);
-        V t = meet(a, apex(b, c, a), b, apex(c, a, b)), k = meet(a, b, d, c);
+        V t = meet(a, apex(b, c, a), b, apex(c, a, b));
         int w = (int) (hi.x() - lo.x() + 60), h = (int) (hi.y() - lo.y() + 60);
         List<String> parts = new ArrayList<>();
         parts.add("<circle cx=\"" + f1(o.x()) + "\" cy=\"" + f1(o.y()) + "\" r=\"" + f1(r) + "\" style=\"fill:none;stroke:" + GRID + ";stroke-width:1.5\"/>");
@@ -844,8 +844,6 @@ public class Figures {
         }
         parts.add(dot(d, A, 4, false));
         parts.add(label(d, "C′", g, A, 20));
-        parts.add(dot(k, A, 3.5, false));
-        parts.add(text(k.x() + 13, k.y() + 18, "K", "middle", A, 17, true));
         parts.add(dot(t, B, 5, false));
         parts.add(text(t.x() + 16, t.y() - 10, "T", "middle", B, 18, true));
         saveWide("torricelli-existence.svg", w, h, parts);
