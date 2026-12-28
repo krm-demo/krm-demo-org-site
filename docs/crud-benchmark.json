@@ -19,8 +19,8 @@
     }
   },
   "summary": {
-    "en": "Create, load, update with a version check, search and delete on H2, embedded Postgres, MongoDB and MySQL, Aurora PostgreSQL and MySQL, DynamoDB, MongoDB Atlas, S3 and S3 Express, Firestore and Spanner, on 1 to 256 threads: the latency of one operation, the throughput and the speedup, where parallelism stops helping, a race of pollers for a full table, what it all cost, and two traps of optimistic locking found on the way.",
-    "ru": "Создать, прочитать, обновить с проверкой версии, найти и удалить на H2, встроенных Postgres, MongoDB и MySQL, Aurora PostgreSQL и MySQL, DynamoDB, MongoDB Atlas, S3 и S3 Express, Firestore и Spanner, в 1–256 потоков: латентность одной операции, пропускная способность и ускорение, где параллельность перестаёт помогать, гонка поллеров за полную таблицу, сколько всё это стоило, и две ловушки оптимистичной блокировки, найденные по дороге."
+    "en": "Create, load, update with a version check, search, delete and take from a queue on H2, embedded Postgres, MongoDB and MySQL, Aurora PostgreSQL and MySQL, DynamoDB, MongoDB Atlas, S3 and S3 Express, Firestore and Spanner, on 1 to 256 threads: the latency of one operation, the throughput and the speedup, where parallelism stops helping, how a table serves as a queue with SKIP LOCKED, why the number of trips over the network decides more than the cloud, what it all cost, and two traps of optimistic locking found on the way.",
+    "ru": "Создать, прочитать, обновить с проверкой версии, найти, удалить и забрать из очереди на H2, встроенных Postgres, MongoDB и MySQL, Aurora PostgreSQL и MySQL, DynamoDB, MongoDB Atlas, S3 и S3 Express, Firestore и Spanner, в 1–256 потоков: латентность одной операции, пропускная способность и ускорение, где параллельность перестаёт помогать, как таблица служит очередью со SKIP LOCKED, почему число дорог по сети решает больше, чем облако, сколько всё это стоило, и две ловушки оптимистичной блокировки, найденные по дороге."
   },
   "badge": "bench",
   "search": {
@@ -45,7 +45,7 @@
     }
   },
   "createdAt": "2026-12-04T23:21:00-05:00",
-  "updatedAt": "2026-12-28T09:50:00-05:00",
+  "updatedAt": "2026-12-28T17:06:00-05:00",
   "stats": {
     "lastSeenAt": null,
     "visitors": null,
