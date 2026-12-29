@@ -1553,54 +1553,65 @@ public class Figures {
         return out;
     }
 
-    /** Torricelli point among the classical centres: scalene obtuse, isosceles, equilateral. */
+    /** The mark of a centre: G a dot, I a narrow rhombus, H a square, O a cross. No mark may look like a letter: a ring
+     *  at I would read as the letter O, which is the name of another centre. */
+    static String centerMark(String name, V p, double r) {
+        return switch (name) {
+            case "G" -> dot(p, A, r, false);
+            case "I" -> poly(pts(p.plus(v(0, -1.75 * r)), p.plus(v(1.05 * r, 0)), p.plus(v(0, 1.75 * r)), p.plus(v(-1.05 * r, 0))),
+                A, 1, A, 1.0, null);
+            case "H" -> "<rect x=\"" + f1(p.x() - r) + "\" y=\"" + f1(p.y() - r) + "\" width=\"" + f1(2 * r) + "\" height=\""
+                + f1(2 * r) + "\" style=\"fill:" + A + "\"/>";
+            default -> seg(p.plus(v(-r, -r)), p.plus(v(r, r)), A, 0.55 * r, null)
+                + seg(p.plus(v(-r, r)), p.plus(v(r, -r)), A, 0.55 * r, null);
+        };
+    }
+
+    /** Torricelli point among the classical centres: a big scalene obtuse triangle with the letters and the incircle,
+     *  under it an isosceles and an equilateral one. In the equilateral triangle all five points are one: only T is drawn. */
     static void torricelliCenters() {
-        List<V[]> tris = List.of(new V[] {v(0, 230), v(300, 230), v(95, 120)}, new V[] {v(370, 230), v(510, 230), v(440, 20)},
-            new V[] {v(570, 230), v(760, 230), v(665, 230 - 190 * Math.sqrt(3) / 2)});
-        Map<String, double[]> dv = Map.of("G", new double[] {-1, 0.4}, "I", new double[] {0.2, -1}, "H", new double[] {1, 0},
-            "O", new double[] {1, 0});
+        int w = 640, base = 328, bottom = 608;
+        double k1 = 1.8, k2 = 1.15;
+        V a = v(50, base), b = a.plus(v(300, 0).times(k1)), c = a.plus(v(75, -100).times(k1)), t = torricelliOf(a, b, c);
+        Map<String, V> cs = centers(a, b, c);
         List<String> parts = new ArrayList<>();
-        List<V> all = new ArrayList<>();
-        for (int k = 0; k < tris.size(); k++) {
-            V a = tris.get(k)[0], b = tris.get(k)[1], c = tris.get(k)[2];
-            V t = torricelliOf(a, b, c);
-            Map<String, V> cs = centers(a, b, c);
-            all.addAll(List.of(a, b, c));
-            all.addAll(cs.values());
-            parts.add(poly(pts(a, b, c), INK, 1.8, "none", 1.0, null));
-            if (k == 0) {
-                parts.add(seg(cs.get("H"), cs.get("O"), GRID, 1, "4 4"));
-            }
-            if (k == 1) {
-                parts.add(seg(440, 10, 440, 242, GRID, 1, "4 4"));
-            }
-            for (V x : List.of(a, b, c)) {
-                parts.add(seg(t, x, B, 1.6, null));
-            }
-            for (var e : cs.entrySet()) {
-                V p = e.getValue();
-                parts.add(switch (e.getKey()) {
-                    case "G" -> dot(p, A, 3.5, false);
-                    case "I" -> dot(p, A, 4, true);
-                    case "H" -> "<rect x=\"" + f1(p.x() - 3.5) + "\" y=\"" + f1(p.y() - 3.5) + "\" width=\"7\" height=\"7\" style=\"fill:" + A + "\"/>";
-                    default -> seg(p.x() - 4, p.y() - 4, p.x() + 4, p.y() + 4, A, 2, null) + seg(p.x() - 4, p.y() + 4, p.x() + 4, p.y() - 4, A, 2, null);
-                });
-                if (k == 0) {
-                    double[] d = dv.get(e.getKey());
-                    parts.add(text(p.x() + 14 * d[0], p.y() + 14 * d[1] + 5, e.getKey(), "middle", A, 14, true));
-                }
-            }
-            parts.add(dot(t, B, 4.5, false));
-            if (k == 0) {
-                parts.add(text(t.x() - 4, t.y() + 22, "T", "middle", B, 15, true));
-            }
+        parts.add("<circle cx=\"" + f1(cs.get("I").x()) + "\" cy=\"" + f1(cs.get("I").y()) + "\" r=\"" + f1(base - cs.get("I").y())
+            + "\" style=\"fill:" + A + ";fill-opacity:0.08;stroke:" + A + ";stroke-opacity:0.6;stroke-width:1.3\"/>");
+        parts.add(seg(cs.get("H"), cs.get("O"), INK, 1.2, "6 5"));
+        parts.add(poly(pts(a, b, c), INK, 2.4, "none", 1.0, null));
+        for (V x : List.of(a, b, c)) {
+            parts.add(seg(t, x, B, 2.2, null));
         }
-        V lo = V.min(all).minus(v(25, 25)), hi = V.max(all).plus(v(25, 25));
-        List<String> wrapped = new ArrayList<>();
-        wrapped.add("<g transform=\"translate(" + f1(-lo.x()) + "," + f1(-lo.y()) + ")\">");
-        wrapped.addAll(parts);
-        wrapped.add("</g>");
-        save("torricelli-centers.svg", (int) (hi.x() - lo.x()), (int) (hi.y() - lo.y()), wrapped);
+        cs.forEach((name, p) -> parts.add(centerMark(name, p, 6)));
+        parts.add(dot(t, B, 7.5, false));
+        V g = cs.get("G"), i = cs.get("I"), h = cs.get("H"), o = cs.get("O");
+        parts.addAll(latex(List.of(
+            tex(t.x() + 12, t.y() - 6, "T", 27, "start", B),
+            tex(i.x() - 14, i.y() + 9, "I", 27, "end", A),
+            tex(g.x() - 4, g.y() + 27, "G", 27, "end", A),
+            tex(h.x() + 15, h.y() + 9, "H", 27, "start", A),
+            tex(o.x() + 15, o.y() + 9, "O", 27, "start", A),
+            tex(a.x() - 9, a.y() + 8, "A", 23, "end", INK),
+            tex(b.x() + 9, b.y() + 8, "B", 23, "start", INK),
+            tex(c.x() - 10, c.y() - 4, "C", 23, "end", INK))));
+
+        V a2 = v(65, bottom), b2 = a2.plus(v(140, 0).times(k2)), c2 = a2.plus(v(70, -210).times(k2)), t2 = torricelliOf(a2, b2, c2);
+        parts.add(seg(c2.x(), c2.y() - 12, c2.x(), bottom + 12, INK, 1, "4 4"));
+        parts.add(poly(pts(a2, b2, c2), INK, 2, "none", 1.0, null));
+        for (V x : List.of(a2, b2, c2)) {
+            parts.add(seg(t2, x, B, 1.8, null));
+        }
+        centers(a2, b2, c2).forEach((name, p) -> parts.add(centerMark(name, p, 3.4)));
+        parts.add(dot(t2, B, 4.3, false));
+
+        V a3 = v(371, bottom), b3 = a3.plus(v(190, 0).times(k2)), c3 = a3.plus(v(95, -95 * Math.sqrt(3)).times(k2));
+        V t3 = torricelliOf(a3, b3, c3);
+        parts.add(poly(pts(a3, b3, c3), INK, 2, "none", 1.0, null));
+        for (V x : List.of(a3, b3, c3)) {
+            parts.add(seg(t3, x, B, 1.8, null));
+        }
+        parts.add(dot(t3, B, 5.5, false));
+        save("torricelli-centers.svg", w, bottom + 16, parts);
     }
 
     /** Four networks for the corners of a square: three sides, the cross, and the two Steiner trees. */
