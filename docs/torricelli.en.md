@@ -397,7 +397,7 @@ The orange lines are the tunnels. Imagine a lamp at the centre of the Earth: the
 
 The tube through the poles is the Earth's axis. The half-disc that rests on it is the plane of the zero meridian. Five cables start where the meridian crosses the equator, the tropics and the polar circles. They are fixed to the tube at five points, and the points and the cables show that it turns.
 
-We look from the Sun, and one turn is one day, 12 April. On that day in 1961 Yuri Gagarin was the first to go round the Earth, though on the outside. The same network on the equinoxes and solstices is in the [gallery of core-utils](https://krm-demo.github.io/core-utils/main/gallery/index.html#tunnels).
+We look from the Sun, and one turn is one day, 12 April. On that day in 1961 Yuri Gagarin was the first to go round the Earth, though on the outside. The same network on the equinoxes and solstices is in the [gallery of core-utils](https://krm-demo.github.io/core-utils/main/gallery/index.html#tunnels). On a [page of its own](https://krm-demo.org/projects/torricelli/steiner3d.html#en) you can turn this globe yourself.
 
 - **The length** of the whole network is $43\,434$ km, a little more than the equator. Digging only from city to city, without junctions, takes at least $46\,639$ km. Six junctions save $7\,\%$, more than three thousand kilometres.
 - **The longest tunnel** runs from Sydney to a junction under the Pacific: $5\,056$ km.
