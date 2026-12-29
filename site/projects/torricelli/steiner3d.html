@@ -9,7 +9,8 @@
 <script src="../../kit/v1/head.js"></script>
 <style>
 /* Two turning drawings for docs/torricelli.*.md §10 and §11: the shortest network of a cube's corners, and of ten cities by
-   straight tunnels inside the Earth. No libraries: a 2D canvas each. The networks and the coastline come from
+   straight tunnels inside the Earth. No libraries: a 2D canvas each. The globe shows what the figure of §11 shows, drawn by
+   CuGlobe of core-utils: the axis, the zero meridian, the shadows, the shafts; change the two together. The networks and the coastline come from
    steiner-data.js (scripts/steiner_networks.js). Language from #ru / #en. In the article each one is an iframe:
    ?embed hides everything but the drawing, &fig=cube|earth chooses it; the colours then follow the article's skin. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#14181f);--ink:light-dark(#18212c,#dfe5ee);--mute:light-dark(#5d6878,#97a3b6);--rule:light-dark(#d6dde7,#303a49);--a:light-dark(#1456b8,#8fc1ff);--b:light-dark(#c2410c,#ffb27a)}
@@ -23,6 +24,7 @@ canvas{display:block;width:100%;aspect-ratio:1/1;cursor:grab;touch-action:pan-y;
 canvas:active{cursor:grabbing}
 canvas:focus-visible,button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
 figcaption{font-size:15px;color:var(--mute);margin-top:8px}
+figcaption p{margin:0 0 .5em}
 .bar{position:absolute;right:0;top:0;display:flex;gap:6px}
 button{font:inherit;font-size:14px;min-width:40px;height:40px;padding:0 11px;border-radius:9px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
 .embed .krm-head,.embed figcaption{display:none}
@@ -36,7 +38,7 @@ button{font:inherit;font-size:14px;min-width:40px;height:40px;padding:0 11px;bor
 <header class="krm-head"><div class="krm-head-row"><span class="krm-brand"><a class="krm-br" href="https://krm-demo.org/" aria-label="krm-demo.org">[(</a><a class="krm-name" href="../../">krm-demo</a><span class="krm-sep" aria-hidden="true">/</span><a class="krm-page" href="./steiner3d.html" data-t="title">Кратчайшие сети в пространстве</a><a class="krm-br" href="https://krm-demo.org/" aria-hidden="true" tabindex="-1">)]</a></span><a class="krm-aside" id="back" href="../../torricelli.ru.html#s10" data-t="back">← К статье</a></div></header>
 <div class="wrap">
 <figure id="cube"><canvas tabindex="0" role="img"></canvas><div class="bar"><button type="button" id="next"></button><button type="button" class="play"></button></div><figcaption data-t="cubeCap"></figcaption></figure>
-<figure id="earth"><canvas tabindex="0" role="img"></canvas><div class="bar"><button type="button" class="play"></button></div><figcaption data-t="earthCap"></figcaption></figure>
+<figure id="earth"><canvas tabindex="0" role="img"></canvas><div class="bar"><button type="button" class="play"></button></div><figcaption><p data-t="earthCap"></p><p data-t="earthLamp"></p><p data-t="earthAxis"></p></figcaption></figure>
 </div>
 <script src="steiner-data.js"></script>
 <script>
@@ -44,12 +46,16 @@ const TEXT={
  ru:{title:'Кратчайшие сети в пространстве',back:'← К статье',play:'Вращать',pause:'Остановить',next:'Сеть',nextTitle:'Следующая из 12 кратчайших сетей',
   cube:'Вращающийся прозрачный куб и кратчайшая сеть, соединяющая его вершины',earth:'Вращающийся полупрозрачный глобус и сеть прямых тоннелей между десятью городами',
   cubeCap:'Кратчайшая сеть для вершин куба со стороной 1: длина 1 + 3√3 ≈ 6,196, шесть развилок. Таких сетей 12. Куб можно поворачивать мышью, пальцем или стрелками.',
-  earthCap:'Кратчайшая сеть прямых тоннелей между десятью городами: 43 434 км, шесть развилок по 120°. Штрих вместе с просветом — 500 км: чем короче он на экране, тем круче тоннель направлен к вам или от вас. Пунктирный круг — ядро Земли. Глобус можно поворачивать мышью, пальцем или стрелками.',
+  earthCap:'Кратчайшая сеть прямых тоннелей между десятью городами: 43 434 км, шесть развилок по 120°. Штрих вместе с просветом — 500 км: чем короче он на экране, тем круче тоннель направлен к вам или от вас. Глобус можно поворачивать мышью, пальцем или стрелками.',
+  earthLamp:'Представьте в центре Земли лампу. Дуги на поверхности — тени тоннелей, тонкие линии — вентиляционные шахты, прорытые из тоннеля строго вверх. Шар вокруг лампы — ядро Земли. Пунктирные круги — тропики и полярные круги.',
+  earthAxis:'Труба, проходящая сквозь глобус через полюсы, — земная ось. Полукруг, который опирается на неё, — плоскость нулевого меридиана. Там, где меридиан пересекает экватор, тропики и полярные круги, начинаются пять тросиков. Они закреплены на трубе в пяти точках: по ним видно, как она вращается.',
   oceans:['Тихий океан','Атлантический океан','Индийский океан','Северный Ледовитый океан','Южный океан']},
  en:{title:'Shortest networks in space',back:'← Back to the article',play:'Turn',pause:'Stop',next:'Network',nextTitle:'The next of the 12 shortest networks',
   cube:'A turning transparent cube and the shortest network joining its corners',earth:'A turning translucent globe and the network of straight tunnels between ten cities',
   cubeCap:'The shortest network for the corners of a cube with side 1: length 1 + 3√3 ≈ 6.196, six junctions. There are 12 such networks. Turn the cube with the mouse, a finger or the arrow keys.',
-  earthCap:'The shortest network of straight tunnels between ten cities: 43,434 km, six junctions at 120°. A dash with its gap is 500 km: the shorter it looks, the more steeply the tunnel points towards you or away. The dashed circle is the Earth’s core. Turn the globe with the mouse, a finger or the arrow keys.',
+  earthCap:'The shortest network of straight tunnels between ten cities: 43,434 km, six junctions at 120°. A dash with its gap is 500 km: the shorter it looks, the more steeply the tunnel points towards you or away. Turn the globe with the mouse, a finger or the arrow keys.',
+  earthLamp:'Imagine a lamp at the centre of the Earth. The arcs on the surface are the shadows of the tunnels, and the thin lines are ventilation shafts dug from a tunnel straight up. The ball around the lamp is the Earth’s core. The dashed circles are the tropics and the polar circles.',
+  earthAxis:'The tube through the poles is the Earth’s axis. The half-disc that rests on it is the plane of the zero meridian. Five cables start where the meridian crosses the equator, the tropics and the polar circles. They are fixed to the tube at five points, which show how it turns.',
   oceans:['Pacific Ocean','Atlantic Ocean','Indian Ocean','Arctic Ocean','Southern Ocean']}};
 const query=new URLSearchParams(location.search),embed=query.has('embed'),root=document.documentElement;
 if(embed)root.classList.add('embed');
@@ -66,6 +72,7 @@ function readColours(){
   probe.remove();
   colours.dark=colours.bg[0]+colours.bg[1]+colours.bg[2]<380;
   colours.sea=colours.dark?[70,140,215]:[60,135,205];colours.land=colours.dark?[120,165,115]:[105,140,85];
+  colours.zero=colours.dark?[214,140,240]:[142,36,170];colours.shaft=colours.dark?[240,205,90]:[224,138,0];colours.shadow=colours.dark?[0,0,0]:[18,48,74];
 }
 const rgba=(c,a)=>`rgba(${c[0]},${c[1]},${c[2]},${a})`;
 const mix=(p,q,k)=>p.map((x,i)=>x+(q[i]-x)*k);
@@ -101,21 +108,23 @@ class Turning{
 }
 const apply=(m,p)=>m.map(r=>r[0]*p[0]+r[1]*p[1]+r[2]*p[2]);
 
-/** The roads of a network, far pieces first, thinner and paler with depth. Each is a pale tube with dashes; a dash and
-    its gap are `step` long in space, so on the screen they get shorter where a road points towards the reader or away. */
-function drawNetwork(ctx,pts,edges,at,width,depth,step){
+/** The roads of a network in pieces, thinner and paler with depth. Each is a pale tube with dashes; a dash and its gap
+    are `step` long in space, so on the screen they get shorter where a road points towards the reader or away.
+    A piece knows its ends p and q, its depth z and how to paint itself; the far ones have to be painted first. */
+function roadPieces(ctx,pts,edges,at,width,depth,step){
   const parts=[];
+  const paint=({z,p,q,dash})=>{const k=Math.max(0,Math.min(1,(z/depth+1)/2)),A=at(p),B=at(q);
+    ctx.lineCap='butt';ctx.lineWidth=width*(.6+.6*k);ctx.strokeStyle=rgba(mix(colours.bg,colours.b,dash?.55+.45*k:.2+.18*k),1);
+    ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.stroke()};
   for(const[a,b]of edges){
     const len=Math.hypot(...pts[a].map((x,c)=>pts[b][c]-x)),u=d=>pts[a].map((x,c)=>x+(pts[b][c]-x)*d/len);
-    const add=(from,to,dash)=>{if(to-from>1e-6){const p=u(from),q=u(to);parts.push({z:(p[2]+q[2])/2+(dash?1e-4:0),p,q,dash})}};
+    const add=(from,to,dash)=>{if(to-from>1e-6){const p=u(from),q=u(to);parts.push({z:(p[2]+q[2])/2+(dash?1e-4:0),p,q,dash,paint})}};
     for(let d=(len%step)/2-step;d<len;d+=step){add(Math.max(0,d-step*.02),Math.min(len,d+step*1.02),false);add(Math.max(0,d+step*.2),Math.min(len,d+step*.8),true)}
   }
-  parts.sort((x,y)=>x.z-y.z);ctx.lineCap='butt';
-  for(const{z,p,q,dash}of parts){const k=Math.max(0,Math.min(1,(z/depth+1)/2)),A=at(p),B=at(q);
-    ctx.lineWidth=width*(.6+.6*k);ctx.strokeStyle=rgba(mix(colours.bg,colours.b,dash?.55+.45*k:.2+.18*k),1);
-    ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.stroke()}
+  return parts;
 }
-function ball(ctx,p,r,fill,ring){ctx.beginPath();ctx.arc(p[0],p[1],r,0,7);ctx.fillStyle=fill;ctx.fill();if(ring){ctx.lineWidth=1.5;ctx.strokeStyle=ring;ctx.stroke()}}
+const farFirst=parts=>parts.sort((x,y)=>x.z-y.z).forEach(x=>x.paint(x));
+function ball(ctx,p,r,fill,ring,width=1.5){ctx.beginPath();ctx.arc(p[0],p[1],r,0,7);ctx.fillStyle=fill;ctx.fill();if(ring){ctx.lineWidth=width;ctx.strokeStyle=ring;ctx.stroke()}}
 
 // ---- The cube
 let which=0;
@@ -133,7 +142,7 @@ const cube=new Turning('cube',-.31,.31,(ctx,w,h,m)=>{
   const paint=front=>{for(const f of FACES)if(side(f)>0===front){path(f);ctx.fillStyle=rgba(colours.a,front?.035:.05);ctx.fill()}
     ctx.lineWidth=1.2;ctx.setLineDash(front?[]:[4,4]);ctx.strokeStyle=rgba(colours.mute,front?.75:.55);edges.filter(e=>e.includes(back)!==front).forEach(line);ctx.setLineDash([])};
   paint(false);
-  drawNetwork(ctx,pts,net.edges,at,size*.017,.87,.08);
+  farFirst(roadPieces(ctx,pts,net.edges,at,size*.017,.87,.08));
   pts.map((p,i)=>[p,i]).sort((a,b)=>a[0][2]-b[0][2]).forEach(([p,i])=>i<8?ball(ctx,at(p),size*.014,rgba(colours.ink,1),rgba(colours.bg,1)):ball(ctx,at(p),size*.016,rgba(colours.b,1),rgba(colours.bg,1)));
   paint(true);
 });
@@ -149,8 +158,28 @@ const mask=(()=>{const cv=document.createElement('canvas');cv.width=TW;cv.height
   x.fill('evenodd');const d=x.getImageData(0,0,TW,TH).data,out=new Uint8Array(TW*TH);for(let i=0;i<out.length;i++)out[i]=d[i*4+3];return out})();
 const onSphere=(lon,lat)=>{const a=lat*Math.PI/180,o=lon*Math.PI/180;return[Math.cos(a)*Math.cos(o),Math.cos(a)*Math.sin(o),Math.sin(a)]};
 const coast=STEINER.land.map(r=>{const o=[];for(let i=0;i<r.length;i+=2)o.push(r[i+1]<=-899||Math.abs(r[i])>=1799?null:onSphere(r[i]/10,r[i+1]/10));return o});
-const grid=[];for(let l=-60;l<=60;l+=30)grid.push(Array.from({length:91},(_,i)=>onSphere(i*4,l)));for(let l=0;l<360;l+=30)grid.push(Array.from({length:46},(_,i)=>onSphere(l,i*4-90)));
-const OCEANS=[[-150,5],[-32,28],[78,-18],[0,88],[20,-60]].map(p=>onSphere(...p));
+/** The parallels and the meridians every `step` degrees, but not the equator; the meridians stop at the holes of the axis. */
+const graticule=step=>{const o=[];for(let l=step-90;l<90;l+=step)if(l)o.push(Array.from({length:91},(_,i)=>onSphere(i*4,l)));for(let l=0;l<360;l+=step)o.push(Array.from({length:59},(_,i)=>onSphere(l,i*3-87)));return o};
+const grids=[graticule(30),graticule(15)];
+const equator=[Array.from({length:121},(_,i)=>onSphere(i*3,0))];
+// all these dashes lie on the Earth: they turn with it and do not run along their lines
+const MARKS=[-66.56,-23.44,0,23.44,66.56];
+const circles=MARKS.filter(l=>l).flatMap(l=>{const n=Math.abs(l)>50?36:72,d=360/n;return Array.from({length:n},(_,i)=>[0,.3,.6].map(k=>onSphere((i+k)*d,l)))});
+const zeroLine=Array.from({length:28},(_,i)=>[1.4,3,4.6].map(k=>onSphere(0,i*6-84+k)));
+const zeroDisc=Array.from({length:61},(_,i)=>onSphere(0,i*3-90)),knots=MARKS.map(l=>onSphere(0,l));
+/** The axis is a tube: its radius, that of a point on it, how far it goes from the centre, the hole around it at a pole. */
+const TUBE=.012,POINT=.0068,AXIS=1.12,OUT=Math.sqrt(1-TUBE*TUBE),HOLE=1.7*Math.PI/180;
+/** The shadows of the tunnels on the surface from a lamp at the centre, and shafts from a tunnel straight up, every 3 degrees. */
+const shadows=[],shafts=[];
+for(const[i,j]of STEINER.earth.edges){
+  const a=STEINER.earth.pts[i],b=STEINER.earth.pts[j],ra=Math.hypot(...a),rb=Math.hypot(...b),angle=Math.acos(Math.min(1,(a[0]*b[0]+a[1]*b[1]+a[2]*b[2])/ra/rb));
+  // the ray at the share k of the angle: its direction, and where it meets the tunnel
+  const ray=k=>{const A=Math.sin(angle*(1-k)),B=Math.sin(angle*k),up=a.map((x,c)=>(x/ra*A+b[c]/rb*B)/Math.sin(angle));return[up,ra*rb*Math.sin(angle)/(ra*B+rb*A)]};
+  const n=Math.max(1,Math.round(angle*60/Math.PI)),fine=Math.max(2,Math.ceil(angle*90/Math.PI));
+  shadows.push(Array.from({length:fine+1},(_,k)=>ray(k/fine)[0]));
+  for(let k=0;k<=n;k++){const[up,r]=ray(k/n);if(1-r>.004)shafts.push([up.map(x=>x*r),up])}
+}
+const OCEANS=[[-150,5],[-48,27],[78,-18],[-165,79],[20,-60]].map(p=>onSphere(...p));
 const layers=[0,1].map(()=>document.createElement('canvas'));
 /** Sea and land of the far half and of the near half, pixel by pixel. */
 function paintHalves(m,N){
@@ -163,26 +192,77 @@ function paintHalves(m,N){
       D[o]=c[0]*lit;D[o+1]=c[1]*lit;D[o+2]=c[2]*lit;D[o+3]=255*edge*(alpha[s][g]+(s?.22*(1-z)*(1-z):0))}}
   im.forEach((d,s)=>layers[s].getContext('2d').putImageData(d,0,0));
 }
-const earth=new Turning('earth',-1.6,.45,(ctx,w,h,m)=>{
-  const size=Math.min(w,h),r=size*.44,cx=w/2,cy=h/2,at=p=>[cx+p[0]*r,cy-p[1]*r],net=STEINER.earth,n=net.cities.length;
+/** The axis from height h to height H, both from the centre along it: the light comes from the left. It is upright on the picture. */
+function tube(ctx,m,at,h,H){
+  const C=m[1][2],S=m[2][2],edge=(y,from,to)=>{for(let i=0;i<=8;i++){const a=(from+(to-from)*i/8)*Math.PI/2;ctx.lineTo(...at([TUBE*Math.sin(a),y*C-TUBE*S*Math.cos(a)]))}};
+  const g=ctx.createLinearGradient(at([-TUBE,0])[0],0,at([TUBE,0])[0],0);
+  for(const[k,c]of[[0,[176,190,201]],[.3,[255,255,255]],[.55,[214,224,231]],[1,[104,124,141]]])g.addColorStop(k,rgba(c,1));
+  ctx.beginPath();edge(h,-1,1);edge(H,1,-1);ctx.closePath();ctx.fillStyle=g;ctx.fill();
+  ctx.lineWidth=.8;ctx.lineJoin='round';ctx.strokeStyle=rgba(colours.dark?[8,14,22]:[18,48,74],.8);ctx.stroke();
+}
+// over the Atlantic at the start, as in the figure of §11: there the plane of the zero meridian is open, not edge-on
+const earth=new Turning('earth',-1.22,.436,(ctx,w,h,m)=>{
+  const size=Math.min(w,h),r=size*.44,cx=w/2,cy=h/2,at=p=>[cx+p[0]*r,cy-p[1]*r],net=STEINER.earth,n=net.cities.length,px=size/480;
   paintHalves(m,Math.min(320,Math.round(r*2)));
   const lines=(sets,front,style,lw)=>{ctx.beginPath();for(const s of sets){let pen=false;for(const p of s){if(!p){pen=false;continue}const q=apply(m,p);if(q[2]>0!==front){pen=false;continue}const a=at(q);pen?ctx.lineTo(...a):ctx.moveTo(...a);pen=true}}
-    ctx.lineWidth=lw;ctx.strokeStyle=style;ctx.lineJoin='round';ctx.stroke()};
-  const half=s=>{ctx.drawImage(layers[s],cx-r,cy-r,2*r,2*r);lines(grid,!!s,rgba(colours.sea,s?.22:.12),.8);lines(coast,!!s,rgba(mix(colours.land,colours.ink,.35),s?.75:.22),s?1.1:.8)};
-  half(0);
-  ctx.beginPath();ctx.arc(cx,cy,r*3480/6371,0,7);ctx.fillStyle=rgba(colours.b,.05);ctx.fill();ctx.setLineDash([3,5]);ctx.lineWidth=1;ctx.strokeStyle=rgba(colours.mute,.7);ctx.stroke();ctx.setLineDash([]);
-  const pts=net.pts.map(p=>apply(m,p));
+    ctx.lineWidth=lw;ctx.strokeStyle=style;ctx.lineJoin='round';ctx.lineCap='butt';ctx.stroke()};
+  const C=m[1][2],S=m[2][2],zero=apply(m,[1,0,0]),east=apply(m,[0,1,0]),line=mix(colours.sea,colours.ink,.25);
+  const pts=net.pts.map(p=>apply(m,p)),marks=knots.map(p=>apply(m,p));
+  /** What lies on the surface, on one side of the horizon: the coast, the grid, the circles, the shadows, the zero meridian. */
+  const surface=s=>{const f=!!s;
+    lines(grids[size>=520?1:0],f,rgba(colours.sea,s?.22:.12),.8);lines(coast,f,rgba(mix(colours.land,colours.ink,.35),s?.75:.22),s?1.1:.8);
+    lines(equator,f,rgba(line,s?.7:.25),s?1.3:.9);lines(circles,f,rgba(line,s?.85:.3),s?1.3:1);
+    lines(shadows,f,rgba(colours.shadow,s?.6:.3),Math.max(s?1.8:1.3,(s?2.4:1.8)*px));
+    lines(zeroLine,f,rgba(colours.zero,s?.7:.3),Math.max(1,(s?1.6:1.1)*px));
+    marks.forEach(p=>{if(p[2]>0===f)ball(ctx,at(p),(s?2.2:1.6)*Math.max(1,px),rgba(colours.zero,s?1:.5),s&&rgba(colours.bg,1),.8)})};
+  /** The ends of the axis outside the Earth, on our side or behind it, and the holes they come out of. */
+  const ends=near=>{for(const pole of[-1,1]){
+    if(pole*S>=0!==near)continue;
+    const e=(height,rad)=>{ctx.beginPath();ctx.ellipse(...at([0,pole*height*C]),r*rad,r*rad*Math.abs(S),0,0,7)};
+    e(Math.cos(HOLE),Math.sin(HOLE));ctx.fillStyle=rgba(colours.shadow,near?.5:.25);ctx.fill();ctx.lineWidth=1;ctx.strokeStyle=rgba(line,near?.9:.4);ctx.stroke();
+    tube(ctx,m,at,pole*OUT,pole*AXIS);
+    if(pole*S>1e-6){e(AXIS,TUBE);ctx.fillStyle=rgba([223,232,238],1);ctx.fill();ctx.lineWidth=.8;ctx.strokeStyle=rgba([18,48,74],.8);ctx.stroke();e(AXIS,TUBE*.62);ctx.fillStyle=rgba([18,48,74],1);ctx.fill()}}};
+  ends(false);
+  ctx.drawImage(layers[0],cx-r,cy-r,2*r,2*r);surface(0);
+  ctx.beginPath();ctx.arc(cx,cy,r*3480/6371,0,7);ctx.fillStyle=rgba(colours.b,.07);ctx.fill();ctx.lineWidth=1;ctx.strokeStyle=rgba(colours.mute,.35);ctx.stroke();
   const font=(px,extra='')=>`${extra}${px}px system-ui,-apple-system,"Segoe UI",sans-serif`;
-  half(1);
+  const town=([p])=>{const near=Math.max(0,Math.min(1,(p[2]+.25)/.5));ball(ctx,at(p),size*.0095,rgba(mix(mix(colours.ink,colours.bg,.5),colours.ink,near),1),rgba(colours.bg,1))};
+  const towns=pts.slice(0,n).map((p,i)=>[p,i]).sort((a,b)=>b[0][2]-a[0][2]);
+  towns.filter(([p])=>p[2]<0).forEach(town);
+  ctx.drawImage(layers[1],cx-r,cy-r,2*r,2*r);
   ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=font(Math.max(10,size*.021),'italic ');
   OCEANS.forEach((p,i)=>{const q=apply(m,p);if(q[2]<.45)return;const[x,y]=at(q);ctx.fillStyle=rgba(mix(colours.sea,colours.ink,.45),Math.min(1,(q[2]-.45)*3)*.8);t.oceans[i].split(/ (?=\S+$)/).forEach((s,j,a)=>ctx.fillText(s,x,y+(j-(a.length-1)/2)*size*.025))});
-  drawNetwork(ctx,pts,net.edges,at,size*.012,1,500/6371);
-  for(let i=n;i<pts.length;i++)ball(ctx,at(pts[i]),size*.0105,rgba(colours.b,1),rgba(colours.bg,1));
-  ctx.textAlign='left';ctx.font=font(Math.max(12,size*.027),'600 ');ctx.lineJoin='round';
-  pts.slice(0,n).map((p,i)=>[p,i]).sort((a,b)=>a[0][2]-b[0][2]).forEach(([p,i])=>{const near=Math.max(0,Math.min(1,(p[2]+.25)/.5)),a=.3+.7*near,q=at(p),name=net.cities[i][lang],tw=ctx.measureText(name).width;
-    ball(ctx,q,size*.0095,rgba(mix(mix(colours.ink,colours.bg,.5),colours.ink,near),1),rgba(colours.bg,1));
-    let x=q[0]+size*.018,y=q[1]-size*.012;if(p[0]<0&&x-size*.036-tw>2||x+tw>w-2)x=q[0]-size*.018-tw;
-    ctx.lineWidth=3.5;ctx.strokeStyle=rgba(colours.bg,.75*a);ctx.strokeText(name,x,y);ctx.fillStyle=rgba(colours.ink,a);ctx.fillText(name,x,y)});
+
+  // Inside the Earth, far things first. The plane of the zero meridian cuts the tunnels, and the axis lies in it. So a piece
+  // is painted in one of four steps: behind the axis (0, 1) or in front of it (2, 3), and in each pair first what is on the
+  // far side of the plane. The half-disc comes after step 0 or after step 2, the axis after step 1.
+  const steps=[[],[],[],[]];
+  const put=x=>{const{p,q}=x,dot=(p[0]+q[0])*east[0]+(p[1]+q[1])*east[1]+(p[2]+q[2])*east[2],near=dot*(east[2]<0?-1:1)>0;let front=near;
+    if(p[0]*q[0]<=0||Math.min(Math.abs(p[0]),Math.abs(q[0]))<2*TUBE){   // over or under the axis: only their depths decide
+      const k=p[0]*q[0]<0?p[0]/(p[0]-q[0]):Math.abs(p[0])<Math.abs(q[0])?0:1;front=p[2]+(q[2]-p[2])*k>(p[1]+(q[1]-p[1])*k)*S/C}
+    steps[(front?2:0)+(near?1:0)].push(x)};
+  roadPieces(ctx,pts,net.edges,at,size*.012,1,500/6371).forEach(put);
+  const shaft=({p,q})=>{const f=q[2]>=0;ctx.lineCap='butt';ctx.lineWidth=Math.max(.9,(f?1.3:1)*px);ctx.strokeStyle=rgba(colours.shaft,f?.85:.4);ctx.beginPath();ctx.moveTo(...at(p));ctx.lineTo(...at(q));ctx.stroke()};
+  for(const s of shafts){const p=apply(m,s[0]),q=apply(m,s[1]);put({p,q,z:(p[2]+q[2])/2-.03,paint:shaft})}
+  for(let i=n;i<pts.length;i++)put({p:pts[i],q:pts[i],z:pts[i][2]+.05,paint:({p})=>ball(ctx,at(p),size*.0105,rgba(colours.b,1),rgba(colours.bg,1))});
+  const plane=()=>{ctx.beginPath();zeroDisc.forEach((p,i)=>ctx[i?'lineTo':'moveTo'](...at(apply(m,p))));ctx.closePath();ctx.fillStyle=rgba(colours.zero,colours.dark?.14:.09);ctx.fill();
+    ctx.beginPath();marks.forEach((q,i)=>{const h=Math.sin(MARKS[i]*Math.PI/180);ctx.moveTo(...at([TUBE*zero[0],h*C+TUBE*zero[1]]));ctx.lineTo(...at(q))});ctx.lineWidth=Math.max(.9,px);ctx.strokeStyle=rgba(colours.zero,.75);ctx.stroke()};
+  steps.forEach((parts,i)=>{farFirst(parts);
+    if(i===(zero[2]>0?2:0))plane();
+    if(i===1){ctx.globalAlpha=.72;tube(ctx,m,at,-OUT,OUT);ctx.globalAlpha=1;
+      ball(ctx,at([0,0]),size*.021,rgba([255,201,51],.4));ball(ctx,at([0,0]),size*.0095,rgba([255,179,0],1),rgba([255,255,255],1),1);
+      const turn=zero[2]/C;if(turn>.06){ctx.fillStyle=rgba([142,36,170],1);const R=r*Math.max(POINT,1.1/r);for(const l of MARKS){ctx.beginPath();ctx.ellipse(...at([TUBE*zero[0],Math.sin(l*Math.PI/180)*C-TUBE*S*turn]),R*Math.min(1,turn),R*Math.max(C,.4),0,0,7);ctx.fill()}}}});
+  surface(1);
+  ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.lineWidth=1;ctx.strokeStyle=rgba(line,.55);ctx.stroke();
+  ends(true);
+
+  // the towns on our side and the names: the nearest first; a name that would cover another one moves around its dot, or is left out
+  towns.filter(([p])=>p[2]>=0).reverse().forEach(town);
+  const high=Math.max(12,size*.027),taken=[];ctx.textAlign='left';ctx.font=font(high,'600 ');ctx.lineJoin='round';
+  for(const[p,i]of towns){const near=Math.max(0,Math.min(1,(p[2]+.25)/.5)),a=.3+.7*near,q=at(p),name=net.cities[i][lang],tw=ctx.measureText(name).width;
+    const right=q[0]+size*.018,left=right-size*.036-tw,sides=[right,left].filter(x=>x>2&&x+tw<w-2);if(p[0]<0)sides.reverse();
+    const spot=[-.012,.03,-.04].flatMap(d=>sides.map(x=>[x,q[1]+size*d])).find(([x,y])=>taken.every(b=>x>b[1]||x+tw<b[0]||Math.abs(y-b[2])>high));if(!spot)continue;
+    const[x,y]=spot;taken.push([x,x+tw,y]);ctx.lineWidth=3.5;ctx.strokeStyle=rgba(colours.bg,.75*a);ctx.strokeText(name,x,y);ctx.fillStyle=rgba(colours.ink,a);ctx.fillText(name,x,y)}
 });
 
 function setLang(){const h=location.hash.slice(1);lang=TEXT[h]?h:(document.cookie.match(/(?:^|; )lang=(en|ru)(?:;|$)/)||[])[1]||((navigator.language||'').startsWith('ru')?'ru':'en');t=TEXT[lang];root.lang=lang;document.title=t.title;
