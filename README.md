@@ -91,7 +91,8 @@ Sources of https://krm-demo.org.
 - `site/projects/<name>/` — scripts, styles and pictures of an interactive project page `site/<name>.<lang>.html` (hand-written, listed through
   its profile `docs/<name>.json` like an article). None at the moment; `site/projects/torricelli/demo.html` is not a project
   of its own but the interactive drawing of the article `docs/torricelli.<lang>.md` (language from `#ru` / `#en`), linked from its text.
-  `steiner3d.html` beside it is linked from §10 and §11: a cube and the Earth with the shortest networks inside, to turn by hand. The article
+  `steiner3d.html` beside it is linked from §10: a cube and the Earth with the shortest networks inside, to turn by hand. Its globe
+  shows what `-earth.svg` shows (the axis, the zero meridian, the shadows, the shafts): change the two together. The article
   itself shows `docs/figures/torricelli-cube.svg`, `-cubes.svg` and `-earth.svg`, drawn by `CubeNetwork.java` and
   `GlobeTunnels.java` of core-utils (`examples/jbang`). The networks and the coastline are in `steiner-data.js`, computed by
   `scripts/steiner_networks.js` (plain Node, run by hand; the commands are at its top).
