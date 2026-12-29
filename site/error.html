@@ -13,7 +13,13 @@
         main { max-width: 40rem; margin: 3rem auto; padding: 0 1.25rem; }
         a { color: #1456b8; text-decoration: none; }
         a:hover { color: #0a3476; }
-        @media (prefers-color-scheme: dark) { body { background: #14181f; color: #dfe5ee; } a { color: #8fc1ff; } }
+        /* the chosen skin (head.js), without it the system's setting */
+        [data-skin="dark"] body { background: #14181f; color: #dfe5ee; }
+        [data-skin="dark"] main a { color: #8fc1ff; }
+        @media (prefers-color-scheme: dark) {
+            html:not([data-skin]) body { background: #14181f; color: #dfe5ee; }
+            html:not([data-skin]) main a { color: #8fc1ff; }
+        }
     </style>
 </head>
 <body>

@@ -32,7 +32,7 @@
 <main th:class="${'wrap article-layout' + a.layoutClass}">
     <article>
         <nav class="article-nav">
-            <a href="./">&larr; <span th:attr="data-en-text=${a.homeEn},data-ru-text=${a.homeRu}" th:utext="${a.home}">Home</span></a>
+            <a href="./" th:attr="data-back=${a.back}">&larr; <span th:attr="data-en-text=${a.homeEn},data-ru-text=${a.homeRu}" th:utext="${a.home}">Home</span></a>
             <th:block th:utext="${a.switcher}"></th:block>
         </nav>
 <th:block th:utext="${a.dates}"></th:block><th:block th:utext="${a.onlyIn}"></th:block>        <div class="article-body" th:lang="${a.lang}">

@@ -12,7 +12,7 @@
 <circle cx="120.0" cy="30.0" r="4" style="fill:var(--fig-ink,#222);stroke:var(--fig-ink,#222);stroke-width:1.5"/>
 <text x="113.4" y="17.1" text-anchor="middle" style="fill:var(--fig-ink,#222);font-size:17px;font-style:italic">C</text>
 <circle cx="190.0" cy="507.1" r="4" style="fill:var(--fig-a,#1456b8);stroke:var(--fig-a,#1456b8);stroke-width:1.5"/>
-<text x="180.0" y="530.4" text-anchor="middle" style="fill:var(--fig-a,#1456b8);font-size:17px;font-style:italic">A′</text>
+<text x="180.0" y="530.4" text-anchor="middle" style="fill:var(--fig-a,#1456b8);font-size:17px;font-style:italic">C′</text>
 <circle cx="200.0" cy="190.0" r="4.5" style="fill:var(--fig-b,#c2410c);stroke:var(--fig-b,#c2410c);stroke-width:1.5"/>
 <text x="210.0" y="210.0" text-anchor="middle" style="fill:var(--fig-b,#c2410c);font-size:17px;font-style:italic">P</text>
 <circle cx="240.4" cy="339.9" r="4.5" style="fill:var(--fig-b,#c2410c);stroke:var(--fig-b,#c2410c);stroke-width:1.5"/>

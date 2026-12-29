@@ -28,8 +28,8 @@
   },
   "private": {
     "url": {
-      "en": "https://private.krm-demo.org/ai-plans-instr/",
-      "ru": "https://private.krm-demo.org/ai-plans-instr/"
+      "en": "https://private.krm-demo.org/ai-plans-instr/plans-math/",
+      "ru": "https://private.krm-demo.org/ai-plans-instr/plans-math/"
     },
     "repo": "ai-plans-instr",
     "note": {

@@ -15,8 +15,8 @@ Sources of https://krm-demo.org.
 
 - `site/` — the hand-written pages and assets: `index.html`, `error.html`, `site.css` (layout and the skins), `site.js` (skin switcher),
   `build-site-info.js` (footer), `home.js` (category chips and search on the home page). No CSS framework is used.
-- Home page sections: **Current Exhibition** (new or featured), **The Collection** (everything, with a search box),
-  **Guestbook** (placeholder). The first two are generated from the profiles below: `site/index.html` is a [th-tool](https://github.com/krm-demo/core-utils) template, and `scripts/Home.java` gives it the lists (`cu.home`).
+- Home page sections: **Projects** (folded behind the button in the right corner of the first row, only an icon on phones: direct links to the projects with a site of their own, written by hand in `site/index.html`), **Current Exhibition** (new or featured), **The Collection** (everything, with a search box),
+  **Guestbook** (placeholder). The Exhibition and the Collection are generated from the profiles below: `site/index.html` is a [th-tool](https://github.com/krm-demo/core-utils) template, and `scripts/Home.java` gives it the lists (`cu.home`).
 - `docs/*.md` — the articles. Each one also needs a profile `docs/<name>.json` (see "Article profiles"). The build turns each one into a page; the pages are not committed.
   - Translations are named `<name>.<lang>.md` (`chebyshev.en.md`, `chebyshev.ru.md`); each page links to the others.
   - A heading that starts with a number gets the same id in every language (`## 3. …` → `s3`, `### 1.4 …` → `s1-4`).
@@ -71,7 +71,8 @@ Sources of https://krm-demo.org.
 - `site/icons/`, `site/favicon.ico`, `site/manifest.json` — the site icon `[(-)]` in every skin and size (the size is in each file name).
   Drawn by `scripts/Favicons.java` (Java and core-utils: `java -cp "$TH_TOOL_HOME/lib/*" scripts/Favicons.java`; run by hand, results committed).
   `site.js` swaps the tab icon, the touch icon and `theme-color` (the phone's address bar) when the skin changes.
-- Cookies (all for a year, no tracking): `skin`, `lang` (en / ru; without it, the browser's language) and `cats-off`
+- Cookies (all for a year, no tracking): `skin` and `lang` (en / ru; without it, the browser's language), both for the
+  whole domain `krm-demo.org`, so the last choice on any of its sites opens everywhere, and `cats-off`
   (the category chips switched off, so a new category shows up switched on).
 - Language: the EN / RU switch in the header. The home page (`<html data-i18n>`) switches in place: Russian texts sit
   in `data-ru-text` / `data-ru-placeholder` / `data-ru-label` attributes (written by hand in `index.html`, generated from
@@ -90,9 +91,9 @@ Sources of https://krm-demo.org.
 - `site/projects/<name>/` — scripts, styles and pictures of an interactive project page `site/<name>.<lang>.html` (hand-written, listed through
   its profile `docs/<name>.json` like an article). None at the moment; `site/projects/torricelli/demo.html` is not a project
   of its own but the interactive drawing of the article `docs/torricelli.<lang>.md` (language from `#ru` / `#en`), linked from its text.
-  `steiner3d.html` beside it holds the two turning drawings of §10, a cube and the Earth with the shortest networks
-  inside; the article embeds each one as an iframe (`?embed&fig=cube|earth`, `.demo-3d` in `site.css`), which takes the
-  colours of the article's skin. The networks and the coastline are in `steiner-data.js`, computed by
+  `steiner3d.html` beside it is linked from §10 and §11: a cube and the Earth with the shortest networks inside, to turn by hand. The article
+  itself shows `docs/figures/torricelli-cube.svg`, `-cubes.svg` and `-earth.svg`, drawn by `CubeNetwork.java` and
+  `GlobeTunnels.java` of core-utils (`examples/jbang`). The networks and the coastline are in `steiner-data.js`, computed by
   `scripts/steiner_networks.js` (plain Node, run by hand; the commands are at its top).
 - `notebooks/` — the Math articles as Jupyter notebooks: Python computes, th-tool draws every figure and formula; GitHub
   shows the saved outputs, Colab runs them. An article page links its notebook ("Jupyter", "Colab") when
@@ -101,7 +102,28 @@ Sources of https://krm-demo.org.
 - `drafts/` — material being prepared; not part of the site.
 - `.github/workflows/pages.yml` — preview: every push to `main` → GitHub Pages.
 - `.github/workflows/release-aws-s3.yml` — release: every `v*` tag → AWS S3 bucket `krm-demo.org`, then clears the CloudFront cache.
+- `.github/workflows/check.yml` — every pull request: the preview build without publishing; the pages are kept as an artifact for one day, only when it fails.
+- `.github/workflows/clean-artifacts.yml` — a closed pull request: deletes the artifacts of its branch.
 - `.github/workflows/check-site.yml` — manual check of HTTPS, redirects and pages through CloudFront (Actions → Run workflow).
+
+## Projects and their sites: the words we use
+
+- A **project** is a GitHub repository of krm-demo other than this one (`krm-demo-org-site`).
+- The **site of a project** is whatever the GitHub workflow of that repository generates and publishes, to GitHub Pages
+  or to AWS S3: `https://krm-demo.github.io/ai-benchmarks/`, `https://private.krm-demo.org/ai-plans-instr/`. The page of
+  the repository on github.com is its sources, not its site.
+- This repository has two sites of its own: krm-demo.org is the **final site**, and
+  https://krm-demo.github.io/krm-demo-org-site/ is the **preview site**. The word "project" is implied for them and not used.
+
+Where the links go:
+
+| Link | Goes to |
+|---|---|
+| an entry of **Projects** on the home page | the root page of the site of the project |
+| the door of an article about one part of a project (`private.url`) | the page of that part, not the root page: `swept-amount-math` opens `plans-math/` (Cash-Sweep-Math) |
+| a line with the GitHub mark (`private.origin`) | the repository on github.com |
+
+When a link or a text contradicts these rules, correct it, or change the rules here first.
 
 ## Build info in the footer
 
@@ -134,17 +156,18 @@ To get it on another page: add the span and `<script src="build-site-info.js"></
 The switch in the header chooses the look: Light, Dark, Scientific or Pulp. The choice is stored in the cookie `skin` for a year,
 for the whole domain `krm-demo.org`, so the project pages on its subdomains follow it too (the header kit's `head.js`);
 without it the page follows the system's light or dark setting. A skin is one block of CSS variables in `site/site.css`
-(`html[data-skin="…"]`) and one in `site/kit/v1/head.css` (the header); to add one, add both blocks, a swatch rule next
+(`html[data-skin="…"]`; big figures drawn by core-utils get a copy for Pulp with darker labels, see `scripts/build.sh`) and one in `site/kit/v1/head.css` (the header); to add one, add both blocks, a swatch rule next
 to the others, and its name in `site/site.js` and `head.js`.
 
 ## Languages
 
 There are two languages, and they are kept apart:
 
-- **The reader's language** (English or Russian) is the cookie `lang`; without it, the browser's language. All the site's own
-  texts follow it on every page: the header, the date line and the contents of an article, the tip line, the footer. The
-  switch in the header changes it. Opening an article that exists in both languages also sets it (reading the Russian
-  version means choosing Russian); an article in one language never changes it.
+- **The reader's language** (English or Russian) is the cookie `lang` of the whole domain; without it, the browser's
+  language. The interactive pages under `site/projects/` follow it too, unless their address names one (`#ru`, `#en`).
+  All the site's own texts follow it on every page: the header, the date line and the contents of an article, the tip
+  line, the footer. The switch in the header changes it. Opening an article that exists in both languages also sets it
+  (reading the Russian version means choosing Russian); an article in one language never changes it.
 - **The article's language** is its file (`x.ru.md` → `x.ru.html`) and never changes; its text carries it (`lang` on
   `.article-body`). In the header, the switch opens the translation when there is one. Without one, the site's texts
   switch and a note above the article says that it exists only in English (or only in Russian).
@@ -305,8 +328,12 @@ Projects have a profile and a `link` instead of Markdown. A bad profile stops th
   plain form that opens PayPal in a new tab: the amount, the reader's wish as `item_name` (left empty: the suggested wish of
   the article, or the general one) and the page the reader came from as `item_number`. The PayPal account (its public
   Merchant ID, not an email), the amounts and the general wish are in `docs/tips/tips.json`.
+  The link at the top of the tips page leads back to the page named by `?from=`, with that page's name on it: an article (to its tip
+  line, in the reader's language), the visits page, books.krm-demo.org (`books`) or the closed shelf (`bookshelf`). The
+  build writes the possible addresses into the page (`tipBack()`), so the URL cannot send the reader to another site;
+  anything else means Home. A new site that links to the tips page needs a line in `tipBack()`.
 - `docs/categories.json` lists the category chips in order; each has `title.en`/`title.ru` and an `icon` (not used yet).
-  Chips for empty categories are shown greyed out. The square button in the top right corner (Bootstrap Icons "check-all", MIT) switches all of them; the chips flow around it.
+  A category without articles has no chip; it appears with its first article. The square button after them (Bootstrap Icons "check-all", MIT) switches all of them.
 - `stats` is reserved. The live numbers are in `stats.json` (hourly, from the CloudFront logs) and are not committed:
   writing counters into git every hour would fill the history with noise and rebuild the preview each time.
   The Collection shows `total` from `stats.json` where it exists. `lastSeenAt` and `uniqueVisitors` need a change to the

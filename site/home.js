@@ -8,7 +8,7 @@
 // so that a category added later shows up switched on. Where stats.json exists, The Collection also
 // shows how many times each page was opened (the same numbers as the badge on the articles).
 (function () {
-  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip:not([disabled])'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
   var all = document.getElementById('all-categories');
   var search = document.getElementById('collection-search');
   if (!all) return;
@@ -80,6 +80,15 @@
   });
   if (search) search.addEventListener('input', apply);
   apply();
+
+  // "Projects" in the right corner of the first row opens and folds the list of projects; a link to #projects opens it.
+  var projects = document.getElementById('projects-toggle');
+  if (projects) {
+    if (location.hash === '#projects') projects.setAttribute('aria-expanded', 'true');
+    projects.addEventListener('click', function () {
+      projects.setAttribute('aria-expanded', String(projects.getAttribute('aria-expanded') !== 'true'));
+    });
+  }
 
   // Visit counts in The Collection, when stats.json is there (production only).
   // Russian: 1 открытие, 2–4 открытия, 5+ открытий (11–14 also "открытий").

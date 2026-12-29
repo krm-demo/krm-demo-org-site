@@ -101,7 +101,8 @@ public final class Article {
     /**
      * @param stub the stub being rendered: build/pages/&lt;name&gt;[.&lt;lang&gt;].html.th
      * @return the pieces of the page, ready to print: lang, title, description, head (canonical, alternates, {@link #searchHead}, math),
-     *     source, section, home, switcher, dates, body, toc, layoutClass, tip (the link to the tips page, {@link #tipLink})
+     *     source, section, home, switcher, dates, body, toc, layoutClass, tip (the link to the tips page, {@link #tipLink}),
+     *     back (only on the tips page: where its link at the top may lead, {@link #tipBack})
      */
     public static Map<String, Object> page(File stub) {
         String base = stub.getName().replaceFirst("\\.html(\\.th)?$", "");
@@ -244,6 +245,7 @@ public final class Article {
         page.put("layoutClass", tocList.isEmpty() ? " no-toc" : "");
         page.put("related", related(name, lang));
         page.put("tip", tipLink(name, lang));
+        page.put("back", name.equals(TIPS_PAGE) ? tipBack() : null);
         return page;
     }
 
@@ -345,9 +347,45 @@ public final class Article {
         }
         String l = tipLang(lang);
         String en = TIPS_PAGE + ".en.html?from=" + name, ru = TIPS_PAGE + ".ru.html?from=" + name;
-        return "<p class=\"tip-line\"><a href=\"" + pick(l, en, ru) + "\" data-en=\"" + en + "\" data-ru=\"" + ru + "\""
+        return "<p class=\"tip-line\" id=\"tip\"><a href=\"" + pick(l, en, ru) + "\" data-en=\"" + en + "\" data-ru=\"" + ru + "\""
             + pair("text", l, TIP_UI.get("en").get("link"), TIP_UI.get("ru").get("link")) + ">" + TIP_UI.get(l).get("link")
             + "</a></p>\n";
+    }
+
+    /**
+     * Where the link at the top of the tips page may lead, by the value of ?from= (site/site.js, initTipBack()): JSON
+     * {from: {"en": [address, text], "ru": [address, text]}}. Every page with a tip line is here and nothing else, so an
+     * address never comes from the reader's URL. A new site that links to the tips page gets its line here.
+     */
+    static String tipBack() {
+        ObjectNode pages = JSON.createObjectNode();
+        backTo(pages, "visits", "visits.html", "Visits", "visits.html", "Посещения");
+        backTo(pages, "books", "https://books.krm-demo.org/", "Books", "https://books.krm-demo.org/", "Книги");
+        backTo(pages, "bookshelf", "https://bookshelf.krm-demo.org/", "Bookshelf", "https://bookshelf.krm-demo.org/", "Полка");
+        try (Stream<Path> files = Files.list(DOCS)) {
+            for (Path f : files.filter(x -> x.toString().endsWith(".json")).sorted().toList()) {
+                String id = f.getFileName().toString().replaceFirst("\\.json$", "");
+                JsonNode p = readJson(f);
+                List<String> langs = new ArrayList<>();
+                p.path("languages").forEach(l -> langs.add(l.asText()));
+                if (tipLink(id, "en").isEmpty() || langs.isEmpty()
+                    || !Files.isRegularFile(DOCS.resolve(Home.url(id, null, langs, langs.get(0)).replaceFirst("html$", "md")))) {
+                    continue;   // no tip line, or not an article page of this site
+                }
+                String en = langs.contains("en") ? "en" : langs.get(0), ru = langs.contains("ru") ? "ru" : langs.get(0);
+                backTo(pages, id, Home.url(id, null, langs, en) + "#tip", Home.title(p, "en", "medium"),
+                    Home.url(id, null, langs, ru) + "#tip", Home.title(p, "ru", "medium"));
+            }
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+        return pages.toString();
+    }
+
+    private static void backTo(ObjectNode pages, String from, String en, String enText, String ru, String ruText) {
+        ObjectNode page = pages.putObject(from);
+        page.putArray("en").add(en).add(enText);
+        page.putArray("ru").add(ru).add(ruText);
     }
 
     /**
@@ -555,6 +593,18 @@ public final class Article {
         return sb.append("</ol>").toString();
     }
 
+    /** A figure bigger than this stays a file of its own, loaded when the reader comes to it; build.sh copies the same ones. */
+    static final int BIG_FIGURE = 300 * 1024;
+
+    /**
+     * The dark blue of names, dots and clocks in the figures drawn by core-utils. Pulp has a color of its own for them:
+     * the variable --fig-label in a figure put into the page, a copy x-pulp.svg of a big one (made by build.sh).
+     */
+    static final String LABELS = "#12304a";
+
+    /** The plane of the zero meridian of a globe: too dark for the dark skin, which gets a copy x-dark.svg (build.sh). */
+    static final String MERIDIAN = "#8e24aa";
+
     /** A figure alone in a paragraph, &lt;img src="figures/x.svg"&gt;, becomes a &lt;figure&gt; with the SVG in it. */
     static String inlineFigures(String body) {
         return Pattern.compile("<p>(<img [^>]*src=\"figures/[^\"]+\\.svg\"[^>]*/?>)</p>").matcher(body).replaceAll(m -> {
@@ -563,6 +613,21 @@ public final class Article {
             src.find();
             Matcher alt = Pattern.compile("alt=\"([^\"]*)\"").matcher(tag);
             String svg = read(DOCS.resolve(src.group(1))).replaceAll("<\\?xml.*?\\?>", "").strip();
+            if (svg.length() > BIG_FIGURE) {
+                Matcher box = Pattern.compile("^<svg[^>]*?\\swidth=\"(\\d+)\" height=\"(\\d+)\"").matcher(svg);
+                String size = box.find() ? " width=\"" + box.group(1) + "\" height=\"" + box.group(2) + "\"" : "";
+                String rest = "\" alt=\"" + (alt.find() ? alt.group(1) : "") + "\"" + size + " loading=\"lazy\"";
+                String img = "<img src=\"" + src.group(1) + rest;
+                if (!svg.contains(LABELS)) {
+                    return Matcher.quoteReplacement("<figure>" + img + "></figure>");
+                }
+                // a hidden lazy picture is not loaded: a reader gets only the one of the skin
+                boolean dark = svg.contains(MERIDIAN);
+                return Matcher.quoteReplacement("<figure>" + img + " class=\"not-pulp" + (dark ? " not-dark" : "") + "\">"
+                    + img.replace(".svg\"", "-pulp.svg\"") + " class=\"only-pulp\">"
+                    + (dark ? img.replace(".svg\"", "-dark.svg\"") + " class=\"only-dark\">" : "") + "</figure>");
+            }
+            svg = svg.replace(LABELS, "var(--fig-label," + LABELS + ")");
             svg = svg.replaceFirst("\\s(width|height)=\"\\d+\"", "").replaceFirst("\\s(width|height)=\"\\d+\"", "");
             String label = alt.find() && !alt.group(1).isEmpty() ? " aria-label=\"" + alt.group(1) + "\"" : "";
             return Matcher.quoteReplacement("<figure role=\"img\"" + label + ">\n" + svg + "\n</figure>");

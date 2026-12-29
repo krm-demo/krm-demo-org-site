@@ -1,8 +1,8 @@
-# The Torricelli point: the shortest road between three towns
+# The shortest road: from three towns to moles with drilling rigs
 
 *A problem Fermat sent to Torricelli in a letter around 1640, and three solutions: one from physics, one with areas, one by rotating the plane. Along the way: how this point differs from the other notable points of a triangle, what Napoleon has to do with it, why a square has exactly two solutions, where it all leads when there are more than three towns, and which tunnels moles would dig between them. Proofs and digressions are folded: click a heading to open one.*
 
-**In short.** Join three points $A$, $B$, $C$ by a road network of the least total length. If every angle of the triangle is less than $120^\circ$, there is a point $T$ inside from which each side is seen at $120^\circ$, and the best network is the three segments $TA$, $TB$, $TC$. If one angle is $120^\circ$ or more, the two sides meeting at that vertex are enough. Below are three solutions: weights on strings, an equilateral triangle and areas, a rotation by $60^\circ$. In §10 a cube and the Earth turn with their own shortest networks inside. You can drag the vertices of the triangle on the [interactive drawing](https://krm-demo.org/projects/torricelli/demo.html#en): the point $T$ and the lengths follow along.
+**In short.** Join three points $A$, $B$, $C$ by a road network of the least total length. If every angle of the triangle is less than $120^\circ$, there is a point $T$ inside from which each side is seen at $120^\circ$, and the best network is the three segments $TA$, $TB$, $TC$. If one angle is $120^\circ$ or more, the two sides meeting at that vertex are enough. Below are three solutions: weights on strings, an equilateral triangle and areas, a rotation by $60^\circ$. In §10 and §11 a cube and the Earth turn with their own shortest networks inside. You can drag the vertices of the triangle on the [interactive drawing](https://krm-demo.org/projects/torricelli/demo.html#en): the point $T$ and the lengths follow along.
 
 ## 0. The problem and the answer
 
@@ -20,7 +20,26 @@ $$
 
 ![Equilateral triangles on the sides, the Simpson lines and the point T](figures/torricelli-construction.svg)
 
-An equilateral triangle is built outward on each side. The dashed lines $AA'$, $BB'$, $CC'$ meet at $T$, which sees every side at $120^\circ$. The red star $TA + TB + TC$ is the shortest network.
+An equilateral triangle is built outward on each side. The dashed lines $AA'$, $BB'$, $CC'$ meet at $T$, which sees every side at $120^\circ$. The thick star $TA + TB + TC$ is the shortest network.
+
+### 0.1. Why there is such a point
+
+All the solutions below rely on the point $T$, so let us first make sure that it exists. If every angle of a triangle is less than $120^\circ$, there is a point inside that sees each side at $120^\circ$, and only one.
+
+<details markdown="1">
+<summary>Proof: the point T exists and is unique</summary>
+
+Build an equilateral triangle $ABC'$ outward on the side $AB$ and draw the circle around it.
+
+![The circle around the equilateral triangle ABC′ meets the segment C′C at T](figures/torricelli-existence.svg)
+
+1. **There is a point.** The angles $A$ and $B$ are less than $120^\circ$, so the angles $C'AC = \angle A + 60^\circ$ and $C'BC = \angle B + 60^\circ$ are less than a straight angle, and the segment $C'C$ crosses the side $AB$. The points of the arc $AB$ on the same side as $C$ see the side $AB$ at $120^\circ$. The angle $C$ is less than $120^\circ$, so $C$ lies beyond this arc, and the segment $C'C$ crosses the arc inside the triangle. This is the point $T$.
+2. **The angles are $120^\circ$.** Inscribed angles on the same arc are equal: $\angle ATC' = \angle ABC' = 60^\circ$ and $\angle BTC' = \angle BAC' = 60^\circ$. Their supplements $CTA$ and $BTC$ are $120^\circ$, and $\angle ATB = 60^\circ + 60^\circ = 120^\circ$.
+3. **There is only one.** The segments $TA$, $TB$, $TC$ cut the triangle into three. Any other inner point $P$ falls into one of them, say $ATB$, and then the angle $APB$ is larger than the angle $ATB$, that is, larger than $120^\circ$.
+
+The condition on the angles is needed: every point inside the triangle sees the side $AB$ at an angle larger than $C$, so for $\angle C \ge 120^\circ$ there is no point $T$. And the lines $AA'$ and $BB'$, built in the same way as $CC'$, pass through the same point $T$, because it is the only one.
+
+</details>
 
 ## 1. A letter that went round
 
@@ -73,7 +92,7 @@ Left: the forces acting on the knot. Right: the same vectors head to tail; the t
 <details markdown="1">
 <summary>Proof: why the balance is a minimum</summary>
 
-Let the forces balance at a point $T$: $\mathbf e_A + \mathbf e_B + \mathbf e_C = \mathbf 0$, where $\mathbf e_X$ is the unit vector from $T$ to $X$. Take any other point $P$. The projection of a segment onto a line is no longer than the segment:
+Let $T$ be the point that sees the sides at $120^\circ$ (it exists, [§0.1](#s0-1)). The forces balance there: $\mathbf e_A + \mathbf e_B + \mathbf e_C = \mathbf 0$, where $\mathbf e_X$ is the unit vector from $T$ to $X$. Take any other point $P$. The projection of a segment onto a line is no longer than the segment:
 
 $$
 |PA| \ge \mathbf e_A\cdot(A - P), \qquad |PB| \ge \mathbf e_B\cdot(B - P), \qquad |PC| \ge \mathbf e_C\cdot(C - P).
@@ -89,7 +108,7 @@ The last equality holds because $\mathbf e_A$ points along $TA$, so $\mathbf e_A
 
 ![The unit vectors at T and the projections of PA, PB, PC onto the lines TA, TB, TC](figures/torricelli-projection.svg)
 
-Red arrows: unit vectors with zero sum. Blue dashes: the segments from an arbitrary point $P$ to the vertices; light blue bands: their projections onto the lines $TA$, $TB$, $TC$. Each band is no longer than its dashed segment, and the sum of the bands does not depend on $P$: it is $|TA| + |TB| + |TC|$.
+Arrows: unit vectors with zero sum. Dashed lines from an arbitrary point $P$ to the vertices: the segments $PA$, $PB$, $PC$; wide bands: their projections onto the lines $TA$, $TB$, $TC$. Each band is no longer than its dashed segment, and the sum of the bands does not depend on $P$: it is $|TA| + |TB| + |TC|$.
 
 In the language of physics, the right-hand side is the length of the network if the strings kept their directions while the knot moved from $T$ to $P$. In fact the strings turn, and that only makes the network longer.
 
@@ -138,7 +157,7 @@ That is the **centroid**, where the medians meet. It minimises the sum of *squar
 
 ## 3. Applied math
 
-Areas and an equilateral triangle drawn around ours. Here we do not look for $T$; we check directly that it beats every other point.
+Areas and an equilateral triangle drawn around ours. Here we do not look for $T$ (it exists, [§0.1](#s0-1)); we check directly that it beats every other point.
 
 > **Lemma (Viviani).** For every point $P$ inside an equilateral triangle of height $h$, the distances from $P$ to its three sides add up to $h$.
 
@@ -159,7 +178,7 @@ For a point outside the triangle the same equality holds with signed distances: 
 
 ![The equilateral triangle around ABC and the distances from a point P to its sides](figures/torricelli-areas.svg)
 
-Red: the distances from $T$ to the sides of the large triangle, which are also the roads. Blue dashes: the distances from an arbitrary point $P$ to the same sides.
+Thick segments: the distances from $T$ to the sides of the large triangle, which are also the roads. Dashed lines: the distances from an arbitrary point $P$ to the same sides.
 
 **The estimate.** The distance from $P$ to the vertex $A$ is at least the distance from $P$ to the line through $A$. Adding up and applying the lemma to $P$ and to $T$ gives, for every point $P$,
 
@@ -180,17 +199,17 @@ The gradient of $|PA|$ is the unit vector pointing from $A$ to $P$. The conditio
 
 No physics and no areas: just a rotation by $60^\circ$. The idea: turn part of the path so that the sum of three segments becomes the length of one broken line, and a broken line is never shorter than a straight one.
 
-Rotate the plane by $60^\circ$ about $B$ so that $A$ goes to a point $A'$ on the other side of $AB$ from $C$. Let $P$ go to $P'$. Triangle $BPP'$ is isosceles with a $60^\circ$ apex angle, hence equilateral, so $PB = PP'$. A rotation keeps lengths, so $PA = P'A'$. Therefore
+Rotate the plane by $60^\circ$ about $B$ so that $A$ goes to a point $C'$ on the other side of $AB$ from $C$. This is the apex of the equilateral triangle $ABC'$ of the drawing in §0. Let $P$ go to $P'$. Triangle $BPP'$ is isosceles with a $60^\circ$ apex angle, hence equilateral, so $PB = PP'$. A rotation keeps lengths, so $PA = P'C'$. Therefore
 
 $$
-PA + PB + PC = A'P' + P'P + PC \;\ge\; A'C .
+PA + PB + PC = C'P' + P'P + PC \;\ge\; C'C .
 $$
 
-![A rotation by 60° about B turns the sum of distances into the broken line A′P′PC](figures/torricelli-rotation.svg)
+![A rotation by 60° about B turns the sum of distances into the broken line C′P′PC](figures/torricelli-rotation.svg)
 
-The red broken line $A'P'PC$ has length $PA + PB + PC$ and is no shorter than the grey dashed segment $A'C$, which does not depend on $P$.
+The thick broken line $C'P'PC$ has length $PA + PB + PC$ and is no shorter than the dashed segment $C'C$, which does not depend on $P$.
 
-Equality holds when $A'$, $P'$, $P$, $C$ lie on one line. Then $\angle BPC = 180^\circ - \angle BPP' = 120^\circ$, and likewise $\angle BP'A' = 120^\circ$, that is, $\angle BPA = 120^\circ$. This is the point $T$, and it lies on the segment $A'C$, a Simpson line.
+Equality holds when $C'$, $P'$, $P$, $C$ lie on one line in this order. Then $\angle BPC = 180^\circ - \angle BPP' = 120^\circ$, and likewise $\angle BP'C' = 120^\circ$, that is, $\angle BPA = 120^\circ$. This is the point $T$. Conversely, for the point $T$ of [§0.1](#s0-1) the angles $120^\circ$ and $60^\circ$ at each corner add up to $180^\circ$, the broken line straightens, and equality is reached. So $T$ lies on the segment $C'C$, a Simpson line.
 
 > **Pompeiu's theorem.** For an equilateral triangle $ABC$ and any point $M$ of the plane, $MA + MB \ge MC$, with equality when $M$ lies on the arc $AB$ of the circumcircle, that is, when $\angle AMB = 120^\circ$.
 
@@ -200,7 +219,7 @@ It is proved by the same $60^\circ$ rotation about a vertex. This solution is wo
 
 **With compass and ruler.** Build equilateral triangles $ABC'$ and $BCA'$ outward on $AB$ and $BC$. The lines $CC'$ and $AA'$ meet at $T$. Or intersect the circles around those triangles, as Torricelli did.
 
-**The length of the network.** By §4 it equals $A'C$. The law of cosines then gives, for a triangle with sides $a$, $b$, $c$ and area $S$,
+**The length of the network.** By §4 it equals $C'C$. The law of cosines then gives, for a triangle with sides $a$, $b$, $c$ and area $S$,
 
 $$
 (TA + TB + TC)^2 = \frac{a^2 + b^2 + c^2}{2} + 2\sqrt3\,S .
@@ -209,14 +228,14 @@ $$
 <details markdown="1">
 <summary>Proof</summary>
 
-In triangle $A'BC$ the sides are $BA' = BA = c$ and $BC = a$, and the angle at $B$ is $\angle B + 60^\circ$. By the law of cosines
+In triangle $C'BC$ the sides are $BC' = BA = c$ and $BC = a$, and the angle at $B$ is $\angle B + 60^\circ$. By the law of cosines
 
 $$
-A'C^2 = a^2 + c^2 - 2ac\cos(B + 60^\circ) = a^2 + c^2 - ac\cos B + \sqrt3\,ac\sin B .
+C'C^2 = a^2 + c^2 - 2ac\cos(B + 60^\circ) = a^2 + c^2 - ac\cos B + \sqrt3\,ac\sin B .
 $$
 
 Substitute $2ac\cos B = a^2 + c^2 - b^2$ and $ac\sin B = 2S$:
-$A'C^2 = a^2 + c^2 - \tfrac12(a^2 + c^2 - b^2) + 2\sqrt3\,S = \tfrac12(a^2+b^2+c^2) + 2\sqrt3\,S$.
+$C'C^2 = a^2 + c^2 - \tfrac12(a^2 + c^2 - b^2) + 2\sqrt3\,S = \tfrac12(a^2+b^2+c^2) + 2\sqrt3\,S$.
 </details>
 
 **An angle of $120^\circ$ or more.** If $\angle C \ge 120^\circ$, no point inside sees the sides at $120^\circ$. The Simpson lines still meet, but outside the triangle, and the formula above does not apply. The minimum of $f$ is at the vertex $C$ itself, and the best network is the two sides $CA$ and $CB$.
@@ -239,15 +258,15 @@ A triangle has many notable points, and the Torricelli point is easy to confuse 
 
 | Point | Where lines meet | What it does |
 | --- | --- | --- |
-| $G$, centroid | medians | minimises $PA^2 + PB^2 + PC^2$ |
+| $G$, centroid | medians | gives the smallest sum $GA^2 + GB^2 + GC^2$ of all points of the plane |
 | $I$, incentre | angle bisectors | equally far from the sides |
 | $O$, circumcentre | perpendicular bisectors | equally far from the vertices |
 | $H$, orthocentre | altitudes | lies with $G$ and $O$ on the Euler line |
-| $T$, Torricelli point | Simpson lines $AA'$, $BB'$, $CC'$ | minimises $PA + PB + PC$, sees the sides at $120^\circ$ |
+| $T$, Torricelli point | Simpson lines $AA'$, $BB'$, $CC'$ | gives the smallest sum $TA + TB + TC$ of all points of the plane, sees the sides at $120^\circ$ |
 
 ![Five notable points in a scalene, an isosceles and an equilateral triangle](figures/torricelli-centers.svg)
 
-Blue marks: $G$ a dot, $I$ a ring, $H$ a square, $O$ a cross. The orange dot with three segments is $T$. The dashed line is the Euler line in the first drawing and the axis of symmetry in the second.
+Marks: $G$ a dot, $I$ a ring, $H$ a square, $O$ a cross. The dot with three segments coming out of it is $T$. The dashed line is the Euler line in the first drawing and the axis of symmetry in the second.
 
 - **A scalene triangle.** All five points differ. $H$, $G$ and $O$ lie on one line, the Euler line, while $T$ and $I$ lie off it. In an obtuse triangle $H$ and $O$ move outside, while $T$ stays inside as long as the angle is below $120^\circ$.
 - **An isosceles triangle.** All five points lie on the axis of symmetry, each in its own place. In a tall, sharp triangle they go $H$, $T$, $I$, $G$, $O$ from bottom to top. As the apex angle grows, the points change places, and at $120^\circ$ the point $T$ reaches the apex.
@@ -262,7 +281,7 @@ All these cases can be tried on the [interactive drawing](https://krm-demo.org/p
 
 ![Torricelli's circles through T and the Napoleon triangle of their centres](figures/torricelli-napoleon.svg)
 
-The grey circles go around the outer equilateral triangles and all pass through $T$. The blue triangle with vertices at their centres is equilateral.
+The circles go around the outer equilateral triangles and all pass through $T$. The triangle with vertices at their centres is equilateral.
 
 <details markdown="1">
 <summary>Proof: what the Torricelli point has to do with it</summary>
@@ -286,7 +305,7 @@ Protasov's lecture starts with the square too: four villages stand at the corner
 
 ![Networks for the corners of a square: three sides, the cross and the two Steiner networks](figures/torricelli-square.svg)
 
-Black: three sides and the cross. Orange: the two solutions, the network with a horizontal bridge and the same network turned by $90^\circ$.
+On the left, three sides and the cross. On the right, the two solutions: the network with a horizontal bridge and the same network turned by $90^\circ$.
 
 That the cross beats three sides is easy to guess. The surprise is that the cross can be improved, and that there are exactly two best solutions.
 
@@ -320,11 +339,11 @@ The hard part is elsewhere: there are so many ways to join the points by a tree 
 
 How much shorter can a Steiner network be than the minimum spanning tree, the network without extra junctions? The Gilbert–Pollak conjecture (1968) says: by no more than the same $13.4\%$ as for the equilateral triangle. A proof published in 1990 turned out to have a gap, so in general the question is considered open.
 
-## 10. A cube, and the Earth for moles
+## 10. A cube: twelve equally good answers
 
 In space the junctions work the same way. Three unit vectors with zero sum always lie in one plane, so every Steiner point still joins three roads at $120^\circ$. Different junctions may lie in different planes.
 
-**A cube.** Join the eight corners of a cube with side 1.
+Join the eight corners of a cube with side 1.
 
 | Network | Length |
 | --- | --- |
@@ -332,16 +351,34 @@ In space the junctions work the same way. Three unit vectors with zero sum alway
 | four diagonals through the centre | $4\sqrt3 \approx 6.93$ |
 | six junctions at $120^\circ$ | $1 + 3\sqrt3 \approx 6.20$ |
 
-<iframe class="demo demo-3d" src="projects/torricelli/steiner3d.html?embed&amp;fig=cube#en" title="A turning transparent cube and the shortest network joining its corners" loading="lazy"></iframe>
+![A turning glass cube and the shortest network joining its corners](figures/torricelli-cube.svg)
 
-The dots at the corners are the points to join, the dots inside are the junctions. Turn the cube with a finger or the mouse; the button "Network" goes through all 12 solutions. On a [page of their own](https://krm-demo.org/projects/torricelli/steiner3d.html#en) the two pictures of this section stand side by side.
+The outer dots are the corners of the cube, the inner ones are the junctions. The hatching shows the planes in which the junctions are joined to the edges.
 
-Look at network 1 from above: it is the square's network of §8, except that each of its four side roads forks halfway, to the upper corner and to the lower one. The bridge in the middle can run along any of the three edges, and each of its two ends can be turned by $90^\circ$ independently. That makes $3\cdot 2\cdot 2 = 12$ networks of the same length.
+Look at this network from above: it is the square's network of §8, except that each of its four side roads forks halfway, to the upper corner and to the lower one. The bridge in the middle can run along any of the three edges, and each of its two ends can be turned by $90^\circ$ independently. That makes $3\cdot 2\cdot 2 = 12$ networks of the same length.
+
+![All twelve shortest networks of a cube](figures/torricelli-cubes.svg)
+
+All twelve solutions: in each row the bridge runs along its own edge, and within a row the turns of its ends change. On a [page of its own](https://krm-demo.org/projects/torricelli/steiner3d.html#en) you can turn the cube yourself.
+
+**Where the junctions are.** Put the origin at the centre of a cube with side $a$. Let $\vec e$ be the direction of the bridge, one of the three axes. The ends of the bridge are
+
+$$
+P_\pm = \pm\, a\Bigl(\frac12 - \frac{1}{2\sqrt3}\Bigr)\vec e .
+$$
+
+Each end has an axis $\vec u_\pm$ of its own, one of the two that are left. Two junctions part along it:
+
+$$
+Q_\pm = \pm\, a\Bigl(\frac12 - \frac{1}{4\sqrt3}\Bigr)\vec e \;\pm'\; \frac a4\,\vec u_\pm .
+$$
+
+The sign $\pm'$ is chosen separately: it gives the two junctions at one end of the bridge.
 
 <details markdown="1">
 <summary>The length of the cube's network, and how we know nothing is shorter</summary>
 
-In network 1 all six junctions lie in the middle plane of the cube. The bridge is the same as for the square in §8: $1 - \tfrac{1}{\sqrt3}$. Four roads lead from its ends to the junctions halfway, each of length $\tfrac{1}{2\sqrt3}$. From those junctions eight roads go to the corners. Each moves by $\tfrac{1}{2\sqrt3}$ horizontally and by $\tfrac12$ vertically, so its length is $\sqrt{\tfrac1{12} + \tfrac14} = \tfrac{1}{\sqrt3}$. In total:
+In the first of these networks all six junctions lie in the middle plane of the cube. The bridge is the same as for the square in §8: $1 - \tfrac{1}{\sqrt3}$. Four roads lead from its ends to the junctions halfway, each of length $\tfrac{1}{2\sqrt3}$. From those junctions eight roads go to the corners. Each moves by $\tfrac{1}{2\sqrt3}$ horizontally and by $\tfrac12$ vertically, so its length is $\sqrt{\tfrac1{12} + \tfrac14} = \tfrac{1}{\sqrt3}$. In total:
 
 $$
 \Bigl(1 - \frac{1}{\sqrt3}\Bigr) + 4\cdot\frac{1}{2\sqrt3} + 8\cdot\frac{1}{\sqrt3} = 1 + \frac{9}{\sqrt3} = 1 + 3\sqrt3 \approx 6.196 .
@@ -350,18 +387,31 @@ $$
 That nothing is shorter, and that there are exactly 12 such networks, comes from a numerical search, not from a proof on paper. For $n$ points there are $(2n-5)!! = 1\cdot 3\cdot 5\cdots(2n-5)$ full schemes, $10\,395$ for the eight corners. For each scheme the length is a convex function of the junctions, and its minimum is found by iteration, like Weiszfeld's in §3. The program: [steiner_networks.js](https://github.com/krm-demo/krm-demo-org-site/blob/main/scripts/steiner_networks.js).
 </details>
 
-**The Earth for moles.** Roads on the surface go round the globe. If we were all moles, we would dig straight tunnels instead. This is the shortest network of such tunnels between Moscow, New York, Beijing, Delhi, Johannesburg, London, Istanbul, Rio de Janeiro and Sydney.
+## 11. The Earth for moles
 
-<iframe class="demo demo-3d" src="projects/torricelli/steiner3d.html?embed&amp;fig=earth#en" title="A turning translucent globe and the network of straight tunnels between nine cities" loading="lazy"></iframe>
+Roads on the surface go round the globe. A mole does not have to: it digs straight. If people were moles with drilling rigs and a good knowledge of mathematics, this is the network they would dig between Moscow, New York, Tokyo, Delhi, Johannesburg, London, Istanbul, Rio de Janeiro, Sydney and Honolulu.
 
-The named dots are the cities, the others are junctions underground, and the dashed circle is the Earth's core. The globe can be turned too.
+![The turning transparent Earth and the shortest network of straight tunnels between ten cities](figures/torricelli-earth.svg)
 
-- **The length** of the whole network is $37\,667$ km. Digging only from city to city, without junctions, takes at least $39\,653$ km. Six junctions save $5\,\%$, almost two thousand kilometres.
-- **The longest tunnel** runs from Sydney to a junction under China: $7\,667$ km.
-- **The deepest place** is under the Atlantic, $2\,157$ km down. The moles never reach the core (at about $2\,900$ km): the whole network stays in the crust and the mantle. People have got to $12$ km so far, in the Kola Superdeep Borehole.
-- **The shallowest junction** is $60$ km from Moscow, $36$ km down. If the roads to the west and to the east met in the city itself, the angle between them would be slightly less than $120^\circ$. So they meet nearby, and a short tunnel of its own leads to Moscow.
+The orange lines are the tunnels. Imagine a lamp at the centre of the Earth: the dark arcs are the shadows of the tunnels on the surface, and the thin lines are ventilation shafts dug from a tunnel straight up. The dashed circles are the tropics and the polar circles.
 
-The Earth here is a ball of radius $6\,371$ km. Nine cities already have $135\,135$ full schemes, and every new city multiplies them: this is the difficulty from §9. The shortest network of roads on the surface of a sphere is a different problem, with surprises of its own.
+The tube through the poles is the Earth's axis. The half-disc that rests on it is the plane of the zero meridian. Five cables start where the meridian crosses the equator, the tropics and the polar circles. They are fixed to the tube at five points, and the points and the cables show that it turns.
+
+We look from the Sun, and one turn is one day, 12 April. On that day in 1961 Yuri Gagarin was the first to go round the Earth, though on the outside. The same network on the equinoxes and solstices is in the [gallery of core-utils](https://krm-demo.github.io/core-utils/main/gallery/index.html#tunnels).
+
+- **The length** of the whole network is $43\,434$ km, a little more than the equator. Digging only from city to city, without junctions, takes at least $46\,639$ km. Six junctions save $7\,\%$, more than three thousand kilometres.
+- **The longest tunnel** runs from Sydney to a junction under the Pacific: $5\,056$ km.
+- **The deepest place** is under the Atlantic, $2\,157$ km down. The tunnels never reach the core (at about $2\,900$ km): the whole network stays in the crust and the mantle. People have got to $12$ km so far, in the Kola Superdeep Borehole.
+- **The deepest junction** is under the South Atlantic, $1\,821$ km down. The tunnels from Rio de Janeiro, from Johannesburg and from the north, from the junction between New York and London, meet there.
+- **The shallowest junction** joins Moscow, London and Istanbul. It is under the west of Ukraine, $120$ km down.
+
+The Earth here is a ball of radius $6\,371$ km. Ten cities already have $2\,027\,025$ full schemes, and every new city multiplies them: this is the difficulty from §9. The answer is computed, not proved on paper.
+
+**Try your own cities.** The network is built by `CuSteiner` of the library [core-utils](https://github.com/krm-demo/core-utils){: .tech}: points in space, or latitudes and longitudes, go in; junctions, lines and the length come out. The same library drew the globe and the cube. In the [notebook](https://github.com/krm-demo/core-utils/blob/main/examples/th-tool/notebooks/steiner-networks.ipynb) ([open in Colab](https://colab.research.google.com/github/krm-demo/core-utils/blob/main/examples/th-tool/notebooks/steiner-networks.ipynb)) you can put in up to ten cities of your own, or any points, and see the network at once. How the algorithm works, how long it takes and what other programs can do is [in the documentation](https://github.com/krm-demo/core-utils/blob/main/docs/steiner.md). The Java program of this drawing is [GlobeTunnels.java](https://github.com/krm-demo/core-utils/blob/main/examples/jbang/GlobeTunnels.java).
+
+We began with three towns and one junction, and ended with a network through the whole planet. Yet the rule at each of its junctions is the one Torricelli found: three roads, three angles of $120^\circ$.
+
+The shortest network of roads on the surface of a sphere is a different problem, with surprises of its own.
 
 ## References
 
@@ -371,6 +421,6 @@ The Earth here is a ball of radius $6\,371$ km. Nine cities already have $135\,1
 - [Viviani Polytopes and Fermat Points](https://arxiv.org/abs/1008.1236) — arXiv:1008.1236; what exactly Viviani proved.
 - [Napoleon's Theorem](https://mathpages.com/home/kmath270/kmath270.htm) — MathPages; the theorem's history, Rutherford and Faifofer.
 - R. Courant, H. Robbins. What Is Mathematics? Ch. VII, §5: Steiner's problem.
-- W. D. Smith. How to find Steiner minimal trees in Euclidean *d*-space. Algorithmica, 1992: the search through schemes that found the networks of §10.
+- W. D. Smith. How to find Steiner minimal trees in Euclidean *d*-space. Algorithmica, 1992: the search through schemes that found the networks of §10 and §11.
 - V. I. Arnold. Mathematical Methods of Classical Mechanics. Ch. 5: equilibrium, stability and oscillations (the Lagrange–Dirichlet theorem).
 - J. P. LaSalle. Some extensions of Liapunov's second method. IRE Transactions on Circuit Theory, 1960: the invariance principle.
