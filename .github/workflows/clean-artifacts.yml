@@ -1,0 +1,30 @@
+name: Clean artifacts
+
+# When a pull request is closed (merged or not), the artifacts of all workflow runs of its branch are deleted, so
+# copies of the site do not pile up in the Actions storage. Artifacts of main are left alone.
+on:
+  pull_request:
+    types: [closed]
+
+permissions:
+  actions: write   # delete artifacts
+
+jobs:
+  clean:
+    # The token of a pull request from a fork is read-only: those artifacts expire by themselves.
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref != 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Delete the artifacts of the branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" \
+            --jq '.artifacts[] | select(.expired == false and .workflow_run.head_branch == env.BRANCH) | .id' > ids.txt
+          while read -r id; do
+            gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id"
+          done < ids.txt
+          echo "Deleted $(wc -l < ids.txt) artifact(s) of $BRANCH."
