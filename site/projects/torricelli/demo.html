@@ -29,10 +29,11 @@ a{color:var(--a)}
 .fig{position:relative;border:1px solid var(--rule);border-radius:12px;background:var(--panel);aspect-ratio:1/1;overflow:hidden}
 .fig svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
 .fig g[data-i]{cursor:grab;touch-action:none;outline:none}
-.fig text{pointer-events:none;user-select:none;-webkit-user-select:none}
+.fig #art{pointer-events:none}
+.fig text{user-select:none;-webkit-user-select:none}
 .fig g[data-i]:focus-visible .knob{stroke:var(--a);stroke-width:4;vector-effect:non-scaling-stroke}
 .hint{position:absolute;left:14px;bottom:10px;font-size:13px;color:var(--mute);pointer-events:none}
-.side{display:flex;flex-direction:column;gap:14px}
+.side{display:flex;flex-direction:column;gap:12px}
 .kind{font-size:20px;font-weight:600;line-height:1.3}
 .note{font-size:15px;color:var(--mute);margin:2px 0 0;min-height:3em}
 i.m{font-family:var(--math);font-style:italic;font-size:1.12em}
@@ -47,13 +48,13 @@ td small{color:var(--mute);font-size:inherit;margin-right:.45em}
 .num.net b{color:var(--b)}
 .unit{font-size:13px;color:var(--mute);margin:-4px 0 0}
 .pts,.presets{display:flex;flex-wrap:wrap;gap:6px}
-.btn{font:inherit;font-size:14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:9px;min-height:38px;padding:0 11px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn{font:inherit;font-size:14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:9px;min-height:35px;padding:0 10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .btn:hover{border-color:var(--a)}
 .btn[aria-pressed=true]{border-color:var(--a);box-shadow:inset 0 0 0 1px var(--a)}
 .btn svg{width:16px;height:16px;flex:none}
 .btn:focus-visible,.toggles input:focus-visible{outline:2px solid var(--a);outline-offset:2px}
 .toggles{display:flex;flex-direction:column}
-.toggles label{display:flex;align-items:center;gap:10px;min-height:32px;cursor:pointer;font-size:15px;line-height:1.3}
+.toggles label{display:flex;align-items:center;gap:10px;min-height:30px;cursor:pointer;font-size:15px;line-height:1.3}
 .toggles input{width:18px;height:18px;accent-color:var(--a);flex:none;margin:0}
 .sw{width:22px;height:4px;border-radius:2px;flex:none}
 /* Little room for the numbers: smaller gaps, smaller letters. */
@@ -270,8 +271,8 @@ function draw(){
 
   // their letters: where there is most room between the lines, the marks and the other letters
   const lines=[...sides,...network],busy=[...together.map(t=>t.p),...P,...P.map((v,i)=>{const b=vertexLabel(g,i,u).box;return mid([b[0],b[1]],[b[2],b[3]])})];if(on('tP')&&!equi)lines.push([centres.H,centres.O]);
-  const room=(q,half,self)=>Math.min(...[-half,0,half].flatMap(h=>{const c=[q[0]+h*u,q[1]];return [...busy.filter(b=>b!==self).map(b=>dist(b,c)/u-(small()?17:21)),...lines.map(l=>toSeg(c,l)/u-(small()?8:10))]}));
-  const place=(p,half,rs)=>{let best;for(const r of rs)for(let j=0;j<24;j++){const t=j*Math.PI/12,q=[p[0]+(r+half*Math.abs(Math.cos(t)))*u*Math.cos(t),p[1]+r*u*Math.sin(t)],free=Math.min(room(q,half,p),12)-r*.25;if(!best||free>best.free)best={free,q}}
+  const room=(q,half,self)=>Math.min(...[-half,0,half].flatMap(h=>{const c=[q[0]+h*u,q[1]];return [...busy.filter(b=>b!==self).map(b=>dist(b,c)/u-(small()?18:24)),...lines.map(l=>toSeg(c,l)/u-(small()?8:10))]}));
+  const place=(p,half,rs)=>{let best;for(const r of rs)for(let j=0;j<24;j++){const t=j*Math.PI/12,q=[p[0]+(r+half*Math.abs(Math.cos(t)))*u*Math.cos(t),p[1]+r*u*Math.sin(t)],nearer=together.some(t=>t.p!==p&&dist(t.p,q)<dist(p,q)+3*u),free=Math.min(room(q,half,p),12)-r*.25-(nearer?14:0);if(!best||free>best.free)best={free,q}}
     busy.push(best.q);return best.q};
   for(const t of together){
     if(t.k.length>2){   // all the points of an equilateral triangle: under or over them, between two roads
