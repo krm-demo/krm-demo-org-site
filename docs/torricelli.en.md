@@ -266,7 +266,7 @@ A triangle has many notable points, and the Torricelli point is easy to confuse 
 
 ![Five notable points in a scalene, an isosceles and an equilateral triangle](figures/torricelli-centers.svg)
 
-Marks: $G$ a dot, $I$ a ring, $H$ a square, $O$ a cross. The dot with three segments coming out of it is $T$. The dashed line is the Euler line in the first drawing and the axis of symmetry in the second.
+Marks: $G$ a dot, $I$ a rhombus, $H$ a square, $O$ a cross. The dot with three segments coming out of it is $T$. The circle in the top drawing is the incircle, and its centre is $I$. The dashed line is the Euler line in the top drawing and the axis of symmetry in the bottom left one.
 
 - **A scalene triangle.** All five points differ. $H$, $G$ and $O$ lie on one line, the Euler line, while $T$ and $I$ lie off it. In an obtuse triangle $H$ and $O$ move outside, while $T$ stays inside as long as the angle is below $120^\circ$.
 - **An isosceles triangle.** All five points lie on the axis of symmetry, each in its own place. In a tall, sharp triangle they go $H$, $T$, $I$, $G$, $O$ from bottom to top. As the apex angle grows, the points change places, and at $120^\circ$ the point $T$ reaches the apex.
