@@ -8,192 +8,333 @@
 <link rel="stylesheet" href="../../kit/v1/head.css">
 <script src="../../kit/v1/head.js"></script>
 <style>
-/* Interactive drawing for docs/torricelli.*.md. Self-contained; language from #ru / #en (default: the cookie "lang", then the browser).
-   The vertices move over 24 equally spaced points of a fixed circumcircle, so every angle is a multiple of 7.5°. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--mute:light-dark(#5d5a66,#a3a1b3);--rule:light-dark(#e3e3ea,#262838);--blue:light-dark(#1456b8,#8fc1ff);--blueSoft:light-dark(#eef3fb,#16213a);--red:light-dark(#c2410c,#ffb27a);--gold:light-dark(#9a6b00,#e3b74a);--panel:light-dark(#f6f7fa,#141625)}
+/* Interactive drawing for docs/torricelli.*.md. Language from #ru / #en (default: the cookie "lang", then the browser).
+   The vertices move over 24 equally spaced points of a fixed circumcircle, so every angle is a multiple of 7.5°.
+   The marks of the points and the colours are those of the figure in section 6 (torricelliCenters in scripts/Figures.java)
+   and of the skins in site/site.css: change them together. */
+@font-face{font-family:"KaTeX_Math";font-style:italic;font-weight:400;font-display:swap;src:url("../../vendor/katex/fonts/KaTeX_Math-Italic.woff2") format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fbfcfe,#14181f);--panel:light-dark(#eff3f8,#1e242e);--ink:light-dark(#18212c,#dfe5ee);--mute:light-dark(#5a6777,#97a3b6);--rule:light-dark(#d6dde7,#303a49);--a:light-dark(#1456b8,#8fc1ff);--b:light-dark(#c2410c,#ffb27a);--c:light-dark(#8a6200,#e3b74a);
+  --font:"Avenir Next","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--math:"KaTeX_Math","Latin Modern Math","STIX Two Text","Times New Roman",serif}
 /* the chosen skin wins over the system's light or dark setting */
-:root[data-skin=light],:root[data-skin=scientific],:root[data-skin=pulp]{color-scheme:light}:root[data-skin=dark]{color-scheme:dark}
+:root[data-skin=light]{color-scheme:light}
+:root[data-skin=dark]{color-scheme:dark}
+:root[data-skin=scientific]{color-scheme:light;--bg:#fff;--panel:#f5f5f2;--ink:#111;--mute:#555;--rule:#b9b9b9;--a:#7a1f2b;--b:#1f4e7a;--c:#7a5c00;--font:"Latin Modern Roman","CMU Serif","STIX Two Text","Cambria","PT Serif","Times New Roman",serif}
+:root[data-skin=pulp]{color-scheme:light;--bg:#f1e7cf;--panel:#e7dab8;--ink:#1c1814;--mute:#5c5140;--rule:#c3b48c;--a:#c62a1d;--b:#1f4e7a;--c:#7a5600;--font:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-a{color:var(--blue)}
-.wrap{max-width:1180px;margin:0 auto;padding:16px max(4vw,16px) 32px}
-.stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
-.fig{position:relative;border:1px solid var(--rule);border-radius:12px;background:var(--panel);aspect-ratio:1/1;touch-action:none}
-.fig svg{position:absolute;inset:0;width:100%;height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);overflow-x:clip}
+a{color:var(--a)}
+/* The drawing is a square as high as the window allows; what is left of the width goes to the numbers. */
+.stage{--side:clamp(350px,29vw,520px);--gap:28px;--pad:max(2.5vw,16px);--above:100px;display:grid;justify-content:center;align-items:start;gap:var(--gap);padding:16px var(--pad) 32px;
+  grid-template-columns:min(max(300px,100vh - var(--above)),100vw - var(--side) - var(--gap) - 2*var(--pad) - 16px) minmax(0,var(--side))}
+.fig{position:relative;border:1px solid var(--rule);border-radius:12px;background:var(--panel);aspect-ratio:1/1;overflow:hidden}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.fig g[data-i]{cursor:grab;touch-action:none;outline:none}
+.fig text{pointer-events:none;user-select:none;-webkit-user-select:none}
+.fig g[data-i]:focus-visible .knob{stroke:var(--a);stroke-width:4;vector-effect:non-scaling-stroke}
 .hint{position:absolute;left:14px;bottom:10px;font-size:13px;color:var(--mute);pointer-events:none}
-.side{display:flex;flex-direction:column;gap:12px}
-.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.num{border-bottom:1px solid var(--rule);padding-bottom:8px}
-.num b{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
-.num span{font-size:13px;color:var(--mute)}
-.num.red b{color:var(--red)}
-.kind{font-size:18px;font-weight:600}
-.angles{font-variant-numeric:tabular-nums;color:var(--mute);font-size:15px}
-.toggles{display:flex;flex-direction:column;gap:2px}
-.toggles label{display:flex;align-items:center;gap:10px;min-height:38px;cursor:pointer;font-size:15px}
-.toggles input{width:20px;height:20px;accent-color:var(--blue);flex:none}
+.side{display:flex;flex-direction:column;gap:14px}
+.kind{font-size:20px;font-weight:600;line-height:1.3}
+.note{font-size:15px;color:var(--mute);margin:2px 0 0;min-height:3em}
+i.m{font-family:var(--math);font-style:italic;font-size:1.12em}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th{font-size:13px;font-weight:400;color:var(--mute);text-align:right;padding:0 0 4px 8px;line-height:1.25;vertical-align:bottom}
+td{text-align:right;border-top:1px solid var(--rule);padding:4px 0 4px 8px;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td small{color:var(--mute);font-size:inherit;margin-right:.45em}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}
+.num b{display:block;font-size:clamp(19px,1.7vw,27px);font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num span{display:block;font-size:13px;line-height:1.3;color:var(--mute)}
+.num.net b{color:var(--b)}
+.unit{font-size:13px;color:var(--mute);margin:-4px 0 0}
+.pts,.presets{display:flex;flex-wrap:wrap;gap:6px}
+.btn{font:inherit;font-size:14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:9px;min-height:38px;padding:0 11px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--a)}
+.btn[aria-pressed=true]{border-color:var(--a);box-shadow:inset 0 0 0 1px var(--a)}
+.btn svg{width:16px;height:16px;flex:none}
+.btn:focus-visible,.toggles input:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.toggles{display:flex;flex-direction:column}
+.toggles label{display:flex;align-items:center;gap:10px;min-height:32px;cursor:pointer;font-size:15px;line-height:1.3}
+.toggles input{width:18px;height:18px;accent-color:var(--a);flex:none;margin:0}
 .sw{width:22px;height:4px;border-radius:2px;flex:none}
-.presets{display:flex;flex-wrap:wrap;gap:6px}
-.btn{font:inherit;font-size:14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:9px;min-height:40px;padding:0 12px;cursor:pointer}
-.btn:hover{border-color:var(--blue)}
-.btn:focus-visible,.toggles input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mute)}
-.legend i{font-style:italic;color:var(--blue);font-weight:600}
-.note{font-size:14px;color:var(--mute);margin:0}
-@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+/* Little room for the numbers: smaller gaps, smaller letters. */
+@media(max-width:380px),(max-height:560px) and (orientation:landscape){table{font-size:14px}th{font-size:12px;padding-left:5px}td{padding-left:5px}td small{margin-right:.25em}.nums{gap:10px 6px}.num span{font-size:12px}}
+/* A phone held sideways: the drawing takes the height of the screen, the header scrolls away. */
+@media(max-height:560px) and (orientation:landscape){.stage{--side:clamp(270px,42vw,520px);--gap:18px;--above:24px;padding-top:12px}}
+/* Upright: one column. The drawing stays in sight while the reader goes through the buttons and the numbers under it. */
+@media(max-width:860px) and (orientation:portrait){
+  .stage{grid-template-columns:minmax(0,1fr);--gap:14px;padding-top:12px}
+  .fig{position:sticky;top:6px;z-index:1;width:min(100%,52vh);margin:0 auto}
+  .hint{max-width:7.5em;line-height:1.25;left:10px;bottom:8px;font-size:12px}
+  .note{min-height:0}.presets{order:1}.pts{order:2}.toggles{order:3}.side table{order:4}.nums{order:5}.unit{order:6}
+  .toggles label{min-height:40px}.btn{min-height:42px}}
 </style>
 </head>
 <body>
-<header class="krm-head"><div class="krm-head-row"><span class="krm-brand"><a class="krm-br" href="https://krm-demo.org/" aria-label="krm-demo.org">[(</a><a class="krm-name" href="../../">krm-demo</a><span class="krm-sep" aria-hidden="true">/</span><a class="krm-page" href="./" data-t="title">Точка Торричелли</a><a class="krm-br" href="https://krm-demo.org/" aria-hidden="true" tabindex="-1">)]</a></span><a class="krm-aside" id="back" href="../../torricelli.ru.html" data-t="back">← К статье</a></div></header>
-<div class="wrap">
-  <div class="stage">
-    <div class="fig"><svg id="cv" viewBox="0 0 640 640" preserveAspectRatio="xMidYMid meet" role="img"></svg><span class="hint" data-t="hint">Тяните A, B или C по окружности</span></div>
-    <div class="side">
-      <div><div class="kind" id="kind"></div><div class="angles" id="angles"></div></div>
-      <div class="nums">
-        <div class="num red"><b id="vL">—</b><span data-t="len">длина сети</span></div>
-        <div class="num"><b id="vM">—</b><span data-t="mst">две короткие стороны</span></div>
-        <div class="num"><b id="vS">—</b><span data-t="save">экономия от T</span></div>
-      </div>
-      <div class="toggles">
-        <label><input type="checkbox" id="tP" checked><span class="sw" style="background:var(--blue)"></span><span data-t="tP">Центры G, I, O, H</span></label>
-        <label><input type="checkbox" id="tE"><span class="sw" style="background:var(--blue);opacity:.5"></span><span data-t="tE">Равносторонние треугольники и линии Симпсона</span></label>
-        <label><input type="checkbox" id="tC"><span class="sw" style="background:var(--mute)"></span><span data-t="tC">Окружности Торричелли</span></label>
-        <label><input type="checkbox" id="tN"><span class="sw" style="background:var(--gold)"></span><span data-t="tN">Треугольник Наполеона</span></label>
-      </div>
-      <div class="legend" id="legend"></div>
-      <div class="presets" id="presets"></div>
-      <p class="note" id="status"></p>
+<header class="krm-head"><div class="krm-head-row"><span class="krm-brand"><a class="krm-br" href="https://krm-demo.org/" aria-label="krm-demo.org">[(</a><a class="krm-name" href="../../">krm-demo</a><span class="krm-sep" aria-hidden="true">/</span><a class="krm-page" href="./demo.html" data-t="title">Точка Торричелли</a><a class="krm-br" href="https://krm-demo.org/" aria-hidden="true" tabindex="-1">)]</a></span><a class="krm-aside" id="back" href="../../torricelli.ru.html#s6" data-t="back">← К статье</a></div></header>
+<div class="stage">
+  <div class="fig"><svg id="cv" role="group"><g id="art"></g></svg><span class="hint" data-t="hint">Тяните A, B или C по окружности</span></div>
+  <div class="side">
+    <div><div class="kind" id="kind"></div><p class="note" id="status"></p></div>
+    <table><thead><tr><th data-t="vertex">вершина</th><th data-t="angle">угол</th><th data-t="opposite">сторона напротив</th><th data-t="road">до точки T</th></tr></thead><tbody id="rows"></tbody></table>
+    <div class="nums">
+      <div class="num net"><b id="vL">—</b><span data-t="len">длина сети</span></div>
+      <div class="num"><b id="vM">—</b><span data-t="mst">две короткие стороны</span></div>
+      <div class="num"><b id="vS">—</b><span data-t="save">экономия от T</span></div>
+      <div class="num"><b id="vA">—</b><span data-t="area">площадь</span></div>
+      <div class="num"><b id="vP">—</b><span data-t="perimeter">периметр</span></div>
+      <div class="num"><b id="vR">—</b><span data-t="inradius">радиус вписанной окружности</span></div>
     </div>
+    <p class="unit" data-t="unit"></p>
+    <div class="pts" id="pts"></div>
+    <div class="toggles">
+      <label><input type="checkbox" id="tP" checked><span class="sw" style="background:var(--a)"></span><span data-t="tP"></span></label>
+      <label><input type="checkbox" id="tL"><span class="sw" style="background:var(--ink)"></span><span data-t="tL"></span></label>
+      <label><input type="checkbox" id="tE"><span class="sw" style="background:var(--a);opacity:.5"></span><span data-t="tE"></span></label>
+      <label><input type="checkbox" id="tC"><span class="sw" style="background:var(--mute)"></span><span data-t="tC"></span></label>
+      <label><input type="checkbox" id="tN"><span class="sw" style="background:var(--c)"></span><span data-t="tN"></span></label>
+    </div>
+    <div class="presets" id="presets"></div>
   </div>
 </div>
 <script>
 const LANGS={
- ru:{title:'Точка Торричелли',back:'← К статье',hint:'Тяните A, B или C по окружности',len:'длина сети',mst:'две короткие стороны',save:'экономия от T',
-   tP:'Центры G, I, O, H',tE:'Равносторонние треугольники и линии Симпсона',tC:'Окружности Торричелли',tN:'Треугольник Наполеона',
-   legend:['<i>T</i> точка Торричелли','<i>G</i> медианы','<i>I</i> биссектрисы','<i>O</i> центр окружности','<i>H</i> высоты'],
+ ru:{title:'Точка Торричелли',back:'← К статье',hint:'Тяните A, B или C по окружности',vertex:'вершина',angle:'угол',opposite:'сторона напротив',road:'до точки T',
+   len:'длина сети',mst:'две короткие стороны',save:'экономия от T',area:'площадь',perimeter:'периметр',inradius:'радиус вписанной окружности',
+   unit:'R — радиус описанной окружности, той самой, по которой ходят вершины.',
+   tP:'Центры G, I, O, H и вписанная окружность',tL:'Длины на чертеже',tE:'Равносторонние треугольники и линии Симпсона',tC:'Окружности Торричелли',tN:'Треугольник Наполеона',
+   pts:{T:'линии Симпсона',G:'медианы',I:'биссектрисы',O:'серединные перпендикуляры',H:'высоты'},show:'Показать на чертеже: ',
    presets:[['equi','Равносторонний'],['iso','Равнобедренный'],['right','Прямоугольный'],['b120','Угол 120°'],['obt','Угол 135°'],['gen','Разносторонний']],
    kinds:{equi:'Равносторонний',iso:'Равнобедренный',gen:'Разносторонний'},right:'прямоугольный',obtuse:'тупоугольный',acute:'остроугольный',
-   num:s=>s.replace('.',','),angles:a=>'Углы: '+a.join(' · '),
+   num:s=>s.replace('.',','),knob:(v,a)=>`Вершина ${v}, угол ${a}`,
    st:{equi:'Все пять точек совпадают: отрезки к вершинам — это и медианы, и биссектрисы, и высоты.',
-       iso:'Все точки лежат на оси симметрии, каждая на своём месте. От основания к вершине: ',
+       iso:'Все точки лежат на оси симметрии. От основания к вершине: ',
        gen:'Все точки разные. H, G и O лежат на прямой Эйлера, T и I — вне её.',
        out:' H и O вышли за треугольник, а T пока внутри.',
-       at:v=>`Угол ${v} не меньше 120°: T совпадает с вершиной ${v}, лучшая сеть — две стороны при ней.`,
-       is120:v=>` Угол ${v} ровно 120°: T уже в вершине ${v}, экономия нулевая.`}},
- en:{title:'The Torricelli point',back:'← Back to the article',hint:'Drag A, B or C along the circle',len:'network length',mst:'two short sides',save:'saved by T',
-   tP:'Centres G, I, O, H',tE:'Equilateral triangles and Simpson lines',tC:'Torricelli circles',tN:'Napoleon triangle',
-   legend:['<i>T</i> Torricelli point','<i>G</i> medians','<i>I</i> bisectors','<i>O</i> circumcentre','<i>H</i> altitudes'],
+       right:' H совпал с вершиной прямого угла, O — с серединой гипотенузы.',
+       at:v=>`Угол ${v} больше 120°: T совпадает с вершиной ${v}, лучшая сеть — две стороны при ней.`,
+       is120:v=>`Угол ${v} ровно 120°: T уже в вершине ${v}, экономия нулевая.`}},
+ en:{title:'The Torricelli point',back:'← Back to the article',hint:'Drag A, B or C along the circle',vertex:'vertex',angle:'angle',opposite:'opposite side',road:'to the point T',
+   len:'network length',mst:'two short sides',save:'saved by T',area:'area',perimeter:'perimeter',inradius:'radius of the incircle',
+   unit:'R is the radius of the circumcircle, the one the vertices move along.',
+   tP:'Centres G, I, O, H and the incircle',tL:'Lengths on the drawing',tE:'Equilateral triangles and Simpson lines',tC:'Torricelli circles',tN:'Napoleon triangle',
+   pts:{T:'Simpson lines',G:'medians',I:'angle bisectors',O:'perpendicular bisectors',H:'altitudes'},show:'Show on the drawing: ',
    presets:[['equi','Equilateral'],['iso','Isosceles'],['right','Right'],['b120','Angle 120°'],['obt','Angle 135°'],['gen','Scalene']],
    kinds:{equi:'Equilateral',iso:'Isosceles',gen:'Scalene'},right:'right',obtuse:'obtuse',acute:'acute',
-   num:s=>s,angles:a=>'Angles: '+a.join(' · '),
+   num:s=>s,knob:(v,a)=>`Vertex ${v}, angle ${a}`,
    st:{equi:'All five points coincide: the roads to the vertices are medians, bisectors and altitudes at once.',
-       iso:'All points lie on the axis of symmetry, each in its own place. From the base to the apex: ',
+       iso:'All points lie on the axis of symmetry. From the base to the apex: ',
        gen:'All points differ. H, G and O lie on the Euler line; T and I lie off it.',
        out:' H and O have left the triangle, while T is still inside.',
-       at:v=>`Angle ${v} is 120° or more: T coincides with ${v}, and the best network is the two sides there.`,
-       is120:v=>` Angle ${v} is exactly 120°: T has reached ${v}, the saving is zero.`}}};
-let L10N=LANGS.ru;
-function setLang(){const h=location.hash.slice(1);const lang=LANGS[h]?h:(document.cookie.match(/(?:^|; )lang=(en|ru)(?:;|$)/)||[])[1]||((navigator.language||'').startsWith('ru')?'ru':'en');L10N=LANGS[lang];
+       right:' H coincides with the vertex of the right angle, O with the midpoint of the hypotenuse.',
+       at:v=>`Angle ${v} is over 120°: T coincides with ${v}, and the best network is the two sides there.`,
+       is120:v=>`Angle ${v} is exactly 120°: T has reached ${v}, the saving is zero.`}}};
+const $=id=>document.getElementById(id);
+/** The marks of the points at (x, y), r is half the side of the square: the same shapes as in the article. */
+const MARK={
+  T:(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r*1.25}" fill="var(--b)"/>`,
+  G:(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--a)"/>`,
+  I:(x,y,r)=>`<path d="M${x} ${y-1.75*r}L${x+1.05*r} ${y}L${x} ${y+1.75*r}L${x-1.05*r} ${y}Z" fill="var(--a)"/>`,
+  H:(x,y,r)=>`<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" fill="var(--a)"/>`,
+  O:(x,y,r)=>`<path d="M${x-r} ${y-r}L${x+r} ${y+r}M${x-r} ${y+r}L${x+r} ${y-r}" stroke="var(--a)" stroke-width="${.55*r}" fill="none"/>`};
+let L10N=LANGS.ru,chosen='';
+/** Letters that name points are set as in the formulas of the article. */
+const maths=s=>s.replace(/(^|[^A-Za-z])([ABCGHIORT])(?![A-Za-z])/g,'$1<i class="m">$2</i>');
+function setLang(){const h=location.hash.slice(1),lang=LANGS[h]?h:(document.cookie.match(/(?:^|; )lang=(en|ru)(?:;|$)/)||[])[1]||((navigator.language||'').startsWith('ru')?'ru':'en');L10N=LANGS[lang];
   document.documentElement.lang=lang;document.title=L10N.title;
-  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=L10N[e.dataset.t]});
-  document.getElementById('back').href='../../torricelli.'+lang+'.html';
-  document.getElementById('cv').setAttribute('aria-label',L10N.title);
-  document.getElementById('legend').innerHTML=L10N.legend.map(x=>`<span>${x}</span>`).join('');
-  document.getElementById('presets').innerHTML=L10N.presets.map(([k,t])=>`<button class="btn" type="button" data-p="${k}">${t}</button>`).join('')}
+  document.querySelectorAll('[data-t]').forEach(e=>{e.innerHTML=/^(title|back)$/.test(e.dataset.t)?L10N[e.dataset.t]:maths(L10N[e.dataset.t])});
+  $('back').href='../../torricelli.'+lang+'.html#s6';document.querySelector('.krm-page').href='./demo.html#'+lang;
+  $('cv').setAttribute('aria-label',L10N.title);
+  $('pts').innerHTML=Object.entries(L10N.pts).map(([k,t])=>`<button class="btn" type="button" data-k="${k}" aria-pressed="${k===chosen}" title="${L10N.show}${t}"><svg viewBox="-8 -8 16 16" aria-hidden="true">${MARK[k](0,0,4.2)}</svg><i class="m">${k}</i>${t}</button>`).join('');
+  $('presets').innerHTML=L10N.presets.map(([k,t])=>`<button class="btn" type="button" data-p="${k}">${t}</button>`).join('')}
 setLang();
 </script>
 <script>
 {
-const N=24,CX=320,CY=320,R=195,svg=document.getElementById('cv'),NS='http://www.w3.org/2000/svg';
-const PRE={equi:[4,12,20],iso:[5,19,12],right:[0,12,16],b120:[8,16,11],obt:[9,15,11],gen:[3,21,14]};
+// ---- geometry: the circumcentre O is (0, 0), the radius of the circumcircle is R ----
+const N=24,R=100,svg=$('cv'),names=['A','B','C'];
+// gen is the triangle of the figure in the article: 52.5°, 22.5°, 105°
+const PRE={equi:[4,12,20],iso:[5,19,12],right:[0,12,16],b120:[8,16,11],obt:[9,15,11],gen:[7,17,10]};
 let V=PRE.gen.slice();
-const pos=i=>[CX+R*Math.cos(Math.PI/2+i*2*Math.PI/N),CY+R*Math.sin(Math.PI/2+i*2*Math.PI/N)];
-const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],add=(a,b)=>[a[0]+b[0],a[1]+b[1]],mul=(a,k)=>[a[0]*k,a[1]*k];
-const len=a=>Math.hypot(a[0],a[1]),dist=(a,b)=>len(sub(a,b)),dotp=(a,b)=>a[0]*b[0]+a[1]*b[1];
-function apex(p,q,r){const m=mul(add(p,q),.5),d=sub(q,p),n=mul([-d[1],d[0]],Math.sqrt(3)/2);const x1=add(m,n),x2=sub(m,n);return dist(x1,r)>dist(x2,r)?x1:x2}
-function cross(p1,p2,p3,p4){const d1=sub(p2,p1),d2=sub(p4,p3),den=d1[0]*d2[1]-d1[1]*d2[0];if(Math.abs(den)<1e-9)return null;const t=((p3[0]-p1[0])*d2[1]-(p3[1]-p1[1])*d2[0])/den;return add(p1,mul(d1,t))}
-function el(t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.append(e);return e}
-const lbl=(x,y,s,col,size,extra={})=>el('text',Object.assign({x,y,'text-anchor':'middle','font-size':size||16,'font-style':'italic','font-weight':600,fill:col||'var(--ink)','paint-order':'stroke',stroke:'var(--panel)','stroke-width':4},extra),s);
-// angle at vertex k (in steps of 7.5°) = half of the opposite arc, counted in steps of 15°
-function angSteps(){const out=[];for(let k=0;k<3;k++){const a=V[(k+1)%3],b=V[(k+2)%3],v=V[k];
-  // arc from a to b not containing v
-  let d=((b-a)%N+N)%N;const vin=((v-a)%N+N)%N; if(vin<d)d=N-d; out.push(d)} return out}
-function draw(){
-  svg.innerHTML='';
-  const P=V.map(pos),[A,B,C]=P,names=['A','B','C'];
-  const steps=angSteps(),angs=steps.map(s=>s*7.5);
-  const big=angs.findIndex(a=>a>=120);
-  const ap=[apex(B,C,A),apex(C,A,B),apex(A,B,C)];
-  const T=big>=0?P[big]:cross(A,ap[0],B,ap[1])||A;
-  const show=id=>document.getElementById(id).checked;
-  el('circle',{cx:CX,cy:CY,r:R,fill:'none',stroke:'var(--rule)','stroke-width':1.5});
-  for(let i=0;i<N;i++){const p=pos(i);el('circle',{cx:p[0],cy:p[1],r:i%2?2.2:3.2,fill:'var(--mute)','fill-opacity':.55})}
-  const sides=[[B,C],[C,A],[A,B]],cents=sides.map(([p,q],i)=>mul(add(add(p,q),ap[i]),1/3));
-  if(show('tE')){sides.forEach(([p,q],i)=>el('polygon',{points:[p,q,ap[i]].map(v=>v.join(',')).join(' '),fill:'var(--blueSoft)','fill-opacity':.7,stroke:'var(--blue)','stroke-opacity':.4}));
-    P.forEach((v,i)=>el('line',{x1:v[0],y1:v[1],x2:ap[i][0],y2:ap[i][1],stroke:'var(--blue)','stroke-width':1.2,'stroke-dasharray':'6 5','stroke-opacity':.7}))}
-  if(show('tC'))cents.forEach((c,i)=>el('circle',{cx:c[0],cy:c[1],r:dist(c,sides[i][0]),fill:'none',stroke:'var(--mute)','stroke-opacity':.6,'stroke-width':1.2}));
-  el('polygon',{points:P.map(v=>v.join(',')).join(' '),fill:'var(--bg)','fill-opacity':.55,stroke:'var(--ink)','stroke-width':2.4,'stroke-linejoin':'round'});
-  if(show('tN')){el('polygon',{points:cents.map(v=>v.join(',')).join(' '),fill:'none',stroke:'var(--gold)','stroke-width':2.4});cents.forEach(c=>el('circle',{cx:c[0],cy:c[1],r:4,fill:'var(--gold)'}))}
-  // network
-  if(big<0)P.forEach(v=>el('line',{x1:T[0],y1:T[1],x2:v[0],y2:v[1],stroke:'var(--red)','stroke-width':4,'stroke-linecap':'round'}));
-  else P.filter((_,i)=>i!==big).forEach(v=>el('line',{x1:T[0],y1:T[1],x2:v[0],y2:v[1],stroke:'var(--red)','stroke-width':4,'stroke-linecap':'round'}));
-  // centres
-  const a=dist(B,C),b=dist(C,A),c=dist(A,B);
-  const G=mul(add(add(A,B),C),1/3),I=mul(add(add(mul(A,a),mul(B,b)),mul(C,c)),1/(a+b+c)),O=[CX,CY],H=sub(add(add(A,B),C),mul(O,2));
-  const centres={G,I,O,H};
-  if(show('tP')){
-    el('line',{x1:H[0],y1:H[1],x2:O[0],y2:O[1],stroke:'var(--blue)','stroke-opacity':.35,'stroke-dasharray':'3 4'});
-    const mk={G:p=>el('circle',{cx:p[0],cy:p[1],r:4.5,fill:'var(--blue)'}),I:p=>el('circle',{cx:p[0],cy:p[1],r:5,fill:'var(--panel)',stroke:'var(--blue)','stroke-width':2}),
-      H:p=>el('rect',{x:p[0]-4.5,y:p[1]-4.5,width:9,height:9,fill:'var(--blue)'}),O:p=>{el('line',{x1:p[0]-5,y1:p[1]-5,x2:p[0]+5,y2:p[1]+5,stroke:'var(--blue)','stroke-width':2.4});el('line',{x1:p[0]-5,y1:p[1]+5,x2:p[0]+5,y2:p[1]-5,stroke:'var(--blue)','stroke-width':2.4})}};
-    // labels: spread around their point, away from T, and nudge apart when two points are close
-    const placed=[[T[0],T[1]]];
-    for(const k of ['G','I','O','H']){const p=centres[k];if(!isFinite(p[0]))continue;mk[k](p);
-      let best=null;for(let j=0;j<12;j++){const t=j*Math.PI/6,q=[p[0]+16*Math.cos(t),p[1]+16*Math.sin(t)+5];const m=Math.min(...placed.map(r=>dist(r,q)),...Object.values(centres).map(r=>dist(r,q)+6));if(!best||m>best[0])best=[m,q]}
-      placed.push(best[1]);lbl(best[1][0],best[1][1],k,'var(--blue)',15)}}
-  // Torricelli point
-  if(big<0){el('circle',{cx:T[0],cy:T[1],r:6.5,fill:'var(--red)',stroke:'var(--panel)','stroke-width':2});
-    const dirs=P.map(v=>Math.atan2(v[1]-T[1],v[0]-T[0])).sort((x,y)=>x-y);let m=0,w=-1;
-    for(let i=0;i<3;i++){const a1=dirs[i],a2=i<2?dirs[i+1]:dirs[0]+2*Math.PI,mid=(a1+a2)/2;const q=[T[0]+18*Math.cos(mid),T[1]+18*Math.sin(mid)];
-      const clear=Math.min(...Object.values(centres).map(r=>dist(r,q)));if(clear>w){w=clear;m=mid}}
-    lbl(T[0]+18*Math.cos(m),T[1]+18*Math.sin(m)+6,'T','var(--red)',17)}
-  // vertices (draggable)
-  P.forEach((v,i)=>{const g=document.createElementNS(NS,'g');g.dataset.i=i;g.style.cursor='grab';svg.append(g);
-    const h=document.createElementNS(NS,'circle');Object.entries({cx:v[0],cy:v[1],r:22,fill:'transparent'}).forEach(([k,x])=>h.setAttribute(k,x));g.append(h);
-    const d=document.createElementNS(NS,'circle');Object.entries({cx:v[0],cy:v[1],r:8,fill:'var(--ink)',stroke:'var(--panel)','stroke-width':2.5}).forEach(([k,x])=>d.setAttribute(k,x));g.append(d);
-    const u=sub(v,[CX,CY]),k=(R+24)/R,t=document.createElementNS(NS,'text');
-    Object.entries({x:CX+u[0]*k,y:CY+u[1]*k+6,'text-anchor':'middle','font-size':19,'font-weight':700,'font-style':'italic',fill:'var(--ink)'}).forEach(([kk,x])=>t.setAttribute(kk,x));t.textContent=names[i];g.append(t)});
-  // numbers
-  const f=x=>L10N.num(x.toFixed(1));
-  const s=[a,b,c].sort((x,y)=>x-y),mst=s[0]+s[1],L=big<0?dist(T,A)+dist(T,B)+dist(T,C):mst,u=100/(2*R);
-  document.getElementById('vL').textContent=f(L*u);
-  document.getElementById('vM').textContent=f(mst*u);
-  document.getElementById('vS').textContent=f(Math.max(0,1-L/mst)*100)+'%';
+const pos=i=>[R*Math.cos(Math.PI/2+i*2*Math.PI/N),R*Math.sin(Math.PI/2+i*2*Math.PI/N)];
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],add=(a,b)=>[a[0]+b[0],a[1]+b[1]],mul=(a,k)=>[a[0]*k,a[1]*k],mid=(a,b)=>mul(add(a,b),.5);
+const len=a=>Math.hypot(a[0],a[1]),dist=(a,b)=>len(sub(a,b)),dotp=(a,b)=>a[0]*b[0]+a[1]*b[1],unit=a=>mul(a,1/(len(a)||1));
+function apex(p,q,r){const m=mid(p,q),d=sub(q,p),n=mul([-d[1],d[0]],Math.sqrt(3)/2),x1=add(m,n),x2=sub(m,n);return dist(x1,r)>dist(x2,r)?x1:x2}
+function cross(p1,p2,p3,p4){const d1=sub(p2,p1),d2=sub(p4,p3),den=d1[0]*d2[1]-d1[1]*d2[0];if(Math.abs(den)<1e-9)return null;return add(p1,mul(d1,((p3[0]-p1[0])*d2[1]-(p3[1]-p1[1])*d2[0])/den))}
+const foot=(p,a,b)=>{const d=sub(b,a);return add(a,mul(d,dotp(sub(p,a),d)/dotp(d,d)))};
+const toSeg=(p,[a,b])=>{const d=sub(b,a),t=Math.max(0,Math.min(1,dotp(sub(p,a),d)/(dotp(d,d)||1)));return dist(p,add(a,mul(d,t)))};
+/** The angle at a vertex, in steps of 7.5°, is half of the opposite arc, counted in steps of 15°. */
+function angSteps(){return V.map((v,k)=>{const a=V[(k+1)%3],b=V[(k+2)%3],d=((b-a)%N+N)%N;return ((v-a)%N+N)%N<d?N-d:d})}
+
+/** Everything the drawing and the numbers need, for the vertices V. */
+function solve(){
+  const P=V.map(pos),[A,B,C]=P,steps=angSteps(),angs=steps.map(s=>s*7.5),big=angs.findIndex(a=>a>=120);
+  const sides=[[B,C],[C,A],[A,B]],ap=sides.map(([p,q],i)=>apex(p,q,P[i])),cents=sides.map(([p,q],i)=>mul(add(add(p,q),ap[i]),1/3));
+  const T=big>=0?P[big]:cross(A,ap[0],B,ap[1]),ls=sides.map(([p,q])=>dist(p,q)),per=ls[0]+ls[1]+ls[2];
+  const area=Math.abs((B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]))/2,r=2*area/per;
+  const I=mul(add(add(mul(A,ls[0]),mul(B,ls[1])),mul(C,ls[2])),1/per),H=add(add(A,B),C),G=mul(H,1/3),roads=P.map(v=>dist(T,v));
   const eq=[steps[0]===steps[1],steps[1]===steps[2],steps[0]===steps[2]],kind=eq.every(Boolean)?'equi':eq.some(Boolean)?'iso':'gen';
-  const maxA=Math.max(...angs),sub2=maxA===90?L10N.right:maxA>90?L10N.obtuse:L10N.acute;
-  document.getElementById('kind').textContent=L10N.kinds[kind]+(kind==='equi'?'':', '+sub2);
-  document.getElementById('angles').textContent=L10N.angles(angs.map((x,i)=>names[i]+' '+L10N.num(String(x))+'°'));
-  let st;
-  if(big>=0&&angs[big]>120)st=L10N.st.at(names[big]);
-  else if(big>=0)st=L10N.st.is120(names[big]).trim();
-  else if(kind==='equi')st=L10N.st.equi;
-  else if(kind==='iso'){const apexI=steps.findIndex((x,i)=>steps[(i+1)%3]===steps[(i+2)%3]);const ax=sub(P[apexI],mul(add(P[(apexI+1)%3],P[(apexI+2)%3]),.5));
-    const order=[['T',T],...Object.entries(centres)].map(([k,p])=>[k,dotp(sub(p,P[(apexI+1)%3]),ax)]).sort((x,y)=>x[1]-y[1]).map(x=>x[0]);
-    st=L10N.st.iso+order.join(', ')+'.'}
-  else st=L10N.st.gen;
-  if(maxA>90&&kind!=='equi'&&!(big>=0&&angs[big]>120))st+=L10N.st.out;
-  document.getElementById('status').textContent=st;
+  return {P,steps,angs,big,sides,ap,cents,T,ls,per,area,r,centres:{G,I,O:[0,0],H},roads,net:roads[0]+roads[1]+roads[2],short:per-Math.max(...ls),kind};
 }
-let drag=-1;
-function nearest(e){const r=svg.getBoundingClientRect(),s=Math.min(r.width,r.height)/640,ox=(r.width-640*s)/2,oy=(r.height-640*s)/2;
-  const x=(e.clientX-r.left-ox)/s-CX,y=(e.clientY-r.top-oy)/s-CY;let t=Math.atan2(y,x)-Math.PI/2;return((Math.round(t/(2*Math.PI/N))%N)+N)%N}
-svg.addEventListener('pointerdown',e=>{const g=e.target.closest('g[data-i]');if(!g)return;drag=+g.dataset.i;svg.setPointerCapture(e.pointerId);e.preventDefault()});
-svg.addEventListener('pointermove',e=>{if(drag<0)return;const i=nearest(e);if(V.some((v,k)=>k!==drag&&v===i)||V[drag]===i)return;V[drag]=i;draw()});
-const stop=()=>{drag=-1};svg.addEventListener('pointerup',stop);svg.addEventListener('pointercancel',stop);
-['tP','tE','tC','tN'].forEach(id=>document.getElementById(id).addEventListener('change',draw));
-document.getElementById('presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;V=PRE[b.dataset.p].slice();draw()});
+
+// ---- the view: a square that holds what is shown; the marks and letters keep their size on the screen ----
+let view=null,drag=-1,frame=0;
+const FAR=1.6*R;   // an orthocentre farther than this does not make the view smaller: an arrow points to it
+const on=id=>$(id).checked;
+const pixels=()=>svg.clientWidth||640,zoom=()=>Math.max(.82,Math.min(1.45,pixels()/600));
+const unitOf=s=>s/pixels()*zoom();
+/** The name of a vertex, with the points that coincide with it: C = T, C = H. */
+const vertexName=(g,i)=>names[i]+(g.big===i?' = T':'')+(on('tP')&&dist(g.P[i],g.centres.H)<1e-6?' = H':'');
+/** The label of a vertex stands outside the circle: its place, its anchor, its box; u is the size of a screen unit. The
+ *  angle follows the name, on a small screen it goes under it. */
+const small=()=>pixels()<480;
+function vertexLabel(g,i,u){const v=g.P[i],d=unit(v),anchor=d[0]>.4?'start':d[0]<-.4?'end':'middle',name=(3+14*vertexName(g,i).length)*u,two=small();
+  const w=two?Math.max(name,40*u):name+52*u,h=(two?20:13)*u,p=[v[0]+d[0]*20*u,v[1]+d[1]*(anchor==='middle'?(two?34:28):20)*u];
+  const x0=anchor==='start'?p[0]:anchor==='end'?p[0]-w:p[0]-w/2;return {p,anchor,box:[x0,p[1]-h,x0+w,p[1]+h]}}
+function wanted(g){
+  let s=2.6*R,box;
+  for(let k=0;k<6;k++){const u=unitOf(s);box=[-R-10*u,-R-10*u,R+10*u,R+10*u];
+    const take=(x0,y0,x1,y1)=>{box=[Math.min(box[0],x0),Math.min(box[1],y0),Math.max(box[2],x1),Math.max(box[3],y1)]},point=(p,m)=>take(p[0]-m,p[1]-m,p[0]+m,p[1]+m);
+    g.P.forEach((v,i)=>take(...vertexLabel(g,i,u).box));
+    if(on('tP')&&len(g.centres.H)<FAR||chosen==='H')point(g.centres.H,32*u);
+    if(on('tE')||chosen==='T'&&on('tE'))g.ap.forEach(p=>point(p,12*u));
+    if(on('tC'))g.cents.forEach((c,i)=>point(c,dist(c,g.sides[i][0])+8*u));
+    s=Math.max(box[2]-box[0],box[3]-box[1])+12*u}
+  return {x:(box[0]+box[2]-s)/2,y:(box[1]+box[3]-s)/2,s,box};
+}
+/** Moves the view to what is wanted, unless the present one still fits well. Never while a vertex is dragged. */
+function refit(now){
+  if(drag>=0)return;const w=wanted(solve());
+  if(view&&!now&&w.box[0]>=view.x&&w.box[1]>=view.y&&w.box[2]<=view.x+view.s&&w.box[3]<=view.y+view.s&&w.s>view.s*.88){return}
+  cancelAnimationFrame(frame);
+  if(!view||now||matchMedia('(prefers-reduced-motion: reduce)').matches){view=w;draw();return}
+  const from=view,t0=performance.now();
+  const step=t=>{const k=Math.min(1,(t-t0)/320),e=k*k*(3-2*k),mixed=n=>from[n]+(w[n]-from[n])*e;view={x:mixed('x'),y:mixed('y'),s:mixed('s')};draw();if(k<1&&drag<0)frame=requestAnimationFrame(step)};
+  frame=requestAnimationFrame(step);
+}
+
+// ---- the drawing ----
+// The vertices are the same elements all the time, so that a finger or the keyboard focus does not lose its target.
+const knobs=names.map((n,i)=>{svg.insertAdjacentHTML('beforeend',`<g data-i="${i}" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="${N-1}"><circle fill="transparent"/><circle class="knob" stroke="var(--panel)"/><text fill="var(--ink)" stroke="var(--panel)" stroke-linejoin="round" paint-order="stroke"></text></g>`);return svg.lastElementChild});
+const f1=x=>+x.toFixed(2);
+function draw(){
+  const g=solve(),{P,big,T,centres,sides,ap,cents}=g,u=unitOf(view.s),out=[],equi=g.kind==='equi',mark=(small()?5:6)*u;
+  svg.setAttribute('viewBox',[view.x,view.y,view.s,view.s].map(f1).join(' '));
+  const line=(p,q,col,w,more='')=>out.push(`<line x1="${f1(p[0])}" y1="${f1(p[1])}" x2="${f1(q[0])}" y2="${f1(q[1])}" stroke="var(--${col})" stroke-width="${f1(w*u)}" ${more}/>`);
+  const ring=(c,r,more)=>out.push(`<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(r)}" ${more}/>`);
+  const poly=(ps,more)=>out.push(`<polygon points="${ps.map(p=>p.map(f1).join(',')).join(' ')}" ${more}/>`);
+  const dash=(a,b)=>`stroke-dasharray="${f1(a*u)} ${f1(b*u)}"`;
+  const words=(p,s,col,size,more='')=>out.push(`<text x="${f1(p[0])}" y="${f1(p[1])}" dy=".34em" font-size="${f1(size*u)}" fill="var(--${col})" stroke="var(--panel)" stroke-width="${f1(4*u)}" stroke-linejoin="round" paint-order="stroke" ${more}>${s}</text>`);
+  const math='style="font-family:var(--math);font-style:italic" text-anchor="middle"',plain='style="font-family:var(--font);font-variant-numeric:tabular-nums" text-anchor="middle"';
+
+  // the circumcircle with the 24 places for the vertices
+  ring([0,0],R,`fill="none" stroke="var(--rule)" stroke-width="${f1(1.5*u)}"`);
+  for(let i=0;i<N;i++)ring(pos(i),(i%2?2:3)*u,'fill="var(--mute)" fill-opacity=".5"');
+  if(on('tE')){sides.forEach(([p,q],i)=>poly([p,q,ap[i]],`fill="var(--a)" fill-opacity=".07" stroke="var(--a)" stroke-opacity=".5" stroke-width="${f1(1.2*u)}"`));
+    P.forEach((v,i)=>line(v,ap[i],'a',1.4,dash(6,5)))}
+  if(on('tC'))cents.forEach((c,i)=>ring(c,dist(c,sides[i][0]),`fill="none" stroke="var(--mute)" stroke-opacity=".7" stroke-width="${f1(1.3*u)}"`));
+  poly(P,'fill="var(--bg)" fill-opacity=".6" stroke="none"');
+  if(on('tP')||chosen==='I')ring(centres.I,g.r,`fill="var(--a)" fill-opacity=".08" stroke="var(--a)" stroke-opacity=".6" stroke-width="${f1(1.3*u)}"`);
+
+  // the angles of the triangle
+  P.forEach((v,i)=>{const a=unit(sub(P[(i+1)%3],v)),b=unit(sub(P[(i+2)%3],v)),r=Math.min(26*u,.4*Math.min(...sides.map(([p,q])=>dist(p,q)))),p=add(v,mul(a,r)),q=add(v,mul(b,r));
+    if(g.steps[i]===12){const c=add(p,mul(b,r));out.push(`<path d="M${p.map(f1)}L${c.map(f1)}L${q.map(f1)}" fill="none" stroke="var(--mute)" stroke-width="${f1(1.5*u)}"/>`)}
+    else out.push(`<path d="M${p.map(f1)}A${f1(r)} ${f1(r)} 0 0 ${a[0]*b[1]-a[1]*b[0]>0?1:0} ${q.map(f1)}" fill="none" stroke="var(--mute)" stroke-width="${f1(1.5*u)}"/>`)});
+  poly(P,`fill="none" stroke="var(--ink)" stroke-width="${f1(2.4*u)}" stroke-linejoin="round"`);
+  if(on('tN')){poly(cents,`fill="none" stroke="var(--c)" stroke-width="${f1(2.6*u)}" stroke-linejoin="round"`);cents.forEach(c=>ring(c,4*u,'fill="var(--c)"'))}
+
+  // the network and its angles of 120°
+  const network=P.filter((_,i)=>i!==big).map(v=>[T,v]);
+  network.forEach(([p,q])=>line(p,q,'b',4,'stroke-linecap="round"'));
+  if(big<0)P.forEach((v,i)=>{const w=P[(i+1)%3],r=Math.min(17*u,.45*Math.min(...g.roads)),a=unit(sub(v,T)),b=unit(sub(w,T)),p=add(T,mul(a,r)),q=add(T,mul(b,r));
+    out.push(`<path d="M${p.map(f1)}A${f1(r)} ${f1(r)} 0 0 ${a[0]*b[1]-a[1]*b[0]>0?1:0} ${q.map(f1)}" fill="none" stroke="var(--b)" stroke-width="${f1(1.3*u)}"/>`)});
+
+  // the lines whose common point is the chosen one
+  const square=(p,d1,d2)=>{const r=8*u,a=add(p,mul(unit(d1),r)),b=add(p,mul(unit(d2),r)),c=add(a,mul(unit(d2),r));out.push(`<path d="M${a.map(f1)}L${c.map(f1)}L${b.map(f1)}" fill="none" stroke="var(--a)" stroke-width="${f1(1.2*u)}"/>`)};
+  if(chosen)P.forEach((v,i)=>{const [p,q]=sides[i],col=chosen==='T'?'b':'a',style=dash(9,4);
+    if(chosen==='G'){const m=mid(p,q);line(v,m,col,2,style);[[p,m],[m,q]].forEach(([x,y])=>{const c=mid(x,y),n=mul(unit([y[1]-x[1],x[0]-y[0]]),5*u);line(sub(c,n),add(c,n),'a',1.6)})}
+    if(chosen==='I')line(v,cross(v,centres.I,p,q),col,2,style);
+    if(chosen==='T')line(v,big===i?mid(v,v):cross(v,big>=0?ap[i]:T,p,q)||v,col,1.6,style);
+    if(chosen==='O'){const m=mid(p,q),d=unit([q[1]-p[1],p[0]-q[0]]),away=dotp(d,m)<0?mul(d,-1):d,end=dotp(m,m)<1e-6?mul(d,24*u):m;
+      line(add(end,mul(away,12*u)),mul(away,-14*u),col,2,style);if(dist(p,m)>14*u)square(m,sub(q,p),dotp(sub(v,m),away)>0?away:mul(away,-1))}
+    if(chosen==='H'){const h=foot(v,p,q),t=dotp(sub(h,p),sub(q,p))/dotp(sub(q,p),sub(q,p));if(t<0||t>1)line(t<0?p:q,h,'mute',1.4,dash(3,4));
+      line(v,h,col,2,style);if(dist(centres.H,h)>dist(v,h)||dotp(sub(centres.H,v),sub(h,v))<0)line(dotp(sub(centres.H,v),sub(h,v))<0?v:h,centres.H,'a',1.4,dash(3,4));if(dist(v,h)>14*u)square(h,sub(v,h),sub(t<.5?q:p,h))}});
+
+  // the marks; two or more points in one place get one mark and one label, a point at a vertex is named there
+  const seen=p=>p[0]>view.x&&p[0]<view.x+view.s&&p[1]>view.y&&p[1]<view.y+view.s;
+  const shown=[],atVertex=p=>P.some(v=>dist(v,p)<1e-6);
+  if(big<0)shown.push(['T',T]);
+  for(const k of['G','I','O','H'])if(on('tP')||k===chosen)shown.push([k,centres[k]]);
+  if(on('tP')&&!equi)line(centres.H,centres.O,'ink',1.3,dash(6,5));
+  const together=[];for(const [k,p] of shown){if(atVertex(p)||!seen(p))continue;const t=together.find(x=>dist(x.p,p)<1e-6);if(t)t.k.push(k);else together.push({k:[k],p})}
+  for(const t of [...together].reverse())out.push(MARK[t.k[0]](f1(t.p[0]),f1(t.p[1]),f1(mark)));
+
+  // their letters: where there is most room between the lines, the marks and the other letters
+  const lines=[...sides,...network],busy=[...together.map(t=>t.p),...P,...P.map((v,i)=>{const b=vertexLabel(g,i,u).box;return mid([b[0],b[1]],[b[2],b[3]])})];if(on('tP')&&!equi)lines.push([centres.H,centres.O]);
+  const room=(q,half,self)=>Math.min(...[-half,0,half].flatMap(h=>{const c=[q[0]+h*u,q[1]];return [...busy.filter(b=>b!==self).map(b=>dist(b,c)/u-(small()?17:21)),...lines.map(l=>toSeg(c,l)/u-(small()?8:10))]}));
+  const place=(p,half,rs)=>{let best;for(const r of rs)for(let j=0;j<24;j++){const t=j*Math.PI/12,q=[p[0]+(r+half*Math.abs(Math.cos(t)))*u*Math.cos(t),p[1]+r*u*Math.sin(t)],free=Math.min(room(q,half,p),12)-r*.25;if(!best||free>best.free)best={free,q}}
+    busy.push(best.q);return best.q};
+  for(const t of together){
+    if(t.k.length>2){   // all the points of an equilateral triangle: under or over them, between two roads
+      const d=P.map(v=>mul(unit(v),-1)).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1])||y[1]-x[1])[0],q=add(t.p,mul(d,34*u));words(q,t.k.join(', '),'b',17,math);busy.push(q)}
+    else words(place(t.p,t.k.length>1?20:4,t.k.includes('T')?small()?[21,25,29]:[24,28,33]:small()?[16,19,22,26,30]:[18,23,28,33]),t.k.join(' = '),t.k.includes('T')?'b':'a',small()?21:23,math)}
+  if(on('tP')&&!seen(centres.H)){   // beyond the edge: an arrow along the Euler line
+    const d=unit(centres.H),m=24*u,k=Math.min(...[0,1].map(a=>d[a]?((d[a]>0?view[a?'y':'x']+view.s-m:view[a?'y':'x']+m))/d[a]:1e9)),tip=mul(d,k),n=[-d[1],d[0]],w=add(tip,mul(d,-13*u));
+    poly([tip,add(w,mul(n,6*u)),add(w,mul(n,-6*u))],'fill="var(--a)"');
+    const boxes=P.map((v,i)=>vertexLabel(g,i,u).box),gap=q=>Math.min(...boxes.map(b=>Math.hypot(Math.max(b[0]-q[0],0,q[0]-b[2]),Math.max(b[1]-q[1],0,q[1]-b[3])))),[l,r]=[-20,20].map(x=>add(tip,[x*u,2*u]));
+    words(gap(l)>gap(r)?l:r,'H','a',23,math)}
+  if(big<0){const spots=P.map((v,i)=>{const q=add(T,mul(unit(add(unit(sub(v,T)),unit(sub(P[(i+1)%3],T)))),35*u));return [room(q,12,T),q]}).sort((x,y)=>y[0]-x[0]);
+    if(spots[0][0]>-2){words(spots[0][1],'120°','b',13,plain);busy.push(spots[0][1])}}
+
+  // the lengths, in radii of the circumcircle
+  const num=(x,d=2)=>L10N.num(x.toFixed(d)),inR=x=>num(x/R)+'\u202fR';
+  if(on('tL')){sides.forEach(([p,q],i)=>{const m=mid(p,q),n=unit([q[1]-p[1],p[0]-q[0]]),o=dotp(sub(P[i],m),n)>0?-1:1;words(add(m,mul(n,o*17*u)),num(g.ls[i]/R),'ink',14,plain)});
+    if(big<0)P.forEach((v,i)=>{if(g.roads[i]<70*u)return;const spots=[.6,.5,.7,.4].map(k=>add(T,mul(sub(v,T),k))),m=spots.find(q=>Math.min(...busy.map(b=>dist(b,q)))>26*u);if(m)words(m,num(g.roads[i]/R),'b',14,plain)})}
+
+  // the vertices
+  $('art').innerHTML=out.join('');
+  P.forEach((v,i)=>{const l=vertexLabel(g,i,u),a=num(g.angs[i],g.angs[i]%1?1:0)+'°',[hit,knob,text]=knobs[i].children,two=small();
+    for(const [c,q] of [[hit,24],[knob,small()?7:8]]){c.setAttribute('cx',f1(v[0]));c.setAttribute('cy',f1(v[1]));c.setAttribute('r',f1(q*u))}
+    knob.setAttribute('fill',`var(--${i===big?'b':'ink'})`);knob.setAttribute('stroke-width',f1(2.5*u));
+    knobs[i].setAttribute('aria-valuenow',V[i]);knobs[i].setAttribute('aria-valuetext',a);knobs[i].setAttribute('aria-label',L10N.knob(names[i],a));
+    text.setAttribute('text-anchor',l.anchor);text.setAttribute('stroke-width',f1(4*u));
+    const value=`font-size="${f1(15*u)}" fill="var(--mute)" style="font-family:var(--font);font-variant-numeric:tabular-nums">${a}</tspan>`;
+    text.innerHTML=`<tspan x="${f1(l.p[0])}" y="${f1(l.p[1]+(two?-2:8)*u)}" font-size="${f1(23*u)}" style="font-family:var(--math);font-style:italic">${vertexName(g,i)}</tspan>`
+      +(two?`<tspan x="${f1(l.p[0])}" y="${f1(l.p[1]+15*u)}" ${value}`:`<tspan dx="${f1(5*u)}" ${value}`)});
+
+  // the numbers
+  $('rows').innerHTML=names.map((n,i)=>`<tr><td><i class="m">${n}</i></td><td>${num(g.angs[i],1)}°</td><td><small><i class="m">${names[(i+1)%3]+names[(i+2)%3]}</i></small>${inR(g.ls[i])}</td><td><small><i class="m">T${n}</i></small>${inR(g.roads[i])}</td></tr>`).join('');
+  $('vL').textContent=inR(g.net);$('vM').textContent=inR(g.short);$('vS').textContent=num(Math.max(0,1-g.net/g.short)*100,1)+'%';
+  $('vA').innerHTML=num(g.area/R/R)+'\u202fR²';$('vP').textContent=inR(g.per);$('vR').textContent=inR(g.r);
+  const max=Math.max(...g.angs);
+  $('kind').textContent=L10N.kinds[g.kind]+(equi?'':', '+(max===90?L10N.right:max>90?L10N.obtuse:L10N.acute));
+  let st;
+  if(big>=0)st=g.angs[big]>120?L10N.st.at(names[big]):L10N.st.is120(names[big]);
+  else if(equi)st=L10N.st.equi;
+  else{if(g.kind==='iso'){const a=g.steps.findIndex((x,i)=>g.steps[(i+1)%3]===g.steps[(i+2)%3]),axis=sub(P[a],mid(...sides[a]));
+      const rows=[['T',T],...Object.entries(centres)].map(([k,p])=>[k,dotp(sub(p,sides[a][0]),axis)]).sort((x,y)=>x[1]-y[1]);st=L10N.st.iso+rows.map(x=>x[0]).join(', ')+'.'}
+    else st=max===90?'':L10N.st.gen;
+    st+=max===90?L10N.st.right:max>90?L10N.st.out:''}
+  $('status').innerHTML=maths(st.trim());
+}
+
+// ---- the reader's hand ----
+/** The nearest of the 24 places, by the direction from the circumcentre. */
+function nearest(e){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());return((Math.round((Math.atan2(p.y,p.x)-Math.PI/2)/(2*Math.PI/N))%N)+N)%N}
+function move(k,i){if(V.some((v,j)=>j!==k&&v===i)||V[k]===i)return false;V[k]=i;draw();return true}
+svg.addEventListener('pointerdown',e=>{const g=e.target.closest('g[data-i]');if(!g)return;drag=+g.dataset.i;cancelAnimationFrame(frame);svg.setPointerCapture(e.pointerId);svg.style.cursor='grabbing';e.preventDefault()});
+svg.addEventListener('touchstart',e=>{if(e.target.closest('g[data-i]'))e.preventDefault()},{passive:false});   // the page does not scroll with a vertex
+svg.addEventListener('pointermove',e=>{if(drag>=0)move(drag,nearest(e))});
+const stop=()=>{if(drag<0)return;drag=-1;svg.style.cursor='';refit()};
+svg.addEventListener('pointerup',stop);svg.addEventListener('pointercancel',stop);
+svg.addEventListener('keydown',e=>{const g=e.target.closest('g[data-i]'),d={ArrowRight:-1,ArrowUp:-1,ArrowLeft:1,ArrowDown:1}[e.key];if(!g||!d)return;e.preventDefault();
+  const k=+g.dataset.i;let i=V[k];do i=(i+d+N)%N;while(V.some((v,j)=>j!==k&&v===i));if(move(k,i))refit()});
+['tP','tL','tE','tC','tN'].forEach(id=>$(id).addEventListener('change',()=>{draw();refit()}));
+$('pts').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;chosen=chosen===b.dataset.k?'':b.dataset.k;
+  $('pts').querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===chosen));draw();refit()});
+$('presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;V=PRE[b.dataset.p].slice();draw();refit()});
 window.addEventListener('hashchange',()=>{setLang();draw()});
-draw();
+new ResizeObserver(()=>refit(true)).observe(svg);
+refit(true);
 }
 </script>
 </body>
