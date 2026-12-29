@@ -77,7 +77,17 @@ $$
 2\pi\,\big(1 - e^{-R^2/2}\big) \le I(R)^2 \le 2\pi\,\big(1 - e^{-R^2}\big).
 $$
 
-As $R \to \infty$, both bounds tend to $2\pi$, so $I(R)^2 \to 2\pi$ and $I = \lim I(R) = \sqrt{2\pi}$.
+Both bounds have the same limit:
+
+$$
+\lim_{R\to\infty} 2\pi\,\big(1 - e^{-R^2/2}\big) = \lim_{R\to\infty} 2\pi\,\big(1 - e^{-R^2}\big) = 2\pi .
+$$
+
+The square is squeezed between them, so
+
+$$
+\lim_{R\to\infty} I(R)^2 = 2\pi, \qquad I = \lim_{R\to\infty} I(R) = \sqrt{2\pi} .
+$$
 </details>
 
 ## 2. Normalisation and relatives
@@ -109,6 +119,8 @@ $$
 $$
 
 The factor $\sqrt{2\pi}$ is there for a reason: all the probabilities add up to one, so the area under the bell has to be one as well. De Moivre knew this constant numerically, and James Stirling showed its exact value $\sqrt{2\pi}$. De Moivre did not write about the integral as such. Laplace later extended the result to any $p$, and the theorem carries both names.
+
+There is nothing special about a coin: the sum of ten dice lies on the same bell. Why this happens for almost any independent terms is explained by the central limit theorem, in the article [DFT and FFT](fft.en.md#s6-3).
 
 ## 4. Who evaluated the integral first
 
@@ -214,7 +226,7 @@ The same derivation is an example in the core-utils gallery: every step is a LaT
 
 ## 8. What the Gaussian bell sounds like
 
-The "Gaussian bell" also has a meaning in sound, but there it is an envelope, not a shape. A pure tone that swells and fades like $e^{-t^2/(2\sigma^2)}$ was called a quantum of sound by Dennis Gabor in 1946: of all signals it has the smallest product of duration and spectral width, because the Fourier transform of a Gaussian is a Gaussian again. It sounds like a soft "boom" with no overtones.
+The "Gaussian bell" also has a meaning in sound, but there it is an envelope, not a shape. A pure tone that swells and fades like $e^{-t^2/(2\sigma^2)}$ was called a quantum of sound by Dennis Gabor in 1946: of all signals it has the smallest product of duration and spectral width, because the Fourier transform of a Gaussian is a Gaussian again ([proof](fft.en.md#s5-1)). It sounds like a soft "boom" with no overtones.
 
 A real bell sounds quite different: a sharp strike and a long tail of many decaying frequencies, the partials. Their set is given by the profile of the bell, the thickness of its wall and the alloy. The [interactive page](https://krm-demo.org/projects/gauss-integral/demo.html#en) has both buttons: "Gabor quantum" and "Bell", synthesized from a few decaying partials with the frequency ratios of a classical bell. Compare them by ear.
 

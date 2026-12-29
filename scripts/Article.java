@@ -62,13 +62,15 @@ public final class Article {
     static final String REPO_URL = "https://github.com/krm-demo/krm-demo-org-site";
     /** Canonical and hreflang links name the live site, also in the preview: search engines index krm-demo.org. */
     static final String SITE_URL = "https://krm-demo.org/";
+    /** The picture of a shared link (Open Graph), 1280x640: the site icon. */
+    static final String PREVIEW_IMAGE = SITE_URL + "brand/icon-krm-demo-square-1280x640.png";
     static final Path DOCS = Path.of("docs");
     static final Map<String, String> LANG_NAMES = Map.of("en", "English", "ru", "Русский");
     static final Map<String, Map<String, String>> UI = Map.of(
         "en", Map.of("home", "Home", "section", "The Collection", "versions", "Read in", "contents", "Contents",
-            "anchor", "Link to this section"),
+            "anchor", "Link to this section", "related", "Read next"),
         "ru", Map.of("home", "Главная", "section", "Запасники", "versions", "Читать на", "contents", "Содержание",
-            "anchor", "Ссылка на этот раздел"));
+            "anchor", "Ссылка на этот раздел", "related", "Читайте дальше"));
     static final List<String> REFERENCE_HEADINGS = List.of("references", "литература", "источники");
 
     /** Math already drawn: only the stylesheet (copied into dist/vendor/katex by scripts/build.sh). */
@@ -84,8 +86,11 @@ public final class Article {
         """.indent(4).replace("\n    \n", "\n");
 
     private static final ObjectMapper JSON = new ObjectMapper();
-    private static final Pattern MATH = Pattern.compile(
-        "<div class=\"math display\">(.*?)</div>|<span class=\"math (inline|display)\">(.*?)</span>", Pattern.DOTALL);
+    /** A formula; group 4 is the punctuation right after an inline one, kept on the same line with it. */
+    private static final Pattern MATH = Pattern.compile("<div class=\"math display\">(.*?)</div>"
+        + "|<span class=\"math (inline|display)\">(.*?)</span>([.,;:!?)»”]*)", Pattern.DOTALL);
+    /** An inline formula of at most so many characters, or one in \displaystyle, never breaks across lines. */
+    private static final int WHOLE_FORMULA = 20;
     private static final Pattern CODE = Pattern.compile(
         "<pre><code(?: class=\"language-([\\w+-]+)\")?>(.*?)</code></pre>", Pattern.DOTALL);
     private static final Pattern HEADING = Pattern.compile("<h([1-6])(?: id=\"[^\"]*\")?>(.*?)</h\\1>", Pattern.DOTALL);
@@ -95,8 +100,9 @@ public final class Article {
 
     /**
      * @param stub the stub being rendered: build/pages/&lt;name&gt;[.&lt;lang&gt;].html.th
-     * @return the pieces of the page, ready to print: lang, title, description, head (canonical, alternates, math),
-     *     source, section, home, switcher, dates, body, toc, layoutClass, tip (the link to the tips page, {@link #tipLink})
+     * @return the pieces of the page, ready to print: lang, title, description, head (canonical, alternates, {@link #searchHead}, math),
+     *     source, section, home, switcher, dates, body, toc, layoutClass, tip (the link to the tips page, {@link #tipLink}),
+     *     back (only on the tips page: where its link at the top may lead, {@link #tipBack})
      */
     public static Map<String, Object> page(File stub) {
         String base = stub.getName().replaceFirst("\\.html(\\.th)?$", "");
@@ -160,7 +166,13 @@ public final class Article {
             plain = plain.substring(0, 200);
             plain = plain.substring(0, Math.max(0, plain.lastIndexOf(' ')));
         }
-        String description = escape(plain);
+        // what search engines and link previews show: "search" of the profile, else the heading and the first paragraph
+        Path profilePath = DOCS.resolve(name + ".json");
+        JsonNode search = (Files.isRegularFile(profilePath) ? readJson(profilePath) : JSON.missingNode())
+            .path("search").path(lang);
+        String heading = StringEscapeUtils.unescapeHtml4(title);
+        String searchTitle = search.path("title").asText(heading);
+        String description = search.path("description").asText(plain);
 
         // translations: docs/<name>.<lang>.md next to this one
         List<String> langs = new ArrayList<>();
@@ -191,6 +203,7 @@ public final class Article {
                 .append(items).append("</span>");
         }
         String head = "    <link rel=\"canonical\" href=\"" + SITE_URL + base + ".html\">\n" + alternates
+            + searchHead(name, lang, SITE_URL + base + ".html", heading, searchTitle, description)
             + (r.formulas == 0 ? "" : r.mathInBrowser ? MATH_HEAD_BROWSER : MATH_HEAD_STATIC);
 
         if (name.equals(TIPS_PAGE)) {
@@ -214,8 +227,8 @@ public final class Article {
 
         Map<String, Object> page = new LinkedHashMap<>();
         page.put("lang", lang);
-        page.put("title", escape(title));
-        page.put("description", description);
+        page.put("title", escape(searchTitle));
+        page.put("description", escape(description));
         page.put("head", head);
         page.put("source", "docs/" + base + ".md");
         page.put("section", ui.get("section"));
@@ -230,8 +243,77 @@ public final class Article {
         page.put("body", body);
         page.put("toc", tocHtml);
         page.put("layoutClass", tocList.isEmpty() ? " no-toc" : "");
+        page.put("related", related(name, lang));
         page.put("tip", tipLink(name, lang));
+        page.put("back", name.equals(TIPS_PAGE) ? tipBack() : null);
         return page;
+    }
+
+    // ---------------------------------------------------------------------------------- search and previews ---
+
+    /**
+     * Open Graph tags (the preview of a shared link) and schema.org data (JSON-LD: what the page is, its language and
+     * dates). The author is "krm-demo": no personal name on the site.
+     */
+    static String searchHead(String name, String lang, String url, String heading, String title, String description) {
+        ObjectNode ld = JSON.createObjectNode();
+        ld.put("@context", "https://schema.org").put("@type", name.equals(TIPS_PAGE) ? "WebPage" : "Article");
+        ld.put("headline", heading);
+        if (!title.equals(heading)) {
+            ld.put("alternativeHeadline", title);
+        }
+        ld.put("description", description).put("inLanguage", lang).put("url", url).put("mainEntityOfPage", url);
+        PathHistory git = PathHistory.of(new File("."), "v", "docs/" + name + "{.json,.md,.*.md}");
+        PathHistory text = PathHistory.of(new File("."), "v", "docs/" + name + "{.md,.*.md}");
+        if (git.isKnown() && git.tag() != null) {
+            ld.put("datePublished", iso(git.tagged()));
+            if (text.isKnown() && text.last().isAfter(git.tagged())) {
+                ld.put("dateModified", iso(text.last()));
+            }
+        }
+        for (String role : List.of("author", "publisher")) {
+            ld.putObject(role).put("@type", "Organization").put("name", "krm-demo").put("url", SITE_URL);
+        }
+        StringBuilder sb = new StringBuilder();
+        Map<String, String> og = new LinkedHashMap<>();
+        og.put("type", name.equals(TIPS_PAGE) ? "website" : "article");
+        og.put("site_name", "krm-demo");
+        og.put("title", title);
+        og.put("description", description);
+        og.put("url", url);
+        og.put("image", PREVIEW_IMAGE);
+        og.put("locale", pick(lang, "en_US", "ru_RU"));
+        og.forEach((k, v) -> sb.append("    <meta property=\"og:").append(k).append("\" content=\"").append(escape(v))
+            .append("\">\n"));
+        // "<" escaped, so that no text can close the script element
+        return sb.append("    <script type=\"application/ld+json\">").append(ld.toString().replace("<", "\\u003c"))
+            .append("</script>\n").toString();
+    }
+
+    /**
+     * "Read next" under the article: the articles that "related" of its profile names, each in this language if it has
+     * it, linked by the search title, which says what the page is about.
+     */
+    static String related(String name, String lang) {
+        Path profilePath = DOCS.resolve(name + ".json");
+        JsonNode ids = Files.isRegularFile(profilePath) ? readJson(profilePath).path("related") : JSON.missingNode();
+        StringBuilder items = new StringBuilder();
+        for (JsonNode id : ids) {
+            Path other = DOCS.resolve(id.asText() + ".json");
+            if (id.asText().equals(name) || !Files.isRegularFile(other)) {
+                throw new IllegalStateException(profilePath + ": related '" + id.asText() + "' is not another article");
+            }
+            JsonNode p = readJson(other);
+            List<String> langs = new ArrayList<>();
+            p.path("languages").forEach(l -> langs.add(l.asText()));
+            String l = langs.contains(lang) ? lang : langs.get(0);
+            String text = p.path("search").path(l).path("title").asText(Home.title(p, l, "full"));
+            items.append("<li><a href=\"").append(Home.url(id.asText(), null, langs, l)).append("\" hreflang=\"").append(l)
+                .append("\" lang=\"").append(l).append("\">").append(escape(text)).append("</a></li>");
+        }
+        return items.isEmpty() ? "" : "        <nav class=\"related\" aria-labelledby=\"related\"><h2 id=\"related\""
+            + both(lang, "text", "related") + ">" + UI.getOrDefault(lang, UI.get("en")).get("related") + "</h2><ul>" + items
+            + "</ul></nav>\n";
     }
 
     // ------------------------------------------------------------------------------------------------ tips ---
@@ -265,9 +347,45 @@ public final class Article {
         }
         String l = tipLang(lang);
         String en = TIPS_PAGE + ".en.html?from=" + name, ru = TIPS_PAGE + ".ru.html?from=" + name;
-        return "<p class=\"tip-line\"><a href=\"" + pick(l, en, ru) + "\" data-en=\"" + en + "\" data-ru=\"" + ru + "\""
+        return "<p class=\"tip-line\" id=\"tip\"><a href=\"" + pick(l, en, ru) + "\" data-en=\"" + en + "\" data-ru=\"" + ru + "\""
             + pair("text", l, TIP_UI.get("en").get("link"), TIP_UI.get("ru").get("link")) + ">" + TIP_UI.get(l).get("link")
             + "</a></p>\n";
+    }
+
+    /**
+     * Where the link at the top of the tips page may lead, by the value of ?from= (site/site.js, initTipBack()): JSON
+     * {from: {"en": [address, text], "ru": [address, text]}}. Every page with a tip line is here and nothing else, so an
+     * address never comes from the reader's URL. A new site that links to the tips page gets its line here.
+     */
+    static String tipBack() {
+        ObjectNode pages = JSON.createObjectNode();
+        backTo(pages, "visits", "visits.html", "Visits", "visits.html", "Посещения");
+        backTo(pages, "books", "https://books.krm-demo.org/", "Books", "https://books.krm-demo.org/", "Книги");
+        backTo(pages, "bookshelf", "https://bookshelf.krm-demo.org/", "Bookshelf", "https://bookshelf.krm-demo.org/", "Полка");
+        try (Stream<Path> files = Files.list(DOCS)) {
+            for (Path f : files.filter(x -> x.toString().endsWith(".json")).sorted().toList()) {
+                String id = f.getFileName().toString().replaceFirst("\\.json$", "");
+                JsonNode p = readJson(f);
+                List<String> langs = new ArrayList<>();
+                p.path("languages").forEach(l -> langs.add(l.asText()));
+                if (tipLink(id, "en").isEmpty() || langs.isEmpty()
+                    || !Files.isRegularFile(DOCS.resolve(Home.url(id, null, langs, langs.get(0)).replaceFirst("html$", "md")))) {
+                    continue;   // no tip line, or not an article page of this site
+                }
+                String en = langs.contains("en") ? "en" : langs.get(0), ru = langs.contains("ru") ? "ru" : langs.get(0);
+                backTo(pages, id, Home.url(id, null, langs, en) + "#tip", Home.title(p, "en", "medium"),
+                    Home.url(id, null, langs, ru) + "#tip", Home.title(p, "ru", "medium"));
+            }
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+        return pages.toString();
+    }
+
+    private static void backTo(ObjectNode pages, String from, String en, String enText, String ru, String ruText) {
+        ObjectNode page = pages.putObject(from);
+        page.putArray("en").add(en).add(enText);
+        page.putArray("ru").add(ru).add(ruText);
     }
 
     /**
@@ -358,17 +476,23 @@ public final class Article {
         int[] i = {0, 0};
         String withMath = MATH.matcher(html).replaceAll(m -> {
             int k = i[0]++;
+            String punct = m.group(4) == null ? "" : m.group(4);
             if (inBrowser) {
                 String tex = m.group(1) != null ? m.group(1) : m.group(3);
                 boolean display = m.group(1) != null || "display".equals(m.group(2));
                 boolean alone = m.group(1) != null && html.lastIndexOf("<p>", m.start()) <= html.lastIndexOf("</p>", m.start());
                 return Matcher.quoteReplacement(display ? (alone ? "<p>$$" + tex + "$$</p>" : "$$" + tex + "$$")
-                    : "$" + tex + "$");
+                    : "$" + tex + "$") + Matcher.quoteReplacement(punct);
             }
             String k2 = out.path("math").path(k).asText();
             // a display formula alone in its paragraph stands in a <p> of its own, as Python-Markdown had it
             boolean alone = m.group(1) != null && html.lastIndexOf("<p>", m.start()) <= html.lastIndexOf("</p>", m.start());
-            return Matcher.quoteReplacement(alone ? "<p>" + k2 + "</p>" : k2);
+            if (alone || m.group(1) != null || "display".equals(m.group(2))) {
+                return Matcher.quoteReplacement(alone ? "<p>" + k2 + "</p>" : k2);
+            }
+            boolean whole = m.group(3).contains("\\displaystyle") || glyphs(k2) <= WHOLE_FORMULA;
+            return Matcher.quoteReplacement(!whole && punct.isEmpty() ? k2
+                : "<span class=\"math-line\">" + (whole ? k2 : breakable(k2)) + punct + "</span>");
         });
         String withCode = CODE.matcher(withMath).replaceAll(m -> {
             int k = i[1]++;
@@ -378,6 +502,18 @@ public final class Article {
                 + (m.group(1) != null ? " class=\"language-" + m.group(1) + "\"" : "") + ">" + inner + "</code></pre></div>");
         });
         return new Rendered(withCode, math.size(), inBrowser);
+    }
+
+    /** A drawn formula that may still break between its parts inside "white-space: nowrap" (.math-line in site.css). */
+    private static String breakable(String katex) {
+        String part = "<span class=\"base\">";
+        return katex.replace("</span>" + part, "</span><wbr>" + part);
+    }
+
+    /** The number of visible characters of a drawn formula. */
+    private static int glyphs(String katex) {
+        String drawn = katex.substring(katex.indexOf("<span class=\"katex-html\""));
+        return StringEscapeUtils.unescapeHtml4(drawn.replaceAll("<[^>]*>", "")).replaceAll("[\\s\\u200b]", "").length();
     }
 
     /** Runs scripts/node-render.js: {math: [html] or null (no KaTeX), code: [html or null]}; {} without Node. */
@@ -457,6 +593,18 @@ public final class Article {
         return sb.append("</ol>").toString();
     }
 
+    /** A figure bigger than this stays a file of its own, loaded when the reader comes to it; build.sh copies the same ones. */
+    static final int BIG_FIGURE = 300 * 1024;
+
+    /**
+     * The dark blue of names, dots and clocks in the figures drawn by core-utils. Pulp has a color of its own for them:
+     * the variable --fig-label in a figure put into the page, a copy x-pulp.svg of a big one (made by build.sh).
+     */
+    static final String LABELS = "#12304a";
+
+    /** The plane of the zero meridian of a globe: too dark for the dark skin, which gets a copy x-dark.svg (build.sh). */
+    static final String MERIDIAN = "#8e24aa";
+
     /** A figure alone in a paragraph, &lt;img src="figures/x.svg"&gt;, becomes a &lt;figure&gt; with the SVG in it. */
     static String inlineFigures(String body) {
         return Pattern.compile("<p>(<img [^>]*src=\"figures/[^\"]+\\.svg\"[^>]*/?>)</p>").matcher(body).replaceAll(m -> {
@@ -465,6 +613,21 @@ public final class Article {
             src.find();
             Matcher alt = Pattern.compile("alt=\"([^\"]*)\"").matcher(tag);
             String svg = read(DOCS.resolve(src.group(1))).replaceAll("<\\?xml.*?\\?>", "").strip();
+            if (svg.length() > BIG_FIGURE) {
+                Matcher box = Pattern.compile("^<svg[^>]*?\\swidth=\"(\\d+)\" height=\"(\\d+)\"").matcher(svg);
+                String size = box.find() ? " width=\"" + box.group(1) + "\" height=\"" + box.group(2) + "\"" : "";
+                String rest = "\" alt=\"" + (alt.find() ? alt.group(1) : "") + "\"" + size + " loading=\"lazy\"";
+                String img = "<img src=\"" + src.group(1) + rest;
+                if (!svg.contains(LABELS)) {
+                    return Matcher.quoteReplacement("<figure>" + img + "></figure>");
+                }
+                // a hidden lazy picture is not loaded: a reader gets only the one of the skin
+                boolean dark = svg.contains(MERIDIAN);
+                return Matcher.quoteReplacement("<figure>" + img + " class=\"not-pulp" + (dark ? " not-dark" : "") + "\">"
+                    + img.replace(".svg\"", "-pulp.svg\"") + " class=\"only-pulp\">"
+                    + (dark ? img.replace(".svg\"", "-dark.svg\"") + " class=\"only-dark\">" : "") + "</figure>");
+            }
+            svg = svg.replace(LABELS, "var(--fig-label," + LABELS + ")");
             svg = svg.replaceFirst("\\s(width|height)=\"\\d+\"", "").replaceFirst("\\s(width|height)=\"\\d+\"", "");
             String label = alt.find() && !alt.group(1).isEmpty() ? " aria-label=\"" + alt.group(1) + "\"" : "";
             return Matcher.quoteReplacement("<figure role=\"img\"" + label + ">\n" + svg + "\n</figure>");

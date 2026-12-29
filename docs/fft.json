@@ -22,6 +22,17 @@
     "en": "Why a million samples cost twenty million operations instead of a trillion, how JPEG folds a picture into cosines, and the bell curve that the transform leaves untouched.",
     "ru": "Почему миллион отсчётов стоит двадцать миллионов операций, а не триллион, как JPEG раскладывает картинку на косинусы и какой колокол преобразование оставляет нетронутым."
   },
+  "search": {
+    "en": {
+      "title": "DFT and FFT: the fast Fourier transform for people in a hurry",
+      "description": "The discrete Fourier transform and the FFT algorithm with proofs and code in Python, TypeScript and Java: convolution, the cosine transform inside JPEG, and the Gaussian bell curve."
+    },
+    "ru": {
+      "title": "ДПФ и БПФ: быстрое преобразование Фурье для тех, кому некогда",
+      "description": "Дискретное преобразование Фурье и алгоритм БПФ (FFT) с доказательствами и кодом на Python, TypeScript и Java: свёртка, косинус-преобразование внутри JPEG и гауссов колокол."
+    }
+  },
+  "related": ["chebyshev", "sampling", "gauss-integral"],
   "icon": {
     "large": "icons/fft.svg",
     "small": "icons/fft.svg"
@@ -33,7 +44,7 @@
     }
   },
   "createdAt": "2026-11-18T15:43:15-05:00",
-  "updatedAt": "2026-11-22T00:30:00-05:00",
+  "updatedAt": "2026-12-22T11:30:00-05:00",
   "stats": {
     "lastSeenAt": null,
     "visitors": null,

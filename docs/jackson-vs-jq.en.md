@@ -120,7 +120,7 @@ The whole thing was built in conversations with [Claude](https://www.anthropic.c
 ## References
 
 - Repository: [krm-demo/ai-benchmarks, json-benchmark](https://github.com/krm-demo/ai-benchmarks/tree/main/json-benchmark), with the tool, the six other versions and the benchmark workflow; how to run it: [the README](https://github.com/krm-demo/ai-benchmarks#readme).
-- [The site of ai-benchmarks](https://krm-demo.github.io/ai-benchmarks/#json): this benchmark and the CRUD benchmark on Aurora, DynamoDB, S3 and MongoDB Atlas.
+- [The site of ai-benchmarks](https://krm-demo.github.io/ai-benchmarks/#json): this benchmark and the CRUD benchmark on Aurora, DynamoDB, S3, MongoDB Atlas, Firestore and Spanner.
 - Benchmark reports: [the latest](https://github.com/krm-demo/ai-benchmarks/releases/latest), [run №9](https://github.com/krm-demo/ai-benchmarks/releases/tag/json-table-bench-9) (sections 3 and 4) and [run №12](https://github.com/krm-demo/ai-benchmarks/releases/tag/json-table-bench-12) with th-tool (section 5).
 - [th-tool](https://github.com/krm-demo/core-utils/tree/main/th-tool) and its [native binaries](https://github.com/krm-demo/th-tool-native); [JBang](https://www.jbang.dev/), [Thymeleaf](https://www.thymeleaf.org/).
 - [Jackson in a GraalVM native image](https://github.com/krm-demo/ai-benchmarks/blob/main/json-benchmark/docs/jackson-native-image.md): what has to be registered, with tests.

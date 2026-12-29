@@ -80,15 +80,18 @@ sequence $R_2$.
 <details markdown="1"><summary>Proof: why the pair $(\alpha, \beta)$ fills the square</summary>
 
 Weyl's criterion: the points $(x_k, y_k)$ fill the square evenly if and only if for every integer pair
-$(h_1, h_2) \ne (0, 0)$ the average $\frac1N\sum_{k<N} e^{2\pi i (h_1x_k + h_2y_k)}$ tends to zero. For
-$x_k = \mathrm{frac}(k\alpha)$, $y_k = \mathrm{frac}(k\beta)$ it is a geometric series with ratio $e^{2\pi i t}$, where
-$t = h_1\alpha + h_2\beta$:
+$(h_1, h_2) \ne (0, 0)$
+
+$$\lim_{N\to\infty}\frac1N\sum_{k<N} e^{2\pi i (h_1x_k + h_2y_k)} = 0.$$
+
+For $x_k = \mathrm{frac}(k\alpha)$, $y_k = \mathrm{frac}(k\beta)$ it is a geometric series with ratio
+$e^{2\pi i t}$, where $t = h_1\alpha + h_2\beta$:
 
 $$\Bigl|\sum_{k<N} e^{2\pi i k t}\Bigr| = \left|\frac{\sin \pi N t}{\sin \pi t}\right| \le \frac{1}{2\lVert t\rVert},$$
 
 where $\lVert t\rVert$ is the distance from $t$ to the nearest integer. If $t$ is not an integer, the sum is bounded
-and the average tends to zero. If $t$ is an integer for some non-zero pair, every term is 1, the average is 1, and the
-points sit on the lines $h_1x + h_2y = \text{const}$. ∎
+and the limit of the average is zero. If $t$ is an integer for some non-zero pair, every term is 1, the average is 1,
+and the points sit on the lines $h_1x + h_2y = \text{const}$. ∎
 
 </details>
 

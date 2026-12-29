@@ -14,6 +14,67 @@ $$
 
 подобранная методом наименьших квадратов (МНК): минимизируем $\sum_i \bigl(y_i - \sum_k c_k \phi_k(x_i)\bigr)^2$. В матричном виде, с матрицей $A_{ik} = \phi_k(x_i)$ размера $N\times K$, это $\min_c \lVert y - Ac \rVert_2$. Задачу решают нормальными уравнениями $A^{\mathsf T}A\,c = A^{\mathsf T}y$ или, что устойчивее, через QR-разложение $A$.
 
+Строка матрицы $A$ — это одно измерение, столбец — одна функция:
+
+$$
+\underbrace{\begin{pmatrix} y_1\\ y_2\\ \vdots\\ y_i\\ \vdots\\ y_N \end{pmatrix}}_{y}
+\approx
+\underbrace{\begin{pmatrix}
+\phi_0(x_1) & \phi_1(x_1) & \cdots & \phi_k(x_1) & \cdots & \phi_{K-1}(x_1)\\
+\phi_0(x_2) & \phi_1(x_2) & \cdots & \phi_k(x_2) & \cdots & \phi_{K-1}(x_2)\\
+\vdots & \vdots & & \vdots & & \vdots\\
+\phi_0(x_i) & \phi_1(x_i) & \cdots & \phi_k(x_i) & \cdots & \phi_{K-1}(x_i)\\
+\vdots & \vdots & & \vdots & & \vdots\\
+\phi_0(x_N) & \phi_1(x_N) & \cdots & \phi_k(x_N) & \cdots & \phi_{K-1}(x_N)
+\end{pmatrix}}_{A}
+\underbrace{\begin{pmatrix} c_0\\ c_1\\ \vdots\\ c_k\\ \vdots\\ c_{K-1} \end{pmatrix}}_{c}
+$$
+
+Обозначим столбцы $a_0, \dots, a_{K-1}$. Тогда нормальные уравнения $A^{\mathsf T}A\,c = A^{\mathsf T}y$ — это система $K\times K$ из скалярных произведений столбцов:
+
+$$
+\underbrace{\begin{pmatrix}
+a_0^{\mathsf T}a_0 & \cdots & a_0^{\mathsf T}a_k & \cdots & a_0^{\mathsf T}a_{K-1}\\
+\vdots & & \vdots & & \vdots\\
+a_j^{\mathsf T}a_0 & \cdots & a_j^{\mathsf T}a_k & \cdots & a_j^{\mathsf T}a_{K-1}\\
+\vdots & & \vdots & & \vdots\\
+a_{K-1}^{\mathsf T}a_0 & \cdots & a_{K-1}^{\mathsf T}a_k & \cdots & a_{K-1}^{\mathsf T}a_{K-1}
+\end{pmatrix}}_{A^{\mathsf T}A}
+\underbrace{\begin{pmatrix} c_0\\ \vdots\\ c_k\\ \vdots\\ c_{K-1} \end{pmatrix}}_{c}
+=
+\underbrace{\begin{pmatrix} a_0^{\mathsf T}y\\ \vdots\\ a_j^{\mathsf T}y\\ \vdots\\ a_{K-1}^{\mathsf T}y \end{pmatrix}}_{A^{\mathsf T}y}
+$$
+
+Здесь $a_j^{\mathsf T}a_k = \sum_i \phi_j(x_i)\,\phi_k(x_i)$ и $a_j^{\mathsf T}y = \sum_i \phi_j(x_i)\,y_i$.
+
+> **Почему это минимум.** Если $\hat c$ решает нормальные уравнения, то для любого сдвига $h$
+> $$\lVert y - A(\hat c + h)\rVert^2 = \lVert y - A\hat c\rVert^2 + \lVert Ah\rVert^2 .$$
+> Любая другая точка не лучше. Если столбцы $A$ линейно независимы, она строго хуже, и минимум единственный.
+
+<details markdown="1">
+<summary>Доказательство, двумя способами</summary>
+
+Пусть $S(c) = \lVert y - Ac\rVert^2$. Её градиент $\nabla S(c) = 2A^{\mathsf T}(Ac - y)$ равен нулю ровно тогда, когда выполнены нормальные уравнения. Но нулевой градиент ещё не минимум: у $u^2 - v^2$ в нуле седло.
+
+*Сравнение с любой другой точкой.* Пусть $r = y - A\hat c$ — вектор ошибок. Нормальные уравнения говорят, что $A^{\mathsf T}r = 0$. Поэтому
+
+$$
+S(\hat c + h) = \lVert r - Ah\rVert^2 = \lVert r\rVert^2 - 2\,h^{\mathsf T}\underbrace{A^{\mathsf T}r}_{=\,0} + \lVert Ah\rVert^2 = S(\hat c) + \lVert Ah\rVert^2 .
+$$
+
+Равенство $S(\hat c + h) = S(\hat c)$ возможно только при $Ah = 0$, а для независимых столбцов это значит $h = 0$. Геометрически это теорема Пифагора: $r$ перпендикулярен всем столбцам $A$, а $A\hat c$ — проекция $y$ на их линейную оболочку.
+
+*Через матрицу Гессе.* Она постоянна: $H = 2A^{\mathsf T}A$. При независимых столбцах $h^{\mathsf T}Hh = 2\lVert Ah\rVert^2 > 0$ для всех $h \ne 0$, то есть $H$ положительно определена. Функция $S$ квадратична, поэтому её формула Тейлора обрывается на втором члене и верна точно, для любого $h$, а не только малого:
+
+$$
+S(\hat c + h) = S(\hat c) + \underbrace{\nabla S(\hat c)^{\mathsf T}h}_{=\,0} + \tfrac12\,h^{\mathsf T}Hh > S(\hat c), \qquad h \ne 0 .
+$$
+
+Поэтому минимум не только локальный, но и глобальный. Оба способа говорят одно и то же: $\tfrac12 h^{\mathsf T}Hh = \lVert Ah\rVert^2$.
+</details>
+
+Если столбцы $a_k$ ещё и ортогональны, вне диагонали матрицы $A^{\mathsf T}A$ стоят нули, и решать систему не нужно: каждый параметр находится отдельно, $\hat c_k = a_k^{\mathsf T}y / \lVert a_k\rVert^2$. Ниже это случится дважды: на отрезке ([§1.4](#s1-4)) и на окружности ([§2](#s2)).
+
 В наших руках два выбора: **функции** $\phi_k$ и иногда **точки** $x_i$. Они отвечают за разное, и их легко перепутать. Поэтому начнём с того, что разведём их.
 
 ## 1. Отрезок $[-1, 1]$: полиномы Чебышёва и узлы Чебышёва
@@ -178,6 +239,8 @@ $$
 
 с равенством только при $t = S_Mf$. Формула для ошибки — равенство Парсеваля для $f - S_Mf = \sum_{m>M}(\dots)$.
 </details>
+
+То же верно и для $N$ отсчётов: обрезанное ДПФ даёт наименьшую сумму квадратов ошибок в точках сетки ([§1.3 заметки о ДПФ](fft.ru.md#s1-3)).
 
 **Как быстро убывают коэффициенты?** Расхожая формулировка «гладкость влечёт экспоненциальное убывание» слишком сильна. Точные утверждения:
 

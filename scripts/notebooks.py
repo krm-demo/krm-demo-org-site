@@ -51,6 +51,18 @@ def execute(path: pathlib.Path) -> nbformat.NotebookNode:
     return nb
 
 
+def joined(items: list) -> list:
+    """The outputs with neighbouring pieces of one stream as one: a slow cell may send its text in several pieces."""
+    result = []
+    for item in copy.deepcopy(list(items)):
+        last = result[-1] if result else None
+        if last and item.output_type == last.output_type == "stream" and item.name == last.name:
+            last.text += item.text
+        else:
+            result.append(item)
+    return result
+
+
 def clean(nb: nbformat.NotebookNode) -> nbformat.NotebookNode:
     """The notebook as it is saved: no local metadata, execution counts 1, 2, 3 ... (as after Run all)."""
     nb = copy.deepcopy(nb)
@@ -63,6 +75,7 @@ def clean(nb: nbformat.NotebookNode) -> nbformat.NotebookNode:
         if cell.cell_type == "code":
             count += 1
             cell.execution_count = count
+            cell.outputs = joined(cell.outputs)
             for output in cell.outputs:
                 if "execution_count" in output:
                     output.execution_count = count
@@ -72,7 +85,7 @@ def clean(nb: nbformat.NotebookNode) -> nbformat.NotebookNode:
 
 
 def outputs(cell) -> list:
-    return [{k: v for k, v in o.items() if k not in ("execution_count", "metadata")} for o in cell.outputs]
+    return [{k: v for k, v in o.items() if k not in ("execution_count", "metadata")} for o in joined(cell.outputs)]
 
 
 def as_text(items: list) -> list:

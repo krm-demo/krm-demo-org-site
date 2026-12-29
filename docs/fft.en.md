@@ -20,7 +20,10 @@ The last row is 36 years against 32 seconds. Digital sound, images, radio and ra
 
 > **Definition.** Let $\omega = e^{2\pi\mathrm{i}/N}$. The DFT of $x_0, \dots, x_{N-1}$ is
 > $$X_k = \sum_{n=0}^{N-1} x_n\,\omega^{-kn}, \qquad k = 0, 1, \dots, N-1 .$$
-> **Inversion.** $\displaystyle x_n = \frac1N\sum_{k=0}^{N-1} X_k\,\omega^{kn}$. **Parseval.** $\displaystyle\sum_{n}\lvert x_n\rvert^2 = \frac1N\sum_{k}\lvert X_k\rvert^2$.
+>
+> **Inversion.** $\displaystyle x_n = \frac1N\sum_{k=0}^{N-1} X_k\,\omega^{kn}$.
+>
+> **Parseval.** $\displaystyle \sum_{n}\lvert x_n\rvert^2 = \frac1N\sum_{k}\lvert X_k\rvert^2$.
 
 <details markdown="1">
 <summary>Proof</summary>
@@ -41,6 +44,25 @@ $$
 
 *Parseval.* $\sum_k\lvert X_k\rvert^2 = \sum_k\sum_n\sum_m x_n\overline{x_m}\,\omega^{-k(n-m)} = N\sum_n\lvert x_n\rvert^2$, by the same fact.
 </details>
+
+**The same as a matrix.** The definition is multiplication by the $N\times N$ matrix $W$, in short $X = Wx$. A row belongs to a frequency $k$, a column to a sample $n$:
+
+$$
+\underbrace{\begin{pmatrix} X_0\\ X_1\\ X_2\\ \vdots\\ X_k\\ \vdots\\ X_{N-1} \end{pmatrix}}_{X}
+=
+\underbrace{\begin{pmatrix}
+1 & 1 & 1 & \cdots & 1 & \cdots & 1\\
+1 & \omega^{-1} & \omega^{-2} & \cdots & \omega^{-n} & \cdots & \omega^{-(N-1)}\\
+1 & \omega^{-2} & \omega^{-4} & \cdots & \omega^{-2n} & \cdots & \omega^{-2(N-1)}\\
+\vdots & \vdots & \vdots & & \vdots & & \vdots\\
+1 & \omega^{-k} & \omega^{-2k} & \cdots & \omega^{-kn} & \cdots & \omega^{-k(N-1)}\\
+\vdots & \vdots & \vdots & & \vdots & & \vdots\\
+1 & \omega^{-(N-1)} & \omega^{-2(N-1)} & \cdots & \omega^{-(N-1)n} & \cdots & \omega^{-(N-1)^2}
+\end{pmatrix}}_{W}
+\underbrace{\begin{pmatrix} x_0\\ x_1\\ x_2\\ \vdots\\ x_n\\ \vdots\\ x_{N-1} \end{pmatrix}}_{x}
+$$
+
+It holds $N^2$ numbers, hence the $N^2$ operations. The inversion is short too: $x = \frac1N W^*X$, where $W^*$ is the transposed matrix with conjugated entries.
 
 So nothing is lost and nothing is added. The $X_k$ are the same data in other coordinates: instead of "the value at moment $n$" they give "the amount of frequency $k$".
 
@@ -85,6 +107,85 @@ x(t) = \sum_{n=-\infty}^{\infty} x(n\Delta)\,\mathrm{sinc}\left(\frac{t - n\Delt
 $$
 
 This is the sampling theorem of Whittaker, Kotelnikov and Shannon. The next note, [How many dots does it take to draw the Earth?](sampling.en.md), proves it and follows it from the line to a ring, a plane and a sphere, with the history of the people behind it.
+
+### 1.3 The truncated DFT is the best approximation
+
+Keep only $K$ of the $N$ frequencies and try to approximate the signal by a sum of these harmonics. Which coefficients make the sum of squared errors smallest? The very same ones as in the full DFT.
+
+> **Theorem.** Let $\mathcal K$ be any set of frequencies from $0, \dots, N-1$. Among all sums $s_n = \sum_{k\in\mathcal K} c_k\,\omega^{kn}$ the error $\sum_n\lvert x_n - s_n\rvert^2$ is minimised by a single set of coefficients
+> $$c_k = \frac{X_k}{N}, \qquad\text{and then}\qquad \sum_{n=0}^{N-1}\lvert x_n - s_n\rvert^2 = \frac1N\sum_{k\notin\mathcal K}\lvert X_k\rvert^2 .$$
+
+<details markdown="1">
+<summary>Proof</summary>
+
+By the inversion formula the DFT of $s_n$ equals $N c_k$ for $k\in\mathcal K$ and zero for the other $k$. Apply Parseval's identity to the difference $x_n - s_n$:
+
+$$
+\sum_n\lvert x_n - s_n\rvert^2 = \frac1N\sum_{k\in\mathcal K}\lvert X_k - Nc_k\rvert^2 + \frac1N\sum_{k\notin\mathcal K}\lvert X_k\rvert^2 .
+$$
+
+The second term does not depend on $c_k$; the first is non-negative and vanishes only at $c_k = X_k/N$.
+</details>
+
+This is least squares with no system of equations to solve. Let $\mathcal K = \{k_1, \dots, k_K\}$. The model $s = Ac$ written out:
+
+$$
+\underbrace{\begin{pmatrix} s_0\\ s_1\\ \vdots\\ s_n\\ \vdots\\ s_{N-1} \end{pmatrix}}_{s}
+=
+\underbrace{\begin{pmatrix}
+1 & \cdots & 1 & \cdots & 1\\
+\omega^{k_1} & \cdots & \omega^{k_j} & \cdots & \omega^{k_K}\\
+\vdots & & \vdots & & \vdots\\
+\omega^{k_1n} & \cdots & \omega^{k_jn} & \cdots & \omega^{k_Kn}\\
+\vdots & & \vdots & & \vdots\\
+\omega^{k_1(N-1)} & \cdots & \omega^{k_j(N-1)} & \cdots & \omega^{k_K(N-1)}
+\end{pmatrix}}_{A}
+\underbrace{\begin{pmatrix} c_{k_1}\\ \vdots\\ c_{k_j}\\ \vdots\\ c_{k_K} \end{pmatrix}}_{c}
+$$
+
+Harmonics are orthogonal on a uniform grid, so in the normal equations $A^*A\,c = A^*x$ the matrix on the left is diagonal, and the right-hand side is the DFT coefficients, ready to use:
+
+$$
+\underbrace{\begin{pmatrix}
+N & 0 & \cdots & 0\\
+0 & N & \cdots & 0\\
+\vdots & \vdots & \ddots & \vdots\\
+0 & 0 & \cdots & N
+\end{pmatrix}}_{A^*A \,=\, N I}
+\underbrace{\begin{pmatrix} c_{k_1}\\ c_{k_2}\\ \vdots\\ c_{k_K} \end{pmatrix}}_{c}
+=
+\underbrace{\begin{pmatrix} X_{k_1}\\ X_{k_2}\\ \vdots\\ X_{k_K} \end{pmatrix}}_{A^*x}
+$$
+
+Each row is a separate equation $N c_k = X_k$. The general case, where there is a system, and the proof of the minimum for it are in [§0 of the article on Chebyshev polynomials](chebyshev.en.md#s0).
+
+- **The error is the energy of the dropped frequencies.** It is best to keep the frequencies with the largest $\lvert X_k\rvert$. Lossy compression rests on this ([§4](#s4)).
+- **Add a frequency, and the old coefficients stay the same.** One FFT is enough for all sets $\mathcal K$ at once.
+- **A real signal.** Take the frequencies in pairs $k$ and $N-k$; the sum is then real too.
+- **The minimum is at the grid points.** It promises nothing between the samples if the signal contains frequencies of $f_s/2$ or above.
+
+```python
+import numpy as np
+
+N, M = 32, 3
+t = np.arange(N) / N                                    # one period, N equally spaced samples
+rng = np.random.default_rng(1)
+x = np.exp(np.sin(2*np.pi*t)) + rng.normal(0, 0.1, N)   # a periodic signal plus noise
+
+k = np.arange(-M, M + 1)                                # keep 7 frequencies out of 32
+X = np.fft.fft(x)
+c = X[k] / N                                            # the theorem: just cut the spectrum
+
+A = np.exp(2j*np.pi * np.outer(t, k))                   # the same fit by general least squares
+c_ls = np.linalg.lstsq(A, x, rcond=None)[0]
+
+error = np.sum(np.abs(x - A @ c)**2)
+dropped = (np.sum(np.abs(X)**2) - np.sum(np.abs(X[k])**2)) / N
+print(f"{np.max(np.abs(c - c_ls)):.0e}  {error:.6f}  {dropped:.6f}")
+# 1e-15  0.222832  0.222832
+```
+
+Seven frequencies out of 32: the coefficients agree with general least squares, and the error with the energy of the dropped frequencies.
 
 ## 2. The FFT: halve, transform, combine
 
@@ -553,6 +654,8 @@ print(f"ways to roll 35: {round(p[35] * 6**d)}")
 
 *Figure 5.* The sum of ten dice (bars) and the bell curve with mean 35 and variance $10\cdot35/12$ (line). The number of ways to roll 35, 4 395 456 out of $6^{10}$, comes from rounding, like the digits in [§3](#s3), and agrees with direct counting.
 
+The same bell grows out of coins: that is how de Moivre found it in 1733. That story, and the reason the denominator holds exactly $\sqrt{2\pi}$, are in the article [The area under the bell curve, through the volume of a bell](gauss-integral.en.md#s3).
+
 There is nothing special about dice. Subtract the mean, and almost any spectrum near zero frequency looks like $1 - \sigma^2 t^2/2$. Multiply many such spectra, rescale, and you get $e^{-\sigma^2t^2/2}$, a bell. The distribution is then a bell as well, because a bell turns into a bell ([§5.1](#s5-1)).
 
 > **Central limit theorem.** Let $X_1, X_2, \dots$ be independent, identically distributed, with mean 0 and variance $\sigma^2$, and let $\varphi(t) = \mathbb E\,e^{-\mathrm{i}tX_1}$ be the spectrum of their distribution (its *characteristic function*). Then the spectrum of $(X_1 + \dots + X_n)/\sqrt n$ is $\varphi(t/\sqrt n)^n$, and as $n \to \infty$ it tends to $e^{-\sigma^2t^2/2}$, the spectrum of the normal distribution.
@@ -563,7 +666,7 @@ There is nothing special about dice. Subtract the mean, and almost any spectrum 
 The spectrum of a sum of independent variables is the product of their spectra, and dividing a variable by $\sqrt n$ stretches its spectrum: hence $\varphi(t/\sqrt n)^n$. Expand $\varphi$ near zero: $\varphi(0) = 1$, $\varphi'(0) = -\mathrm{i}\,\mathbb E X_1 = 0$, $\varphi''(0) = -\mathbb E X_1^2 = -\sigma^2$, so $\varphi(s) = 1 - \sigma^2s^2/2 + o(s^2)$. Then
 
 $$
-\varphi(t/\sqrt n)^n = \Bigl(1 - \frac{\sigma^2t^2}{2n} + o\bigl(\tfrac1n\bigr)\Bigr)^n \to e^{-\sigma^2t^2/2} .
+\lim_{n\to\infty}\varphi(t/\sqrt n)^n = \lim_{n\to\infty}\Bigl(1 - \frac{\sigma^2t^2}{2n} + o\bigl(\tfrac1n\bigr)\Bigr)^n = e^{-\sigma^2t^2/2} .
 $$
 
 That convergence of the spectra implies convergence of the distributions themselves is Lévy's continuity theorem, whose proof we skip.

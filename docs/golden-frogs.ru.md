@@ -53,8 +53,11 @@ print(ways(41) / ways(40))
 
 ## 2. Золотое сечение: число, чья дробная часть равна обратному числу
 
-Почему отношение соседних чисел Фибоначчи стремится к $\varphi$? Если $F_{n+1}/F_n \to x$, то из
-$F_{n+1} = F_n + F_{n-1}$ получаем $x = 1 + \frac1x$ (что предел существует, доказано в [§3](#s3)), то есть
+Почему отношение соседних чисел Фибоначчи стремится к $\varphi$? Обозначим предел этого отношения
+
+$$x = \lim_{n\to\infty}\frac{F_{n+1}}{F_n}$$
+
+(что он существует, доказано в [§3](#s3)). Из $F_{n+1} = F_n + F_{n-1}$ получаем $x = 1 + \frac1x$, то есть
 
 $$x^2 = x + 1, \qquad \varphi = \frac{1 + \sqrt5}{2} \approx 1{,}6180339887.$$
 
@@ -90,11 +93,11 @@ $1, \alpha, \alpha^2, \dots$ без конца.
 
 Каждое следующее число Фибоначчи больше предыдущего примерно в $\varphi$ раз, и чем дальше, тем точнее:
 
-$$\frac{F_{n+1}}{F_n} = \varphi + \frac{(-\alpha)^n}{F_n} \;\longrightarrow\; \varphi \qquad (n \to \infty).$$
+$$\frac{F_{n+1}}{F_n} = \varphi + \frac{(-\alpha)^n}{F_n}, \qquad \lim_{n\to\infty}\frac{F_{n+1}}{F_n} = \varphi.$$
 
 Добавка к $\varphi$ стремится к нулю, потому что $0 < \alpha < 1$ и $F_n \ge 1$:
 
-$$\left|\frac{(-\alpha)^n}{F_n}\right| \le \alpha^n \;\longrightarrow\; 0.$$
+$$\left|\frac{(-\alpha)^n}{F_n}\right| \le \alpha^n, \qquad \lim_{n\to\infty}\alpha^n = 0.$$
 
 Например, $\frac{F_{11}}{F_{10}} = \frac{89}{55} \approx 1{,}61818$: от $\varphi$ это отличается на
 $\alpha^{10}/55 \approx 0{,}00015$.

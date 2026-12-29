@@ -7,7 +7,8 @@
 // - Pages marked <html data-i18n> (all of them) show the site's texts in the reader's language, switching in place:
 //   every element with data-ru-text gets that text
 //   in Russian (the English is kept in data-en-text), data-ru-placeholder / data-ru-label / data-ru-title do the same
-//   for the placeholder, aria-label and title, and a link's data-ru replaces its href. Other scripts hear the change through
+//   for the placeholder, aria-label and title, data-ru-html for a text with drawn formulas (written by the build), and a
+//   link's data-ru replaces its href. Other scripts hear the change through
 //   the "krm:lang" event on document and read the language from <html lang>.
 // - An article keeps its own language (<html data-article-lang>, lang on .article-body). The switch means the same as on
 //   the home page, "my language": it opens the translation when there is one (<link rel="alternate" hreflang>);
@@ -16,7 +17,7 @@
   var SKINS = ['light', 'dark', 'scientific', 'pulp'];
   var NAMES = {
     en: { light: 'Light', dark: 'Dark', scientific: 'Scientific', pulp: 'Pulp', group: 'Skin' },
-    ru: { light: 'Светлая', dark: 'Тёмная', scientific: 'Научная', pulp: 'Pulp', group: 'Оформление' }
+    ru: { light: 'Светлая', dark: 'Тёмная', scientific: 'Научная', pulp: 'Чтиво', group: 'Оформление' }
   };
   var LANGS = ['en', 'ru'];
   var LANG_NAMES = { en: 'English', ru: 'Русский' };
@@ -34,8 +35,9 @@
   }
 
   // On krm-demo.org the cookie belongs to the whole domain, so the pages of the projects on its subdomains
-  // (private.krm-demo.org, ...) see the reader's skin too (the header kit, kit/v1/head.js). An older cookie of this
-  // host alone would hide the shared one, so it is removed.
+  // (private.krm-demo.org, books.krm-demo.org, ...) see the reader's skin and language too (the header kit,
+  // kit/v1/head.js), and a choice made there counts here. An older cookie of this host alone would hide the shared one,
+  // so it is removed; the shared one is always the later choice, and without it the older one becomes shared.
   var SHARED = /(^|\.)krm-demo\.org$/.test(location.hostname) ? '; Domain=krm-demo.org' : '';
 
   // ---------- sign-in hint: is the reader signed in to private.krm-demo.org? ----------
@@ -62,12 +64,21 @@
     document.cookie = name + '=' + encodeURIComponent(value) + '; Max-Age=31536000; Path=/; SameSite=Lax' + SHARED;
   }
 
-  function initialSkin() {
-    var saved = readCookie('skin');
-    if (SKINS.indexOf(saved) >= 0) {
-      if (SHARED) writeCookie('skin', saved);   // a cookie of this host alone becomes the shared one
-      return saved;
+  // The reader's last choice on any site of krm-demo.org, or null; reading it keeps it for another year.
+  function savedChoice(name, allowed) {
+    var saved = readCookie(name);
+    if (SHARED && saved !== null) {
+      document.cookie = name + '=; Max-Age=0; Path=/; SameSite=Lax';
+      saved = readCookie(name) || saved;
     }
+    if (allowed.indexOf(saved) < 0) return null;
+    if (SHARED) writeCookie(name, saved);
+    return saved;
+  }
+
+  function initialSkin() {
+    var saved = savedChoice('skin', SKINS);
+    if (saved) return saved;
     return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
 
@@ -90,8 +101,8 @@
       writeCookie('lang', articleLang);
       return articleLang;
     }
-    var saved = readCookie('lang');
-    if (LANGS.indexOf(saved) >= 0) return saved;
+    var saved = savedChoice('lang', LANGS);
+    if (saved) return saved;
     return (navigator.language || '').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en';
   }
 
@@ -113,6 +124,8 @@
     };
     swap('[data-ru-text]', 'data-ru-text', 'data-en-text',
       function (n) { return n.textContent; }, function (n, v) { n.textContent = v; });
+    swap('[data-ru-html]', 'data-ru-html', 'data-en-html',
+      function (n) { return n.innerHTML; }, function (n, v) { n.innerHTML = v; });
     swap('[data-ru-placeholder]', 'data-ru-placeholder', 'data-en-placeholder',
       function (n) { return n.placeholder; }, function (n, v) { n.placeholder = v; });
     swap('[data-ru-label]', 'data-ru-label', 'data-en-label',
@@ -242,6 +255,7 @@
     buildLangSwitch();
     buildSwitcher();
     markPrivateLinks();
+    initTipBack();
     if (inPlace) translatePage();
     markLangNote();
 
@@ -258,6 +272,43 @@
     for (var k = 0; k < own.length; k++) {
       own[k].addEventListener('click', function () { writeCookie('lang', this.getAttribute('hreflang')); });
     }
+  }
+
+  // The link at the top of the tips page leads back to the page the reader came from. ?from= only picks one of the
+  // addresses the build has put into data-back (scripts/Article.java, tipBack()): no address is taken from the URL, so
+  // nobody can make this link lead to another site. Without a known ?from= it stays "Home". The reader's language picks
+  // the address and the words (translatePage()), and switching it keeps ?from=.
+  // The library has thousands of pages: its tip link lets the browser name the exact one (document.referrer), and that
+  // page is used, for this tab only, when it really is a page of the library. The closed shelf names nothing.
+  var LIBRARY = 'https://books.krm-demo.org';
+
+  function initTipBack() {
+    var link = document.querySelector('.article-nav a[data-back]');
+    if (!link) return;
+    var from = new URLSearchParams(location.search).get('from') || '';
+    var pages = JSON.parse(link.getAttribute('data-back'));
+    if (!Object.prototype.hasOwnProperty.call(pages, from)) return;
+    var page = pages[from], exact = from === 'books' ? libraryPage() : null;
+    var words = link.querySelector('span');
+    ['en', 'ru'].forEach(function (code) {
+      link.setAttribute('data-' + code, exact || page[code][0]);
+      words.setAttribute('data-' + code + '-text', page[code][1]);
+    });
+  }
+
+  // The page of the library the reader came from, or null. Switching the language opens the tips page again, with the
+  // tips page itself as the referrer: the library's page is then the one remembered in this tab.
+  function libraryPage() {
+    var KEY = 'krm-tips-back', url = null;
+    try { url = new URL(document.referrer); } catch (e) { /* no referrer */ }
+    var again = url && url.origin === location.origin && url.pathname.split('/').pop().indexOf('tips.') === 0;
+    var exact = url && url.origin === LIBRARY ? LIBRARY + url.pathname + url.search + '#tip' : null;
+    try {
+      if (again) exact = sessionStorage.getItem(KEY);
+      else if (exact) sessionStorage.setItem(KEY, exact);
+      else sessionStorage.removeItem(KEY);
+    } catch (e) { /* storage blocked: only the language switch forgets the page */ }
+    return exact;
   }
 
   // The tip form of the tips page (scripts/Article.java, tipForm()). ?from=<page> names the page the reader came from:

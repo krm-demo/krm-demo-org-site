@@ -1,18 +1,26 @@
 <!DOCTYPE html>
 <html lang="en" data-i18n th:inline="none">
 <head>
-    <title data-ru-text="krm-demo">krm-demo</title>
+    <title data-ru-text="krm-demo: статьи о математике и программировании">krm-demo: articles on mathematics and programming</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="krm-demo: articles on mathematics, programming and projects, in English and Russian, with interactive demos.">
+    <meta name="description" content="Articles on mathematics and programming in English and Russian, with proofs, pictures and code: Fibonacci numbers, Fourier transform, Gaussian integral, sampling theorem, benchmarks of cloud databases and GraalVM.">
     <link rel="canonical" href="https://krm-demo.org/">
+    <!-- The preview of a shared link, and the site's name for search engines (schema.org). -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="krm-demo">
+    <meta property="og:title" content="krm-demo: articles on mathematics and programming">
+    <meta property="og:description" content="Articles on mathematics and programming in English and Russian, with proofs, pictures and code: Fibonacci numbers, Fourier transform, Gaussian integral, sampling theorem, benchmarks of cloud databases and GraalVM.">
+    <meta property="og:url" content="https://krm-demo.org/">
+    <meta property="og:image" content="https://krm-demo.org/brand/icon-krm-demo-square-1280x640.png">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"krm-demo","alternateName":"krm-demo.org","url":"https://krm-demo.org/"}</script>
     <!-- Site icon [(-)]: site.js swaps these for the current skin (drawn by scripts/Favicons.java). -->
     <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-light-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-light-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-light-180x180.png">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#123a73">
-    <link href="kit/v1/head.css" rel="stylesheet">
+<th:block th:utext="${cu.home.mathHead()}"></th:block>    <link href="kit/v1/head.css" rel="stylesheet">
     <link href="site.css" rel="stylesheet">
     <script src="site.js"></script>
 </head>
@@ -32,14 +40,38 @@
     <!-- A th-tool template (scripts/build.sh): the lists come from the profiles docs/<id>.json through
          scripts/Home.java (cu.home); edit the profiles, not the lists. home.js makes the chips and the search work. -->
 
-    <!-- Category chips: each one switches its category on or off. The square button in the top right corner
-         switches every one (on, or off when all are on); the chips flow around it. Icon: Bootstrap Icons "check-all" (MIT). -->
-    <div class="filters" role="group" aria-label="Categories" data-ru-label="Категории">
-        <button type="button" class="chip-all" id="all-categories" aria-pressed="true"
-            aria-label="All categories" title="All categories" data-ru-label="Все категории" data-ru-title="Все категории"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L2.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093L8.95 4.992zm-.92 5.14.92.92a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 1 0-1.091-1.028L9.477 9.417l-.485-.486z"/></svg></button>
-        <button th:each="c : ${cu.home.categories()}" type="button" class="chip" th:attr="data-category=${c.id}"
-            aria-pressed="true" th:disabled="${c.count == 0}"><span th:attr="data-ru-text=${c.ru}" th:text="${c.en}">Math</span>
-            <span class="chip-count" th:text="${c.count}">0</span></button>
+    <!-- The first row: the projects and the category chips. site.css places them: the chips on the left and the button
+         "Projects" in the right corner; when it is open, the list stands to the right of the chips, on phones above them. -->
+    <div class="home-bar">
+        <!-- Opens the list of projects (home.js; without scripts the list is always open). On phones only the icon is seen. -->
+        <h2 class="projects-head" id="projects"><button type="button" id="projects-toggle" aria-expanded="false" aria-controls="project-list" title="Projects" data-ru-title="Проекты"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M1 1h4v4H1zM6 1h4v4H6zM11 1h4v4h-4zM1 6h4v4H1zM6 6h4v4H6zM11 6h4v4h-4zM1 11h4v4H1zM6 11h4v4H6zM11 11h4v4h-4z"/></svg><span class="projects-word" data-ru-text="Проекты">Projects</span></button></h2>
+
+        <!-- Projects: direct links to the projects with a site of their own. Written by hand, not from the profiles; the
+             category chips do not filter it. A private project: "private-link", the lock and only its public words. -->
+        <ul class="project-list" id="project-list" aria-labelledby="projects">
+            <li><a href="https://krm-demo.github.io/ai-benchmarks/" rel="external">
+                <img src="brand/icon-bench-rounded.svg" alt="" width="48" height="48">
+                <span><b data-ru-text="Бенчмарки">Benchmarks</b>
+                <small data-ru-text="JSON и тринадцать хранилищ под секундомером">JSON tools and thirteen storages against the clock</small></span></a></li>
+            <li><a href="https://books.krm-demo.org/" rel="external">
+                <img src="brand/icon-book-rounded.svg" alt="" width="48" height="48">
+                <span><b data-ru-text="Книги">Books</b>
+                <small data-ru-text="Личная библиотека с поиском по месту и времени">A personal library, searched by place and time</small></span></a></li>
+            <li><a href="https://private.krm-demo.org/ai-plans-instr/" class="private-link" title="For invited readers: sign in with GitHub" data-ru-title="Для приглашённых читателей: вход через GitHub">
+                <img src="icons/project-romances.svg" alt="" width="48" height="48">
+                <span><b><span data-ru-text="Балансы поют романсы">Balances sing romances</span><span class="private-mark"><svg class="lock" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2m3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2"/></svg></span></b>
+                <small data-ru-text="Вход по приглашениям">Guests only</small></span></a></li>
+        </ul>
+
+        <!-- Category chips: each one switches its category on or off. A category without articles has no chip. The square button after them
+             switches every one (on, or off when all are on). Icon: Bootstrap Icons "check-all" (MIT). -->
+        <div class="filters" role="group" aria-label="Categories" data-ru-label="Категории">
+            <button th:each="c : ${cu.home.categories()}" th:if="${c.count > 0}" type="button" class="chip" th:attr="data-category=${c.id}"
+                aria-pressed="true"><span th:attr="data-ru-text=${c.ru}" th:text="${c.en}">Math</span>
+                <span class="chip-count" th:text="${c.count}">0</span></button>
+            <button type="button" class="chip-all" id="all-categories" aria-pressed="true"
+                aria-label="All categories" title="All categories" data-ru-label="Все категории" data-ru-title="Все категории"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L2.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093L8.95 4.992zm-.92 5.14.92.92a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 1 0-1.091-1.028L9.477 9.417l-.485-.486z"/></svg></button>
+        </div>
     </div>
 
     <!-- Current Exhibition: what is new or worth seeing now. -->
@@ -56,7 +88,7 @@
                     <p class="entry-meta"><span class="item-cat" th:attr="data-ru-text=${p.categoryRu}" th:text="${p.categoryEn}">Math</span>
                         · <time th:datetime="${p.changedIso}" th:attr="data-ru-text=${p.updatedRu}" th:text="${p.updatedEn}">updated</time>
                         · <span class="rel-time" th:attr="data-at=${p.changedIso}"></span></p>
-                    <p th:attr="data-ru-text=${p.summaryRu}" th:text="${p.summaryEn}">Summary</p>
+                    <p th:attr="data-ru-html=${p.summaryRu}" th:utext="${p.summaryEn}">Summary</p>
                 </div>
                 <div class="entry-langs"><span th:if="${p.external}" class="kind-badge" th:text="${p.linkLabel}">GitHub</span><a
                     th:each="l : ${p.langs}" class="lang-badge" th:href="${l.url}" th:attr="hreflang=${l.code},lang=${l.code},title=${l.hint}"

@@ -120,7 +120,7 @@ Linux на Intel, среднее время одного запуска, сам�
 ## Источники
 
 - Репозиторий: [krm-demo/ai-benchmarks, json-benchmark](https://github.com/krm-demo/ai-benchmarks/tree/main/json-benchmark) — утилита, шесть других версий и workflow benchmark'а; как запустить: [README](https://github.com/krm-demo/ai-benchmarks#readme).
-- [Сайт ai-benchmarks](https://krm-demo.github.io/ai-benchmarks/#json): этот benchmark и CRUD-benchmark на Aurora, DynamoDB, S3 и MongoDB Atlas (на английском).
+- [Сайт ai-benchmarks](https://krm-demo.github.io/ai-benchmarks/#json): этот benchmark и CRUD-benchmark на Aurora, DynamoDB, S3, MongoDB Atlas, Firestore и Spanner (на английском).
 - Отчёты benchmark'а: [последний](https://github.com/krm-demo/ai-benchmarks/releases/latest), [прогон №9](https://github.com/krm-demo/ai-benchmarks/releases/tag/json-table-bench-9) (разделы 3 и 4) и [прогон №12](https://github.com/krm-demo/ai-benchmarks/releases/tag/json-table-bench-12) с th-tool (раздел 5).
 - [th-tool](https://github.com/krm-demo/core-utils/tree/main/th-tool) и его [native-бинарники](https://github.com/krm-demo/th-tool-native); [JBang](https://www.jbang.dev/), [Thymeleaf](https://www.thymeleaf.org/).
 - [Jackson in a GraalVM native image](https://github.com/krm-demo/ai-benchmarks/blob/main/json-benchmark/docs/jackson-native-image.md): что нужно регистрировать, с тестами (на английском).

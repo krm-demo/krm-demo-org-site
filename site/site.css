@@ -89,7 +89,7 @@ html[data-skin="pulp"] {
     --leading: 1.62;
     --measure: 40rem;
     --head-weight: 400;          /* the face is already heavy */
-    --fig-ink: #1c1814; --fig-grid: #cbbd97; --fig-a: #c62a1d; --fig-b: #1f4e7a;
+    --fig-ink: #1c1814; --fig-grid: #cbbd97; --fig-a: #c62a1d; --fig-b: #1f4e7a; --fig-label: #1c1814;
     --tok-kw: #a51f15; --tok-str: #1f4e7a; --tok-com: #6e6350; --tok-num: #7a4a00; --tok-fn: #1c1814;
 }
 
@@ -212,6 +212,46 @@ html[data-skin="pulp"] .site-foot { border-top-width: 4px; }
 .home h2 { font-size: clamp(2rem, 6vw, 3.25rem); margin: 0; letter-spacing: -0.01em; }
 .section-note { margin: 0.4rem 0 2rem; color: var(--ink-soft); font-style: italic; }
 
+/* The first row of the home page: the category chips on the left and the button "Projects" in the right corner. The button
+   opens the list of projects in the same row, between the chips and the button; on phones the list stands above the chips. */
+.home-bar {
+    display: grid; grid-template: "chips list head" auto / minmax(min-content, 2fr) minmax(0, 5fr) auto;
+    align-items: start; gap: 0.75rem 1.25rem; margin: 0 0 2.25rem;
+}
+.js .home-bar:has(#projects-toggle[aria-expanded="false"]) { grid-template: "chips head" auto / minmax(0, 1fr) auto; }
+.js .home-bar:has(#projects-toggle[aria-expanded="false"]) .project-list { display: none; }
+.home .projects-head { grid-area: head; margin: 0; font-size: 1.25rem; line-height: 1.2; }
+.projects-head button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.45em; height: 2.15rem; box-sizing: border-box; padding: 0 0.6rem;
+    border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); border-radius: 0.45rem; background: none;
+    color: var(--ink-soft); font: inherit; letter-spacing: inherit; text-transform: inherit; font-variant: inherit; cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+.projects-head svg { flex: none; width: 1.1rem; height: 1.1rem; }
+.projects-head button:hover { border-color: color-mix(in srgb, var(--link) 45%, transparent); color: var(--link); }
+.projects-head button[aria-expanded="true"] { background: color-mix(in srgb, var(--link) 18%, var(--bg)); border-color: color-mix(in srgb, var(--link) 30%, transparent); color: var(--link); }
+html[data-skin="pulp"] .projects-head button { border-width: 2px; color: var(--accent); }
+.project-list { grid-area: list; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.75rem; }
+.project-list a {
+    display: flex; align-items: center; gap: 0.8rem; height: 100%; box-sizing: border-box; padding: 0.7rem 0.8rem;
+    border: 1px solid var(--rule); border-radius: 0.5rem; color: var(--ink); text-decoration: none;
+}
+.project-list a:hover { border-color: var(--link); color: var(--link); }
+.project-list img { flex: none; width: 2.75rem; height: 2.75rem; }
+.project-list b, .project-list small { display: block; line-height: 1.3; }
+.project-list small { margin-top: 0.15rem; font-size: 0.8125rem; color: var(--ink-soft); }
+html[data-skin="pulp"] .project-list a { border-width: 3px; border-radius: 0; }
+html[data-skin="scientific"] .project-list a { border-radius: 2px; }
+/* Narrow screens: "Projects" is only an icon, and its list, a plain column of icons and names, stands above the chips. */
+@media (max-width: 40rem) {
+    .home-bar { grid-template: "list head" auto "chips chips" auto / minmax(0, 1fr) auto; column-gap: 0.5rem; }
+    .projects-head button { width: 2.15rem; padding: 0; }
+    .projects-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .project-list { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .project-list a, html[data-skin="pulp"] .project-list a { padding: 0.35rem 0; border: 0; }
+    .project-list small { display: none; }
+}
+
 .reading-list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--rule); }
 .entry {
     display: grid;
@@ -246,12 +286,11 @@ html[data-skin="scientific"] .home h2 { font-variant: small-caps; }
 .empty-note { margin: 1rem 0 0; color: var(--ink-soft); font-style: italic; }
 
 /* Category chips. Pressed = shown: lifted (light-to-tint gradient, faint shadow); not pressed = a soft outline.
-   The square "all" button floats in the top right corner and the chips flow around it, wrapping as text does. */
-.filters { margin: 0 0 2.25rem; }
-.filters::after { content: ""; display: block; clear: both; }
+   The square "all" button follows them. */
+.filters { grid-area: chips; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.3rem; }
 .chip {
     display: inline-flex; align-items: center; gap: 0.4em; vertical-align: middle;
-    margin: 0 0.15rem 0.5rem 0; padding: 0.25em 0.8em;
+    margin: 0; padding: 0.25em 0.8em;
     border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); border-radius: 999px;
     background: transparent; color: var(--ink-soft);
     font: inherit; font-size: 0.85rem; line-height: 1.35; white-space: nowrap; cursor: pointer;
@@ -264,12 +303,11 @@ html[data-skin="scientific"] .home h2 { font-variant: small-caps; }
     color: var(--link);
     box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 18%, transparent), inset 0 1px 0 color-mix(in srgb, #fff 55%, transparent);
 }
-.chip[disabled] { opacity: 0.45; cursor: default; border-style: dashed; background: transparent; box-shadow: none; color: var(--ink-soft); }
 .chip-count { font-size: 0.8em; font-weight: 600; opacity: 0.65; font-variant-numeric: tabular-nums; }
 
 .chip-all {
-    float: right; display: inline-flex; align-items: center; justify-content: center;
-    width: 2.15rem; height: 2.15rem; margin: 0 0 0.4rem 1rem; padding: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 2.15rem; height: 2.15rem; margin: 0 0 0 0.3rem; padding: 0;
     border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); border-radius: 0.45rem;
     background: transparent; color: var(--link); cursor: pointer;
     transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
@@ -467,7 +505,12 @@ html[data-skin="scientific"] article details { background: none; border-left: 1p
 
 /* Math (KaTeX, rendered when the site is built) */
 article .katex { font-size: 1.05em; }
+.entry .katex { font-size: 1.05em; }
+/* An inline formula with the punctuation after it (scripts/Article.java): only a long one breaks, at its <wbr>, and never before the punctuation. */
+.math-line { white-space: nowrap; }
 article .katex-display { margin: 1rem 0; padding: 0.15rem 0; overflow-x: auto; overflow-y: hidden; }
+article blockquote .katex-display { margin: 0.35rem 0; }
+article blockquote p { margin-bottom: 0.35rem; }
 
 /* Figures: SVG drawn into the page, so the lines take the skin's colours. The caption is the next paragraph. */
 /* Technologies named in an article (see scripts/Article.java): a library, platform or product, and a command-line tool. */
@@ -480,6 +523,8 @@ article figure { margin: 1.75rem 0 0.5rem; }
    short note stands in its place. */
 article .wide-only { display: none; }
 article iframe.demo { display: block; width: 100%; height: 860px; margin: 1rem 0; border: 1px solid var(--rule); border-radius: 8px; background: transparent; }
+/* A turning drawing (site/projects/torricelli/steiner3d.html?embed): square, on every width. */
+article iframe.demo-3d { height: auto; aspect-ratio: 1 / 1; max-width: 620px; margin: 1rem auto; border: 0; }
 @media (min-width: 1100px) { article .wide-only { display: block; } article .narrow-only { display: none; } }
 article video.anim { display: block; cursor: pointer; width: 100%; max-width: 720px; height: auto; margin: 1rem auto 0.5rem; border-radius: 8px; }
 article video.anim-dark, html[data-skin="dark"] article video.anim-light { display: none; }
@@ -502,10 +547,15 @@ html[data-skin="dark"] article video.anim-dark { display: block; }
 /* The parts of a triple of gap lengths, in the colours of the figures. */
 .g-short { color: var(--fig-b); } .g-medium { color: var(--fig-c, #0a8f6a); } .g-long { color: var(--fig-a); }
 article figure svg { display: block; width: 100%; height: auto; max-width: 40rem; margin: 0 auto; font-family: var(--font-body); }
+article figure img { display: block; width: 100%; height: auto; max-width: 40rem; margin: 0 auto; }
+/* A big figure of core-utils has a copy for Pulp, with labels in its ink, and a globe one for dark (scripts/build.sh). */
+article figure img.only-pulp, html[data-skin="pulp"] article figure img.not-pulp,
+article figure img.only-dark, html[data-skin="dark"] article figure img.not-dark { display: none; }
+html[data-skin="pulp"] article figure img.only-pulp, html[data-skin="dark"] article figure img.only-dark { display: block; }
 article figure + p { margin-bottom: 1.75rem; font-size: 0.875em; line-height: 1.5; color: var(--ink-soft); text-align: left; }
 
 @media print {
-    .skin-switch, .toc, .toc-inline, .site-foot, .tip-line, .article-nav, .article-meta, .new-version { display: none; }
+    .skin-switch, .toc, .toc-inline, .site-foot, .tip-line, .related, .article-nav, .article-meta, .new-version { display: none; }
     .article-layout { display: block; }
     article details { border: 0; background: none; padding: 0; }
 }
@@ -582,6 +632,11 @@ article .qr-row img { display: block; width: 150px; height: 150px; margin: 0 aut
 
 /* Tips: the same quiet line just above the footer of every page leads to the tips page, which has the form
    (scripts/Article.java: tipLink(), tipForm(); site/index.html, site/visits.html); the form opens PayPal in a new tab */
+/* "Read next" under an article (scripts/Article.java, related()) */
+article .related { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+article .related h2 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+article .related ul { margin: 0; padding-left: 1.2rem; }
+article .related li { margin: 0.3rem 0; }
 .tip-line { max-width: 72rem; margin: 2.5rem auto 0; padding: 0 1.25rem; text-align: center; font-size: 0.8125rem; color: var(--ink-soft); }
 .tip-line a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 0.2em; }
 .tip-line a:hover { color: var(--link); text-decoration-color: currentColor; }

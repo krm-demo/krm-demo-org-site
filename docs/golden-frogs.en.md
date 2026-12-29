@@ -53,8 +53,11 @@ The last line is the ratio of two neighbouring answers. It already agrees with $
 
 ## 2. The golden ratio: a number whose fractional part is its reciprocal
 
-Why does the ratio of neighbouring Fibonacci numbers tend to $\varphi$? If $F_{n+1}/F_n \to x$, then
-$F_{n+1} = F_n + F_{n-1}$ gives $x = 1 + \frac1x$ (that the limit exists is proved in [§3](#s3)), that is
+Why does the ratio of neighbouring Fibonacci numbers tend to $\varphi$? Write the limit of this ratio as
+
+$$x = \lim_{n\to\infty}\frac{F_{n+1}}{F_n}$$
+
+(that it exists is proved in [§3](#s3)). Then $F_{n+1} = F_n + F_{n-1}$ gives $x = 1 + \frac1x$, that is
 
 $$x^2 = x + 1, \qquad \varphi = \frac{1 + \sqrt5}{2} \approx 1.6180339887.$$
 
@@ -90,11 +93,11 @@ every rung is made of its two neighbours with nothing left over.
 
 Every Fibonacci number is about $\varphi$ times the one before it, and the further you go, the more exactly:
 
-$$\frac{F_{n+1}}{F_n} = \varphi + \frac{(-\alpha)^n}{F_n} \;\longrightarrow\; \varphi \qquad (n \to \infty).$$
+$$\frac{F_{n+1}}{F_n} = \varphi + \frac{(-\alpha)^n}{F_n}, \qquad \lim_{n\to\infty}\frac{F_{n+1}}{F_n} = \varphi.$$
 
 The term added to $\varphi$ tends to zero because $0 < \alpha < 1$ and $F_n \ge 1$:
 
-$$\left|\frac{(-\alpha)^n}{F_n}\right| \le \alpha^n \;\longrightarrow\; 0.$$
+$$\left|\frac{(-\alpha)^n}{F_n}\right| \le \alpha^n, \qquad \lim_{n\to\infty}\alpha^n = 0.$$
 
 For example, $\frac{F_{11}}{F_{10}} = \frac{89}{55} \approx 1.61818$, which differs from $\varphi$ by
 $\alpha^{10}/55 \approx 0.00015$.

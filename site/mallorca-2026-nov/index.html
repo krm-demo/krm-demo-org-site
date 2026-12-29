@@ -3,10 +3,11 @@
 <head>
     <meta charset="utf-8">
     <title>Мальорка на Катамаране: 2026, Ноябрь — krm-demo</title>
-    <!-- Short address krm-demo.org/mallorca-2026-nov: opens the trip article in the reader's language (Russian unless the browser prefers another). -->
+    <!-- Short address krm-demo.org/mallorca-2026-nov: opens the trip article in the reader's language: the cookie "lang" (site.js), without it Russian unless the browser prefers another. -->
     <link rel="canonical" href="../mallorca-2026.ru.html">
     <script>
-        var en = !/^(ru|uk|be)\b/i.test(navigator.language || 'ru');
+        var saved = document.cookie.match(/(?:^|; )lang=(en|ru)(?:;|$)/);
+        var en = saved ? saved[1] === 'en' : !/^(ru|uk|be)\b/i.test(navigator.language || 'ru');
         location.replace('../mallorca-2026.' + (en ? 'en' : 'ru') + '.html' + location.hash);
     </script>
     <meta http-equiv="refresh" content="1; url=../mallorca-2026.ru.html">

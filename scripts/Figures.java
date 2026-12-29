@@ -46,6 +46,13 @@ public class Figures {
         figures.put("gauss-binomial", Figures::gaussBinomial);
         figures.put("gauss-gamma-half", Figures::gaussGammaHalf);
         figures.put("crud-benchmark-threads", Figures::crudThreads);
+        figures.put("crud-benchmark-city-3d", Figures::crudCity);
+        figures.put("crud-benchmark-trips", Figures::crudTrips);
+        figures.put("crud-benchmark-update-3d", Figures::crudUpdate3d);
+        figures.put("crud-benchmark-newest-3d", Figures::crudNewest3d);
+        figures.put("crud-benchmark-skip-locked", Figures::crudSkipLocked);
+        figures.put("crud-benchmark-slot-3d", Figures::crudSlot3d);
+        figures.put("crud-benchmark-sequence", Figures::crudSequence);
         figures.put("th-tool-native-chain", Figures::nativeChain);
         figures.put("th-tool-native-startup", Figures::nativeStartup);
         figures.put("core-utils-workflows", Figures::coreUtilsWorkflows);
@@ -56,6 +63,7 @@ public class Figures {
         figures.put("torricelli-centers", Figures::torricelliCenters);
         figures.put("torricelli-square", Figures::torricelliSquare);
         figures.put("torricelli-construction", Figures::torricelliConstruction);
+        figures.put("torricelli-existence", Figures::torricelliExistence);
         figures.put("torricelli-forces", Figures::torricelliForces);
         figures.put("torricelli-areas", Figures::torricelliAreas);
         figures.put("torricelli-rotation", Figures::torricelliRotation);
@@ -468,19 +476,20 @@ public class Figures {
     }
 
     // ---- Что тебе снится, крейсер Аврора? (docs/crud-benchmark.*.md) --------------------------------------------
-    // Run 47753846452 of krm-demo/ai-benchmarks (2026-12-07), a table of 10 000 orders, ops/s by threads K
-    // (each target up to its own most: Aurora PostgreSQL 128, MongoDB Atlas 100, DynamoDB 256).
+    // Run 52305879391 of krm-demo/ai-benchmarks (2026-12-28), a table of 10 000 orders, ops/s by threads K
+    // (each target up to its own most: Aurora PostgreSQL 128, MongoDB Atlas and Spanner 100, DynamoDB 256).
 
     static final double[] CRUD_K = {1, 4, 16, 64};
-    static final double[] CRUD_DDB_UPDATE = {16.4, 65.4, 261.5, 1022.7, 3882.3};
-    static final double[] CRUD_PG_UPDATE = {16.9, 65.8, 266.2, 845.8, 1424.5};
-    static final double[] CRUD_PG_NEWEST = {8.5, 19.2, 24.6, 25.9, 26.5};
-    static final double[] CRUD_ATLAS_UPDATE = {16.8, 67.1, 257.7, 898.0, 1280.9};
-    static final double[] CRUD_ATLAS_NEWEST = {6.6, 19.8, 26.9, 38.4, 38.2};
+    static final double[] CRUD_DDB_UPDATE = {14.0, 56.2, 220.5, 869.8, 3305.8};
+    static final double[] CRUD_PG_UPDATE = {15.0, 57.8, 226.7, 781.8, 941.4};
+    static final double[] CRUD_PG_NEWEST = {8.1, 14.5, 15.9, 19.0, 17.2};
+    static final double[] CRUD_ATLAS_UPDATE = {13.9, 53.2, 212.7, 811.9, 1158.8};
+    static final double[] CRUD_SPANNER_UPDATE = {7.1, 27.7, 108.2, 259.7, 278.1};
+    static final double[] CRUD_ATLAS_NEWEST = {5.7, 16.3, 26.3, 36.0, 35.1};
 
     /** ops/s against threads, both axes logarithmic: the dotted line is K times one thread (Little's law), DynamoDB
-     *  update (b) follows it to 256, Aurora PostgreSQL (a) and MongoDB Atlas (ink) updates bend after 64, their query
-     *  over the whole table (dashed, hollow) stays flat. */
+     *  update (b) follows it to 256, Aurora PostgreSQL (a) and MongoDB Atlas (ink) updates bend after 64, Spanner
+     *  update (b, hollow) after 16, the query over the whole table (dashed, hollow) stays flat. */
     static void crudThreads() {
         double x0 = 70, y0 = 20, w = 560, h = 300;
         DoubleUnaryOperator lx = k -> x0 + log2(k) / 8 * w;
@@ -501,10 +510,11 @@ public class Figures {
         parts.add(text(x0 + w + 14, y0 + h + 5, "K", "start", INK, 15, true));
         record Series(double[] ks, double[] vs, String color, String dash, boolean hollow, boolean dots) {}
         List<Series> all = List.of(
-            new Series(new double[] {1, 256}, new double[] {16.4, 16.4 * 256}, INK, "2 6", false, false),
+            new Series(new double[] {1, 256}, new double[] {14.0, 14.0 * 256}, INK, "2 6", false, false),
             new Series(withLast(CRUD_K, 256), CRUD_DDB_UPDATE, B, null, false, true),
             new Series(withLast(CRUD_K, 128), CRUD_PG_UPDATE, A, null, false, true),
             new Series(withLast(CRUD_K, 100), CRUD_ATLAS_UPDATE, INK, null, false, true),
+            new Series(withLast(CRUD_K, 100), CRUD_SPANNER_UPDATE, B, null, true, true),
             new Series(withLast(CRUD_K, 128), CRUD_PG_NEWEST, A, "6 5", true, true),
             new Series(withLast(CRUD_K, 100), CRUD_ATLAS_NEWEST, INK, "6 5", true, true));
         for (Series s : all) {
@@ -528,6 +538,321 @@ public class Figures {
         double[] out = Arrays.copyOf(xs, xs.length + 1);
         out[xs.length] = last;
         return out;
+    }
+
+    // The storages by number, as in the tables and captions: 1 Aurora PostgreSQL, 2 DynamoDB, 3 MongoDB Atlas,
+    // 4 Aurora MySQL, 5 Spanner, 6 Firestore, 7 S3 Express, 8 S3 Standard. The colour is the cloud: a AWS, b Google,
+    // ink Atlas, which runs in AWS but is not Amazon's.
+
+    /** An index per storage, from 1; index 0 is not used. */
+    static final String[] CRUD_COLOR = {null, A, A, INK, A, B, B, A, A};
+    static final double[] CRUD_MOST = {0, 128, 256, 100, 64, 100, 100, 256, 256};
+    static final double[][] CRUD_UPDATE = {null,
+        CRUD_PG_UPDATE, CRUD_DDB_UPDATE, CRUD_ATLAS_UPDATE, {13.0, 51.4, 202.4, 782.7}, CRUD_SPANNER_UPDATE,
+        {6.8, 27.3, 104.6, 385.5, 648.1}, {7.0, 27.9, 111.3, 443.4, 1733.6}, {5.5, 19.8, 84.2, 343.5, 1293.3}};
+    /** "The newest order of every owner", queries a second; not in 2, 7 and 8. */
+    static final double[][] CRUD_NEWEST = {null,
+        CRUD_PG_NEWEST, null, CRUD_ATLAS_NEWEST, {9.7, 25.0, 25.9, 23.0}, {6.4, 26.6, 38.4, 28.5, 21.5},
+        {2.6, 10.2, 29.0, 71.5, 87.2}, null, null};
+    /** p50 on one thread minus the ping, ms: create, load, update, delete, search; then one take on its own
+     *  (up to ten orders, mean). NaN: no such operation. */
+    static final double[][] CRUD_ABOVE_PING = {null,
+        {3.6, -1.3, 1.1, 3.9, 1.6, 3}, {1.8, 0.7, 1.8, 1.5, 1.6, 3}, {2.8, 0.3, 2.9, 2.7, 0.7, 5},
+        {6.6, -1.4, 6.7, 6.7, 0.7, 144}, {4.6, 0.3, 73.2, 74.4, 2.8, 72}, {8.8, 5.6, 85.1, 12.0, 13.1, 16},
+        {72.5, 2.8, 72.5, 1.8, Double.NaN, 69}, {82.3, 13.8, 100.2, 7.9, Double.NaN, 111}};
+
+    /** Flat upright graphs one behind another: x to the right, z up, every next one a step to the right and up. */
+    record Shelf(double ox, double oy, double dx, double dy) {
+        double[] at(double x, double depth, double z) {
+            return new double[] {ox + x + depth * dx, oy - depth * dy - z};
+        }
+    }
+
+    /** One upright graph of a shelf: the page behind it is dimmed, then a light fill under the line, then the line. */
+    static void curtain(List<String> parts, Shelf s, double depth, double[] xs, double[] zs, String color) {
+        List<double[]> area = new ArrayList<>();
+        area.add(s.at(xs[0], depth, 0));
+        StringBuilder line = new StringBuilder();
+        for (int i = 0; i < xs.length; i++) {
+            double[] p = s.at(xs[i], depth, zs[i]);
+            area.add(p);
+            line.append(i > 0 ? " " : "").append(f1(p[0])).append(',').append(f1(p[1]));
+        }
+        area.add(s.at(xs[xs.length - 1], depth, 0));
+        parts.add(poly(area, "none", 0, "var(--bg,#fff)", 0.72, null));
+        parts.add(poly(area, "none", 0, color, 0.2, null));
+        double[] a = area.get(0), b = area.get(area.size() - 1);
+        parts.add(seg(a[0], a[1], b[0], b[1], color, 1, null));
+        parts.add("<polyline points=\"" + line + "\" style=\"fill:none;stroke:" + color
+            + ";stroke-width:2;stroke-linejoin:round\"/>");
+    }
+
+    /** The floor and the back wall of a shelf of n graphs: lines along x at every step of z on the wall, a line along
+     *  the depth at every tick of x. */
+    static void shelfGrid(List<String> parts, Shelf s, double w, double n, double[] ticksX, double[] ticksZ) {
+        for (double z : ticksZ) {
+            double[] a = s.at(0, n, z), b = s.at(w, n, z), c = s.at(0, -0.5, z);
+            parts.add(seg(a[0], a[1], b[0], b[1], GRID, 1, null));
+            parts.add(seg(c[0], c[1], a[0], a[1], GRID, 1, null));
+        }
+        for (double x : ticksX) {
+            double[] a = s.at(x, -0.5, 0), b = s.at(x, n, 0);
+            parts.add(seg(a[0], a[1], b[0], b[1], GRID, 1, null));
+        }
+        double[] o = s.at(0, -0.5, 0), r = s.at(w, -0.5, 0), top = s.at(0, -0.5, ticksZ[ticksZ.length - 1]);
+        parts.add(seg(o[0], o[1], r[0], r[1], INK, 1, null));
+        parts.add(seg(o[0], o[1], top[0], top[1], INK, 1, null));
+    }
+
+    /** ops/s against threads K (logarithmic), a graph for each storage, the lowest in front; the number of the storage
+     *  at the foot of its graph, the value of the last point over it. */
+    static void crudShelf(String name, double[][] series, int[] order, double top, double[] ticksZ, int maxLog) {
+        double w = 60.0 * maxLog, h = 210;
+        Shelf s = new Shelf(62, 34 + h + order.length * 24, 22, 24);
+        List<String> parts = new ArrayList<>();
+        double[] ticksX = new double[maxLog / 2 + 1];
+        for (int i = 0; i < ticksX.length; i++) {
+            ticksX[i] = 60.0 * 2 * i;
+        }
+        shelfGrid(parts, s, w, order.length - 0.5, ticksX, Arrays.stream(ticksZ).map(v -> v / top * h).toArray());
+        for (int i = 0; i < ticksX.length; i++) {
+            double[] p = s.at(ticksX[i], -0.5, 0);
+            parts.add(text(p[0], p[1] + 20, String.valueOf(1 << 2 * i), "middle", INK, 15, false));
+        }
+        double[] k = s.at(w + 22, -0.5, 0);
+        parts.add(text(k[0], k[1] + 20, "K", "start", INK, 15, true));
+        for (double v : ticksZ) {
+            double[] p = s.at(0, -0.5, v / top * h);
+            parts.add(text(p[0] - 8, p[1] + 5, String.valueOf((int) v), "end", INK, 15, false));
+        }
+        for (int d = order.length - 1; d >= 0; d--) {
+            int id = order[d];
+            double[] vs = series[id], ks = vs.length == 4 ? CRUD_K : withLast(CRUD_K, CRUD_MOST[id]);
+            double[] xs = Arrays.stream(ks).map(v -> 60 * log2(v)).toArray();
+            double[] zs = Arrays.stream(vs).map(v -> v / top * h).toArray();
+            curtain(parts, s, d, xs, zs, CRUD_COLOR[id]);
+            double[] end = s.at(xs[xs.length - 1], d, zs[zs.length - 1]), foot = s.at(w, d, 0);
+            parts.add(seg(s.at(xs[xs.length - 1], d, 0)[0], foot[1], foot[0], foot[1], GRID, 1, null));
+            parts.add(dot(end[0], end[1], CRUD_COLOR[id], 3.6, false));
+            parts.add(text(end[0] + 7, end[1] + 4, String.valueOf(Math.round(vs[vs.length - 1])), "start", INK, 13, false));
+            parts.add(text(foot[0] + 8, foot[1] + 5, String.valueOf(id), "start", CRUD_COLOR[id], 15, true));
+        }
+        double[] far = s.at(w, order.length - 0.5, 0);
+        save(name, (int) far[0] + 40, (int) s.oy() + 44, parts);
+    }
+
+    static void crudUpdate3d() {
+        crudShelf("crud-benchmark-update-3d.svg", CRUD_UPDATE, new int[] {5, 6, 4, 1, 3, 8, 7, 2}, 3500,
+            new double[] {1000, 2000, 3000}, 8);
+    }
+
+    static void crudNewest3d() {
+        crudShelf("crud-benchmark-newest-3d.svg", CRUD_NEWEST, new int[] {1, 5, 4, 3, 6}, 90,
+            new double[] {30, 60, 90}, 8);
+    }
+
+    /** What an operation adds to the ping, ms: a column for each storage (the depth, 1 in front) and operation
+     *  (C create, R load, U update, D delete, Q search, T take). */
+    static void crudCity() {
+        String[] ops = {"C", "R", "U", "D", "Q", "T"};
+        double cell = 78, bar = 30, h = 190, top = 150, thick = 0.42;
+        Shelf s = new Shelf(62, 26 + h + 8 * 25, 20, 25);
+        List<String> parts = new ArrayList<>();
+        double w = ops.length * cell;
+        double[] ticksX = new double[ops.length + 1];
+        for (int i = 0; i <= ops.length; i++) {
+            ticksX[i] = i * cell;
+        }
+        double[] ticksZ = {50, 100, 150};
+        shelfGrid(parts, s, w, 7.7, ticksX, Arrays.stream(ticksZ).map(v -> v / top * h).toArray());
+        for (double v : ticksZ) {
+            double[] p = s.at(0, -0.5, v / top * h);
+            parts.add(text(p[0] - 8, p[1] + 5, String.valueOf((int) v), "end", INK, 15, false));
+        }
+        for (int i = 0; i < ops.length; i++) {
+            double[] p = s.at((i + 0.5) * cell, -0.5, 0);
+            parts.add(text(p[0], p[1] + 21, ops[i], "middle", INK, 16, true));
+        }
+        for (int id = 8; id >= 1; id--) {
+            double d = id - 1;
+            String c = CRUD_COLOR[id];
+            for (int i = 0; i < ops.length; i++) {
+                double v = CRUD_ABOVE_PING[id][i];
+                if (Double.isNaN(v)) {
+                    continue;
+                }
+                double x = i * cell + (cell - bar) / 2, z = Math.max(1.5, v / top * h), back = d + thick;
+                List<List<double[]>> faces = List.of(
+                    List.of(s.at(x, d, 0), s.at(x + bar, d, 0), s.at(x + bar, d, z), s.at(x, d, z)),
+                    List.of(s.at(x + bar, d, 0), s.at(x + bar, back, 0), s.at(x + bar, back, z), s.at(x + bar, d, z)),
+                    List.of(s.at(x, d, z), s.at(x + bar, d, z), s.at(x + bar, back, z), s.at(x, back, z)));
+                double[] shade = {0.55, 0.85, 0.3};
+                for (int f = 0; f < 3; f++) {
+                    parts.add(poly(faces.get(f), "none", 0, "var(--bg,#fff)", 1, null));
+                    parts.add(poly(faces.get(f), c, 0.8, c, shade[f], null));
+                }
+            }
+            double[] foot = s.at(w, d, 0);
+            parts.add(text(foot[0] + 10, foot[1] + 4, String.valueOf(id), "start", c, 15, true));
+        }
+        double[] far = s.at(w, 7.7, 0);
+        save("crud-benchmark-city-3d.svg", (int) far[0] + 36, (int) s.oy() + 44, parts);
+    }
+
+    /** The ping (x) and one update with the version check (y), p50 in ms, in the four runs from four regions of Azure:
+     *  Virginia, Iowa, Arizona, California (runs 47711756319, 47731741070, 47753846452, 52305879391). The dotted rays
+     *  are one, two times the ping. Atlas took part in two of the runs, Google's two in one;
+     *  Spanner's second point is a small trial from Oregon (run 52286906936). */
+    static void crudTrips() {
+        double x0 = 58, y0 = 20, w = 560, h = 340, maxX = 80, maxY = 190;
+        DoubleUnaryOperator px = v -> x0 + v / maxX * w;
+        DoubleUnaryOperator py = v -> y0 + h - v / maxY * h;
+        List<String> parts = new ArrayList<>();
+        for (int v = 0; v <= 150; v += 50) {
+            parts.add(seg(x0, py.applyAsDouble(v), x0 + w, py.applyAsDouble(v), v == 0 ? INK : GRID, 1, null));
+            parts.add(text(x0 - 8, py.applyAsDouble(v) + 5, String.valueOf(v), "end", INK, 15, false));
+        }
+        for (int v = 0; v <= 80; v += 20) {
+            parts.add(seg(px.applyAsDouble(v), y0 + h, px.applyAsDouble(v), y0 + h + 5, INK, 1, null));
+            parts.add(text(px.applyAsDouble(v), y0 + h + 22, String.valueOf(v), "middle", INK, 15, false));
+        }
+        parts.add(seg(x0, y0, x0, y0 + h, INK, 1, null));
+        for (int trips = 1; trips <= 2; trips++) {
+            parts.add(seg(px.applyAsDouble(0), py.applyAsDouble(0), px.applyAsDouble(maxX), py.applyAsDouble(trips * maxX), INK, 1.5, "2 6"));
+            parts.add(text(px.applyAsDouble(maxX) + 8, py.applyAsDouble(trips * maxX) + 5, "×" + trips, "start", INK, 16, false));
+        }
+        double[][][] runs = {null,
+            {{5.3, 7.1}, {24.0, 25.9}, {56.1, 58.1}, {64.8, 66.0}}, {{7.9, 9.6}, {41.3, 43.3}, {59.0, 60.3}, {69.3, 71.1}},
+            {{56.8, 59.6}, {68.9, 71.9}}, {{6.1, 14.3}, {24.8, 35.6}, {60.6, 74.0}, {68.1, 74.9}},
+            {{66.7, 139.9}, {72.8, 152.2}}, {{62.5, 147.5}},
+            {{7.0, 17.2}, {25.4, 52.7}, {58.8, 118.3}, {70.4, 142.9}}, {{16.0, 51.6}, {42.6, 117.6}, {66.1, 155.5}, {77.3, 177.5}}};
+        double[][] label = {null, {-2, 19}, {9, 15}, {12, 2}, {-6, -10}, {9, -3}, {-14, -9}, {8, 14}, {-6, -11}};
+        for (int id = 1; id <= 8; id++) {
+            double[][] r = runs[id];
+            StringBuilder pts = new StringBuilder();
+            for (double[] p : r) {
+                pts.append(pts.isEmpty() ? "" : " ").append(f1(px.applyAsDouble(p[0]))).append(',').append(f1(py.applyAsDouble(p[1])));
+            }
+            if (r.length > 1) {
+                parts.add("<polyline points=\"" + pts + "\" style=\"fill:none;stroke:" + CRUD_COLOR[id] + ";stroke-width:2;stroke-linejoin:round\"/>");
+            }
+            for (double[] p : r) {
+                parts.add(dot(px.applyAsDouble(p[0]), py.applyAsDouble(p[1]), CRUD_COLOR[id], 4, false));
+            }
+            double[] e = r[r.length - 1];
+            parts.add(text(px.applyAsDouble(e[0]) + label[id][0], py.applyAsDouble(e[1]) + label[id][1], String.valueOf(id), "start", CRUD_COLOR[id], 15, true));
+        }
+        save("crud-benchmark-trips.svg", (int) (x0 + w + 44), (int) (y0 + h + 34), parts);
+    }
+
+    /** A sketch: six pollers at a full table, time to the right. Left FOR UPDATE: all want the same first rows, so one
+     *  works (filled) and the others wait (dashed); right FOR UPDATE SKIP LOCKED: each takes the next free rows. */
+    static void crudSkipLocked() {
+        int n = 6;
+        double step = 30, bar = 18, work = 42, y0 = 18, w = 285;
+        List<String> parts = new ArrayList<>();
+        for (int side = 0; side < 2; side++) {
+            double x0 = 34 + side * 345;
+            for (int i = 0; i < n; i++) {
+                double y = y0 + i * step;
+                parts.add(text(x0 - 10, y + 14, String.valueOf(i + 1), "end", INK, 15, false));
+                int rounds = side == 0 ? 1 : 6;
+                for (int r = 0; r < rounds; r++) {
+                    double x = side == 0 ? x0 + i * (work + 3) : x0 + r * (work + 3);
+                    if (side == 0 && i > 0) {
+                        parts.add(seg(x0, y + bar / 2, x - 3, y + bar / 2, INK, 1.2, "3 4"));
+                    }
+                    parts.add("<rect x=\"" + f1(x) + "\" y=\"" + f1(y) + "\" width=\"" + f1(work) + "\" height=\"" + f1(bar)
+                        + "\" rx=\"3\" style=\"fill:" + (side == 0 ? B : A) + ";fill-opacity:0.8\"/>");
+                }
+            }
+            parts.addAll(link(x0, y0 + n * step + 4, x0 + w, y0 + n * step + 4, INK, null, 0));
+        }
+        save("crud-benchmark-skip-locked.svg", 680, (int) (y0 + n * step + 16), parts);
+    }
+
+    /** The queue in front of a throttle through a slot of two hours: 10 000 orders, the throttle passes the average flow
+     *  and 5% more. From the front: golden points, halving, random points (one draw, its peak near the median of 500). */
+    static void crudSlot3d() {
+        int orders = 10_000, bins = 240;
+        double w = 480, h = 190, top = 50;
+        double[][] starts = new double[3][orders];
+        java.util.Random random = new java.util.Random(32);
+        for (int k = 0; k < orders; k++) {
+            starts[0][k] = k * (Math.sqrt(5) - 1) / 2 % 1;
+            starts[1][k] = Integer.toUnsignedLong(Integer.reverse(k)) / 4294967296.0;
+            starts[2][k] = random.nextDouble();
+        }
+        Shelf s = new Shelf(48, 24 + h + 3 * 34, 34, 34);
+        List<String> parts = new ArrayList<>();
+        double[] ticksZ = {10, 20, 30, 40, 50};
+        shelfGrid(parts, s, w, 2.5, new double[] {0, w / 4, w / 2, 3 * w / 4, w}, Arrays.stream(ticksZ).map(v -> v / top * h).toArray());
+        for (double v : ticksZ) {
+            double[] p = s.at(0, -0.5, v / top * h);
+            parts.add(text(p[0] - 8, p[1] + 5, String.valueOf((int) v), "end", INK, 15, false));
+        }
+        String[] hours = {"0:00", "0:30", "1:00", "1:30", "2:00"};
+        for (int i = 0; i < 5; i++) {
+            double[] p = s.at(i * w / 4, -0.5, 0);
+            parts.add(text(p[0], p[1] + 20, hours[i], "middle", INK, 15, false));
+        }
+        String[] colors = {A, B, INK};
+        for (int d = 2; d >= 0; d--) {
+            double[] at = starts[d].clone(), xs = new double[bins], zs = new double[bins];
+            Arrays.sort(at);
+            double queue = 0, last = 0, peak = 0;
+            for (double t : at) {
+                queue = Math.max(0, queue - (t - last) * orders * 1.05) + 1;
+                last = t;
+                peak = Math.max(peak, queue);
+                int bin = Math.min(bins - 1, (int) (t * bins));
+                zs[bin] = Math.max(zs[bin], queue / top * h);
+            }
+            for (int i = 0; i < bins; i++) {
+                xs[i] = i * w / (bins - 1);
+            }
+            curtain(parts, s, d, xs, zs, colors[d]);
+            double[] foot = s.at(w, d, 0);
+            parts.add(text(foot[0] + 9, foot[1] + 5, String.valueOf(d + 1), "start", colors[d], 15, true));
+            System.out.println("  peak of the queue, " + (d + 1) + ": " + f1(peak));
+        }
+        double[] far = s.at(w, 2.5, 0);
+        save("crud-benchmark-slot-3d.svg", (int) far[0] + 34, (int) s.oy() + 44, parts);
+    }
+
+    /** One run of the workflow, time downwards. A who starts it, B the runner of GitHub, C AWS, D MongoDB Atlas, E Google
+     *  Cloud, F the archive on GitHub Pages, G the AI. The steps 1-10 are in the caption; the frame is the benchmark. */
+    static void crudSequence() {
+        double x0 = 36, gap = 98, top = 46, step = 34;
+        String[] lanes = {"A", "B", "C", "D", "E", "F", "G"};
+        // from, to, row, number of the step
+        double[][] calls = {{0, 1, 0, 1}, {1, 3, 1, 2}, {1, 2, 2, 3}, {1, 4, 3, 4}, {1, 2, 4.35, 5}, {1, 3, 5.05, 5}, {1, 4, 5.75, 5},
+            {1, 4, 7, 6}, {1, 2, 8, 7}, {1, 3, 9, 8}, {1, 5, 10, 9}, {5, 6, 11, 10}};
+        double bottom = top + 12 * step;
+        List<String> parts = new ArrayList<>();
+        for (int i = 0; i < lanes.length; i++) {
+            double x = x0 + i * gap;
+            parts.addAll(box(x - 20, 6, 40, 28, lanes[i], INK, 15, 1.4));
+            parts.add(seg(x, 34, x, bottom, GRID, 1.4, "4 4"));
+        }
+        double b = x0 + gap;
+        parts.add("<rect x=\"" + f1(b - 5) + "\" y=\"" + f1(top + 0.2 * step) + "\" width=\"10\" height=\"" + f1(10.8 * step)
+            + "\" rx=\"3\" style=\"fill:" + A + ";fill-opacity:0.85\"/>");
+        parts.add("<rect x=\"" + f1(b - 22) + "\" y=\"" + f1(top + 4.15 * step) + "\" width=\"" + f1(3 * gap + 44) + "\" height=\""
+            + f1(2.6 * step) + "\" rx=\"6\" style=\"fill:" + B + ";fill-opacity:0.1;stroke:" + B + ";stroke-width:1.4\"/>");
+        for (double[] c : calls) {
+            double y = top + (c[2] + 0.5) * step, from = x0 + c[0] * gap, to = x0 + c[1] * gap;
+            boolean loop = c[3] == 5;
+            double start = from + (c[0] == 1 ? 6 : 0), end = to - (c[1] == 1 ? 7 : 2);
+            parts.addAll(link(start, y, end, y, loop ? B : INK, null, 0));
+            if (loop) {
+                parts.addAll(link(end, y + 7, start + 1, y + 7, B, "4 3", 0));
+            }
+            if (!loop || c[2] < 5) {
+                parts.add(text(from + gap / 2, y - 6, String.valueOf((int) c[3]), "middle", INK, 15, true));
+            }
+        }
+        save("crud-benchmark-sequence.svg", (int) (x0 + 6 * gap + 36), (int) bottom + 8, parts);
     }
 
     // ---- Native th-tool (docs/th-tool-native.*.md) ----------------------------------------------------------------
@@ -809,6 +1134,45 @@ public class Figures {
         saveWide("torricelli-construction.svg", w, h, parts);
     }
 
+    /** Why T exists: the circle around ABC′ meets the segment C′C, and T sees AC′ and C′B at 60° each. */
+    static void torricelliExistence() {
+        V a0 = TA, b0 = TB, c0 = TC, d0 = apex(a0, b0, c0), o0 = a0.plus(b0).plus(d0).div(3);
+        double r = o0.minus(a0).norm();
+        V lo = V.min(List.of(o0.minus(v(r, r)), c0)), hi = V.max(List.of(o0.plus(v(r, r)), c0)), shift = v(30, 30).minus(lo);
+        V a = a0.plus(shift), b = b0.plus(shift), c = c0.plus(shift), d = d0.plus(shift), o = o0.plus(shift);
+        V t = meet(a, apex(b, c, a), b, apex(c, a, b));
+        int w = (int) (hi.x() - lo.x() + 60), h = (int) (hi.y() - lo.y() + 60);
+        List<String> parts = new ArrayList<>();
+        parts.add("<circle cx=\"" + f1(o.x()) + "\" cy=\"" + f1(o.y()) + "\" r=\"" + f1(r) + "\" style=\"fill:none;stroke:" + GRID + ";stroke-width:1.5\"/>");
+        parts.add("<path d=\"M" + f1(a.x()) + " " + f1(a.y()) + " A" + f1(r) + " " + f1(r) + " 0 0 1 " + f1(b.x()) + " " + f1(b.y())
+            + "\" style=\"fill:none;stroke:" + B + ";stroke-width:1.6;stroke-dasharray:5 4\"/>");
+        parts.add(poly(pts(a, b, d), A, 1, A, 0.08, null));
+        parts.add(poly(pts(a, b, c), INK, 2.2, "none", 1.0, null));
+        parts.add(seg(d, c, A, 1.5, "6 5"));
+        parts.add(seg(t, a, B, 3, null));
+        parts.add(seg(t, b, B, 3, null));
+        parts.add(seg(t, c, B, 3, null));
+        for (V[] side : new V[][] {{d, a}, {b, d}}) {     // the two angles of 60° at T, clockwise on the screen
+            double a1 = Math.atan2(side[0].y() - t.y(), side[0].x() - t.x()), a2 = Math.atan2(side[1].y() - t.y(), side[1].x() - t.x());
+            int q = side[0] == d ? 34 : 28;
+            parts.add("<path d=\"M" + f1(t.x() + q * Math.cos(a1)) + " " + f1(t.y() + q * Math.sin(a1)) + " A" + q + " " + q + " 0 0 1 "
+                + f1(t.x() + q * Math.cos(a2)) + " " + f1(t.y() + q * Math.sin(a2)) + "\" style=\"fill:none;stroke:" + A + ";stroke-width:1.3\"/>");
+            double m = (a1 + a2) / 2;
+            parts.add(text(t.x() + (q + 18) * Math.cos(m), t.y() + (q + 18) * Math.sin(m) + 5, "60°", "middle", A, 13, false));
+        }
+        V g = a.plus(b).plus(c).div(3);
+        List<V> vs = List.of(a, b, c);
+        for (int i = 0; i < 3; i++) {
+            parts.add(dot(vs.get(i), INK, 4, false));
+            parts.add(label(vs.get(i), ABC.substring(i, i + 1), g, INK, 20));
+        }
+        parts.add(dot(d, A, 4, false));
+        parts.add(label(d, "C′", g, A, 20));
+        parts.add(dot(t, B, 5, false));
+        parts.add(text(t.x() + 16, t.y() - 10, "T", "middle", B, 18, true));
+        saveWide("torricelli-existence.svg", w, h, parts);
+    }
+
     /** Three equal forces at 120° and, beside them, the same vectors head to tail: a closed equilateral triangle. */
     static void torricelliForces() {
         int w = 600, h = 260, len = 100;
@@ -886,7 +1250,7 @@ public class Figures {
         saveWide("torricelli-areas.svg", w, h, parts);
     }
 
-    /** Rotation by 60° about B: PA + PB + PC becomes the broken line A′P′PC, never shorter than A′C. */
+    /** Rotation by 60° about B: PA + PB + PC becomes the broken line C′P′PC, never shorter than C′C. */
     static void torricelliRotation() {
         V a0 = TA, b0 = TB, c0 = TC;
         java.util.function.BiFunction<V, Integer, V> rot = (x, s) -> {
@@ -916,7 +1280,7 @@ public class Figures {
             parts.add(label(vs.get(i), ABC.substring(i, i + 1), g, INK, 20));
         }
         parts.add(dot(a2, A, 4, false));
-        parts.add(label(a2, "A′", b, A, 20));
+        parts.add(label(a2, "C′", b, A, 20));
         parts.add(dot(p, B, 4.5, false));
         parts.add(text(p.x() + 10, p.y() + 20, "P", "middle", B, 17, true));
         parts.add(dot(p2, B, 4.5, false));
