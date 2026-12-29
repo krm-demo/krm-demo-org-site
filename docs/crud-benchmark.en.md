@@ -427,7 +427,7 @@ At first sight Amazon wins. In Fig. 4 both of Google's graphs lie in front, at t
 - **It is not the reading.** On 64 threads Spanner gives 934 reads a second and Firestore 866, Aurora and DynamoDB 889–939.
 - **It is the trips.** Both change an order in a transaction, a statement and a commit. DynamoDB and Aurora PostgreSQL put the condition into the request itself. Take the second trip away, and Spanner is as quick as MySQL. An application that lives in the same region as its database would see 5 ms of difference, not 70.
 - **It is the size we bought.** Spanner stops at 278 updates a second on a tenth of a node. Google itself says that an instance below a whole node is for light work. This is the limit of our wallet and not of Spanner.
-- **It is the queue.** Spanner has no `SKIP LOCKED`, and in Firestore the pollers crowd at the first orders. This one is real: neither is a good queue.
+- **It is the queue.** Spanner has no `SKIP LOCKED`, and in Firestore most of the pollers waited, we don't know for what. This one is real: neither is a good queue.
 
 And in one test Google wins by far: the heavy query of section 6 gives 87 answers a second in Firestore, more than twice the second best.
 
