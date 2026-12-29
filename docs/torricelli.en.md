@@ -266,14 +266,14 @@ A triangle has many notable points, and the Torricelli point is easy to confuse 
 
 ![Five notable points in a scalene, an isosceles and an equilateral triangle](figures/torricelli-centers.svg)
 
-Marks: $G$ a dot, $I$ a rhombus, $H$ a square, $O$ a cross. The dot with three segments coming out of it is $T$. The circle in the top drawing is the incircle, and its centre is $I$. The dashed line is the Euler line in the top drawing and the axis of symmetry in the bottom left one.
+Marks: $G$ a dot, $I$ a rhombus, $H$ a square, $O$ a cross. The dot with three segments coming out of it is $T$. The circle inside each triangle is its incircle, with the centre $I$. The dashed line is the Euler line in the top drawing and the axis of symmetry in the bottom left one.
 
 - **A scalene triangle.** All five points differ. $H$, $G$ and $O$ lie on one line, the Euler line, while $T$ and $I$ lie off it. In an obtuse triangle $H$ and $O$ move outside, while $T$ stays inside as long as the angle is below $120^\circ$.
 - **An isosceles triangle.** All five points lie on the axis of symmetry, each in its own place. In a tall, sharp triangle they go $H$, $T$, $I$, $G$, $O$ from bottom to top. As the apex angle grows, the points change places, and at $120^\circ$ the point $T$ reaches the apex.
 - **An equilateral triangle.** All five points coincide with the centre. Only here are the roads of the network at once medians, bisectors and altitudes.
 - **An angle of $120^\circ$ or more.** $T$ coincides with the vertex of that angle (§5), and the other points behave as usual.
 
-All these cases can be tried on the [interactive drawing](https://krm-demo.org/projects/torricelli/demo.html#en). There the vertices move over 24 equally spaced points of the circumcircle. The angles of the triangle are then multiples of $7.5^\circ$, and the grid contains all the interesting cases: $30^\circ$, $45^\circ$, $60^\circ$, $90^\circ$ and exactly $120^\circ$.
+All these cases can be tried on the [interactive drawing](https://krm-demo.org/projects/torricelli/demo.html#en). There the vertices move over 24 equally spaced points of the circumcircle. The angles of the triangle are then multiples of $7.5^\circ$, and the grid contains all the interesting cases: $30^\circ$, $45^\circ$, $60^\circ$, $90^\circ$ and exactly $120^\circ$. The angles, the area and the lengths in radii of the circumcircle are shown beside it, and the buttons of the points show the lines that meet there.
 
 ## 7. What Napoleon has to do with it
 

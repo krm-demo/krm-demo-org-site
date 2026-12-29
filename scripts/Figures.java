@@ -1567,16 +1567,21 @@ public class Figures {
         };
     }
 
-    /** Torricelli point among the classical centres: a big scalene obtuse triangle with the letters and the incircle,
-     *  under it an isosceles and an equilateral one. In the equilateral triangle all five points are one: only T is drawn. */
+    /** The incircle with the centre I of a triangle whose base is horizontal, at the height base. */
+    static String incircle(V i, double base) {
+        return "<circle cx=\"" + f1(i.x()) + "\" cy=\"" + f1(i.y()) + "\" r=\"" + f1(base - i.y())
+            + "\" style=\"fill:" + A + ";fill-opacity:0.08;stroke:" + A + ";stroke-opacity:0.6;stroke-width:1.3\"/>";
+    }
+
+    /** Torricelli point among the classical centres: a big scalene obtuse triangle with the letters,
+     *  under it an isosceles and an equilateral one, each with its incircle. In the equilateral triangle all five points are one: only T is drawn. */
     static void torricelliCenters() {
         int w = 640, base = 328, bottom = 608;
         double k1 = 1.8, k2 = 1.15;
         V a = v(50, base), b = a.plus(v(300, 0).times(k1)), c = a.plus(v(75, -100).times(k1)), t = torricelliOf(a, b, c);
         Map<String, V> cs = centers(a, b, c);
         List<String> parts = new ArrayList<>();
-        parts.add("<circle cx=\"" + f1(cs.get("I").x()) + "\" cy=\"" + f1(cs.get("I").y()) + "\" r=\"" + f1(base - cs.get("I").y())
-            + "\" style=\"fill:" + A + ";fill-opacity:0.08;stroke:" + A + ";stroke-opacity:0.6;stroke-width:1.3\"/>");
+        parts.add(incircle(cs.get("I"), base));
         parts.add(seg(cs.get("H"), cs.get("O"), INK, 1.2, "6 5"));
         parts.add(poly(pts(a, b, c), INK, 2.4, "none", 1.0, null));
         for (V x : List.of(a, b, c)) {
@@ -1596,6 +1601,7 @@ public class Figures {
             tex(c.x() - 10, c.y() - 4, "C", 23, "end", INK))));
 
         V a2 = v(65, bottom), b2 = a2.plus(v(140, 0).times(k2)), c2 = a2.plus(v(70, -210).times(k2)), t2 = torricelliOf(a2, b2, c2);
+        parts.add(incircle(centers(a2, b2, c2).get("I"), bottom));
         parts.add(seg(c2.x(), c2.y() - 12, c2.x(), bottom + 12, INK, 1, "4 4"));
         parts.add(poly(pts(a2, b2, c2), INK, 2, "none", 1.0, null));
         for (V x : List.of(a2, b2, c2)) {
@@ -1606,6 +1612,7 @@ public class Figures {
 
         V a3 = v(371, bottom), b3 = a3.plus(v(190, 0).times(k2)), c3 = a3.plus(v(95, -95 * Math.sqrt(3)).times(k2));
         V t3 = torricelliOf(a3, b3, c3);
+        parts.add(incircle(t3, bottom));
         parts.add(poly(pts(a3, b3, c3), INK, 2, "none", 1.0, null));
         for (V x : List.of(a3, b3, c3)) {
             parts.add(seg(t3, x, B, 1.8, null));
