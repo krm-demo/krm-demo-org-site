@@ -44,12 +44,12 @@ const TEXT={
  ru:{title:'Кратчайшие сети в пространстве',back:'← К статье',play:'Вращать',pause:'Остановить',next:'Сеть',nextTitle:'Следующая из 12 кратчайших сетей',
   cube:'Вращающийся прозрачный куб и кратчайшая сеть, соединяющая его вершины',earth:'Вращающийся полупрозрачный глобус и сеть прямых тоннелей между десятью городами',
   cubeCap:'Кратчайшая сеть для вершин куба со стороной 1: длина 1 + 3√3 ≈ 6,196, шесть развилок. Таких сетей 12. Куб можно поворачивать мышью, пальцем или стрелками.',
-  earthCap:'Кратчайшая сеть прямых тоннелей между десятью городами: 43 434 км, шесть развилок по 120°. Пунктирный круг — ядро Земли. Глобус можно поворачивать мышью, пальцем или стрелками.',
+  earthCap:'Кратчайшая сеть прямых тоннелей между десятью городами: 43 434 км, шесть развилок по 120°. Штрих вместе с просветом — 500 км: чем короче он на экране, тем круче тоннель направлен к вам или от вас. Пунктирный круг — ядро Земли. Глобус можно поворачивать мышью, пальцем или стрелками.',
   oceans:['Тихий океан','Атлантический океан','Индийский океан','Северный Ледовитый океан','Южный океан']},
  en:{title:'Shortest networks in space',back:'← Back to the article',play:'Turn',pause:'Stop',next:'Network',nextTitle:'The next of the 12 shortest networks',
   cube:'A turning transparent cube and the shortest network joining its corners',earth:'A turning translucent globe and the network of straight tunnels between ten cities',
   cubeCap:'The shortest network for the corners of a cube with side 1: length 1 + 3√3 ≈ 6.196, six junctions. There are 12 such networks. Turn the cube with the mouse, a finger or the arrow keys.',
-  earthCap:'The shortest network of straight tunnels between ten cities: 43,434 km, six junctions at 120°. The dashed circle is the Earth’s core. Turn the globe with the mouse, a finger or the arrow keys.',
+  earthCap:'The shortest network of straight tunnels between ten cities: 43,434 km, six junctions at 120°. A dash with its gap is 500 km: the shorter it looks, the more steeply the tunnel points towards you or away. The dashed circle is the Earth’s core. Turn the globe with the mouse, a finger or the arrow keys.',
   oceans:['Pacific Ocean','Atlantic Ocean','Indian Ocean','Arctic Ocean','Southern Ocean']}};
 const query=new URLSearchParams(location.search),embed=query.has('embed'),root=document.documentElement;
 if(embed)root.classList.add('embed');
@@ -101,13 +101,19 @@ class Turning{
 }
 const apply=(m,p)=>m.map(r=>r[0]*p[0]+r[1]*p[1]+r[2]*p[2]);
 
-/** The roads of a network, far pieces first: thinner and paler with depth. */
-function drawNetwork(ctx,pts,edges,at,width,depth){
+/** The roads of a network, far pieces first, thinner and paler with depth. Each is a pale tube with dashes; a dash and
+    its gap are `step` long in space, so on the screen they get shorter where a road points towards the reader or away. */
+function drawNetwork(ctx,pts,edges,at,width,depth,step){
   const parts=[];
-  for(const[a,b]of edges)for(let i=0,n=12;i<n;i++){const u=k=>pts[a].map((x,c)=>x+(pts[b][c]-x)*k);const p=u(i/n),q=u((i+1)/n);parts.push({z:(p[2]+q[2])/2,p,q})}
-  parts.sort((x,y)=>x.z-y.z);ctx.lineCap='round';
-  for(const{z,p,q}of parts){const k=Math.max(0,Math.min(1,(z/depth+1)/2)),A=at(p),B=at(q),w=width*(.6+.6*k);
-    ctx.lineWidth=w;ctx.strokeStyle=rgba(mix(mix(colours.b,colours.bg,.5),colours.b,.25+.75*k),1);ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.stroke()}
+  for(const[a,b]of edges){
+    const len=Math.hypot(...pts[a].map((x,c)=>pts[b][c]-x)),u=d=>pts[a].map((x,c)=>x+(pts[b][c]-x)*d/len);
+    const add=(from,to,dash)=>{if(to-from>1e-6){const p=u(from),q=u(to);parts.push({z:(p[2]+q[2])/2+(dash?1e-4:0),p,q,dash})}};
+    for(let d=(len%step)/2-step;d<len;d+=step){add(Math.max(0,d-step*.02),Math.min(len,d+step*1.02),false);add(Math.max(0,d+step*.2),Math.min(len,d+step*.8),true)}
+  }
+  parts.sort((x,y)=>x.z-y.z);ctx.lineCap='butt';
+  for(const{z,p,q,dash}of parts){const k=Math.max(0,Math.min(1,(z/depth+1)/2)),A=at(p),B=at(q);
+    ctx.lineWidth=width*(.6+.6*k);ctx.strokeStyle=rgba(mix(colours.bg,colours.b,dash?.55+.45*k:.2+.18*k),1);
+    ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.stroke()}
 }
 function ball(ctx,p,r,fill,ring){ctx.beginPath();ctx.arc(p[0],p[1],r,0,7);ctx.fillStyle=fill;ctx.fill();if(ring){ctx.lineWidth=1.5;ctx.strokeStyle=ring;ctx.stroke()}}
 
@@ -127,7 +133,7 @@ const cube=new Turning('cube',-.31,.31,(ctx,w,h,m)=>{
   const paint=front=>{for(const f of FACES)if(side(f)>0===front){path(f);ctx.fillStyle=rgba(colours.a,front?.035:.05);ctx.fill()}
     ctx.lineWidth=1.2;ctx.setLineDash(front?[]:[4,4]);ctx.strokeStyle=rgba(colours.mute,front?.75:.55);edges.filter(e=>e.includes(back)!==front).forEach(line);ctx.setLineDash([])};
   paint(false);
-  drawNetwork(ctx,pts,net.edges,at,size*.017,.87);
+  drawNetwork(ctx,pts,net.edges,at,size*.017,.87,.08);
   pts.map((p,i)=>[p,i]).sort((a,b)=>a[0][2]-b[0][2]).forEach(([p,i])=>i<8?ball(ctx,at(p),size*.014,rgba(colours.ink,1),rgba(colours.bg,1)):ball(ctx,at(p),size*.016,rgba(colours.b,1),rgba(colours.bg,1)));
   paint(true);
 });
@@ -170,7 +176,7 @@ const earth=new Turning('earth',-1.6,.45,(ctx,w,h,m)=>{
   half(1);
   ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=font(Math.max(10,size*.021),'italic ');
   OCEANS.forEach((p,i)=>{const q=apply(m,p);if(q[2]<.45)return;const[x,y]=at(q);ctx.fillStyle=rgba(mix(colours.sea,colours.ink,.45),Math.min(1,(q[2]-.45)*3)*.8);t.oceans[i].split(/ (?=\S+$)/).forEach((s,j,a)=>ctx.fillText(s,x,y+(j-(a.length-1)/2)*size*.025))});
-  drawNetwork(ctx,pts,net.edges,at,size*.012,1);
+  drawNetwork(ctx,pts,net.edges,at,size*.012,1,500/6371);
   for(let i=n;i<pts.length;i++)ball(ctx,at(pts[i]),size*.0105,rgba(colours.b,1),rgba(colours.bg,1));
   ctx.textAlign='left';ctx.font=font(Math.max(12,size*.027),'600 ');ctx.lineJoin='round';
   pts.slice(0,n).map((p,i)=>[p,i]).sort((a,b)=>a[0][2]-b[0][2]).forEach(([p,i])=>{const near=Math.max(0,Math.min(1,(p[2]+.25)/.5)),a=.3+.7*near,q=at(p),name=net.cities[i][lang],tw=ctx.measureText(name).width;
