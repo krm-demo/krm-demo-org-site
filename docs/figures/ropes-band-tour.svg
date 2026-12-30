@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-family="system-ui, sans-serif">
+<polygon points="61.0,360.0 579.0,360.0 209.0,49.2" style="fill:none;fill-opacity:1;stroke:var(--fig-ink,#222);stroke-width:3;stroke-linejoin:round"/>
+<polygon points="275.3,104.9 156.7,158.9 209.0,360.0" style="fill:none;fill-opacity:1;stroke:var(--fig-b,#c2410c);stroke-width:4;stroke-linejoin:round"/>
+<path d="M293.7 120.3A24.0 24.0 0 0 1 269.3 128.1" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:1.6;stroke-linecap:round"/>
+<path d="M256.9 89.5A24.0 24.0 0 0 0 253.5 114.8" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:1.6;stroke-linecap:round"/>
+<path d="M167.1 137.3A24.0 24.0 0 0 1 178.6 149.0" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:1.6;stroke-linecap:round"/><path d="M169.2 132.7A29.0 29.0 0 0 1 183.1 146.9" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:1.6;stroke-linecap:round"/>
+<path d="M146.4 180.6A24.0 24.0 0 0 0 162.8 182.2" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:1.6;stroke-linecap:round"/><path d="M144.3 185.1A29.0 29.0 0 0 0 164.0 187.0" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:1.6;stroke-linecap:round"/>
+<path d="M185.0 360.0A24.0 24.0 0 0 1 203.0 336.8" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:1.6;stroke-linecap:round"/><path d="M180.0 360.0A29.0 29.0 0 0 1 201.7 331.9" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:1.6;stroke-linecap:round"/><path d="M175.0 360.0A34.0 34.0 0 0 1 200.4 327.1" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:1.6;stroke-linecap:round"/>
+<path d="M233.0 360.0A24.0 24.0 0 0 0 215.0 336.8" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:1.6;stroke-linecap:round"/><path d="M238.0 360.0A29.0 29.0 0 0 0 216.3 331.9" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:1.6;stroke-linecap:round"/><path d="M243.0 360.0A34.0 34.0 0 0 0 217.6 327.1" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:1.6;stroke-linecap:round"/>
+<circle cx="275.3" cy="104.9" r="8.0" style="fill:var(--bg,#fff);fill-opacity:1;stroke:var(--fig-a,#1456b8);stroke-width:3.4"/>
+<circle cx="156.7" cy="158.9" r="8.0" style="fill:var(--bg,#fff);fill-opacity:1;stroke:var(--fig-a,#1456b8);stroke-width:3.4"/>
+<circle cx="209.0" cy="360.0" r="8.0" style="fill:var(--bg,#fff);fill-opacity:1;stroke:var(--fig-a,#1456b8);stroke-width:3.4"/>
+<circle cx="61.0" cy="360.0" r="6.0" style="fill:var(--bg,#fff);fill-opacity:1;stroke:var(--fig-ink,#222);stroke-width:2.4"/>
+<circle cx="579.0" cy="360.0" r="6.0" style="fill:var(--bg,#fff);fill-opacity:1;stroke:var(--fig-ink,#222);stroke-width:2.4"/>
+<circle cx="209.0" cy="49.2" r="6.0" style="fill:var(--bg,#fff);fill-opacity:1;stroke:var(--fig-ink,#222);stroke-width:2.4"/>
+<text x="37.0" y="378.9" font-size="27" text-anchor="middle" style="fill:var(--fig-ink,#222);font-weight:400;stroke:var(--bg,#fff);stroke-width:5;stroke-linejoin:round;paint-order:stroke;font-style:italic;font-family:'Latin Modern Math','STIX Two Text','Times New Roman',serif">A</text>
+<text x="603.0" y="378.9" font-size="27" text-anchor="middle" style="fill:var(--fig-ink,#222);font-weight:400;stroke:var(--bg,#fff);stroke-width:5;stroke-linejoin:round;paint-order:stroke;font-style:italic;font-family:'Latin Modern Math','STIX Two Text','Times New Roman',serif">B</text>
+<text x="209.0" y="32.1" font-size="27" text-anchor="middle" style="fill:var(--fig-ink,#222);font-weight:400;stroke:var(--bg,#fff);stroke-width:5;stroke-linejoin:round;paint-order:stroke;font-style:italic;font-family:'Latin Modern Math','STIX Two Text','Times New Roman',serif">C</text>
+<text x="297.3" y="93.8" font-size="27" text-anchor="middle" style="fill:var(--fig-ink,#222);font-weight:400;stroke:var(--bg,#fff);stroke-width:5;stroke-linejoin:round;paint-order:stroke;font-style:italic;font-family:'Latin Modern Math','STIX Two Text','Times New Roman',serif">D</text>
+<text x="130.7" y="159.8" font-size="27" text-anchor="middle" style="fill:var(--fig-ink,#222);font-weight:400;stroke:var(--bg,#fff);stroke-width:5;stroke-linejoin:round;paint-order:stroke;font-style:italic;font-family:'Latin Modern Math','STIX Two Text','Times New Roman',serif">E</text>
+<text x="209.0" y="398.9" font-size="27" text-anchor="middle" style="fill:var(--fig-ink,#222);font-weight:400;stroke:var(--bg,#fff);stroke-width:5;stroke-linejoin:round;paint-order:stroke;font-style:italic;font-family:'Latin Modern Math','STIX Two Text','Times New Roman',serif">F</text>
+</svg>

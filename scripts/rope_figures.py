@@ -253,5 +253,48 @@ def fig_catenary():
          text((b[0]+20, (b[1]+p[1])/2), "h", INK, 26), text((z[0]+84, z[1]-58), "s", INK, 26)]
     save("ropes-catenary.svg", 640, 350, o)
 
+# --- 5. a rubber band
+def between(p, q, r, rad, n=1, color=INK):                  # n nested arcs of the angle qpr
+    s, t = ang(p, q), ang(p, r); d = (t-s+180) % 360-180
+    return "".join(arc(p, rad+5*i, s, s+d, color, 1.6) for i in range(n))
+
+def torricelli(a, b, c):                                    # all angles are less than 120 degrees
+    def apex(p, q, r):
+        m, d = lerp(p, q, .5), sub(q, p); return max((add(m, (-d[1], d[0]), k*3**.5/2) for k in (1, -1)), key=lambda x: dist(x, r))
+    return cross(c, apex(a, b, c), a, apex(b, c, a))
+
+def fig_band_t():
+    """One band: from the ring round a peg and back, three times."""
+    a, b, c = tri(); t = torricelli(a, b, c); o = [poly([a, b, c], INK, 1.8)]
+    for v in (a, b, c):
+        u = unit(t, v); n = (-u[1], u[0]); p, q, r, e = add(add(t, u, 9), n, 4), add(v, n, 9), add(v, n, -9), add(add(t, u, 9), n, -4)
+        o.append(f'<path d="M{f(p[0])} {f(p[1])}L{f(q[0])} {f(q[1])}A9 9 0 0 0 {f(r[0])} {f(r[1])}L{f(e[0])} {f(e[1])}" style="fill:none;stroke:{B_};stroke-width:3;stroke-linejoin:round"/>')
+    o += [between(t, a, b, 32), between(t, b, c, 32), between(t, c, a, 32), circle(t, 10, A_, 3.4, BG)] + [peg(p, 5) for p in (a, b, c)]
+    o += names((a[0]-6, a[1]+4), (b[0]+6, b[1]+4), (c[0], c[1]-4)) + [text((t[0]+8, t[1]+54), "120°", INK, 20, False), text((t[0]+46, t[1]-32), "T", A_)]
+    save("ropes-band-t.svg", 640, 400, o)
+
+def fig_band_marks():
+    """The mark stays at the same share of the band, however long the band is: on a line and round a circle."""
+    o = []; ga = 360/PHI**2
+    for y, x1 in ((40, 235), (108, 590)):
+        a, b = (50, y), (x1, y); e = lerp(a, b, 1/PHI); o += [rope(a, e, A_, 6), rope(e, b, B_, 6), peg(a), peg(b), peg(e)]
+    o += [text((50, 142), "A"), text((590, 142), "B"), text((e[0], 142), "E")]
+    for z, r in (((150, 300), 62), ((430, 290), 104)):
+        q = lambda d: (z[0]+r*math.cos(math.radians(d)), z[1]-r*math.sin(math.radians(d)))
+        j, k = q(90), q(90-ga)
+        o += [circle(z, r-4, GRID, 1, GRID, .35), arc(z, r, 90, 90+360/PHI, A_, 6), arc(z, r, 90-ga, 90, B_, 6), line(z, j, INK, 1.8), line(z, k, INK, 1.8),
+              arc(z, 16, 90-ga, 90, INK, 1.8), peg(z, 4), peg(j), peg(k)]
+        if r > 80: o.append(text((z[0]+50, z[1]-10), "137½°", INK, 21, False))
+    save("ropes-band-marks.svg", 640, 410, o)
+
+def fig_band_tour():
+    """A band through three rings that slide along the sides comes to rest at the feet of the altitudes."""
+    a, b, c = tri(); d, e, g = foot(a, b, c), foot(b, a, c), foot(c, a, b); o = [poly([a, b, c], INK, 3), poly([d, e, g], B_, 4)]
+    for p, (v, x), (w, y), n in ((d, (b, g), (c, e), 1), (e, (c, d), (a, g), 2), (g, (a, e), (b, d), 3)):
+        o += [between(p, v, x, 24, n), between(p, w, y, 24, n)]
+    o += [circle(p, 8, A_, 3.4, BG) for p in (d, e, g)] + [peg(p) for p in (a, b, c)] + names(a, b, c)
+    o += [text((d[0]+22, d[1]-20), "D"), text((e[0]-26, e[1]-8), "E"), text((g[0], g[1]+30), "F")]
+    save("ropes-band-tour.svg", 640, 400, o)
+
 if len(sys.argv) > 2: [fig_golden(float(t)) for t in sys.argv[2:]]; raise SystemExit
-for g in (fig_catenary, moves, fig_g, fig_i, fig_o, fig_h, fig_euler, fig_golden, fig_bed, fig_width, fig_radius): g()
+for g in (fig_catenary, moves, fig_g, fig_i, fig_o, fig_h, fig_euler, fig_golden, fig_bed, fig_width, fig_radius, fig_band_t, fig_band_marks, fig_band_tour): g()
