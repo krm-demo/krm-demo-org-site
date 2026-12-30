@@ -174,16 +174,16 @@ The rope gets round the ban because it straightens a circle: it turns an arc int
 
 ### 3.2. Quickly: count to eight
 
-Ratios of Fibonacci numbers are almost golden. Tie knots at 21 equal steps along the rope, close it into a ring and count off 8 steps.
+Ratios of Fibonacci numbers are almost golden. Tie knots at 21 equal steps along the rope, close it into a ring and count off 8 steps. The shift in the table is how far the peg moves on a circle of radius 1 metre.
 
-| Part of the circle | Angle | Error | On a circle of radius 1 m |
+| Part | Angle | Error | Shift |
 | --- | --- | --- | --- |
 | $\frac{3}{8}$ | $135^\circ$ | $-2.5^\circ$ | 4.4 cm |
 | $\frac{5}{13}$ | $138.5^\circ$ | $+1.0^\circ$ | 1.7 cm |
 | $\frac{8}{21}$ | $137.1^\circ$ | $-0.4^\circ$ | 0.6 cm |
 | $\frac{13}{34}$ | $137.6^\circ$ | $+0.1^\circ$ | 0.2 cm |
 
-The error of $\frac{8}{21}$ is less than a centimetre, less than that of a crooked peg. For a meadow it is the golden angle, and the exact way is for the soul.
+The shift for $\frac{8}{21}$ is less than a centimetre, smaller than the error of a crooked peg. For a meadow it is the golden angle, and the exact way is for the soul.
 
 And a lucky coincidence: with steps of 30 cm, a ring of 21 steps is a circle of almost exactly 1 metre in radius.
 
