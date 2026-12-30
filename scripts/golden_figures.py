@@ -422,6 +422,22 @@ def sunflower(n=987):
     save("golden-sunflower.svg", W, H, parts)
 
 
+def sunflower_steps(n=610, every=34):
+    """Two seed heads that differ only in the step: the golden angle on the left, 13/34 of a turn on the right, where the
+    seeds fall on 34 straight rays. Every 34th seed is coloured: a bent arm on the left, one ray on the right."""
+    W, H, R, dot = 640, 330, 148, 2.4
+    c = R / math.sqrt(n)
+    parts = []
+    for cx, step in ((165, 1 - ALPHA), (475, 13 / 34)):
+        for colour, keep in ((INK, lambda k: k % every), (B, lambda k: k % every == 0)):
+            d = ""
+            for k in filter(keep, range(n)):
+                r, t = c * math.sqrt(k), 2 * math.pi * k * step
+                d += f"M{f1(cx + r * math.cos(t) - dot)} {f1(165 - r * math.sin(t))}a{dot} {dot} 0 1 0 {2 * dot} 0a{dot} {dot} 0 1 0 -{2 * dot} 0"
+            parts.append(f'<path d="{d}" style="fill:{colour}"/>')
+    save("golden-sunflower-steps.svg", W, H, parts)
+
+
 def chords(n=55):
     """The chord from each golden point to the next one: all the same length, all touching one inner circle."""
     W, H, R, cx, cy = 640, 300, 130, 320, 150
@@ -512,5 +528,6 @@ if __name__ == "__main__":
     stacks()
     rows()
     sunflower()
+    sunflower_steps()
     ladder()
     chords_anim()

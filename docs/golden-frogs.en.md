@@ -369,6 +369,33 @@ $2\pi k\alpha$, exactly our point $\mathrm{frac}(k\alpha)$, at the distance $\sq
 the seeds fill the disc evenly. The angle between seeds with neighbouring numbers is the "golden angle"
 $360° \cdot (1 - \alpha) \approx 137.5°$.
 
+<details markdown="1"><summary>Can the golden angle be constructed with compass and straightedge?</summary>
+
+Not exactly, although the golden section of a segment is easy to construct.
+
+The golden angle is $2\pi(1 - \alpha) = \frac{2\pi}{\varphi^2} = \pi(3 - \sqrt5)$. If it could be constructed, so could
+the point of the unit circle
+
+$$e^{i\pi(3 - \sqrt5)} = (-1)^{3 - \sqrt5}.$$
+
+Compass and straightedge give only points with algebraic coordinates. But by the Gelfond–Schneider theorem an algebraic
+number other than 0 and 1, raised to an algebraic irrational power, is transcendental. So this point cannot be
+constructed.
+
+It can be approached as closely as we like, though. The most elegant way comes from the Fibonacci numbers:
+$\frac{13}{34}$ of a circle is $137.647°$ instead of $137.508°$. The regular 34-gon can be constructed, because
+$34 = 2 \cdot 17$, and Gauss proved that the 17-gon can.
+
+For a sunflower this approximation is no good: the fraction $\frac{13}{34}$ is rational, and the seeds would line up
+along 34 straight rays.
+
+![A sunflower with the golden angle as its step and one with 13/34 of a turn](figures/golden-sunflower-steps.svg)
+
+On the left the step is the golden angle, on the right $\frac{13}{34}$ of a turn. Both sunflowers have 610 seeds, and
+every 34th one is coloured.
+
+</details>
+
 ![Vogel's sunflower: 987 seeds and their spirals](figures/golden-sunflower.svg)
 
 987 seeds of Vogel's sunflower. On the left the seeds whose numbers differ by 21 and by 34 are joined, on the right
