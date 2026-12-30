@@ -370,7 +370,8 @@ coordinates
 $$r_k = \sqrt k, \qquad \theta_k = 2\pi k\alpha.$$
 
 The root keeps the density even: the number of seeds grows with the area of the disc. A step of $\alpha$ of a turn one way
-is the "golden angle" $360° \cdot (1 - \alpha) \approx 137.5°$ the other way.
+is the "golden angle" $360° \cdot (1 - \alpha) \approx 137.5°$ the other way. In a meadow you can
+[measure it with a rope](ropes.en.md#s3) and plant a real [sunflower bed](ropes.en.md#s4-5) by it.
 
 ![Vogel's sunflower: 987 seeds and their spirals](figures/golden-sunflower.svg)
 
