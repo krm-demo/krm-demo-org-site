@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Кратчайшие сети в пространстве</title>
+<title>Покажи мой город на глобусе · Show my city on a globe</title>
+<meta name="description" content="Вращающийся глобус с вашими городами, который открывается по ссылке: города, дата, день и ночь. A turning globe with your own cities, opened by a link. Также: кратчайшие сети в кубе и внутри Земли, shortest networks in space.">
+<link rel="canonical" href="https://krm-demo.org/projects/torricelli/steiner3d.html">
 <link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-light-32x32.png">
 <link rel="stylesheet" href="../../kit/v1/head.css">
 <script src="../../kit/v1/head.js"></script>
@@ -12,7 +14,8 @@
    straight tunnels inside the Earth. No libraries: a 2D canvas each. The globe shows what the figure of §11 shows, drawn by
    CuGlobe of core-utils: the axis, the zero meridian, the shadows, the shafts; change the two together. The networks and the coastline come from
    steiner-data.js (scripts/steiner_networks.js). Language from #ru / #en. In the article each one is an iframe:
-   ?embed hides everything but the drawing, &fig=cube|earth chooses it; the colours then follow the article's skin. */
+   ?embed hides everything but the drawing, &fig=cube|earth chooses it; the colours then follow the article's skin.
+   ?cities=… shows the globe alone, with the reader's own cities instead of the tunnels: my-cities.js. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#14181f);--ink:light-dark(#18212c,#dfe5ee);--mute:light-dark(#5d6878,#97a3b6);--rule:light-dark(#d6dde7,#303a49);--a:light-dark(#1456b8,#8fc1ff);--b:light-dark(#c2410c,#ffb27a)}
 :root[data-skin=light],:root[data-skin=scientific],:root[data-skin=pulp]{color-scheme:light}:root[data-skin=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -31,16 +34,92 @@ button{font:inherit;font-size:14px;min-width:40px;height:40px;padding:0 11px;bor
 .embed body{background:transparent;overflow:hidden}
 .embed .wrap{display:block;padding:0;max-width:none}
 .embed canvas{height:100vh;aspect-ratio:auto}
-[hidden]{display:none}
+[hidden]{display:none!important}
+.own #cube,.own figcaption,.embed #mine,.embed #about{display:none}
+.own .wrap{display:block;max-width:none;padding:0}
+.own #earth{display:flex;flex-direction:column;min-height:calc(100svh - var(--head,56px))}
+.own canvas{flex:1 1 0;aspect-ratio:auto;height:0;min-height:min(100vw,56svh);max-height:104vw;touch-action:none}
+.own.embed #earth{display:block}.own.embed canvas{height:100vh;max-height:none}
+.own .bar{right:12px;top:10px}
+#mine{display:none}
+.own #mine{display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:center;align-items:center;padding:6px 12px 14px}
+#mine ul{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;list-style:none;margin:0;padding:0;width:100%}
+#mine li{display:flex;align-items:center;max-width:100%;padding-left:11px;border:1px solid var(--rule);border-radius:9px;overflow-wrap:anywhere}
+#mine li button{border:0;background:none;height:36px;min-width:36px;padding:0;color:var(--mute)}
+#mine form,#mine .row{display:flex;gap:6px;align-items:center;max-width:100%}
+#mine button:disabled{opacity:.45;cursor:default}
+#notes{width:100%;text-align:center;font-size:15px}#notes:empty{display:none}#notes p{margin:0 0 6px}#notes button{margin:2px 3px}
+input{font:inherit;height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+input:focus-visible{outline:2px solid var(--a);outline-offset:1px}
+#city{width:15em}#link{width:100%}
+#about{max-width:46rem;margin:0 auto;padding:8px 16px 40px}
+#about h2{font-size:21px;margin:.8em 0 .4em}#about a{color:var(--a)}#about code{font-size:14px;overflow-wrap:anywhere}#about li{margin:.35em 0}
+.prompt{position:relative;margin:.7em 0;padding:10px 12px 52px;border:1px solid var(--rule);border-radius:9px;font-size:15px;overflow-wrap:anywhere}.prompt button{position:absolute;right:6px;bottom:6px}
+#about form{display:flex;gap:6px;margin:1em 0}#about form input{flex:1}
+:root[lang=ru] #about [lang=en],:root[lang=en] #about [lang=ru]{display:none}
 </style>
 </head>
 <body>
 <header class="krm-head"><div class="krm-head-row"><span class="krm-brand"><a class="krm-br" href="https://krm-demo.org/" aria-label="krm-demo.org">[(</a><a class="krm-name" href="../../">krm-demo</a><span class="krm-sep" aria-hidden="true">/</span><a class="krm-page" href="./steiner3d.html" data-t="title">Кратчайшие сети в пространстве</a><a class="krm-br" href="https://krm-demo.org/" aria-hidden="true" tabindex="-1">)]</a></span><a class="krm-aside" id="back" href="../../torricelli.ru.html#s10" data-t="back">← К статье</a></div></header>
 <div class="wrap">
 <figure id="cube"><canvas tabindex="0" role="img"></canvas><div class="bar"><button type="button" id="next"></button><button type="button" class="play"></button></div><figcaption data-t="cubeCap"></figcaption></figure>
-<figure id="earth"><canvas tabindex="0" role="img"></canvas><div class="bar"><button type="button" class="play"></button></div><figcaption><p data-t="earthCap"></p><p data-t="earthLamp"></p><p data-t="earthAxis"></p></figcaption></figure>
+<figure id="earth"><canvas tabindex="0" role="img"></canvas><div class="bar"><button type="button" class="play"></button></div><div id="mine">
+<ul id="places"></ul><div id="notes" role="status"></div>
+<form id="add"><input id="city" list="names" autocomplete="off" enterkeyhint="done" data-p="city"><datalist id="names"></datalist><button data-t="add"></button></form>
+<div class="row"><input type="date" id="day" data-p="day"><button type="button" id="today" data-t="today"></button></div>
+<button type="button" id="copy"></button><button type="button" id="save" data-t="save"></button><input id="link" readonly hidden>
+</div><figcaption><p data-t="earthCap"></p><p data-t="earthLamp"></p><p data-t="earthAxis"></p></figcaption></figure>
 </div>
+<section id="about">
+<div lang="ru">
+<h2>Покажи мой город на глобусе</h2>
+<p>Эта страница рисует вращающийся глобус с вашими городами. Города записаны прямо в ссылке, поэтому её может составить
+любой чат с ИИ (Gemini, ChatGPT, Claude), и ей можно поделиться. Ставить ничего не нужно, глобус рисует ваш браузер.</p>
+<form action="steiner3d.html"><input name="cities" aria-label="Города через запятую" placeholder="Харьков, Мальорка, Нью-Йорк"><button>Показать</button></form>
+<h2>Что написать в Gemini, ChatGPT или Claude</h2>
+<p>Скопируйте, впишите свои города и отправьте. В ответ придёт ссылка, она откроет ваш глобус.</p>
+<p class="prompt">Покажи на глобусе Харьков, Мальорку и Нью-Йорк. Ответь ссылкой вида https://krm-demo.org/projects/torricelli/steiner3d.html?cities=Город1,Город2&amp;date=ГГГГ-ММ-ДД&amp;lang=ru. Города пиши через запятую в именительном падеже, не больше 20. К маленькому городу или посёлку добавь широту и долготу: Имя@50.10,36.40. Дату можно не указывать.</p>
+<p class="prompt">Покажи на глобусе, где день, а где ночь, в Рейкьявике и Кейптауне 21 июня 2027 года. Ответь ссылкой вида https://krm-demo.org/projects/torricelli/steiner3d.html?cities=Город1,Город2&amp;date=ГГГГ-ММ-ДД&amp;lang=ru. Города пиши через запятую в именительном падеже, не больше 20. К маленькому городу или посёлку добавь широту и долготу: Имя@50.10,36.40. Дату можно не указывать.</p>
+<h2>Как устроена ссылка</h2>
+<ul>
+<li><code>cities</code> — от 1 до 20 городов через запятую, по-русски или по-английски. Если городов с таким именем несколько, берётся самый большой; другой выбирает код страны: <code>Лондон (CA)</code>.</li>
+<li>Для маленького города, посёлка или дома допишите широту и долготу: <code>Дача@50.10,36.40</code>. Южная широта и западная долгота — с минусом.</li>
+<li><code>date</code> — день в виде <code>2026-12-30</code>: на глобусе видно, где в этот день светло, а где ночь. Без него — сегодня.</li>
+<li><code>lang</code> — язык страницы: <code>ru</code> или <code>en</code>.</li>
+</ul>
+<p>Три примера:</p>
+<ul>
+<li>Харьков, Мальорка и Нью-Йорк 30 декабря 2026 года:<br><a href="?cities=Харьков,Мальорка,Нью-Йорк&amp;date=2026-12-30&amp;lang=ru"><code>https://krm-demo.org/projects/torricelli/steiner3d.html?cities=Харьков,Мальорка,Нью-Йорк&amp;date=2026-12-30&amp;lang=ru</code></a></li>
+<li>Один город сегодня:<br><a href="?cities=Токио&amp;lang=ru"><code>https://krm-demo.org/projects/torricelli/steiner3d.html?cities=Токио&amp;lang=ru</code></a></li>
+<li>Рим, канадский Лондон и своё место по координатам в день летнего солнцестояния:<br><a href="?cities=Рим,Лондон+(CA),Дача@50.10,36.40&amp;date=2027-06-21&amp;lang=ru"><code>https://krm-demo.org/projects/torricelli/steiner3d.html?cities=Рим,Лондон+(CA),Дача@50.10,36.40&amp;date=2027-06-21&amp;lang=ru</code></a></li>
+</ul>
+</div>
+<div lang="en">
+<h2>Show my city on a globe</h2>
+<p>This page draws a turning globe with your own cities. The cities are written in the link itself, so any AI chat (Gemini,
+ChatGPT, Claude) can make one for you, and you can share it. There is nothing to install: your browser draws the globe.</p>
+<form action="steiner3d.html"><input name="cities" aria-label="Cities, separated by commas" placeholder="Kharkiv, Mallorca, New York"><button>Show</button></form>
+<h2>What to type into Gemini, ChatGPT or Claude</h2>
+<p>Copy it, put in your own cities and send it. The answer is a link that opens your globe.</p>
+<p class="prompt">Show Kharkiv, Mallorca and New York on a globe. Answer with a link like https://krm-demo.org/projects/torricelli/steiner3d.html?cities=City1,City2&amp;date=YYYY-MM-DD&amp;lang=en. Separate the cities with commas, 20 at most. To a small town or a village add its latitude and longitude: Name@50.10,36.40. The date may be left out.</p>
+<p class="prompt">Show on a globe where it is day and where it is night, with Reykjavik and Cape Town, on 21 June 2027. Answer with a link like https://krm-demo.org/projects/torricelli/steiner3d.html?cities=City1,City2&amp;date=YYYY-MM-DD&amp;lang=en. Separate the cities with commas, 20 at most. To a small town or a village add its latitude and longitude: Name@50.10,36.40. The date may be left out.</p>
+<h2>How the link is made</h2>
+<ul>
+<li><code>cities</code>: 1 to 20 cities separated by commas, in English or Russian. When several cities share a name, the largest is taken; the code of a country chooses another: <code>London (CA)</code>.</li>
+<li>For a small town, a village or a house add its latitude and longitude: <code>Our house@50.10,36.40</code>. South and west are negative.</li>
+<li><code>date</code>: a day written as <code>2026-12-30</code>. The globe shows where it is light and where it is night on that day. Without it, today.</li>
+<li><code>lang</code>: the language of the page, <code>en</code> or <code>ru</code>.</li>
+</ul>
+<p>Three examples:</p>
+<ul>
+<li>Kharkiv, Mallorca and New York on 30 December 2026:<br><a href="?cities=Kharkiv,Mallorca,New+York&amp;date=2026-12-30&amp;lang=en"><code>https://krm-demo.org/projects/torricelli/steiner3d.html?cities=Kharkiv,Mallorca,New+York&amp;date=2026-12-30&amp;lang=en</code></a></li>
+<li>One city today:<br><a href="?cities=Tokyo&amp;lang=en"><code>https://krm-demo.org/projects/torricelli/steiner3d.html?cities=Tokyo&amp;lang=en</code></a></li>
+<li>Rome, the London in Canada and a place of your own by its coordinates, on the summer solstice:<br><a href="?cities=Rome,London+(CA),Our+house@50.10,36.40&amp;date=2027-06-21&amp;lang=en"><code>https://krm-demo.org/projects/torricelli/steiner3d.html?cities=Rome,London+(CA),Our+house@50.10,36.40&amp;date=2027-06-21&amp;lang=en</code></a></li>
+</ul>
+</div>
+</section>
 <script src="steiner-data.js"></script>
+<script src="my-cities.js"></script>
 <script>
 const TEXT={
  ru:{title:'Кратчайшие сети в пространстве',back:'← К статье',play:'Вращать',pause:'Остановить',next:'Сеть',nextTitle:'Следующая из 12 кратчайших сетей',
@@ -49,6 +128,8 @@ const TEXT={
   earthCap:'Кратчайшая сеть прямых тоннелей между десятью городами: 43 434 км, шесть развилок по 120°. Штрих вместе с просветом — 500 км: чем короче он на экране, тем круче тоннель направлен к вам или от вас. Глобус можно поворачивать мышью, пальцем или стрелками.',
   earthLamp:'Представьте в центре Земли лампу. Дуги на поверхности — тени тоннелей, тонкие линии — вентиляционные шахты, прорытые из тоннеля строго вверх. Шар вокруг лампы — ядро Земли. Пунктирные круги — тропики и полярные круги.',
   earthAxis:'Труба, проходящая сквозь глобус через полюсы, — земная ось. Полукруг, который опирается на неё, — плоскость нулевого меридиана. Там, где меридиан пересекает экватор, тропики и полярные круги, начинаются пять тросиков. Они закреплены на трубе в пяти точках: по ним видно, как она вращается.',
+  mine:'Города на глобусе',mineHint:'Вращающийся глобус с городами: ',city:'Город',day:'День',add:'Добавить',today:'Сегодня',copy:'Скопировать ссылку',copied:'Скопировано',copyPrompt:'Скопировать',save:'Сохранить картинку',remove:'Убрать',
+  missing:'Не нашёлся город',maybe:'Может быть:',byPoint:'Допишите широту и долготу, например: Дача@50.10,36.40.',more:'На глобусе помещается 20 городов, остальные пропущены.',badDate:'Показан сегодняшний день: не удалось прочесть дату',noList:'Список городов не загрузился. Обновите страницу.',
   oceans:['Тихий океан','Атлантический океан','Индийский океан','Северный Ледовитый океан','Южный океан']},
  en:{title:'Shortest networks in space',back:'← Back to the article',play:'Turn',pause:'Stop',next:'Network',nextTitle:'The next of the 12 shortest networks',
   cube:'A turning transparent cube and the shortest network joining its corners',earth:'A turning translucent globe and the network of straight tunnels between ten cities',
@@ -56,9 +137,11 @@ const TEXT={
   earthCap:'The shortest network of straight tunnels between ten cities: 43,434 km, six junctions at 120°. A dash with its gap is 500 km: the shorter it looks, the more steeply the tunnel points towards you or away. Turn the globe with the mouse, a finger or the arrow keys.',
   earthLamp:'Imagine a lamp at the centre of the Earth. The arcs on the surface are the shadows of the tunnels, and the thin lines are ventilation shafts dug from a tunnel straight up. The ball around the lamp is the Earth’s core. The dashed circles are the tropics and the polar circles.',
   earthAxis:'The tube through the poles is the Earth’s axis. The half-disc that rests on it is the plane of the zero meridian. Five cables start where the meridian crosses the equator, the tropics and the polar circles. They are fixed to the tube at five points, which show how it turns.',
+  mine:'Cities on the globe',mineHint:'A turning globe with cities: ',city:'City',day:'Day',add:'Add',today:'Today',copy:'Copy the link',copied:'Copied',copyPrompt:'Copy',save:'Save the picture',remove:'Remove',
+  missing:'No such city:',maybe:'Perhaps:',byPoint:'Add its latitude and longitude, for example: Our house@50.10,36.40.',more:'The globe holds 20 cities, the rest are left out.',badDate:'This is today: the date could not be read,',noList:'The list of cities did not load. Reload the page.',
   oceans:['Pacific Ocean','Atlantic Ocean','Indian Ocean','Arctic Ocean','Southern Ocean']}};
 const query=new URLSearchParams(location.search),embed=query.has('embed'),root=document.documentElement;
-if(embed)root.classList.add('embed');
+if(embed)root.classList.add('embed');if(mine)root.classList.add('own');
 if(query.has('fig'))document.querySelectorAll('figure').forEach(f=>{f.hidden=f.id!==query.get('fig')});
 let lang='en',t=TEXT.en;
 const colours={};
@@ -92,7 +175,7 @@ class Turning{
     new IntersectionObserver(e=>{this.seen=e[e.length-1].isIntersecting;this.wake()}).observe(this.cv);
     new ResizeObserver(()=>this.paint()).observe(this.cv);
   }
-  label(){this.button.textContent=this.on?'❚❚':'▶';this.button.title=this.on?t.pause:t.play;this.button.setAttribute('aria-label',this.button.title);this.cv.setAttribute('aria-label',t[this.fig.id])}
+  label(){this.button.textContent=this.on?'❚❚':'▶';this.button.title=this.on?t.pause:t.play;this.button.setAttribute('aria-label',this.button.title);this.cv.setAttribute('aria-label',mine?t.mineHint+mine.places.map(p=>p[lang]).join(', '):t[this.fig.id])}
   turn(dx,dy){this.yaw+=dx;this.pitch=Math.max(-1.4,Math.min(1.4,this.pitch+dy));this.paint()}
   wake(){if(this.frame||!this.on||!this.seen||this.drag)return;this.last=0;const step=now=>{this.frame=0;if(!this.on||!this.seen||this.drag)return;
     if(this.last)this.yaw+=Math.min(now-this.last,100)*2*Math.PI/48000;this.last=now;this.paint();this.frame=requestAnimationFrame(step)};this.frame=requestAnimationFrame(step)}
@@ -171,7 +254,7 @@ const zeroDisc=Array.from({length:61},(_,i)=>onSphere(0,i*3-90)),knots=MARKS.map
 const TUBE=.012,POINT=.0068,AXIS=1.12,OUT=Math.sqrt(1-TUBE*TUBE),HOLE=1.7*Math.PI/180;
 /** The shadows of the tunnels on the surface from a lamp at the centre, and shafts from a tunnel straight up, every 3 degrees. */
 const shadows=[],shafts=[];
-for(const[i,j]of STEINER.earth.edges){
+for(const[i,j]of mine?[]:STEINER.earth.edges){
   const a=STEINER.earth.pts[i],b=STEINER.earth.pts[j],ra=Math.hypot(...a),rb=Math.hypot(...b),angle=Math.acos(Math.min(1,(a[0]*b[0]+a[1]*b[1]+a[2]*b[2])/ra/rb));
   // the ray at the share k of the angle: its direction, and where it meets the tunnel
   const ray=k=>{const A=Math.sin(angle*(1-k)),B=Math.sin(angle*k),up=a.map((x,c)=>(x/ra*A+b[c]/rb*B)/Math.sin(angle));return[up,ra*rb*Math.sin(angle)/(ra*B+rb*A)]};
@@ -202,8 +285,9 @@ function tube(ctx,m,at,h,H){
 }
 // over the Atlantic at the start, as in the figure of §11: there the plane of the zero meridian is open, not edge-on
 const earth=new Turning('earth',-1.22,.436,(ctx,w,h,m)=>{
-  const size=Math.min(w,h),r=size*.44,cx=w/2,cy=h/2,at=p=>[cx+p[0]*r,cy-p[1]*r],net=STEINER.earth,n=net.cities.length,px=size/480;
-  paintHalves(m,Math.min(320,Math.round(r*2)));
+  const size=Math.min(w,h),r=size*.44,cx=w/2,cy=h/2,at=p=>[cx+p[0]*r,cy-p[1]*r],net=mine?mine.net:STEINER.earth,n=net.cities.length,px=size/480;
+  if(!mine)paintHalves(m,Math.min(320,Math.round(r*2)));
+  const half=s=>mine?paintShapes(ctx,m,!!s,cx,cy,r):ctx.drawImage(layers[s],cx-r,cy-r,2*r,2*r);
   const lines=(sets,front,style,lw)=>{ctx.beginPath();for(const s of sets){let pen=false;for(const p of s){if(!p){pen=false;continue}const q=apply(m,p);if(q[2]>0!==front){pen=false;continue}const a=at(q);pen?ctx.lineTo(...a):ctx.moveTo(...a);pen=true}}
     ctx.lineWidth=lw;ctx.strokeStyle=style;ctx.lineJoin='round';ctx.lineCap='butt';ctx.stroke()};
   const C=m[1][2],S=m[2][2],zero=apply(m,[1,0,0]),east=apply(m,[0,1,0]),line=mix(colours.sea,colours.ink,.25);
@@ -213,6 +297,7 @@ const earth=new Turning('earth',-1.22,.436,(ctx,w,h,m)=>{
     lines(grids[size>=520?1:0],f,rgba(colours.sea,s?.22:.12),.8);lines(coast,f,rgba(mix(colours.land,colours.ink,.35),s?.75:.22),s?1.1:.8);
     lines(equator,f,rgba(line,s?.7:.25),s?1.3:.9);lines(circles,f,rgba(line,s?.85:.3),s?1.3:1);
     lines(shadows,f,rgba(colours.shadow,s?.6:.3),Math.max(s?1.8:1.3,(s?2.4:1.8)*px));
+    if(mine)return;
     lines(zeroLine,f,rgba(colours.zero,s?.7:.3),Math.max(1,(s?1.6:1.1)*px));
     marks.forEach(p=>{if(p[2]>0===f)ball(ctx,at(p),(s?2.2:1.6)*Math.max(1,px),rgba(colours.zero,s?1:.5),s&&rgba(colours.bg,1),.8)})};
   /** The ends of the axis outside the Earth, on our side or behind it, and the holes they come out of. */
@@ -223,13 +308,13 @@ const earth=new Turning('earth',-1.22,.436,(ctx,w,h,m)=>{
     tube(ctx,m,at,pole*OUT,pole*AXIS);
     if(pole*S>1e-6){e(AXIS,TUBE);ctx.fillStyle=rgba([223,232,238],1);ctx.fill();ctx.lineWidth=.8;ctx.strokeStyle=rgba([18,48,74],.8);ctx.stroke();e(AXIS,TUBE*.62);ctx.fillStyle=rgba([18,48,74],1);ctx.fill()}}};
   ends(false);
-  ctx.drawImage(layers[0],cx-r,cy-r,2*r,2*r);surface(0);
-  ctx.beginPath();ctx.arc(cx,cy,r*3480/6371,0,7);ctx.fillStyle=rgba(colours.b,.07);ctx.fill();ctx.lineWidth=1;ctx.strokeStyle=rgba(colours.mute,.35);ctx.stroke();
+  half(0);surface(0);
+  if(!mine){ctx.beginPath();ctx.arc(cx,cy,r*3480/6371,0,7);ctx.fillStyle=rgba(colours.b,.07);ctx.fill();ctx.lineWidth=1;ctx.strokeStyle=rgba(colours.mute,.35);ctx.stroke()}
   const font=(px,extra='')=>`${extra}${px}px system-ui,-apple-system,"Segoe UI",sans-serif`;
   const town=([p])=>{const near=Math.max(0,Math.min(1,(p[2]+.25)/.5));ball(ctx,at(p),size*.0095,rgba(mix(mix(colours.ink,colours.bg,.5),colours.ink,near),1),rgba(colours.bg,1))};
   const towns=pts.slice(0,n).map((p,i)=>[p,i]).sort((a,b)=>b[0][2]-a[0][2]);
   towns.filter(([p])=>p[2]<0).forEach(town);
-  ctx.drawImage(layers[1],cx-r,cy-r,2*r,2*r);
+  half(1);if(mine)paintNight(ctx,earth.pitch,cx,cy,r);
   ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=font(Math.max(10,size*.021),'italic ');
   OCEANS.forEach((p,i)=>{const q=apply(m,p);if(q[2]<.45)return;const[x,y]=at(q);ctx.fillStyle=rgba(mix(colours.sea,colours.ink,.45),Math.min(1,(q[2]-.45)*3)*.8);t.oceans[i].split(/ (?=\S+$)/).forEach((s,j,a)=>ctx.fillText(s,x,y+(j-(a.length-1)/2)*size*.025))});
 
@@ -248,8 +333,8 @@ const earth=new Turning('earth',-1.22,.436,(ctx,w,h,m)=>{
   const plane=()=>{ctx.beginPath();zeroDisc.forEach((p,i)=>ctx[i?'lineTo':'moveTo'](...at(apply(m,p))));ctx.closePath();ctx.fillStyle=rgba(colours.zero,colours.dark?.14:.09);ctx.fill();
     ctx.beginPath();marks.forEach((q,i)=>{const h=Math.sin(MARKS[i]*Math.PI/180);ctx.moveTo(...at([TUBE*zero[0],h*C+TUBE*zero[1]]));ctx.lineTo(...at(q))});ctx.lineWidth=Math.max(.9,px);ctx.strokeStyle=rgba(colours.zero,.75);ctx.stroke()};
   steps.forEach((parts,i)=>{farFirst(parts);
-    if(i===(zero[2]>0?2:0))plane();
-    if(i===1){ctx.globalAlpha=.72;tube(ctx,m,at,-OUT,OUT);ctx.globalAlpha=1;
+    if(i===(zero[2]>0?2:0)&&!mine)plane();
+    if(i===1){ctx.globalAlpha=mine?.3:.72;tube(ctx,m,at,-OUT,OUT);ctx.globalAlpha=1;if(mine)return;
       ball(ctx,at([0,0]),size*.021,rgba([255,201,51],.4));ball(ctx,at([0,0]),size*.0095,rgba([255,179,0],1),rgba([255,255,255],1),1);
       const turn=zero[2]/C;if(turn>.06){ctx.fillStyle=rgba([142,36,170],1);const R=r*Math.max(POINT,1.1/r);for(const l of MARKS){ctx.beginPath();ctx.ellipse(...at([TUBE*zero[0],Math.sin(l*Math.PI/180)*C-TUBE*S*turn]),R*Math.min(1,turn),R*Math.max(C,.4),0,0,7);ctx.fill()}}}});
   surface(1);
@@ -258,22 +343,22 @@ const earth=new Turning('earth',-1.22,.436,(ctx,w,h,m)=>{
 
   // the towns on our side and the names: the nearest first; a name that would cover another one moves around its dot, or is left out
   towns.filter(([p])=>p[2]>=0).reverse().forEach(town);
-  const high=Math.max(12,size*.027),taken=[];ctx.textAlign='left';ctx.font=font(high,'600 ');ctx.lineJoin='round';
+  const high=Math.max(12,mine?Math.min(24,size*.036):size*.027),taken=[];ctx.textAlign='left';ctx.font=font(high,'600 ');ctx.lineJoin='round';
   for(const[p,i]of towns){const near=Math.max(0,Math.min(1,(p[2]+.25)/.5)),a=.3+.7*near,q=at(p),name=net.cities[i][lang],tw=ctx.measureText(name).width;
     const right=q[0]+size*.018,left=right-size*.036-tw,sides=[right,left].filter(x=>x>2&&x+tw<w-2);if(p[0]<0)sides.reverse();
     const spot=[-.012,.03,-.04].flatMap(d=>sides.map(x=>[x,q[1]+size*d])).find(([x,y])=>taken.every(b=>x>b[1]||x+tw<b[0]||Math.abs(y-b[2])>high));if(!spot)continue;
     const[x,y]=spot;taken.push([x,x+tw,y]);ctx.lineWidth=3.5;ctx.strokeStyle=rgba(colours.bg,.75*a);ctx.strokeText(name,x,y);ctx.fillStyle=rgba(colours.ink,a);ctx.fillText(name,x,y)}
 });
 
-function setLang(){const h=location.hash.slice(1);lang=TEXT[h]?h:(document.cookie.match(/(?:^|; )lang=(en|ru)(?:;|$)/)||[])[1]||((navigator.language||'').startsWith('ru')?'ru':'en');t=TEXT[lang];root.lang=lang;document.title=t.title;
-  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t[e.dataset.t]});document.getElementById('back').href=`../../torricelli.${lang}.html#s10`;label();paint()}
+function setLang(){const h=query.get('lang')||location.hash.slice(1);lang=TEXT[h]?h:(document.cookie.match(/(?:^|; )lang=(en|ru)(?:;|$)/)||[])[1]||((navigator.language||'').startsWith('ru')?'ru':'en');t=TEXT[lang];root.lang=lang;document.title=mine?t.mine:t.title;
+  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t[mine&&e.dataset.t==='title'?'mine':e.dataset.t]});document.querySelectorAll('[data-p]').forEach(e=>{e.placeholder=t[e.dataset.p];e.setAttribute('aria-label',e.placeholder)});document.getElementById('back').href=`../../torricelli.${lang}.html#s${mine?11:10}`;label();paint();copyPrompts();if(mine)showMine()}
 function label(){const b=document.getElementById('next');b.textContent=`${t.next} ${which+1}/${STEINER.cube.length}`;b.title=t.nextTitle;cube.label();earth.label()}
 function paint(){readColours();cube.paint();earth.paint()}
 document.getElementById('next').addEventListener('click',()=>{which=(which+1)%STEINER.cube.length;label();cube.paint()});
 addEventListener('hashchange',setLang);
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint);
 try{if(embed&&parent!==window)new MutationObserver(paint).observe(parent.document.documentElement,{attributes:true,attributeFilter:['data-skin']})}catch(e){}
-setLang();
+setLang();if(mine)startMine();
 </script>
 </body>
 </html>
