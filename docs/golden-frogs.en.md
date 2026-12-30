@@ -364,25 +364,25 @@ $N$ from 2 to 377 on a log scale, every $N$ its own plate.
 
 ## 7. Sunflowers and shells
 
-The golden points on a circle are a flattened sunflower. In H. Vogel's model (1979) seed number $k$ sits at the angle
-$2\pi k\alpha$, exactly our point $\mathrm{frac}(k\alpha)$, at the distance $\sqrt k$ from the centre, so that
-the seeds fill the disc evenly. The angle between seeds with neighbouring numbers is the "golden angle"
-$360° \cdot (1 - \alpha) \approx 137.5°$.
+The golden points on a circle are a flattened sunflower. In H. Vogel's model (1979) seed number $k$ has the polar
+coordinates
+
+$$r_k = \sqrt k, \qquad \theta_k = 2\pi k\alpha.$$
+
+The root keeps the density even: the number of seeds grows with the area of the disc. A step of $\alpha$ of a turn one way
+is the "golden angle" $360° \cdot (1 - \alpha) \approx 137.5°$ the other way.
 
 ![Vogel's sunflower: 987 seeds and their spirals](figures/golden-sunflower.svg)
 
-987 seeds of Vogel's sunflower. On the left the seeds whose numbers differ by 21 and by 34 are joined, on the right
-by 34 and by 55: 21 and 34 spirals, 34 and 55 spirals.
+987 seeds. The joined numbers differ by 21 and 34 (left), by 34 and 55 (right).
 
-The three distances of section 5 are the three families of spirals here. Seeds $k$ and $k + F_m$ are almost on one
-ray, because $F_m\alpha$ is almost an integer, so they line up into spirals, exactly $F_m$ of them. From the centre
-out the sunflower switches from the pair 21 and 34 to 34 and 55, then to 55 and 89, at the same Fibonacci numbers where
-our stacks change.
+The number $F_m\alpha$ is almost an integer, so seeds $k$ and ${k + F_m}$ lie almost on one ray and line up into $F_m$
+spirals: from the centre out there are 21 and 34 of them, then 34 and 55, then 55 and 89. These are the three distances
+of [§5](#s5) again.
 
-Why does the plant choose $\alpha$? A new primordium appears in the largest free gap at the edge of the bud
-(Hofmeister's rule). S. Douady and Y. Couder reproduced it in 1992 with drops of a ferrofluid: at the right rate of
-growth the angle settles at 137.5° by itself. The reason is ours: this step cuts the largest gap in the ratio
-$\varphi : 1$ and never makes clumps. The scales of pine cones and pineapples sit the same way.
+The plant does not know the angle: a new primordium appears in the largest gap at the edge of the bud (Hofmeister's
+rule), and the step $\alpha$ cuts that gap in the ratio $\varphi : 1$, with no clumps. S. Douady and Y. Couder reproduced
+it in 1992 with drops of a ferrofluid: at the right rate of growth the angle settles at 137.5° by itself.
 
 And the shells? The shell of the nautilus is a true logarithmic spiral, but not a golden one, despite a popular
 legend. C. Falbo measured shells in 2005: a quarter turn makes the spiral grow about 1.33 times, not
