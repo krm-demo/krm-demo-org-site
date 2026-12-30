@@ -364,10 +364,18 @@ $N$ from 2 to 377 on a log scale, every $N$ its own plate.
 
 ## 7. Sunflowers and shells
 
-The golden points on a circle are a flattened sunflower. In H. Vogel's model (1979) seed number $k$ sits at the angle
-$2\pi k\alpha$, exactly our point $\mathrm{frac}(k\alpha)$, at the distance $\sqrt k$ from the centre, so that
-the seeds fill the disc evenly. The angle between seeds with neighbouring numbers is the "golden angle"
-$360° \cdot (1 - \alpha) \approx 137.5°$.
+The golden points on a circle are a flattened sunflower. To unfold it, H. Vogel (1979) moved seed number
+$k = 0, 1, 2, \dots$ to the distance $\sqrt k$ from the centre and turned every next one by the same angle:
+
+$$r_k = \sqrt k, \qquad \theta_k = 2\pi k\,(1 - \alpha),$$
+
+$$x_k = \sqrt k\,\cos\theta_k, \qquad y_k = \sqrt k\,\sin\theta_k.$$
+
+The step $2\pi(1 - \alpha)$, or $360° \cdot (1 - \alpha) \approx 137.5°$, is the "golden angle". Our step $\alpha$
+completes it to a full turn, so these are the same golden points, only the circle is walked the other way round.
+
+The root keeps the density even: a disc of radius $R$ holds the seeds with $k \le R^2$, so their number is proportional
+to the area of the disc.
 
 <details markdown="1"><summary>Can the golden angle be constructed with compass and straightedge?</summary>
 
@@ -386,23 +394,33 @@ It can be approached as closely as we like, though. The most elegant way comes f
 $\frac{13}{34}$ of a circle is $137.647°$ instead of $137.508°$. The regular 34-gon can be constructed, because
 $34 = 2 \cdot 17$, and Gauss proved that the 17-gon can.
 
-For a sunflower this approximation is no good: the fraction $\frac{13}{34}$ is rational, and the seeds would line up
-along 34 straight rays.
+And the whole sunflower? With the step of $\frac{13}{34}$ of a turn it can be constructed seed by seed: the 34-gon gives
+the angles, and $\sqrt k$ is the hypotenuse of a right triangle with legs $\sqrt{k-1}$ and 1. But it comes out as a star,
+as in the figure below. In the golden sunflower only the centre and the first seed, from which the angles are counted,
+can be constructed exactly: the same theorem forbids the rest.
+
+</details>
+
+**Why the golden angle?** Let the step be an irreducible fraction $\frac pq$ of a turn. In $q$ steps it makes exactly $p$
+turns, and seed $k + q$ falls on the same ray as seed $k$. The sunflower becomes a star of $q$ rays; the star shows when
+there are many more than $\frac{q^2}{4\pi}$ seeds, which is 92 for 34 rays.
 
 ![A sunflower with the golden angle as its step and one with 13/34 of a turn](figures/golden-sunflower-steps.svg)
 
-On the left the step is the golden angle, on the right $\frac{13}{34}$ of a turn. Both sunflowers have 610 seeds, and
-every 34th one is coloured.
+On the left the step is the golden angle, on the right $\frac{13}{34}$ of a turn, only $0.14°$ more. Both sunflowers have
+610 seeds, and every 34th one is coloured.
 
-</details>
+Being irrational is not enough. With a step of $\pi$ turns 7 curved rays show first, because $\pi \approx \frac{22}{7}$,
+and then 113 almost straight ones, because $\pi \approx \frac{355}{113}$. Fractions approximate the golden ratio worse
+than any other number, and its seeds never gather into rays, however many there are.
 
 ![Vogel's sunflower: 987 seeds and their spirals](figures/golden-sunflower.svg)
 
 987 seeds of Vogel's sunflower. On the left the seeds whose numbers differ by 21 and by 34 are joined, on the right
 by 34 and by 55: 21 and 34 spirals, 34 and 55 spirals.
 
-The three distances of section 5 are the three families of spirals here. Seeds $k$ and $k + F_m$ are almost on one
-ray, because $F_m\alpha$ is almost an integer, so they line up into spirals, exactly $F_m$ of them. From the centre
+Instead of rays there are spirals, and these are the three distances of section 5. Seeds $k$ and $k + F_m$ are almost on
+one ray, because $F_m\alpha$ is almost an integer, so they line up into $F_m$ spirals. From the centre
 out the sunflower switches from the pair 21 and 34 to 34 and 55, then to 55 and 89, at the same Fibonacci numbers where
 our stacks change.
 
