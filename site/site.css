@@ -191,6 +191,9 @@ html[data-skin="pulp"] .site-foot { border-top-width: 4px; }
 #site-visits b { font-weight: 700; color: var(--ink); }
 #site-visits a { color: var(--link); font-weight: 600; }
 #site-visits a:hover { color: var(--link-hover); }
+.site-built { margin-top: 0.2rem; font-style: italic; opacity: 0.75; }   /* "Pages built with core-utils", the last line */
+.site-built a { color: inherit; }
+.site-built a:hover { color: var(--link-hover); }
 
 /* "New version published" notice (build-site-info.js). Shown only when a newer build exists. */
 .new-version {
