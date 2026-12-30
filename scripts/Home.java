@@ -1,6 +1,7 @@
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.krmdemo.thtool.helpers.PathHistory;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 import java.io.File;
 import java.io.IOException;
@@ -96,11 +97,7 @@ public final class Home {
                 pages.put("/" + l.get("url"), page);
             }
         }
-        try {
-            return JSON.writeValueAsString(pages).replace("</", "<\\/");
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
-        }
+        return JSON.writeValueAsString(pages).replace("</", "<\\/");
     }
 
     /**
@@ -129,7 +126,7 @@ public final class Home {
             if (git.isKnown()) {
                 updated.put(name, git.last().atZoneSameInstant(ZoneId.of("UTC")).toLocalDate().toString());
             } else if (Files.isRegularFile(profile)) {
-                String stamp = read(profile).path("updatedAt").asText("");
+                String stamp = read(profile).path("updatedAt").asString("");
                 if (!stamp.isEmpty()) {
                     updated.put(name, OffsetDateTime.parse(stamp).atZoneSameInstant(ZoneId.of("UTC")).toLocalDate().toString());
                 }
@@ -163,7 +160,7 @@ public final class Home {
         }
         JsonNode cats = read(DOCS.resolve("categories.json")).path("categories");
         Map<String, JsonNode> catById = new LinkedHashMap<>();
-        cats.forEach(c -> catById.put(c.path("id").asText(), c.path("title")));
+        cats.forEach(c -> catById.put(c.path("id").asString(), c.path("title")));
 
         List<Map<String, Object>> list = new ArrayList<>();
         try (Stream<Path> files = Files.list(DOCS)) {
@@ -181,8 +178,8 @@ public final class Home {
         catById.forEach((id, title) -> {
             Map<String, Object> c = new LinkedHashMap<>();
             c.put("id", id);
-            c.put("en", title.path("en").asText());
-            c.put("ru", ru(title.path("ru").asText(null), title.path("en").asText()));
+            c.put("en", title.path("en").asString());
+            c.put("ru", ru(title.path("ru").asString(null), title.path("en").asString()));
             c.put("count", list.stream().filter(p -> id.equals(p.get("category"))).count());
             chips.add(c);
         });
@@ -193,11 +190,11 @@ public final class Home {
     private static Map<String, Object> item(Path file, Map<String, JsonNode> catById) {
         JsonNode p = read(file);
         String name = file.getFileName().toString();
-        String id = p.path("id").asText();
+        String id = p.path("id").asString();
         if (!name.equals(id + ".json")) {
             throw new IllegalStateException(name + ": id must be the file name without .json");
         }
-        String category = p.path("category").asText();
+        String category = p.path("category").asString();
         JsonNode catTitle = catById.get(category);
         if (catTitle == null) {
             throw new IllegalStateException(name + ": unknown category '" + category + "' (see docs/categories.json)");
@@ -205,9 +202,9 @@ public final class Home {
         if (!p.path("title").path("en").has("full")) {
             throw new IllegalStateException(name + ": title.en.full is required");
         }
-        String link = p.path("link").asText(null);
+        String link = p.path("link").asString(null);
         List<String> languages = new ArrayList<>();
-        p.path("languages").forEach(l -> languages.add(l.asText()));
+        p.path("languages").forEach(l -> languages.add(l.asString()));
 
         PathHistory git = PathHistory.of(new File("."), "v", "docs/" + id + "{.json,.md,.*.md}");
         // "updated": the last change of the text (docs/<id>.md, docs/<id>.<lang>.md); the profile counts only for a project
@@ -220,19 +217,19 @@ public final class Home {
             throw new UncheckedIOException(e);
         }
         PathHistory text = hasText ? PathHistory.of(new File("."), "v", "docs/" + id + "{.md,.*.md}") : git;
-        OffsetDateTime changed = text.isKnown() ? text.last() : OffsetDateTime.parse(p.path("updatedAt").asText());
+        OffsetDateTime changed = text.isKnown() ? text.last() : OffsetDateTime.parse(p.path("updatedAt").asString());
 
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("id", id);
         m.put("category", category);
-        m.put("categoryEn", catTitle.path("en").asText());
-        m.put("categoryRu", ru(catTitle.path("ru").asText(null), catTitle.path("en").asText()));
+        m.put("categoryEn", catTitle.path("en").asString());
+        m.put("categoryRu", ru(catTitle.path("ru").asString(null), catTitle.path("en").asString()));
         m.put("featured", p.path("featured").asBoolean(false));
         // a private article (its full text on private.krm-demo.org, see Article.privateMore): a lock after the title
         m.put("lock", p.has("private") ? "<span class=\"private-mark\" title=\"For invited readers\" data-en-title=\"For invited readers\""
             + " data-ru-title=\"Для приглашённых читателей\">" + Article.LOCK + "</span>" : "");
         m.put("external", link != null);
-        m.put("linkLabel", p.path("linkLabel").asText("GitHub"));
+        m.put("linkLabel", p.path("linkLabel").asString("GitHub"));
         m.put("urlEn", url(id, link, languages, "en"));
         m.put("urlRu", link == null && languages.size() > 1 && languages.contains("ru") ? url(id, null, languages, "ru") : null);
         m.put("page", link == null ? url(id, null, languages, "en") : "");
@@ -242,8 +239,8 @@ public final class Home {
             m.put("title" + suffix + "En", en);
             m.put("title" + suffix + "Ru", p.path("title").has("ru") ? ru(title(p, "ru", size), en) : null);
         }
-        String summaryEn = p.path("summary").path("en").asText("");
-        String summaryRu = ru(p.path("summary").path("ru").asText(null), summaryEn);
+        String summaryEn = p.path("summary").path("en").asString("");
+        String summaryRu = ru(p.path("summary").path("ru").asString(null), summaryEn);
         m.put("summaryEn", summaryHtml(summaryEn, file));
         m.put("summaryRu", summaryRu == null ? null : summaryHtml(summaryRu, file));
         m.put("glyph", badged(p, icon(p, "large", "glyph", name), name));
@@ -272,9 +269,9 @@ public final class Home {
         }
         m.put("langs", langs);
         StringBuilder search = new StringBuilder(category);
-        p.path("title").forEach(t -> t.forEach(v -> search.append(' ').append(v.asText())));
+        p.path("title").forEach(t -> t.forEach(v -> search.append(' ').append(v.asString())));
         // a formula is searched by its words: $\log N$ as "log n"
-        p.path("summary").forEach(v -> search.append(' ').append(SUMMARY_MATH.matcher(v.asText())
+        p.path("summary").forEach(v -> search.append(' ').append(SUMMARY_MATH.matcher(v.asString())
             .replaceAll(f -> Matcher.quoteReplacement(f.group(1).replaceAll("[\\\\{}]+", " ").strip()))));
         m.put("search", search.toString().toLowerCase());
         return m;
@@ -308,7 +305,7 @@ public final class Home {
 
     static String title(JsonNode p, String lang, String size) {
         JsonNode t = p.path("title").has(lang) ? p.path("title").path(lang) : p.path("title").path("en");
-        return t.has(size) ? t.path(size).asText() : t.path("full").asText();
+        return t.has(size) ? t.path(size).asString() : t.path("full").asString();
     }
 
     /** The Russian text, or null when there is none or it is the same as the English one. */
@@ -321,7 +318,7 @@ public final class Home {
      * a benchmark: the μ alone, site/brand/badge-bench.svg, drawn by brand/make-icons.sh). Without "badge" the icon is unchanged.
      */
     static String badged(JsonNode p, String icon, String name) {
-        String badge = p.path("badge").asText(null);
+        String badge = p.path("badge").asString(null);
         if (badge == null) {
             return icon;
         }
@@ -334,7 +331,7 @@ public final class Home {
 
     /** The icon's SVG drawn into the page with a class, or an empty placeholder. */
     static String icon(JsonNode p, String size, String cssClass, String name) {
-        String path = p.path("icon").path(size).asText(null);
+        String path = p.path("icon").path(size).asString(null);
         if (path == null) {
             return "<span class=\"" + cssClass + "\" aria-hidden=\"true\"></span>";
         }
@@ -361,8 +358,8 @@ public final class Home {
     private static JsonNode read(Path file) {
         try {
             return JSON.readTree(file.toFile());
-        } catch (IOException e) {
-            throw new UncheckedIOException("cannot read " + file, e);
+        } catch (JacksonException e) {
+            throw new IllegalStateException("cannot read " + file, e);
         }
     }
 }
