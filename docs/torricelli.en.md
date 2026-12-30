@@ -151,7 +151,7 @@ $$
 k\,(A - P) + k\,(B - P) + k\,(C - P) = 0 \quad\Longrightarrow\quad P = \frac{A + B + C}{3} .
 $$
 
-That is the **centroid**, where the medians meet. It minimises the sum of *squared* distances $PA^2 + PB^2 + PC^2$, while the Torricelli point minimises the sum of the distances themselves. §6 shows how these points differ.
+That is the **centroid**, where the medians meet. It minimises the sum of *squared* distances $PA^2 + PB^2 + PC^2$, while the Torricelli point minimises the sum of the distances themselves. §6 shows how these points differ. How to repeat both experiments in a meadow, with pegs in place of the pulleys, is told in the article [“Geometry with a rope and pegs”](ropes.en.md#s6).
 
 </details>
 
@@ -273,7 +273,7 @@ Marks: $G$ a dot, $I$ a rhombus, $H$ a square, $O$ a cross. The dot with three s
 - **An equilateral triangle.** All five points coincide with the centre. Only here are the roads of the network at once medians, bisectors and altitudes.
 - **An angle of $120^\circ$ or more.** $T$ coincides with the vertex of that angle (§5), and the other points behave as usual.
 
-All these cases can be tried on the [interactive drawing](https://krm-demo.org/projects/torricelli/demo.html#en). There the vertices move over 24 equally spaced points of the circumcircle. The angles of the triangle are then multiples of $7.5^\circ$, and the grid contains all the interesting cases: $30^\circ$, $45^\circ$, $60^\circ$, $90^\circ$ and exactly $120^\circ$. The angles, the area and the lengths in radii of the circumcircle are shown beside it, and the buttons of the points show the lines that meet there.
+All these cases can be tried on the [interactive drawing](https://krm-demo.org/projects/torricelli/demo.html#en). There the vertices move over 24 equally spaced points of the circumcircle. The angles of the triangle are then multiples of $7.5^\circ$, and the grid contains all the interesting cases: $30^\circ$, $45^\circ$, $60^\circ$, $90^\circ$ and exactly $120^\circ$. The angles, the area and the lengths in radii of the circumcircle are shown beside it, and the buttons of the points show the lines that meet there. And without a computer, $G$, $I$, $O$ and $H$ can be [constructed in a meadow with a rope](ropes.en.md#s2).
 
 ## 7. What Napoleon has to do with it
 
@@ -359,7 +359,7 @@ Look at this network from above: it is the square's network of §8, except that 
 
 ![All twelve shortest networks of a cube](figures/torricelli-cubes.svg)
 
-All twelve solutions: in each row the bridge runs along its own edge, and within a row the turns of its ends change. On a [page of its own](https://krm-demo.org/projects/torricelli/steiner3d.html#en) you can turn the cube yourself.
+All twelve solutions: in each row the bridge runs along its own edge, and within a row the turns of its ends change. On a [page of its own](https://krm-demo.org/projects/torricelli/steiner3d.html#en) you can turn the cube yourself. The pictures are drawn by [core-utils](https://github.com/krm-demo/core-utils/blob/main/docs/steiner.md){: .tech}; more about it in [§11](#s11).
 
 **Where the junctions are.** Put the origin at the centre of a cube with side $a$. Let $\vec e$ be the direction of the bridge, one of the three axes. The ends of the bridge are
 

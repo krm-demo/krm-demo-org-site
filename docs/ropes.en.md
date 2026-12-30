@@ -371,6 +371,8 @@ In our meadow that is 10.4 metres. And if you stretch one more rope like this fr
 
 If one of the angles of the triangle is $120^\circ$ or more, the ring moves to its vertex.
 
+And with more than three places, the shortest network of paths has several junctions. Such a network is found by [core-utils](https://github.com/krm-demo/core-utils/blob/main/docs/steiner.md){: .tech}: with its help ten cities are joined by tunnels [through the Earth](torricelli.en.md#s11).
+
 <details markdown="1"><summary>Why exactly 120°</summary>
 
 The band slides freely, so its tension $F$ is the same everywhere, and each double branch pulls the ring with the force $2F$. Three equal forces balance only if their arrows, laid head to tail, close into an equilateral triangle. So the branches are $120^\circ$ apart. How exactly the band stretches does not matter: it is enough that the tension is the same everywhere. Other proofs are in [the article on the Torricelli point](torricelli.en.md).

@@ -32,7 +32,7 @@
       "description": "Числа Фибоначчи и золотое сечение с доказательствами и картинками: лягушка на лестнице, как быстро растёт последовательность, три расстояния, спирали подсолнуха и история от индийских стихов."
     }
   },
-  "related": ["golden-fields", "torricelli", "sampling"],
+  "related": ["golden-fields", "ropes", "torricelli", "sampling"],
   "icon": {
     "large": "icons/golden-frogs.svg",
     "small": "icons/golden-frogs.svg"
@@ -44,7 +44,7 @@
     }
   },
   "createdAt": "2026-12-18T18:30:00-05:00",
-  "updatedAt": "2026-12-30T13:15:00-05:00",
+  "updatedAt": "2026-12-30T15:45:00-05:00",
   "stats": {
     "lastSeenAt": null,
     "visitors": null,
