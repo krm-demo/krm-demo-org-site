@@ -1,0 +1,53 @@
+{
+  "id": "ropes",
+  "kind": "article",
+  "category": "math",
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "title": {
+    "en": {
+      "full": "Geometry with a rope and pegs",
+      "medium": "Rope and pegs",
+      "short": "Rope and pegs"
+    },
+    "ru": {
+      "full": "Геометрия с верёвкой и колышками",
+      "medium": "Верёвка и колышки",
+      "short": "Верёвка и колышки"
+    }
+  },
+  "summary": {
+    "en": "For anyone who misses mathematics while out in nature: with a rope and pegs, construct four remarkable points of a triangle and the golden angle in a meadow, and see what they are good for in a forest and by a lake, from a place for the tent to the width of the water.",
+    "ru": "Для тех, кто на природе соскучился по математике: как верёвкой и колышками построить на поляне четыре замечательные точки треугольника и золотой угол и где это пригодится в лесу и у озера, от места для палатки до ширины воды."
+  },
+  "search": {
+    "en": {
+      "title": "Geometry with a rope and pegs: triangle centers and the golden angle",
+      "description": "Outdoor geometry with a rope and pegs: how to construct the centroid, incenter, circumcenter and orthocenter of a triangle and the golden angle, measure the width of a lake and the thickness of a tree. With proofs and an animation."
+    },
+    "ru": {
+      "title": "Геометрия с верёвкой и колышками: точки треугольника и золотой угол",
+      "description": "Построения на местности верёвкой и колышками: центр тяжести, центры вписанной и описанной окружностей, ортоцентр, золотой угол, ширина озера и толщина дерева. С доказательствами и анимацией."
+    }
+  },
+  "related": ["torricelli", "golden-frogs", "golden-fields"],
+  "icon": {
+    "large": "icons/ropes.svg",
+    "small": "icons/ropes.svg"
+  },
+  "tip": {
+    "wish": {
+      "en": "For a good rope and a dozen pegs",
+      "ru": "На хорошую верёвку и десяток колышков"
+    }
+  },
+  "createdAt": "2026-12-30T15:10:00-05:00",
+  "updatedAt": "2026-12-30T15:10:00-05:00",
+  "stats": {
+    "lastSeenAt": null,
+    "visitors": null,
+    "uniqueVisitors": null
+  }
+}

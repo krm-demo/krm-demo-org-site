@@ -29,6 +29,9 @@ Sources of https://krm-demo.org.
     there use a third colour, `--fig-c`, which the skins do not define yet: its fallback is a green.
     `golden-circles.svg` and `golden-arcs.svg` colour every arc by its role, the same colours as the stacks.
     `golden-chords-three.svg` is animated inside the SVG itself (SMIL `<animate>`, an endless loop): no script, no video.
+  - `docs/figures/ropes-*.svg` (the article ropes) are drawn by `scripts/rope_figures.py`, plain Python with no packages
+    (`python3 scripts/rope_figures.py`), with the same conventions; `ropes-golden.svg` is animated the same way, and
+    stands still for readers who ask for less motion.
   - `docs/figures/fields-*.svg` (the article golden-fields, the sequel) are drawn by `scripts/fields_figures.py`, plain
     Python with no packages that reuses the helpers of `golden_figures.py` (`python3 scripts/fields_figures.py`); the
     figures `golden-stacks-bisection`, `golden-stacks-random`, `golden-row-bisection` and `golden-row-random` it shows
@@ -91,6 +94,7 @@ Sources of https://krm-demo.org.
 - `site/projects/<name>/` — scripts, styles and pictures of an interactive project page `site/<name>.<lang>.html` (hand-written, listed through
   its profile `docs/<name>.json` like an article). None at the moment; `site/projects/torricelli/demo.html` is not a project
   of its own but the interactive drawing of the article `docs/torricelli.<lang>.md` (language from `#ru` / `#en`), linked from its text.
+  With a point in the address, `#ru-G` (`G`, `I`, `H`, `O` or `T`), it opens with the lines of that point drawn, on the triangle of the article `ropes`.
   `steiner3d.html` beside it is linked from §10 and §11: a cube and the Earth with the shortest networks inside, to turn by hand. Its globe
   shows what `-earth.svg` shows (the axis, the zero meridian, the shadows, the shafts): change the two together. The article
   itself shows `docs/figures/torricelli-cube.svg`, `-cubes.svg` and `-earth.svg`, drawn by `CubeNetwork.java` and

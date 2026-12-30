@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 262" width="640" height="262" font-family="system-ui, sans-serif">
+<path d="M628.3 205.3A470 470 0 0 0 11.7 205.3L11.7 262L628.3 262Z" style="fill:var(--fig-a,#1456b8);fill-opacity:.16"/>
+<path d="M628.3 205.3A470.0 470.0 0 0 0 11.7 205.3" style="fill:none;stroke:var(--fig-a,#1456b8);stroke-width:2.4;stroke-linecap:round"/>
+<line x1="130.0" y1="130.1" x2="510.0" y2="130.1" style="stroke:var(--fig-b,#c2410c);stroke-width:4;stroke-linecap:round"/>
+<line x1="320.0" y1="90.0" x2="320.0" y2="130.1" style="stroke:var(--fig-ink,#222);stroke-width:3.4;stroke-linecap:round"/>
+<path d="M333.0 130.1L333.0 117.1L320.0 117.1" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:1.6"/>
+<line x1="225.0" y1="139.1" x2="225.0" y2="121.1" style="stroke:var(--fig-ink,#222);stroke-width:2.2;stroke-linecap:round"/>
+<line x1="415.0" y1="139.1" x2="415.0" y2="121.1" style="stroke:var(--fig-ink,#222);stroke-width:2.2;stroke-linecap:round"/>
+<circle cx="130.0" cy="130.1" r="6.0" style="fill:var(--bg,#fff);fill-opacity:1;stroke:var(--fig-ink,#222);stroke-width:2.4"/>
+<circle cx="510.0" cy="130.1" r="6.0" style="fill:var(--bg,#fff);fill-opacity:1;stroke:var(--fig-ink,#222);stroke-width:2.4"/>
+<circle cx="320.0" cy="90.0" r="6.0" style="fill:var(--bg,#fff);fill-opacity:1;stroke:var(--fig-ink,#222);stroke-width:2.4"/>
+<circle cx="320.0" cy="130.1" r="5.0" style="fill:var(--fig-ink,#222);fill-opacity:1;stroke:var(--fig-ink,#222);stroke-width:1"/>
+<text x="116.0" y="113.0" font-size="27" text-anchor="middle" style="fill:var(--fig-ink,#222);font-weight:400;stroke:var(--bg,#fff);stroke-width:5;stroke-linejoin:round;paint-order:stroke;font-style:italic;font-family:'Latin Modern Math','STIX Two Text','Times New Roman',serif">A</text>
+<text x="524.0" y="113.0" font-size="27" text-anchor="middle" style="fill:var(--fig-ink,#222);font-weight:400;stroke:var(--bg,#fff);stroke-width:5;stroke-linejoin:round;paint-order:stroke;font-style:italic;font-family:'Latin Modern Math','STIX Two Text','Times New Roman',serif">B</text>
+<text x="298.0" y="121.6" font-size="26" text-anchor="middle" style="fill:var(--fig-ink,#222);font-weight:400;stroke:var(--bg,#fff);stroke-width:5;stroke-linejoin:round;paint-order:stroke;font-style:italic;font-family:'Latin Modern Math','STIX Two Text','Times New Roman',serif">s</text>
+<text x="320.0" y="210.7" font-size="26" text-anchor="middle" style="fill:var(--fig-b,#c2410c);font-weight:400;stroke:var(--bg,#fff);stroke-width:5;stroke-linejoin:round;paint-order:stroke;font-style:italic;font-family:'Latin Modern Math','STIX Two Text','Times New Roman',serif">c</text>
+<line x1="130.0" y1="176.1" x2="510.0" y2="176.1" style="stroke:var(--fig-ink,#222);stroke-width:1.4;stroke-linecap:round"/>
+<line x1="130.0" y1="168.1" x2="130.0" y2="184.1" style="stroke:var(--fig-ink,#222);stroke-width:1.4;stroke-linecap:round"/>
+<line x1="510.0" y1="168.1" x2="510.0" y2="184.1" style="stroke:var(--fig-ink,#222);stroke-width:1.4;stroke-linecap:round"/>
+</svg>

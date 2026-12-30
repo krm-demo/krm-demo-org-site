@@ -140,7 +140,9 @@ const MARK={
 let L10N=LANGS.ru,chosen='';
 /** Letters that name points are set as in the formulas of the article. */
 const maths=s=>s.replace(/(^|[^A-Za-z])([ABCGHIORT])(?![A-Za-z])/g,'$1<i class="m">$2</i>');
-function setLang(){const h=location.hash.slice(1),lang=LANGS[h]?h:(document.cookie.match(/(?:^|; )lang=(en|ru)(?:;|$)/)||[])[1]||((navigator.language||'').startsWith('ru')?'ru':'en');L10N=LANGS[lang];
+/** The hash: a language, a point whose lines are shown at once, or both: #ru, #G, #ru-G. */
+const readHash=()=>(location.hash.match(/^#(en|ru)?-?([GIHOT])?$/)||[]).slice(1);
+function setLang(){const [h,k]=readHash(),lang=h||(document.cookie.match(/(?:^|; )lang=(en|ru)(?:;|$)/)||[])[1]||((navigator.language||'').startsWith('ru')?'ru':'en');L10N=LANGS[lang];if(k)chosen=k;
   document.documentElement.lang=lang;document.title=L10N.title;
   document.querySelectorAll('[data-t]').forEach(e=>{e.innerHTML=/^(title|back)$/.test(e.dataset.t)?L10N[e.dataset.t]:maths(L10N[e.dataset.t])});
   $('back').href='../../torricelli.'+lang+'.html#s6';document.querySelector('.krm-page').href='./demo.html#'+lang;
@@ -154,8 +156,9 @@ setLang();
 // ---- geometry: the circumcentre O is (0, 0), the radius of the circumcircle is R ----
 const N=24,R=100,svg=$('cv'),names=['A','B','C'];
 // gen is the triangle of the figure in the article: 52.5°, 22.5°, 105°
-const PRE={equi:[4,12,20],iso:[5,19,12],right:[0,12,16],b120:[8,16,11],obt:[9,15,11],gen:[7,17,10]};
-let V=PRE.gen.slice();
+const PRE={equi:[4,12,20],iso:[5,19,12],right:[0,12,16],b120:[8,16,11],obt:[9,15,11],gen:[7,17,10],
+  field:[5,19,10]};   // field: the triangle of the article "ropes", 67.5°, 37.5°, 75°; a link to a point starts with it
+let V=(chosen?PRE.field:PRE.gen).slice();
 const pos=i=>[R*Math.cos(Math.PI/2+i*2*Math.PI/N),R*Math.sin(Math.PI/2+i*2*Math.PI/N)];
 const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],add=(a,b)=>[a[0]+b[0],a[1]+b[1]],mul=(a,k)=>[a[0]*k,a[1]*k],mid=(a,b)=>mul(add(a,b),.5);
 const len=a=>Math.hypot(a[0],a[1]),dist=(a,b)=>len(sub(a,b)),dotp=(a,b)=>a[0]*b[0]+a[1]*b[1],unit=a=>mul(a,1/(len(a)||1));
