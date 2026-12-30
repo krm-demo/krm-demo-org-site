@@ -125,7 +125,7 @@ Where the links go:
 | Link | Goes to |
 |---|---|
 | an entry of **Projects** on the home page | the root page of the site of the project |
-| the door of an article about one part of a project (`private.url`) | the page of that part, not the root page: `swept-amount-math` opens `plans-math/` (Cash-Sweep-Math) |
+| the door of an article about one part of a project (`private.url`) | the page of that part, not the root page |
 | a line with the GitHub mark (`private.origin`) | the repository on github.com |
 
 When a link or a text contradicts these rules, correct it, or change the rules here first.
