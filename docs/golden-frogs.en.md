@@ -376,8 +376,9 @@ is the "golden angle" $360° \cdot (1 - \alpha) \approx 137.5°$ the other way.
 
 987 seeds. The joined numbers differ by 21 and 34 (left), by 34 and 55 (right).
 
-$F_m\alpha$ is almost an integer, so seeds $k$ and $k + F_m$ lie almost on one ray and line up into $F_m$ spirals: from the
-centre out there are 21 and 34 of them, then 34 and 55, then 55 and 89. These are the three distances of [§5](#s5) again.
+The number $F_m\alpha$ is almost an integer, so seeds $k$ and ${k + F_m}$ lie almost on one ray and line up into $F_m$
+spirals: from the centre out there are 21 and 34 of them, then 34 and 55, then 55 and 89. These are the three distances
+of [§5](#s5) again.
 
 The plant does not know the angle: a new primordium appears in the largest gap at the edge of the bud (Hofmeister's
 rule), and the step $\alpha$ cuts that gap in the ratio $\varphi : 1$, with no clumps. S. Douady and Y. Couder reproduced
