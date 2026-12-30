@@ -32,7 +32,7 @@
       "description": "Построения на местности верёвкой и колышками: центр тяжести, центры вписанной и описанной окружностей, ортоцентр, золотой угол, ширина озера и толщина дерева. С доказательствами и анимацией."
     }
   },
-  "related": ["torricelli", "golden-frogs", "golden-fields"],
+  "related": ["hanging-chain", "torricelli", "golden-frogs"],
   "icon": {
     "large": "icons/ropes.svg",
     "small": "icons/ropes.svg"
@@ -44,7 +44,7 @@
     }
   },
   "createdAt": "2026-12-30T15:10:00-05:00",
-  "updatedAt": "2026-12-30T15:10:00-05:00",
+  "updatedAt": "2026-12-30T16:00:00-05:00",
   "stats": {
     "lastSeenAt": null,
     "visitors": null,

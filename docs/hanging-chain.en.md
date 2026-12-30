@@ -133,6 +133,8 @@ $$y = a\,\frac{e^{x/a} + e^{-x/a}}{2} = a\cosh\frac xa.$$
 
 This is the **catenary**. It has a single parameter $a$, so all catenaries are similar to one another, like circles: enlarge one and you get another.
 
+A rope between two trees draws the same curve. You can even measure the number $e$ with it: the article [“Geometry with a rope and pegs”](ropes.en.md#s5) shows how.
+
 <details markdown="1"><summary>Another way: separate the variables</summary>
 
 Call the slope $p = y'$. Then the equation $y'' = \frac1a\sqrt{1 + y'^2}$ becomes one of the first order, and the variables separate:
@@ -143,7 +145,7 @@ Instead of $p$ take a new variable $u$: let $p = \sinh u$. Then $dp = \cosh u\,d
 
 $$y' = \sinh\frac xa.$$
 
-There is a third way too: add and subtract the equations $y' = \frac sa$ and $s' = \frac ya$. It is worked out in the article [“Geometry with a rope and pegs”](ropes.en.md), which also shows how to measure the number $e$ with such a rope.
+There is a third way too: add and subtract the equations $y' = \frac sa$ and $s' = \frac ya$. It is worked out at the end of the article [“Geometry with a rope and pegs”](ropes.en.md#s5).
 
 </details>
 
