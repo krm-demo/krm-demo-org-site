@@ -53,7 +53,7 @@ Sources of https://krm-demo.org.
 - `scripts/build.sh <target>` — the build used by both workflows: copies `site/` to `dist/`, generates the article pages,
   copies KaTeX's stylesheet and fonts to `dist/vendor/katex/`, and writes `dist/build-site.json`.
 - Search engines: `site/robots.txt` points to `sitemap.xml`, which the th-tool template `site/sitemap.xml` becomes during the build
-  (the home page and every page from `docs/*.md`, `<lastmod>` from the last change of the article's files in git; not in the preview, whose
+  (the home page, every page from `docs/*.md` and the interactive pages named in `scripts/Home.java`, `<lastmod>` from the last change of the article's files in git; not in the preview, whose
   robots.txt is not at the root of its host). Every article page has a canonical link and `hreflang` links to its
   translations, all absolute on `https://krm-demo.org/`, so the preview counts as a copy of the live site.
   A release also tells Bing, Yandex and the other engines of [IndexNow](https://www.indexnow.org/) which pages changed
@@ -101,6 +101,10 @@ Sources of https://krm-demo.org.
   itself shows `docs/figures/torricelli-cube.svg`, `-cubes.svg` and `-earth.svg`, drawn by `CubeNetwork.java` and
   `GlobeTunnels.java` of core-utils (`examples/jbang`). The networks and the coastline are in `steiner-data.js`, computed by
   `scripts/steiner_networks.js` (plain Node, run by hand; the commands are at its top).
+  With cities in its address, `steiner3d.html?cities=Kharkiv,Mallorca,New+York&date=2026-12-30&lang=en`, the page shows
+  the globe alone with these cities, by day and by night, and lets the reader change them (`my-cities.js`; the places are
+  in `cities.txt`, made by `scripts/cities.js`). Such a link is easy for an AI chat to write, so its rule stands in plain
+  words on the page itself (`#about`) and in `site/llms.txt`: change them together.
 - `notebooks/` — the Math articles as Jupyter notebooks: Python computes, th-tool draws every figure and formula; GitHub
   shows the saved outputs, Colab runs them. An article page links its notebook ("Jupyter", "Colab") when
   `notebooks/<name>.<lang>.ipynb` exists. Rules and the list: [notebooks/README.md](notebooks/README.md); the workflow
