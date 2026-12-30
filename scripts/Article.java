@@ -1,10 +1,11 @@
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.apache.commons.text.StringEscapeUtils;
 import org.krmdemo.thtool.helpers.MarkdownHelper;
 import org.krmdemo.thtool.helpers.PathHistory;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.ObjectNode;
 
 import java.io.File;
 import java.io.IOException;
@@ -171,8 +172,8 @@ public final class Article {
         JsonNode search = (Files.isRegularFile(profilePath) ? readJson(profilePath) : JSON.missingNode())
             .path("search").path(lang);
         String heading = StringEscapeUtils.unescapeHtml4(title);
-        String searchTitle = search.path("title").asText(heading);
-        String description = search.path("description").asText(plain);
+        String searchTitle = search.path("title").asString(heading);
+        String description = search.path("description").asString(plain);
 
         // translations: docs/<name>.<lang>.md next to this one
         List<String> langs = new ArrayList<>();
@@ -299,16 +300,16 @@ public final class Article {
         JsonNode ids = Files.isRegularFile(profilePath) ? readJson(profilePath).path("related") : JSON.missingNode();
         StringBuilder items = new StringBuilder();
         for (JsonNode id : ids) {
-            Path other = DOCS.resolve(id.asText() + ".json");
-            if (id.asText().equals(name) || !Files.isRegularFile(other)) {
-                throw new IllegalStateException(profilePath + ": related '" + id.asText() + "' is not another article");
+            Path other = DOCS.resolve(id.asString() + ".json");
+            if (id.asString().equals(name) || !Files.isRegularFile(other)) {
+                throw new IllegalStateException(profilePath + ": related '" + id.asString() + "' is not another article");
             }
             JsonNode p = readJson(other);
             List<String> langs = new ArrayList<>();
-            p.path("languages").forEach(l -> langs.add(l.asText()));
+            p.path("languages").forEach(l -> langs.add(l.asString()));
             String l = langs.contains(lang) ? lang : langs.get(0);
-            String text = p.path("search").path(l).path("title").asText(Home.title(p, l, "full"));
-            items.append("<li><a href=\"").append(Home.url(id.asText(), null, langs, l)).append("\" hreflang=\"").append(l)
+            String text = p.path("search").path(l).path("title").asString(Home.title(p, l, "full"));
+            items.append("<li><a href=\"").append(Home.url(id.asString(), null, langs, l)).append("\" hreflang=\"").append(l)
                 .append("\" lang=\"").append(l).append("\">").append(escape(text)).append("</a></li>");
         }
         return items.isEmpty() ? "" : "        <nav class=\"related\" aria-labelledby=\"related\"><h2 id=\"related\""
@@ -367,7 +368,7 @@ public final class Article {
                 String id = f.getFileName().toString().replaceFirst("\\.json$", "");
                 JsonNode p = readJson(f);
                 List<String> langs = new ArrayList<>();
-                p.path("languages").forEach(l -> langs.add(l.asText()));
+                p.path("languages").forEach(l -> langs.add(l.asString()));
                 if (tipLink(id, "en").isEmpty() || langs.isEmpty()
                     || !Files.isRegularFile(DOCS.resolve(Home.url(id, null, langs, langs.get(0)).replaceFirst("html$", "md")))) {
                     continue;   // no tip line, or not an article page of this site
@@ -401,8 +402,8 @@ public final class Article {
         JsonNode paypal = cfg.path("paypal");
         StringBuilder amounts = new StringBuilder();
         for (JsonNode a : cfg.path("amounts")) {
-            amounts.append("<label><input type=\"radio\" name=\"amount\" value=\"").append(a.asText()).append('"')
-                .append(a.asInt() == cfg.path("amount").asInt() ? " checked" : "").append("><span>$").append(a.asText())
+            amounts.append("<label><input type=\"radio\" name=\"amount\" value=\"").append(a.asString()).append('"')
+                .append(a.asInt() == cfg.path("amount").asInt() ? " checked" : "").append("><span>$").append(a.asString())
                 .append("</span></label>");
         }
         // "More…": an empty amount, so PayPal asks for one; with JavaScript, the reader's own amount from the field
@@ -416,23 +417,18 @@ public final class Article {
             for (Path f : files.filter(x -> x.toString().endsWith(".json")).sorted().toList()) {
                 JsonNode w = readJson(f).path("tip").path("wish");
                 if (w.has(l)) {
-                    wishes.put(f.getFileName().toString().replaceFirst("\\.json$", ""), w.path(l).asText());
+                    wishes.put(f.getFileName().toString().replaceFirst("\\.json$", ""), w.path(l).asString());
                 }
             }
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
-        String general = cfg.path("wish").path(l).asText();
-        String wishesJson;
-        try {
-            wishesJson = JSON.writeValueAsString(wishes);
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
-        }
-        return "<div class=\"tip-wrap\"><form class=\"tip-form\" action=\"" + escape(paypal.path("action").asText()) + "\" method=\"get\" target=\"_blank\""
+        String general = cfg.path("wish").path(l).asString();
+        String wishesJson = JSON.writeValueAsString(wishes);
+        return "<div class=\"tip-wrap\"><form class=\"tip-form\" action=\"" + escape(paypal.path("action").asString()) + "\" method=\"get\" target=\"_blank\""
             + " data-wishes=\"" + escape(wishesJson) + "\">\n"
-            + "    <input type=\"hidden\" name=\"business\" value=\"" + escape(paypal.path("business").asText()) + "\">\n"
-            + "    <input type=\"hidden\" name=\"currency_code\" value=\"" + escape(paypal.path("currency").asText()) + "\">\n"
+            + "    <input type=\"hidden\" name=\"business\" value=\"" + escape(paypal.path("business").asString()) + "\">\n"
+            + "    <input type=\"hidden\" name=\"currency_code\" value=\"" + escape(paypal.path("currency").asString()) + "\">\n"
             + "    <input type=\"hidden\" name=\"no_recurring\" value=\"1\">\n"
             + "    <input type=\"hidden\" name=\"item_number\" value=\"" + TIPS_PAGE + "\">\n"
             + "    <fieldset class=\"tip-amounts\"><legend>" + ui.get("amount") + "</legend>" + amounts + "</fieldset>\n"
@@ -446,8 +442,8 @@ public final class Article {
     private static JsonNode readJson(Path file) {
         try {
             return JSON.readTree(read(file));
-        } catch (IOException e) {
-            throw new UncheckedIOException("cannot read " + file, e);
+        } catch (JacksonException e) {
+            throw new IllegalStateException("cannot read " + file, e);
         }
     }
 
@@ -484,7 +480,7 @@ public final class Article {
                 return Matcher.quoteReplacement(display ? (alone ? "<p>$$" + tex + "$$</p>" : "$$" + tex + "$$")
                     : "$" + tex + "$") + Matcher.quoteReplacement(punct);
             }
-            String k2 = out.path("math").path(k).asText();
+            String k2 = out.path("math").path(k).asString();
             // a display formula alone in its paragraph stands in a <p> of its own, as Python-Markdown had it
             boolean alone = m.group(1) != null && html.lastIndexOf("<p>", m.start()) <= html.lastIndexOf("</p>", m.start());
             if (alone || m.group(1) != null || "display".equals(m.group(2))) {
@@ -497,7 +493,7 @@ public final class Article {
         String withCode = CODE.matcher(withMath).replaceAll(m -> {
             int k = i[1]++;
             JsonNode h = out.path("code").path(k);
-            String inner = h.isTextual() ? h.asText() : m.group(2);
+            String inner = h.isString() ? h.asString() : m.group(2);
             return Matcher.quoteReplacement("<div class=\"code\"><pre><code"
                 + (m.group(1) != null ? " class=\"language-" + m.group(1) + "\"" : "") + ">" + inner + "</code></pre></div>");
         });
@@ -534,7 +530,7 @@ public final class Article {
                 throw new IllegalStateException(src + ": KaTeX could not draw a formula:\n" + err);
             }
             return JSON.readTree(out);
-        } catch (IOException e) {
+        } catch (IOException | JacksonException e) {
             return JSON.createObjectNode();          // no Node: the browser draws the formulas, the code stays plain
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
@@ -678,16 +674,16 @@ public final class Article {
             return "";
         }
         JsonNode u = priv.path("url");
-        String url = u.isObject() ? u.path(lang).asText(u.path("en").asText()) : u.asText();
+        String url = u.isObject() ? u.path(lang).asString(u.path("en").asString()) : u.asString();
         if (!url.startsWith(PRIVATE_SITE)) {
             throw new IllegalStateException(profilePath + ": private.url must start with " + PRIVATE_SITE);
         }
         JsonNode note = priv.path("note");
-        String noteEn = note.path("en").asText("The rest of the story is for invited readers.");
-        String noteRu = note.path("ru").asText("Продолжение — для приглашённых читателей.");
+        String noteEn = note.path("en").asString("The rest of the story is for invited readers.");
+        String noteRu = note.path("ru").asString("Продолжение — для приглашённых читателей.");
         JsonNode guest = priv.path("guest");
-        String guestEn = guest.path("en").asText("Sign in with GitHub to read →");
-        String guestRu = guest.path("ru").asText("Войти через GitHub, чтобы прочитать →");
+        String guestEn = guest.path("en").asString("Sign in with GitHub to read →");
+        String guestRu = guest.path("ru").asString("Войти через GitHub, чтобы прочитать →");
         String userEn = "Open →", userRu = "Открыть →";
         String more = "\n<p class=\"private-more\"><span" + pair("text", lang, noteEn, noteRu) + ">" + pick(lang, noteEn, noteRu)
             + "</span> <a href=\"" + escape(url) + "\"><span class=\"private-guest\"" + pair("text", lang, guestEn, guestRu) + ">"
@@ -695,12 +691,12 @@ public final class Article {
             + pick(lang, userEn, userRu) + "</span></a></p>\n";
         JsonNode origin = priv.path("origin");
         if (origin.isObject()) {
-            String href = origin.path("href").asText();
+            String href = origin.path("href").asString();
             if (!href.startsWith("https://github.com/") && !href.startsWith(PRIVATE_SITE)) {
                 throw new IllegalStateException(profilePath + ": private.origin.href must start with https://github.com/ or "
                     + PRIVATE_SITE);
             }
-            String en = origin.path("en").asText(), ru = origin.path("ru").asText(en);
+            String en = origin.path("en").asString(), ru = origin.path("ru").asString(en);
             more += "<p class=\"private-origin\"><a href=\"" + escape(href) + "\">" + GITHUB_MARK + "<span"
                 + pair("text", lang, en, ru) + ">" + pick(lang, en, ru) + "</span></a></p>\n";
         }
