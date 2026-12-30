@@ -25,6 +25,7 @@ import java.util.Map;
 import java.util.function.DoubleBinaryOperator;
 import java.util.function.DoubleUnaryOperator;
 
+import org.krmdemo.core.plot.CuChain;
 import org.krmdemo.core.plot.CuSurface;
 import org.krmdemo.core.plot.LaTeX;
 
@@ -80,6 +81,7 @@ public class Figures {
         figures.put("sampling-lattices", Figures::samplingLattices);
         figures.put("sampling-sphere", Figures::samplingSphere);
         figures.put("sampling-random", Figures::samplingRandom);
+        figures.put("hanging-chain", Figures::hangingChain);
         figures.put("home-glyphs", Figures::homeGlyphs);
         List<String> names = args.length > 0 ? Arrays.asList(args) : List.copyOf(figures.keySet());
         for (String name : names) {
@@ -88,6 +90,29 @@ public class Figures {
                 throw new IllegalArgumentException("no figure " + name + "; known: " + figures.keySet());
             }
             r.run();
+        }
+    }
+
+    // ---- The hanging chain and the bridges (docs/hanging-chain.*.md) ----------------------------------------------
+
+    /** The scenes of CuChain (core-utils): a chain over a gorge and the two kinds of bridges. The figures with the
+     *  forces are drawn by scripts/chain_figures.py. */
+    static void hangingChain() {
+        saveScene("chain-gorge.svg", CuChain.chain().span(100).rise(30).length(140).look("chain"));
+        // §9 of the article: exactly the command it shows, th-tool eval 'cu.chain()....svg()'
+        saveScene("chain-agent.svg", CuChain.chain().span(100).rise(20).length(130).look("chain").marks());
+        saveScene("chain-suspension.svg", CuChain.suspension().span(100).sag(11));
+        saveScene("chain-stayed.svg", CuChain.cableStayed().span(100).stays("fan", 7));
+    }
+
+    /** CuChain knows a page's light and dark theme by data-theme; this site says data-skin, and only one skin is dark. */
+    static void saveScene(String name, CuChain chain) {
+        String svg = chain.svg().replace(":root[data-theme=dark]", ":root[data-skin=dark]")
+            .replace(":root[data-theme=light]", ":root[data-skin]:not([data-skin=dark])");
+        try {
+            Files.writeString(OUT.resolve(name), svg, StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            throw new java.io.UncheckedIOException(e);
         }
     }
 

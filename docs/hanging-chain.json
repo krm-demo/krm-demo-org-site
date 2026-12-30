@@ -1,0 +1,53 @@
+{
+  "id": "hanging-chain",
+  "kind": "article",
+  "category": "math",
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "title": {
+    "en": {
+      "full": "How a chain hangs and what holds a bridge up",
+      "medium": "The hanging chain and bridges",
+      "short": "Chain and bridges"
+    },
+    "ru": {
+      "full": "Как висит цепь и на чём держится мост",
+      "medium": "Висящая цепь и мосты",
+      "short": "Цепь и мосты"
+    }
+  },
+  "summary": {
+    "en": "Why a hanging chain is not a parabola and the cable of a bridge is one; the equation of the chain solved in three lines; how a suspension bridge differs from a cable-stayed one, and why one and the same force is at work in both. With an interactive picture and a tour of eight bridges, from Brooklyn to the record holders.",
+    "ru": "Почему висящая цепь не парабола, а трос моста парабола; уравнение цепи, решённое в три строки; чем подвесной мост отличается от вантового и почему в обоих работает одна и та же сила. С интерактивной картинкой и экскурсией по восьми мостам, от Бруклинского до рекордсменов."
+  },
+  "search": {
+    "en": {
+      "title": "Catenary equation, suspension and cable-stayed bridges",
+      "description": "The hanging chain: the differential equation of the catenary solved step by step, catenary vs parabola, the difference between suspension and cable-stayed bridges, an interactive picture and eight famous bridges."
+    },
+    "ru": {
+      "title": "Цепная линия: уравнение, подвесные и вантовые мосты",
+      "description": "Висящая цепь: дифференциальное уравнение цепной линии с решением, цепная линия и парабола, чем подвесной мост отличается от вантового, интерактивная картинка и восемь знаменитых мостов."
+    }
+  },
+  "related": ["ropes", "torricelli", "gauss-integral"],
+  "icon": {
+    "large": "icons/hanging-chain.svg",
+    "small": "icons/hanging-chain.svg"
+  },
+  "tip": {
+    "wish": {
+      "en": "One more link for the chain",
+      "ru": "Ещё одно звено в эту цепь"
+    }
+  },
+  "createdAt": "2026-12-30T16:00:00-05:00",
+  "updatedAt": "2026-12-30T16:00:00-05:00",
+  "stats": {
+    "lastSeenAt": null,
+    "visitors": null,
+    "uniqueVisitors": null
+  }
+}
