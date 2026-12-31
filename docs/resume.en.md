@@ -65,8 +65,3 @@ If something here made you curious, or you think I got it wrong, I would like to
 Kharkov State Polytechnic University, applied mathematics, both degrees with honors: Bachelor of Science (July 1998) and Master of Science (February 2000).
 
 Courses on Coursera, 2023: cloud-native development with Kubernetes and OpenShift (three courses by Red Hat), Neural Networks and Deep Learning (DeepLearning.AI).
-
-<div class="snapshots">
-<figure><img src="resume/new-york-night.jpg" alt="Evening selfie by the Hudson with the lights of Manhattan" width="720" height="541" loading="lazy"><figcaption>New York at night, October 2026</figcaption></figure>
-<figure><img src="resume/yacht-mallorca.jpg" alt="Selfie on a catamaran with a furled sail and the coast behind" width="720" height="541" loading="lazy"><figcaption>On a yacht off Mallorca, November 2026</figcaption></figure>
-</div>

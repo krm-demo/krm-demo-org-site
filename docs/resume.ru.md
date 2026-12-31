@@ -65,8 +65,3 @@
 Харьковский государственный политехнический университет, прикладная математика, оба диплома с отличием: бакалавр (июль 1998) и магистр (февраль 2000).
 
 Курсы на Coursera, 2023: облачная разработка с Kubernetes и OpenShift (три курса Red Hat), Neural Networks and Deep Learning (DeepLearning.AI).
-
-<div class="snapshots">
-<figure><img src="resume/new-york-night.jpg" alt="Вечернее селфи у Гудзона на фоне огней Манхэттена" width="720" height="541" loading="lazy"><figcaption>Ночной Нью-Йорк, октябрь 2026</figcaption></figure>
-<figure><img src="resume/yacht-mallorca.jpg" alt="Селфи на катамаране: свёрнутый парус и берег позади" width="720" height="541" loading="lazy"><figcaption>На яхте у берегов Мальорки, ноябрь 2026</figcaption></figure>
-</div>
