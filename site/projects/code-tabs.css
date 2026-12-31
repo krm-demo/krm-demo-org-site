@@ -1,9 +1,10 @@
 /* The code under an interactive page (code-tabs.js): tabs, and code with a copy button. The colours --bg, --ink, --mute, --rule
    and --a come from the page. */
-#code{max-width:62rem;margin:0 auto;padding:8px 16px 24px;font-size:16px;line-height:1.55}
+#code{max-width:46rem;margin:0 auto;padding:8px 16px 24px;font-size:16px;line-height:1.55}
 #code:empty{display:none}
+#about #code{padding:0}
 #code h2{font-size:21px;line-height:1.35;margin:.8em 0 .4em}
-#code p{margin:.7em 0;max-width:46rem}
+#code p{margin:.7em 0}
 #code a{color:var(--a,var(--blue))}
 #code button{font:inherit;font-size:14px;min-height:40px;padding:0 13px;border-radius:9px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
 #code :is(button,pre):focus-visible{outline:2px solid var(--a,var(--blue));outline-offset:2px}
@@ -20,4 +21,6 @@
 .code-block pre{flex:1 1 20rem;min-width:0;max-width:100%}
 #code .code-block button{margin:5px 5px 5px auto}
 #code .code-note{color:var(--mute);font-size:15px}
+/* narrow: the code takes the whole width, the button goes under it */
+@media(max-width:44rem){.code-block pre{flex-basis:100%}#code .code-block button{margin-top:0}}
 @media(max-width:400px){#code .code-tabs button{padding:0 9px}}
