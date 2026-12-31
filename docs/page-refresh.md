@@ -2,6 +2,19 @@
 
 *As of 2026-12-31.*
 
+## The rules
+
+- **A page in a background tab reloads itself** within about 6 minutes of a release, and is back at the same place. A phone may put such a tab to sleep; then the notice is there when the reader returns.
+- **A page on the screen never moves by itself.** Within about a minute and a half it shows a small notice, and the reader decides when to reload.
+- **Nothing is lost.** With half-typed text, a selection, or a film stopped in the middle, even a background tab only shows the notice.
+- **Pages are never kept without asking.** The browser checks its copy every time.
+- **Pictures, scripts and styles are kept for a year,** because a changed file gets a new name. The old names work for two more weeks.
+- **Plain addresses,** the ones other sites link to, are kept for 5 minutes, and `build-site.json`, which announces a release, for 10 seconds.
+
+These are the times on [krm-demo.org](https://krm-demo.org/). On the preview everything may be 10 minutes older. The rest of this page explains how it works and why.
+
+## How it works
+
 Both environments are plain static files. An open page learns about a new build by polling a small JSON file, with no backend to run. A reader who is looking at the page gets a notice within about a minute or two; a page left in a background tab reloads itself and waits at the same place. And a new page never shows an old picture, because every picture, script and style has a name made from its content. For content that changes every few minutes or hours, polling is enough. Push (SSE, WebSockets) only pays off for live, dashboard-like pages.
 
 ## Production and staging at a glance
@@ -10,7 +23,7 @@ Both environments are plain static files. An open page learns about a new build 
 | --- | --- | --- |
 | Published by | Pushing a `v*` tag → workflow `release-aws-s3.yml` | Pushing to `main` → workflow `pages.yml` |
 | How it goes live | [S3](https://aws.amazon.com/s3/){: .tech} sync, then [CloudFront](https://aws.amazon.com/cloudfront/){: .tech} invalidation of `/*`; the workflow waits until it completes | GitHub Pages deploy, about 25 s per run |
-| Caching | Pages: the browser asks every time (`max-age=0`), CloudFront keeps them for 5 minutes; files with a [fingerprint](#names-with-a-fingerprint): a year; `build-site.json`: `max-age=10`; the rest: `max-age=300` | Fixed `max-age=600` on every file, no custom headers possible ([GitHub Support](https://backiee.wasmer.app/http_webapps_stackexchange_com/posts/119294/revisions)) |
+| Caching | Pages: the browser asks every time (`max-age=0`), CloudFront keeps them for 5 minutes; files with a [fingerprint](#names-with-a-fingerprint): a year; `build-site.json`: `max-age=10`; the rest: `max-age=300` | Fixed `max-age=600` on every file, no custom headers possible ([GitHub discussion](https://github.com/orgs/community/discussions/54257)) |
 | Footer shows | GitHub mark, version, publish time | The same, plus `gh-pages` |
 | New-build check | `build-site.json` every 60–70 s, in a background tab every 5–6 minutes | Same |
 | Delay an open page sees | Up to ~80 s after the release is announced (poll + 10 s edge cache); up to ~6 minutes in a background tab | From about a minute up to ~11 minutes: the servers may keep the old page for 10 |
