@@ -55,6 +55,8 @@ fi
 scripts/th-tool.sh process site/index.html --output dist/index.html
 # Visits page: the numbers are drawn in the browser (site/visits-page.js); the template adds the titles of the pages.
 scripts/th-tool.sh process site/visits.html --output dist/visits.html
+# The report "Where readers linger" (site/reading.html): the sections of every page and the time their text needs.
+node scripts/reading-pages.js dist
 
 # Version shown in the footer.
 #   release (a v* tag):  the tag plus the run number of the release workflow, e.g. v0.3.0.3

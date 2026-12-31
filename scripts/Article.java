@@ -362,6 +362,7 @@ public final class Article {
     static String tipBack() {
         ObjectNode pages = JSON.createObjectNode();
         backTo(pages, "visits", "visits.html", "Visits", "visits.html", "Посещения");
+        backTo(pages, "reading", "reading.html", "Where readers linger", "reading.html", "Где залипают");
         backTo(pages, "books", "https://books.krm-demo.org/", "Books", "https://books.krm-demo.org/", "Книги");
         backTo(pages, "bookshelf", "https://bookshelf.krm-demo.org/", "Bookshelf", "https://bookshelf.krm-demo.org/", "Полка");
         try (Stream<Path> files = Files.list(DOCS)) {
