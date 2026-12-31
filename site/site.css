@@ -603,7 +603,7 @@ html[data-skin="dark"] .v-map .leaflet-tile { filter: invert(1) hue-rotate(180de
 .r-top .v-none { list-style: none; margin-left: -1.4rem; }
 .r-longer { font-style: normal; font-weight: 600; font-size: 0.875rem; color: var(--link); }
 .r-table th { text-align: right; font-weight: 400; font-size: 0.8rem; color: var(--ink-soft); padding: 0 0.4rem; }
-.r-table th.v-bar { display: table-cell; min-width: 0; }
+.r-table th.v-bar { display: table-cell; min-width: 0; width: 25%; }
 .r-table th:first-child { text-align: left; }
 .r-table tr { cursor: auto; }
 .r-table td { text-align: right; font-variant-numeric: tabular-nums; }
