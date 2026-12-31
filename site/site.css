@@ -560,6 +560,7 @@ html[data-skin="dark"] article video.anim-dark { display: block; }
 /* The parts of a triple of gap lengths, in the colours of the figures. */
 .g-short { color: var(--fig-b); } .g-medium { color: var(--fig-c, #0a8f6a); } .g-long { color: var(--fig-a); }
 article figure svg { display: block; width: 100%; height: auto; max-width: 40rem; margin: 0 auto; font-family: var(--font-body); }
+article figure picture { display: contents; }
 article figure img { display: block; width: 100%; height: auto; max-width: 40rem; margin: 0 auto; }
 article figure a img { border-radius: 8px; }   /* a photo that links to its source */
 /* A big figure of core-utils has a copy for Pulp, with labels in its ink, and a globe one for dark (scripts/build.sh). */

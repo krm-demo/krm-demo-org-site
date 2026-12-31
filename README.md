@@ -105,7 +105,8 @@ Sources of https://krm-demo.org.
   `steiner3d.html` beside it is linked from §10 and §11: a cube and the Earth with the shortest networks inside, to turn by hand. Its globe
   shows what `-earth.svg` shows (the axis, the zero meridian, the shadows, the shafts): change the two together. The article
   itself shows `docs/figures/torricelli-cube.svg`, `-cubes.svg` and `-earth.svg`, drawn by `CubeNetwork.java` and
-  `GlobeTunnels.java` of core-utils (`examples/jbang`). The networks and the coastline are in `steiner-data.js`, computed by
+  `GlobeTunnels.java` of core-utils (`examples/jbang`). `torricelli-earth-smooth.svg` is the same globe
+  with `--frames=360`: windows of 1200px and wider load it instead (`SMOOTH_SCREEN` in `scripts/Article.java`), phones don't. The networks and the coastline are in `steiner-data.js`, computed by
   `scripts/steiner_networks.js` (plain Node, run by hand; the commands are at its top).
   With cities in its address, `steiner3d.html?cities=Kharkiv,Mallorca,New+York&date=2026-12-30&lang=en`, the page shows
   the globe alone with these cities and lets the reader change them. With a date the Earth is seen from its orbit, from ahead,
