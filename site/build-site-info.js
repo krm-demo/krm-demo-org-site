@@ -3,8 +3,9 @@
 //   preview (gh-pages):     "<GitHub mark> v0.3.0-preview.47 · gh-pages · published 2026-Nov-17 (Tue) 22:18 EST, 20 minutes ago"
 // The GitHub mark links to the sources (tag or main), the version to the workflow run that built it.
 // The commit hash is kept in build-site.json only.
-// Data comes from build-site.json, written by scripts/build.sh during the GitHub Actions build.
-// Put <span id="build-info"></span> anywhere in a page and include this script.
+// The data are the build-site.json of the build that wrote the page (scripts/build.sh); new-version.js, included before
+// this script, has them and notices a newer build.
+// Put <span id="build-info"></span> anywhere in a page and include both scripts.
 //
 // The line never wraps: it is rendered in several variants, from the most verbose to the shortest,
 // and the first one that fits the available width is shown (re-checked when the width changes).
@@ -13,10 +14,9 @@
 (function () {
   var el = document.getElementById('build-info');
 
-  var build = null;        // the build shown on the page (first build-site.json loaded)
-  var shownKey = null;
+  var build = null;        // the build of this page
   var newVersion = false;  // a newer build was published while the page was open
-  var noInfo = null;       // text shown when build-site.json can't be loaded
+  var noInfo = null;       // text shown when the page was not built
 
   // ---------- date formatting ----------
 
@@ -207,6 +207,7 @@
   function reloadLink(text) {
     var n = document.createElement('a');
     n.href = ''; n.className = 'foot-reload';
+    n.addEventListener('click', function (e) { e.preventDefault(); window.krmReload(); });
     n.textContent = text;
     n.title = t('A newer build was published while this page was open', 'Пока страница была открыта, вышла новая версия');
     return n;
@@ -294,64 +295,12 @@
     if (!isNaN(at)) tickTimer = setTimeout(render, nextTickMs(at, now));   // keep "… ago" current
   }
 
-  // A small notice in the corner of the window, so that a reader far from the footer sees it too.
-  function notify() {
-    if (document.querySelector('.new-version')) return;
-    var ru = isRu();
-    var box = document.createElement('div');
-    box.className = 'new-version';
-    box.setAttribute('role', 'status');
-    box.appendChild(document.createTextNode(ru ? 'Опубликована новая версия' : 'New version published'));
-    var reload = document.createElement('a');
-    reload.href = '';
-    reload.textContent = ru ? 'Обновить' : 'Reload';
-    box.appendChild(reload);
-    var close = document.createElement('button');
-    close.type = 'button';
-    close.textContent = '×';
-    close.title = ru ? 'Скрыть' : 'Dismiss';
-    close.addEventListener('click', function () { box.remove(); });
-    box.appendChild(close);
-    document.body.appendChild(box);
-  }
+  // ---------- the build, and a newer one (new-version.js) ----------
 
-  // ---------- loading and polling ----------
-
-  function load() {
-    fetch('build-site.json', { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (b) {
-        var key = [b.sha, b.run_id, b.run_attempt, b.built_at].join('|');
-        if (shownKey === null) { shownKey = key; build = b; render(); }
-        else if (key !== shownKey && !newVersion) { newVersion = true; render(); notify(); }
-      })
-      .catch(function () {
-        if (shownKey === null) { noInfo = t('Local preview (no build info)', 'Локальный просмотр (нет данных о сборке)'); render(); }
-      });
-  }
-
-  // Re-check build-site.json about once a minute to notice a newer build.
-  // Each wait gets a little random jitter so open pages don't all poll at the same moment.
-  // While the tab is hidden (background tab, locked phone) nothing is polled; on return it checks at once.
-  var POLL_MS = 60 * 1000, JITTER_MS = 10 * 1000;
-  var pollTimer = null;
-
-  function schedule() {
-    clearTimeout(pollTimer);
-    pollTimer = setTimeout(poll, POLL_MS + Math.random() * JITTER_MS);
-  }
-
-  function poll() {
-    if (document.hidden) return;   // resumed by the visibilitychange handler
-    load();
-    schedule();
-  }
-
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) { clearTimeout(pollTimer); return; }
-    render();
-    poll();
-  });
+  build = window.krmBuild || null;
+  if (!build) noInfo = t('Local preview (no build info)', 'Локальный просмотр (нет данных о сборке)');
+  document.addEventListener('krm:new-version', function () { newVersion = true; render(); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) render(); });   // "… ago"
 
   // Pick the variant again whenever the available width changes (rotation, window resize).
   var lastWidth = -1;
@@ -362,8 +311,7 @@
   if (window.ResizeObserver) new ResizeObserver(onResize).observe(el);
   else window.addEventListener('resize', onResize);
 
-  load();
-  schedule();
+  render();
   // The home page can switch language in place.
   document.addEventListener('krm:lang', function () { render(); });
 })();

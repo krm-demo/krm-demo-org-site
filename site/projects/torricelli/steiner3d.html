@@ -362,7 +362,12 @@ document.getElementById('next').addEventListener('click',()=>{which=(which+1)%ST
 addEventListener('hashchange',setLang);
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint);
 try{if(embed&&parent!==window)new MutationObserver(paint).observe(parent.document.documentElement,{attributes:true,attributeFilter:['data-skin']})}catch(e){}
-setLang();if(mine)startMine();
+setLang();
+// after a reload by new-version.js the drawings stand as they stood (the cities and the day are in the address)
+window.krmState={ready:mine&&startMine(),
+  save:()=>[...document.querySelectorAll('input[name=cities],#city')].some(f=>f.value)?null:{which,turns:[cube,earth].map(x=>[x.yaw,x.pitch,x.on])},
+  restore:s=>{which=s.which%STEINER.cube.length;[cube,earth].forEach((x,i)=>{[x.yaw,x.pitch,x.on]=s.turns[i];x.wake()});label();paint()}};
 </script>
+<script src="../../new-version.js"></script>
 </body>
 </html>

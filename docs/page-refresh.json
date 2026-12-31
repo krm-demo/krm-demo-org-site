@@ -13,7 +13,7 @@
     }
   },
   "summary": {
-    "en": "A static site tells its open pages about a fresh build by polling one small file. What that costs, and the steps from there to a live dashboard."
+    "en": "A static site tells its open pages about a fresh build by polling one small file, and a page in the background reloads itself. What that costs, why no old picture sticks, and the steps from there to a live dashboard."
   },
   "search": {
     "en": {
@@ -33,7 +33,7 @@
     }
   },
   "createdAt": "2026-11-17T22:56:17-05:00",
-  "updatedAt": "2026-12-03T08:30:00-05:00",
+  "updatedAt": "2026-12-31T00:00:00-05:00",
   "stats": {
     "lastSeenAt": null,
     "visitors": null,

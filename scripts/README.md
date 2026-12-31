@@ -36,7 +36,9 @@ jwebserver -d "$PWD/dist" -p 8000                       # open http://localhost:
 
 `build.sh` takes a target: `local`, `gh-pages` (the preview) or `aws-s3` (the release). The target changes the
 build information in the footer (`dist/build-site.json`), and for `gh-pages` it also copies `error.html` to
-`404.html`.
+`404.html`. The last step, [`fingerprint.js`](fingerprint.js), gives pictures, scripts and styles names made from their
+content and takes over the ones that the live site still needs; `LIVE_URL=http://localhost:8000/ scripts/build.sh local`
+tries that with a site of your own. The rules for new pages: "Fresh pages" in the [README](../README.md#fresh-pages).
 
 If KaTeX can't parse a formula, the build stops and KaTeX's message shows the formula. Without `katex` (no
 `node_modules`), the formulas are left to the browser, so a broken formula only shows on the page.

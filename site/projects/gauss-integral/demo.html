@@ -136,6 +136,9 @@ document.getElementById('bell').onclick=()=>{         // hum, prime, tierce, qui
 
 window.addEventListener('hashchange',setLang);
 setLang();requestAnimationFrame(tick);
+// after a reload by new-version.js the bells stand as they stood
+window.krmState={save:()=>({az,el,spinning}),restore:s=>{({az,el,spinning}=s);spinBtn.setAttribute('aria-pressed',spinning)}};
 </script>
+<script src="../../new-version.js"></script>
 </body>
 </html>

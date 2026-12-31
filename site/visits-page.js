@@ -215,5 +215,13 @@
     if (e.target.id === 'v-clear') { e.preventDefault(); state.page = null; load(); }
   });
   document.addEventListener('krm:lang', function () { if (cache[state.days]) render(cache[state.days]); });
+  // after a reload by new-version.js the same days and the same article are chosen
+  window.krmState = {
+    save: function () { return state; },
+    restore: function (s) {
+      state.page = s.page;
+      document.querySelector('.v-controls .chip[data-days="' + s.days + '"]').click();
+    }
+  };
   load();
 })();
