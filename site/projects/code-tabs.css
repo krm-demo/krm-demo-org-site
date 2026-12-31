@@ -1,0 +1,23 @@
+/* The code under an interactive page (code-tabs.js): tabs, and code with a copy button. The colours --bg, --ink, --mute, --rule
+   and --a come from the page. */
+#code{max-width:62rem;margin:0 auto;padding:8px 16px 24px;font-size:16px;line-height:1.55}
+#code:empty{display:none}
+#code h2{font-size:21px;line-height:1.35;margin:.8em 0 .4em}
+#code p{margin:.7em 0;max-width:46rem}
+#code a{color:var(--a,var(--blue))}
+#code button{font:inherit;font-size:14px;min-height:40px;padding:0 13px;border-radius:9px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+#code :is(button,pre):focus-visible{outline:2px solid var(--a,var(--blue));outline-offset:2px}
+#code [role=tablist]{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+#code .code-tabs{gap:0;border-bottom:1px solid var(--rule)}
+#code .code-tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--mute);font-size:16px;margin-bottom:-1px}
+#code .code-tabs button[aria-selected=true]{border-bottom-color:var(--a,var(--blue));color:var(--ink);font-weight:600}
+#code .code-which button[aria-selected=true]{border-color:var(--a,var(--blue));box-shadow:inset 0 0 0 1px var(--a,var(--blue));font-weight:600}
+#code :is(code,pre){font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:14px}
+#code code{overflow-wrap:anywhere}
+#code pre{margin:0;padding:12px 14px;overflow-x:auto;line-height:1.5;tab-size:2}
+#code pre b{font-weight:600;color:var(--a,var(--blue))}
+.code-block{border:1px solid var(--rule);border-radius:9px;margin:.6em 0;display:flex;flex-wrap:wrap;align-items:flex-start}
+.code-block pre{flex:1 1 20rem;min-width:0;max-width:100%}
+#code .code-block button{margin:5px 5px 5px auto}
+#code .code-note{color:var(--mute);font-size:15px}
+@media(max-width:400px){#code .code-tabs button{padding:0 9px}}

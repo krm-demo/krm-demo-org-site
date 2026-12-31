@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../../kit/v1/head.css">
 <script src="../../kit/v1/head.js"></script>
 <link rel="stylesheet" href="../share.css">
+<link rel="stylesheet" href="../code-tabs.css">
 <style>
 /* Two turning drawings for docs/torricelli.*.md §10 and §11: the shortest network of a cube's corners, and of ten cities by
    straight tunnels inside the Earth. No libraries: a 2D canvas each. The globe shows what the figure of §11 shows, drawn by
@@ -68,6 +69,7 @@ input:focus-visible{outline:2px solid var(--a);outline-offset:1px}
 <button type="button" id="copy"></button><button type="button" id="save" data-t="save"></button><input id="link" readonly hidden>
 </div><figcaption><p data-t="earthCap"></p><p data-t="earthLamp"></p><p data-t="earthAxis"></p></figcaption></figure>
 </div>
+<section id="code"></section>
 <section id="about">
 <div lang="ru">
 <h2>Покажи мой город на глобусе</h2>
@@ -120,6 +122,8 @@ ChatGPT, Claude) can make one for you, and you can share it. There is nothing to
 </section>
 <script src="steiner-data.js"></script>
 <script src="../share.js"></script>
+<script src="../code-tabs.js"></script>
+<script src="../code-pictures.js"></script>
 <script src="my-cities.js"></script>
 <script>
 const TEXT={
@@ -355,7 +359,11 @@ const earth=new Turning('earth',-1.22,.436,(ctx,w,h,m)=>{
 });
 
 function setLang(){const h=query.get('lang')||location.hash.slice(1);lang=TEXT[h]?h:(document.cookie.match(/(?:^|; )lang=(en|ru)(?:;|$)/)||[])[1]||((navigator.language||'').startsWith('ru')?'ru':'en');t=TEXT[lang];root.lang=lang;document.title=mine?t.mine:t.title;
-  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t[mine&&e.dataset.t==='title'?'mine':e.dataset.t]});document.querySelectorAll('[data-p]').forEach(e=>{e.placeholder=t[e.dataset.p];e.setAttribute('aria-label',e.placeholder)});document.getElementById('back').href=`../../torricelli.${lang}.html#s${mine?11:10}`;label();paint();copyPrompts(t.copyPrompt,t.copied);if(mine)showMine()}
+  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t[mine&&e.dataset.t==='title'?'mine':e.dataset.t]});document.querySelectorAll('[data-p]').forEach(e=>{e.placeholder=t[e.dataset.p];e.setAttribute('aria-label',e.placeholder)});document.getElementById('back').href=`../../torricelli.${lang}.html#s${mine?11:10}`;label();paint();copyPrompts(t.copyPrompt,t.copied);if(mine)showMine();else code()}
+/** The code of the pictures for th-tool: ../code-tabs.js. */
+function code(){const{cities,pts}=STEINER.earth,degrees=x=>+(x*180/Math.PI).toFixed(2);
+  showCode(lang,mine?[codePictures.globe(mine.places.map(p=>({name:p[lang],lat:p.lat,lon:p.lon})),shownDay())]
+    :[codePictures.cube(),codePictures.tunnels(cities.map((c,i)=>({name:c[lang],lat:degrees(Math.asin(pts[i][2])),lon:degrees(Math.atan2(pts[i][1],pts[i][0]))})))])}
 function label(){const b=document.getElementById('next');b.textContent=`${t.next} ${which+1}/${STEINER.cube.length}`;b.title=t.nextTitle;cube.label();earth.label()}
 function paint(){readColours();cube.paint();earth.paint()}
 document.getElementById('next').addEventListener('click',()=>{which=(which+1)%STEINER.cube.length;label();cube.paint()});
