@@ -200,6 +200,20 @@ Try this:
 3. **Make it a little longer.** If a rope over a span of 100 metres is just one metre longer than the straight line, it sags by more than 6 metres.
 4. **Raise one post** so that the lowest point disappears.
 
+**Would you like your own bridge or your own rope?** Ask Gemini, ChatGPT or Claude, there is nothing to install. Copy this, put in your own sizes in metres and send it:
+
+```prompt
+Draw on krm-demo.org a suspension bridge with a span of 1280 metres and towers 152 metres above the deck.
+```
+
+If the chat answers without a link, send a longer prompt, with the rule in it:
+
+```prompt
+Draw a suspension bridge with a span of 1280 metres and towers 152 metres above the deck. Answer with a link like https://krm-demo.org/?bridge=suspension&span=1280&towers=152. For a cable-stayed bridge write bridge=stays. A rope between two posts: https://krm-demo.org/?hang=rope&span=10&sag=1, where span is the distance between the posts and sag is the sag; length, the length of the rope, can stand instead of sag. All sizes are in metres.
+```
+
+The answer should be a link, and the picture opens in your browser, [like this one](https://krm-demo.org/projects/hanging-chain/demo.html?bridge=suspension&span=1280&towers=152&lang=en). There you can move the posts and save the picture.
+
 ## 4. Isn't it a parabola?
 
 It is often said that Galileo took the chain for a parabola. In his “Two New Sciences” of 1638 he is more careful: the chain is only **close** to a parabola, the closer the less it is curved, and for slopes under $45^\circ$ the two agree almost perfectly.
