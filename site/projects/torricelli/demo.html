@@ -384,7 +384,9 @@ function draw(){
 
   // the lengths, in radii of the circumcircle
   const num=(x,d=2)=>L10N.num(x.toFixed(d)),own=x=>num(x*scale/R,x*scale/R<10?2:1),inR=x=>scale?own(x):num(x/R)+'\u202fR',short=x=>scale?own(x):num(x/R);
-  if(on('tL')){sides.forEach(([p,q],i)=>{const m=mid(p,q),n=unit([q[1]-p[1],p[0]-q[0]]),o=dotp(sub(P[i],m),n)>0?-1:1;words(add(m,mul(n,o*17*u)),short(g.ls[i]),'ink',14,plain)});
+  if(on('tL')){sides.forEach(([p,q],i)=>{const n=unit([q[1]-p[1],p[0]-q[0]]),o=dotp(sub(P[i],mid(p,q)),n)>0?-1:1,at=k=>add(add(p,mul(sub(q,p),k)),mul(n,o*17*u));
+      // in the middle of the side; on a triangle from the address, beside a letter that stands there
+      const spot=scale&&[.5,.4,.6,.3,.7].map(at).find(c=>busy.every(b=>dist(b,c)>26*u))||at(.5);words(spot,short(g.ls[i]),'ink',14,plain)});
     if(big<0)P.forEach((v,i)=>{if(g.roads[i]<70*u)return;const spots=[.6,.5,.7,.4].map(k=>add(T,mul(sub(v,T),k))),m=spots.find(q=>Math.min(...busy.map(b=>dist(b,q)))>26*u);if(m)words(m,short(g.roads[i]),'b',14,plain)})}
 
   // the vertices
