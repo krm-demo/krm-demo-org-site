@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 344" width="640" height="344" font-family="system-ui, sans-serif">
+<line x1="56.0" y1="300.0" x2="232.0" y2="300.0" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:3;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="232.0" y1="300.0" x2="232.0" y2="36.0" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:3;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="224.0" y1="300.0" x2="240.0" y2="300.0" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="224.0" y1="212.0" x2="240.0" y2="212.0" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="224.0" y1="124.0" x2="240.0" y2="124.0" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="224.0" y1="36.0" x2="240.0" y2="36.0" style="fill:none;stroke:var(--fig-ink,#222);stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="56.0" y1="300.0" x2="232.0" y2="212.0" style="fill:none;stroke:var(--fig-b,#c2410c);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="56.0" y1="300.0" x2="232.0" y2="124.0" style="fill:none;stroke:var(--fig-b,#c2410c);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="56.0" y1="300.0" x2="232.0" y2="36.0" style="fill:none;stroke:var(--fig-b,#c2410c);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round"/>
+<text x="268.0" y="264.9" font-size="27" text-anchor="middle" style="fill:var(--fig-ink,#222);stroke:var(--fig-bg,#fff);stroke-width:5;stroke-linejoin:round;paint-order:stroke;font-style:italic;font-family:'Latin Modern Math','STIX Two Text','Times New Roman',serif">wb</text>
+<text x="268.0" y="176.9" font-size="27" text-anchor="middle" style="fill:var(--fig-ink,#222);stroke:var(--fig-bg,#fff);stroke-width:5;stroke-linejoin:round;paint-order:stroke;font-style:italic;font-family:'Latin Modern Math','STIX Two Text','Times New Roman',serif">wb</text>
+<text x="268.0" y="88.9" font-size="27" text-anchor="middle" style="fill:var(--fig-ink,#222);stroke:var(--fig-bg,#fff);stroke-width:5;stroke-linejoin:round;paint-order:stroke;font-style:italic;font-family:'Latin Modern Math','STIX Two Text','Times New Roman',serif">wb</text>
+<text x="144.0" y="332.9" font-size="27" text-anchor="middle" style="fill:var(--fig-ink,#222);stroke:var(--fig-bg,#fff);stroke-width:5;stroke-linejoin:round;paint-order:stroke;font-style:italic;font-family:'Latin Modern Math','STIX Two Text','Times New Roman',serif">F</text>
+<text x="176.2" y="227.7" font-size="25" text-anchor="middle" style="fill:var(--fig-b,#c2410c);stroke:var(--fig-bg,#fff);stroke-width:5;stroke-linejoin:round;paint-order:stroke;">1</text>
+<text x="173.2" y="163.1" font-size="25" text-anchor="middle" style="fill:var(--fig-b,#c2410c);stroke:var(--fig-bg,#fff);stroke-width:5;stroke-linejoin:round;paint-order:stroke;">2</text>
+<text x="170.2" y="98.5" font-size="25" text-anchor="middle" style="fill:var(--fig-b,#c2410c);stroke:var(--fig-bg,#fff);stroke-width:5;stroke-linejoin:round;paint-order:stroke;">3</text>
+<path d="M332.0 300.0L424.0 300.0" style="fill:none;stroke:var(--fig-b,#c2410c);stroke-width:9;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M424.0 300.0L506.3 258.9" style="fill:none;stroke:var(--fig-b,#c2410c);stroke-width:9;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M506.3 258.9L571.3 193.8" style="fill:none;stroke:var(--fig-b,#c2410c);stroke-width:9;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M571.3 193.8L622.4 117.3" style="fill:none;stroke:var(--fig-b,#c2410c);stroke-width:9;stroke-linecap:round;stroke-linejoin:round"/>
+<circle cx="332.0" cy="300.0" r="5.5" style="fill:var(--fig-bg,#fff);stroke:var(--fig-ink,#222);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/>
+<circle cx="424.0" cy="300.0" r="5.5" style="fill:var(--fig-bg,#fff);stroke:var(--fig-ink,#222);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/>
+<circle cx="506.3" cy="258.9" r="5.5" style="fill:var(--fig-bg,#fff);stroke:var(--fig-ink,#222);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/>
+<circle cx="571.3" cy="193.8" r="5.5" style="fill:var(--fig-bg,#fff);stroke:var(--fig-ink,#222);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/>
+<circle cx="622.4" cy="117.3" r="5.5" style="fill:var(--fig-bg,#fff);stroke:var(--fig-ink,#222);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/>
+<text x="378.0" y="282.2" font-size="25" text-anchor="middle" style="fill:var(--fig-b,#c2410c);stroke:var(--fig-bg,#fff);stroke-width:5;stroke-linejoin:round;paint-order:stroke;">0</text>
+<text x="453.5" y="264.4" font-size="25" text-anchor="middle" style="fill:var(--fig-b,#c2410c);stroke:var(--fig-bg,#fff);stroke-width:5;stroke-linejoin:round;paint-order:stroke;">1</text>
+<text x="520.4" y="216.2" font-size="25" text-anchor="middle" style="fill:var(--fig-b,#c2410c);stroke:var(--fig-bg,#fff);stroke-width:5;stroke-linejoin:round;paint-order:stroke;">2</text>
+<text x="575.2" y="149.4" font-size="25" text-anchor="middle" style="fill:var(--fig-b,#c2410c);stroke:var(--fig-bg,#fff);stroke-width:5;stroke-linejoin:round;paint-order:stroke;">3</text>
+</svg>
