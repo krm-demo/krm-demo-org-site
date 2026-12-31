@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 // The places that the globe of site/projects/torricelli/steiner3d.html finds by name (?cities=…). Writes cities.txt there,
 // one place a line, the more populous first: English name | Russian name | country | latitude | longitude | other names.
+// And for each more language of the names (?labels=…) a file cities-xx.txt: line by line the names of the same places, empty
+// where the name is the English one. One more language is a word in LABELS here, a column in place-names.txt and a line in
+// LABELS of my-cities.js; Natural Earth has 26.
 // Plain Node, no packages; run by hand, the result is committed:
 //
 //   curl -sSLO https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson
@@ -74,9 +77,47 @@ const ALSO = {
 /** Where the names of Natural Earth are out of date. */
 const NOW = { 'Nur-Sultan': ['Astana', 'Астана'], 'Almaty': ['Almaty', 'Алматы'] };
 
+/** The languages that have a file of their own, and the names of PLACES in them: Natural Earth's too, from its layers of
+    islands, lakes and countries, corrected by hand. */
+const LABELS = ['zh', 'hi', 'es', 'ar', 'fr', 'bn', 'pt', 'id', 'de', 'ja'];
+const PLACE_NAMES = new Map(fs.readFileSync(path.join(__dirname, 'place-names.txt'), 'utf8').trim().split('\n').map(line => {
+  const [en, ...names] = line.split('|');
+  if (names.length !== LABELS.length || names.some(n => !n)) throw new Error('place-names.txt: ' + line);
+  return [en, names];
+}));
+const NOW_LABELS = {
+  'Astana': ['阿斯塔纳', 'अस्ताना', 'Astaná', 'أستانا', 'Astana', 'আস্তানা', 'Astana', 'Astana', 'Astana', 'アスタナ'],
+  'Almaty': { es: 'Almaty' },
+};
+/** Every tenth Chinese name of Natural Earth has traditional letters among the simplified ones: pairs, the simplified second. */
+const SIMPLE = new Map('亞亚倫伦傑杰內内凱凯別别劍剑勞劳區区喬乔圖图奧奥實实寧宁岡冈島岛庫库徹彻愛爱懷怀揚扬東东棟栋橋桥欽钦歐欧歷历溫温漢汉澤泽濟济灣湾烏乌爾尔瑪玛盧卢約约納纳紐纽紹绍綠绿維维緬缅縣县羅罗聖圣茲兹華华萊莱萬万葉叶蓋盖薩萨蘇苏蘭兰裏里訥讷諾诺謝谢讓让豐丰貝贝貢贡費费賈贾賓宾賽赛贊赞車车農农連连達达邁迈鄧邓錫锡鎮镇長长門门開开關关陽阳雙双韋韦順顺頓顿馬马魯鲁鮑鲍麗丽麥麦齊齐龍龙龐庞廣广灘滩戶户兒儿聯联專专諫谏義义興兴夢梦領领來来檳槟崑昆瓊琼曉晓恆恒總总統统軍军蘿萝誇夸將将綏绥儂侬碼码當当孫孙濱滨佈布彥彦楨桢巿市鷹鹰樂乐樓楼峽峡極极環环寬宽鮭鲑魚鱼麼么'.match(/../gu).map(pair => [...pair]));
+const simplified = s => s.replace(/./gu, c => SIMPLE.get(c) || c);
+/** One name out of "Biel/Bienne", without "(Chile)": the country is not a part of it. */
+const oneName = s => s.replace(/\s*[(（].*?[)）]/g, '').split('/')[0].trim();
+/** The words for "city" that stand at the end of a name in an office, not on a map: 京都市, 東京都, 大田广域, 顺化市社. */
+const OFFICE = { ja: /(?<=..)((特別|広域|直轄)?市|郡|(?<=^東京)都)$/u, zh: /(广域|特别|特级|市社)$/u };
+
+/** The columns of the files cities-xx.txt: PLACES first, then the cities. */
+const columns = LABELS.map((_, i) => PLACES.map(line => {
+  const en = line.split('|')[0], names = PLACE_NAMES.get(en);
+  if (!names) throw new Error('place-names.txt has no ' + en);
+  return names[i] === en ? '' : names[i];
+}));
+function labels(p) {
+  const en = (NOW[p.NAME_EN] || [p.NAME_EN])[0], now = NOW_LABELS[en] || [];
+  LABELS.forEach((code, i) => {
+    let name = now[i] || now[code] || oneName(p['NAME_' + code.toUpperCase()]);
+    if (code === 'zh') name = simplified(name);
+    if (OFFICE[code]) name = name.replace(OFFICE[code], '');
+    if (!name || name.includes('|')) throw new Error(`no name in ${code}: ${en}`);
+    columns[i].push(name === en ? '' : name);
+  });
+}
+
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[^\p{L}\p{N}]/gu, '');
 const cities = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')).features.map(f => f.properties)
   .sort((a, b) => b.POP_MAX - a.POP_MAX).map(p => {
+    labels(p);
     const [en, ru] = NOW[p.NAME_EN] || [p.NAME_EN, p.NAME_RU], seen = new Set([norm(en), norm(ru)]);
     const also = [p.NAME, p.NAMEASCII, p.NAMEALT, ...(ALSO[en] || '').split(',')]
       .flatMap(n => (n || '').split('|')).map(n => n.trim()).filter(n => norm(n) && !seen.has(norm(n)) && seen.add(norm(n)));
@@ -87,3 +128,9 @@ if (Object.keys(ALSO).length) throw new Error('no such city: ' + Object.keys(ALS
 const out = path.join(__dirname, '../site/projects/torricelli/cities.txt');
 fs.writeFileSync(out, [...PLACES, ...cities].join('\n') + '\n');
 console.log(path.relative(process.cwd(), out), PLACES.length + cities.length, 'places,', fs.statSync(out).size, 'bytes');
+LABELS.forEach((code, i) => {
+  const file = path.join(path.dirname(out), `cities-${code}.txt`);
+  if (columns[i].length !== PLACES.length + cities.length) throw new Error(file);
+  fs.writeFileSync(file, columns[i].join('\n') + '\n');
+  console.log(path.relative(process.cwd(), file), fs.statSync(file).size, 'bytes');
+});

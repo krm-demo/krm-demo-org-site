@@ -1,0 +1,5 @@
+import th_tool as th
+
+th.run("eval", "--output", "bell.svg", """cu.surface('e^(-(x^2+y^2)/2)')
+  .disc(3.385)
+  .spin()""")
