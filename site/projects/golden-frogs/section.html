@@ -116,7 +116,12 @@ function tick(now) {
 }
 lang(); addEventListener('hashchange', lang);
 requestAnimationFrame(tick);
+// after a reload by new-version.js the plane stands where it stood
+window.krmState = {
+  save: () => ({ playing, phase, N, thick: $('thick').getAttribute('aria-pressed') === 'true', tab: figs.findIndex(f => f.classList.contains('on')) }),
+  restore: s => { $(s.thick ? 'thick' : 'thin').click(); $('tabs').children[s.tab].click(); ({ phase, N } = s); setPlay(s.playing); } };
 }
 </script>
+<script src="../../new-version.js"></script>
 </body>
 </html>

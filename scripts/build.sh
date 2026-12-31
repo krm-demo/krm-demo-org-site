@@ -87,6 +87,15 @@ jq -n \
     run_id:$run_id, run_number:$run_number, run_attempt:$run_attempt, built_at:$built_at}' \
   > dist/build-site.json
 
+# Pictures, scripts and styles get names with a fingerprint of their content, and every page knows its own build.
+# The copies that the live pages use are kept for a while: a page opened before this release may still ask for them.
+case "$TARGET" in
+  aws-s3)   LIVE_URL="https://krm-demo.org/" ;;
+  gh-pages) LIVE_URL="https://krm-demo.github.io/krm-demo-org-site/" ;;
+  *)        LIVE_URL="${LIVE_URL:-}" ;;   # none, or a site to try it with
+esac
+node scripts/fingerprint.js dist "$LIVE_URL"
+
 # GitHub Pages only uses a custom error page named 404.html (S3 is configured to use error.html).
 # The preview lives under /<repository name>/, so the error page's link to the home page is pointed there.
 if [ "$TARGET" = "gh-pages" ] && [ -f dist/error.html ]; then

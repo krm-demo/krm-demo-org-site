@@ -410,7 +410,12 @@ try{if(window!==window.parent){const r=parent.document.documentElement,follow=()
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',resize);
 window.CHAIN={S,hang,linked,longest,show,put,draw,get now(){return now}};   // for the checks
 setLang();
+// after a reload by new-version.js the scenes stand as they stood
+const TICKS=['tForce','tOther','tHarp'];
+window.krmState={save:()=>({scene,S,usual,ticks:TICKS.map(id=>$(id).checked)}),
+  restore:s=>{for(const k in S)Object.assign(S[k],s.S[k]);Object.assign(usual,s.usual);show(s.scene);TICKS.forEach((id,i)=>{$(id).checked=s.ticks[i]});draw()}};
 }
 </script>
+<script src="../../new-version.js"></script>
 </body>
 </html>

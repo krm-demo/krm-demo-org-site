@@ -21,6 +21,7 @@ env:
   AWS_ROLE_ARN: arn:aws:iam::560574854768:role/krm-demo-org-site-deploy
   CLOUDFRONT_DISTRIBUTION_ID: E3QPJMC44SZLZV   # HTTPS in front of the bucket
   SITE_URL: https://krm-demo.org/
+  FINGERPRINTED: '*.[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].*'   # x.3fa9c1d2.svg
 
 jobs:
   deploy:
@@ -57,18 +58,18 @@ jobs:
 
       # stats.json (visit counts) is written into the bucket by the counter function, not by this build:
       # it is excluded so that --delete leaves it alone.
-      # Pages may be cached for 5 minutes. build-site.json only for 10 seconds: open pages poll it
-      # to notice a new version, so a stale copy in CloudFront would delay that by up to 5 minutes.
+      # First the files with a fingerprint in their names (scripts/fingerprint.js), which the new pages ask for: they never
+      # change, so a browser keeps them for a year. The pages come last, and a browser asks every time whether its copy is
+      # still good (CloudFront keeps them for 5 minutes and is cleared below). The rest, the plain names, for 5 minutes.
       - name: Sync to S3
         run: |
-          aws s3 sync dist/ "s3://${S3_BUCKET}/" \
-            --delete \
-            --exclude build-site.json \
-            --exclude stats.json \
+          aws s3 sync dist/ "s3://${S3_BUCKET}/" --exclude '*' --include "$FINGERPRINTED" \
+            --cache-control "public, max-age=31536000, immutable"
+          aws s3 sync dist/ "s3://${S3_BUCKET}/" --delete \
+            --exclude "$FINGERPRINTED" --exclude '*.html' --exclude build-site.json --exclude stats.json \
             --cache-control "public, max-age=300"
-          aws s3 cp dist/build-site.json "s3://${S3_BUCKET}/build-site.json" \
-            --content-type application/json \
-            --cache-control "public, max-age=10"
+          aws s3 sync dist/ "s3://${S3_BUCKET}/" --delete --exclude '*' --include '*.html' \
+            --cache-control "public, max-age=0, s-maxage=300, must-revalidate"
 
       # CloudFront keeps copies of the pages; drop them so the release is visible right away.
       - name: Invalidate CloudFront cache
@@ -81,10 +82,22 @@ jobs:
           aws cloudfront wait invalidation-completed \
             --distribution-id "${CLOUDFRONT_DISTRIBUTION_ID}" --id "${id}"
 
+      # Only now the open pages may hear of the new version: whoever reloads gets it. build-site.json is kept for
+      # 10 seconds. The copies with old fingerprints that the build has not taken over are not needed any more.
+      - name: Announce the new version
+        run: |
+          aws s3 cp dist/build-site.json "s3://${S3_BUCKET}/build-site.json" \
+            --content-type application/json \
+            --cache-control "public, max-age=10"
+          aws s3 sync dist/ "s3://${S3_BUCKET}/" --delete --exclude '*' --include "$FINGERPRINTED" \
+            --cache-control "public, max-age=31536000, immutable"
+
       - name: Smoke test
         run: |
           curl -fsS "${SITE_URL}" -o /tmp/index.html
           cmp /tmp/index.html dist/index.html && echo "Live index.html matches the build."
+          # an edge of CloudFront may hold the build-site.json of a moment ago for its 10 seconds
+          sleep 12
           curl -fsS "${SITE_URL}build-site.json" | jq -e --arg sha "$GITHUB_SHA" '.sha == $sha' \
             && echo "Live build-site.json is this build."
 

@@ -11,12 +11,15 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 SITE_URL="https://krm-demo.org/"
 
+# A page without what every build writes anew: its build information and the fingerprints in the names of its files.
+content() { sed -E -e "s/ data-build='[^']*'//" -e 's/\.[0-9a-f]{8}(\.[a-z0-9]+")/\1/g' "$1"; }
+
 case "${1:-}" in
   changed)
     live="$(mktemp)"
     sed -n 's#.*<loc>\(.*\)</loc>.*#\1#p' dist/sitemap.xml | while read -r url; do
       page="${url#"$SITE_URL"}"
-      if ! curl -fsS --max-time 20 "$url" -o "$live" 2>/dev/null || ! cmp -s "$live" "dist/${page:-index.html}"; then
+      if ! curl -fsS --max-time 20 "$url" -o "$live" 2>/dev/null || ! cmp -s <(content "$live") <(content "dist/${page:-index.html}"); then
         echo "$url"
       fi
     done

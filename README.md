@@ -16,7 +16,7 @@ How the articles link to each other: [the graph of the articles](ARTICLES.md).
 ## Layout
 
 - `site/` — the hand-written pages and assets: `index.html`, `error.html`, `site.css` (layout and the skins), `site.js` (skin switcher),
-  `build-site-info.js` (footer), `home.js` (category chips and search on the home page). No CSS framework is used.
+  `new-version.js` (an open page notices a new version), `build-site-info.js` (footer), `home.js` (category chips and search on the home page). No CSS framework is used.
 - Home page sections: **Projects** (folded behind the button in the right corner of the first row, only an icon on phones: direct links to the projects with a site of their own, written by hand in `site/index.html`), **Current Exhibition** (new or featured), **The Collection** (everything, with a search box),
   **Guestbook** (placeholder). The Exhibition and the Collection are generated from the profiles below: `site/index.html` is a [th-tool](https://github.com/krm-demo/core-utils) template, and `scripts/Home.java` gives it the lists (`cu.home`).
 - `docs/*.md` — the articles. Each one also needs a profile `docs/<name>.json` (see "Article profiles"). The build turns each one into a page; the pages are not committed.
@@ -60,7 +60,8 @@ How the articles link to each other: [the graph of the articles](ARTICLES.md).
 - [`ARTICLES.md`](ARTICLES.md) — the graph of the articles: which one links to which, in the text and in "Read next". Not a page of the site;
   written by `scripts/article_graph.py` (plain Python), run by hand after a change of links, titles or articles, result committed.
 - `scripts/build.sh <target>` — the build used by both workflows: copies `site/` to `dist/`, generates the article pages,
-  copies KaTeX's stylesheet and fonts to `dist/vendor/katex/`, and writes `dist/build-site.json`.
+  copies KaTeX's stylesheet and fonts to `dist/vendor/katex/`, writes `dist/build-site.json`, and gives pictures, scripts and
+  styles names with a fingerprint (see ["Fresh pages"](#fresh-pages)).
 - Search engines: `site/robots.txt` points to `sitemap.xml`, which the th-tool template `site/sitemap.xml` becomes during the build
   (the home page, every page from `docs/*.md` and the interactive pages named in `scripts/Home.java`, `<lastmod>` from the last change of the article's files in git; not in the preview, whose
   robots.txt is not at the root of its host). Every article page has a canonical link and `hreflang` links to its
@@ -156,7 +157,7 @@ When a link or a text contradicts these rules, correct it, or change the rules h
 ## Build info in the footer
 
 Every build writes `build-site.json` (build number, tag/branch, commit, workflow run, time, target).
-`site/build-site-info.js` reads it and fills `<span id="build-info"></span>` in the footer, e.g.
+The build also writes it into every page (`data-build` of `new-version.js`), and `site/build-site-info.js` fills `<span id="build-info"></span>` in the footer with it, e.g.
 The version is written by `scripts/build.sh`: for a release, the tag plus the run number of the release workflow; for the preview, the latest `v*` tag marked `-preview.` plus the run number of the preview workflow. The two workflows count their runs separately.
 
 - krm-demo.org (`aws-s3`): `<GitHub mark> v0.3.0.3 · published 2026-Nov-18 (Wed) 01:20 EST, 3 minutes ago` (release run #3 of tag v0.3.0).
@@ -171,13 +172,37 @@ Hover the time for the exact UTC time.
   `this Thursday`, `last Wednesday`, `two weeks ago`, `last month`, `4 months ago`, `last year`, `3 years ago`.
 - The line never wraps. It has six variants, from the full line down to `v0.2.0 · yesterday`. The longest one that fits the width is shown, and the choice is re-checked when the width changes.
 
-While the page stays open it re-checks `build-site.json` about every minute (60–70 s, jittered) and adds "new version published — reload" (shortened to `↻` on narrow screens), plus a small notice in the corner of the window.
-It doesn't poll while the tab is hidden, and checks at once when the tab becomes visible again.
-The release uploads `build-site.json` with `Cache-Control: max-age=10` (other files: 300 s), so CloudFront never hides a new version for long.
+When a newer build is out, the footer adds "new version published — reload" (shortened to `↻` on narrow screens).
 Served locally without a build, it shows "Local preview (no build info)".
 
-To get it on another page: add the span and `<script src="build-site-info.js"></script>`
-(relative path — so not on the error page, which is served from arbitrary URLs).
+To get it on another page: add the span, `<script src="new-version.js"></script>` and after it `<script src="build-site-info.js"></script>`
+(relative paths — so not on the error page, which is served from arbitrary URLs).
+
+## Fresh pages
+
+No reader should be left with an old page or an old picture after a release. Two parts do that; the article
+[page-refresh](docs/page-refresh.md) tells how it looks to the reader.
+
+**An open page notices a new version** (`site/new-version.js`). It compares its own build with `build-site.json`, every 60–70 s,
+in a background tab every 5–6 minutes. On the screen it shows a notice with a reload link. In the background it reloads itself
+and puts the reader back: place in the text, open sections, state of the drawings. A new page of `site/projects/` needs:
+
+- at its end `<script src="../../new-version.js"></script>`;
+- if the reader can change something on it, `window.krmState = { save, restore }`, with `ready` (a promise) if it starts slowly:
+  `save()` returns everything as plain data, or `null` when it can't be kept (a half-typed text), and then the page only shows the
+  notice. Without `krmState` a page with changed fields only shows the notice, and other changes would be lost: so say what to keep.
+
+**Fingerprinted names** (`scripts/fingerprint.js`, the last step of the build). What a page loads gets a copy named by its content,
+`x.svg` → `x.3fa9c1d2.svg`, and the page asks for that one. Only `dist/` changes: in `docs/` and `site/` write plain names, as always.
+
+- It finds `src`, `poster`, `srcset` and `data-points` in tags, `<link rel="stylesheet">`, `url(…)` in styles, and in scripts and JSON
+  every whole name of an existing file in quotes, `'cities.txt'`. A name put together from pieces (`` `sphere-${n}.png` ``) keeps
+  working but stays plain: write such names whole, in a table.
+- `<a href>` and absolute addresses are not touched, and the plain files stay, so every address that others have keeps working:
+  the header kit, the icons, link previews, links on GitHub.
+- The names of the versions before stay for 14 days (`KEEP_DAYS`): the build takes these files over from the live site.
+  `fingerprints.json` on the site is the list. So a picture removed from the site stays under its fingerprinted name for up to
+  14 days. To remove it at once, set `KEEP_DAYS` to 0 for that release.
 
 ## Skins
 
@@ -257,12 +282,14 @@ Re-release an older tag: **Actions → Release to AWS S3 (krm-demo.org) → Run 
 
 ## Things to keep in mind
 
-- **Deletes are mirrored.** The S3 sync uses `--delete`: a file removed from `site/` disappears from krm-demo.org at the next release.
+- **Deletes are mirrored.** The S3 sync uses `--delete`: a file removed from `site/` disappears from krm-demo.org at the next release
+  (its copy with a fingerprint 14 days later, see ["Fresh pages"](#fresh-pages)).
 - **Use relative links** (`css/style.css`, not `/css/style.css`). The preview lives under `/krm-demo-org-site/`,
   so root-relative links work on krm-demo.org but break on the preview.
 - **Error pages:** S3 serves `error.html`; GitHub Pages only knows `404.html`, so `pages.yml` copies `error.html` to `404.html`.
-- **Caching:** the release clears CloudFront's cache, so a release is live as soon as the workflow is green. Browsers may keep
-  their own copy up to 5 minutes (`max-age=300`) — a hard refresh helps.
+- **Caching:** the release clears CloudFront's cache, so a release is live as soon as the workflow is green. Browsers ask for a page
+  every time (`max-age=0`), keep files with a fingerprint for a year and the rest (plain names) for 5 minutes. The preview
+  can't choose: GitHub Pages says 10 minutes for everything, so a page there may be that old, and then shows the notice.
 - **HTTPS everywhere:** `http://` redirects to `https://`, and `www.krm-demo.org` redirects to `krm-demo.org`.
 
 ## How it is configured (outside this repo)

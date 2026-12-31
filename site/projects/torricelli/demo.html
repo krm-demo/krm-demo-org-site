@@ -453,7 +453,12 @@ $('save').addEventListener('click',()=>{const style=getComputedStyle(document.do
 window.addEventListener('hashchange',()=>{setLang();draw()});
 new ResizeObserver(()=>refit(true)).observe(svg);
 refit(true);
+// after a reload by new-version.js the triangle stands as it stood
+const TICKS=['tP','tL','tE','tC','tN'];
+window.krmState={save:()=>({V,scale,problem,chosen,ticks:TICKS.map(on)}),
+  restore:s=>{({V,scale,problem,chosen}=s);TICKS.forEach((id,i)=>{$(id).checked=s.ticks[i]});$('pts').querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===chosen));refit(true)}};
 }
 </script>
+<script src="../../new-version.js"></script>
 </body>
 </html>

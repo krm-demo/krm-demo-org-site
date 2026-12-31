@@ -1,8 +1,8 @@
 # Are we there yet? How this site notices a new version
 
-*As of 2026-11-18. Production behaves as described here from release v0.3.0 on.*
+*As of 2026-12-31.*
 
-Both environments are plain static files. An open page learns about a new build by polling a small JSON file, so a visitor sees a new version within about a minute or two, with no backend to run. For content that changes every few minutes or hours, that is enough. Push (SSE, WebSockets) only pays off for live, dashboard-like pages.
+Both environments are plain static files. An open page learns about a new build by polling a small JSON file, with no backend to run. A reader who is looking at the page gets a notice within about a minute or two; a page left in a background tab reloads itself and waits at the same place. And a new page never shows an old picture, because every picture, script and style has a name made from its content. For content that changes every few minutes or hours, polling is enough. Push (SSE, WebSockets) only pays off for live, dashboard-like pages.
 
 ## Production and staging at a glance
 
@@ -10,16 +10,40 @@ Both environments are plain static files. An open page learns about a new build 
 | --- | --- | --- |
 | Published by | Pushing a `v*` tag → workflow `release-aws-s3.yml` | Pushing to `main` → workflow `pages.yml` |
 | How it goes live | [S3](https://aws.amazon.com/s3/){: .tech} sync, then [CloudFront](https://aws.amazon.com/cloudfront/){: .tech} invalidation of `/*`; the workflow waits until it completes | GitHub Pages deploy, about 25 s per run |
-| Caching | Pages: `max-age=300`; `build-site.json`: `max-age=10` | Fixed `max-age=600` on every file, no custom headers possible ([GitHub Support](https://backiee.wasmer.app/http_webapps_stackexchange_com/posts/119294/revisions)) |
+| Caching | Pages: the browser asks every time (`max-age=0`), CloudFront keeps them for 5 minutes; files with a [fingerprint](#names-with-a-fingerprint): a year; `build-site.json`: `max-age=10`; the rest: `max-age=300` | Fixed `max-age=600` on every file, no custom headers possible ([GitHub Support](https://backiee.wasmer.app/http_webapps_stackexchange_com/posts/119294/revisions)) |
 | Footer shows | GitHub mark, version, publish time | The same, plus `gh-pages` |
-| New-build check | `build-site.json` every 60–70 s, paused while the tab is hidden | Same |
-| Delay an open page sees | Up to ~80 s after the release finishes (poll + 10 s edge cache) | About 70 s after the deploy finishes (expected; not yet timed) |
+| New-build check | `build-site.json` every 60–70 s, in a background tab every 5–6 minutes | Same |
+| Delay an open page sees | Up to ~80 s after the release is announced (poll + 10 s edge cache); up to ~6 minutes in a background tab | Expected about the same; not yet timed |
 
 The page always asks for `build-site.json` with `cache: 'no-store'`, so the browser never answers from its own cache. On staging that should be enough, because a new deploy replaces what the GitHub Pages servers hand out; the delay there has not been timed yet. On production, CloudFront may keep a copy for 10 seconds.
 
+`build-site.json` is the last file of a release: it goes up only when CloudFront has dropped the old pages. So whoever hears of the new version and reloads gets it.
+
+## What the reader sees
+
+Every page carries the build it came from, written into it by the build itself. `new-version.js` compares that with `build-site.json`. When the site is newer than the page, it depends on whether anybody is looking.
+
+- **The page is on the screen.** Nothing moves. A small notice with a Reload link appears in the corner, and the footer says the same. Reloading under the eyes of a reader is the one thing this script never does.
+- **The page has been in a background tab for half a minute.** It reloads itself. After that the same paragraph stands at the same height of the window, even if the new version has more text above it, and the same sections are open. An interactive drawing stands as it was left: the globe with its cities, day and angle, the triangle with its corners, the chain with its posts, also when it is a part of an article.
+- **Something would be lost.** With half-typed text, a selection, or a film stopped in the middle, the page doesn't reload by itself and only shows the notice.
+
+A page reloads itself once for a new version. If it still gets the old copy from somewhere on the way, it shows the notice and doesn't try again, so it can't fall into a loop. A page that the new version no longer has stays as it is.
+
+Phones put background tabs to sleep, and then no script runs. Such a page asks as soon as the reader comes back, and shows the notice.
+
+## Names with a fingerprint
+
+A page and its pictures are separate files, and each has its own time in the browser's cache. So a fresh page could show a picture from before the release for some minutes. The cure is an old one: the name of a file says what is in it. The build turns `globe.svg` into `globe.3fa9c1d2.svg`, where the eight characters are the start of the SHA-256 of the content, and writes that name into the page. A changed picture has another name, and nobody has an old copy under it.
+
+It also makes the site faster. What never changes can be kept for a year (`max-age=31536000, immutable`), and a returning reader downloads only what is new.
+
+- **The plain names stay** beside the new ones, for links from other sites, GitHub and link previews. The sources know only the plain names; the build does the rest.
+- **The old names stay for two weeks.** A page opened before a release may still ask for the pictures further down. Each build takes over the files that the live site has and the new pages no longer use. After two weeks such a page gets the picture by its plain name.
+- **The pages themselves have no fingerprint,** because their addresses must not change. The browser asks every time whether its copy is still good, and usually gets a short "304 Not Modified". GitHub Pages allows no such rule: there a page can be up to 10 minutes old, and then the notice appears.
+
 ## The footer
 
-The footer is filled by `build-site-info.js` from `build-site.json`, which every build writes (build number, tag or branch, commit, workflow run, time, target).
+The footer is filled by `build-site-info.js` with the build of the page itself: the data of `build-site.json` (build number, tag or branch, commit, workflow run, time, target), which every build writes into its pages too.
 
 - **Version.** In production it is the release tag plus the run number of the release workflow: `v0.3.0.3`. On the preview it is the latest tag plus the run number of the preview workflow, marked as such: `v0.3.0-preview.47`. The two workflows count their runs separately, so the numbers cannot be compared. The version links to the workflow run that built it; the GitHub mark before it links to the sources (the tag, or `main`).
 - **Production:** `v0.3.0.3 · published 2026-Nov-18 (Wed) 01:20 EST, 3 minutes ago`.
@@ -31,7 +55,7 @@ The footer is filled by `build-site-info.js` from `build-site.json`, which every
 - **Place.** The footer sits after the content, or at the bottom edge of the window on a short page. It never covers the text.
 - **Links** have no underline; they change colour on hover.
 - **Skins.** The switch in the header chooses between Light, Dark, Scientific and Pulp. The choice is kept in a cookie for a year; without one, the page follows the system's light or dark setting.
-- **New build:** when a newer build appears while the page is open, the footer adds "new version published — reload", shortened to `↻` on narrow screens. A small notice with a Reload link also appears in the corner of the window, for readers who are far from the footer.
+- **New build:** when a newer build appears while the page is open, the footer adds "new version published — reload", shortened to `↻` on narrow screens.
 
 ## How it could get faster
 
@@ -39,7 +63,7 @@ Each step cuts the delay between a change and what a visitor sees. Steps 0–2 n
 
 | Step | Kind of change | Behaviour of the web page | Comfort for the user | Amount of change and cost | Typical delay | On staging (GitHub Pages) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0. Today | Poll `build-site.json` every 60–70 s | Footer adds a reload link; the visitor clicks it | Fair: nothing changes until the visitor reloads | None | ~10–80 s | Same |
+| 0. Today | Poll `build-site.json` every 60–70 s | A notice with a reload link; a background tab reloads itself | Good: a page left open is fresh when the reader comes back; on the screen it waits for a click | None | ~10–80 s, in the background up to ~6 min | Same |
 | 1. Silent content refresh | The Phase 2 generator writes a content version; the page swaps only the changed section (plain `fetch`, or htmx `hx-trigger="every 30s"`) | Updated section appears in place; scroll position kept; reload link only for code changes | Good: fresh without any action | Part of the Phase 2 generator plus a small script; CloudFront request charges, pennies at this traffic | ~15–60 s | Same; a good place to try the generator before a release |
 | 2. Faster polling | Poll every 5–10 s with ETag, so unchanged answers are empty `304`s | As step 1, quicker | Good; feels near-live for slow-moving data | Config only; requests grow with visitors × frequency | ~5–20 s | Works; GitHub Pages has a soft bandwidth limit, so keep heavy polling for production |
 | 3. Managed push signal | [AWS AppSync](https://aws.amazon.com/appsync/){: .tech} Events (or Pusher, Ably): the release publishes "changed" (from the workflow, or from the S3 upload of `build-site.json` through EventBridge); pages subscribe and refetch through CloudFront | Updates land about a second after publishing; no polling | Very good: feels live | New AWS service, auth, an [IAM](https://aws.amazon.com/iam/){: .tech} permission for the deploy role, ~50 lines of client code; pay per message and connection-minute | ~1 s | Works with a separate channel and its own credential (the AWS role trusts `v*` tags only) |
@@ -50,7 +74,7 @@ CloudFront itself never pushes; it makes steps 0–2 cheap by answering polls fr
 
 ## Who saw which version
 
-Every page also reports its version (the `version` of `build-site.json`) to the shared visits service [ai-sites-visits](https://github.com/krm-demo/ai-sites-visits){: .tech}, together with the reader's approximate city and device type. Its daily counters are kept per version, so after a release they show how many readers, and which, already see it and how many are still on an open older page. No cookie and no IP address are involved; see [Counting visits](visit-counter.md#s6).
+Every page also reports its version (the `version` of `build-site.json`) to the shared visits service [ai-sites-visits](https://github.com/krm-demo/ai-sites-visits){: .tech}, together with the reader's approximate city and device type. Its daily counters are kept per version, so after a release they show how many readers, and which, already see it and how many are still on an open older page. A page that reloads itself in the background is counted once more. No cookie and no IP address are involved; see [Counting visits](visit-counter.md#s6).
 
 ## A short history of asking again
 
@@ -73,6 +97,7 @@ Each step bought speed and paid for it with a server that must remember who is c
 ## References
 
 - R. Fielding, M. Nottingham, J. Reschke (eds.), [*HTTP Caching*, RFC 9111](https://www.rfc-editor.org/rfc/rfc9111), 2022. Freshness, validation with entity tags, and `Cache-Control`.
+- P. McManus, [*HTTP Immutable Responses*, RFC 8246](https://www.rfc-editor.org/rfc/rfc8246), 2017. `immutable`, for files that never change under their name.
 - WHATWG, [*HTML Living Standard*: Server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html).
 - I. Fette, A. Melnikov, [*The WebSocket Protocol*, RFC 6455](https://www.rfc-editor.org/rfc/rfc6455), 2011.
 - S. Loreto, P. Saint-Andre, S. Salsano, G. Wilkins, [*Known Issues and Best Practices for the Use of Long Polling and Streaming in Bidirectional HTTP*, RFC 6202](https://www.rfc-editor.org/rfc/rfc6202), 2011.

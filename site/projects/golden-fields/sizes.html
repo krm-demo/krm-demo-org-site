@@ -77,7 +77,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 </div>
 <script>
 {
-const FILES = [[96, 16774], [192, 58894], [384, 193539], [768, 569904], [1152, 1011796]];
+const FILES = [[96, 16774, 'sphere-96.png'], [192, 58894, 'sphere-192.png'], [384, 193539, 'sphere-384.png'],
+  [768, 569904, 'sphere-768.png'], [1152, 1011796, 'sphere-1152.png']];   // whole names: the build gives them fingerprints
 const T = {
   ru: { title: 'Одна картинка на разных экранах', back: '← К статье', h1: 'Одна картинка на разных экранах',
     lead: 'Шероховатая сфера из §8 нарисована пять раз, каждый раз в своём размере: 96, 192, 384, 768 и 1152 точки. Задайте ширину, которую картинка занимает на экране, и плотность экрана: 1× — обычный монитор, 2× — ноутбук с ретиной и большинство телефонов, 3× — дорогие телефоны. Рамку можно тянуть и за правый нижний угол.',
@@ -118,7 +119,7 @@ function pick(need) {
 }
 function show() {
   const c = Math.round($('rbox').getBoundingClientRect().width), need = c * dpr, f = pick(need);
-  const src = `sphere-${f[0]}.png`;
+  const src = f[2];
   if (!$('img').src.endsWith(src)) $('img').src = src;
   const k = f[0] / need, kb = Math.round(f[1] / 1024);
   const verdict = k < 0.95 ? `<span class="bad">${L.up((1 / k).toFixed(1).replace('.', L === T.ru ? ',' : '.'))}</span>`
@@ -157,7 +158,11 @@ function lang() {
 }
 addEventListener('resize', () => { fitRange(); show(); });
 fitRange(); lang(); addEventListener('hashchange', lang);
+// after a reload by new-version.js the frames keep their size
+window.krmState = { save: () => ({ width: $('rbox').style.width, dpr, fixed }),
+  restore: s => { ({ dpr, fixed } = s); if (s.width) width(parseFloat(s.width)); else show(); } };
 }
 </script>
+<script src="../../new-version.js"></script>
 </body>
 </html>
