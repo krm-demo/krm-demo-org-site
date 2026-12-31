@@ -140,7 +140,7 @@
 
   // ---------- the newer build ----------
 
-  var latest = null, timer = null;
+  var latest = null, timer = null, told = false;
 
   function remember(state) {
     last = { to: latest ? latest.built_at : '', at: Date.now(), page: location.pathname + location.search, state: state };
@@ -150,15 +150,21 @@
   // By the reader's own click: at once, and keeping what can be kept.
   window.krmReload = function () { remember(save()); location.reload(); };
 
-  // By itself: only in the background, only without a loss, and once for a build, so that a stale copy somewhere on the
-  // way can't make the page reload again and again. A page that the new version no longer has stays as it is.
+  // Would a reload bring the new page already? The servers of GitHub Pages go on giving the old one for up to 10 minutes.
+  // The question is the one a reload asks (cache: 'no-cache'), without the page itself, so nobody counts it as a visit.
+  // A page that the new version no longer has never arrives, and the old one stays as it is.
+  function arrived() {
+    return fetch(location.pathname + location.search, { method: 'HEAD', cache: 'no-cache' }).then(function (r) {
+      var written = Date.parse(r.headers.get('Last-Modified') || '');
+      return r.ok && !(written < Date.parse(latest.built_at));
+    });
+  }
+
+  // By itself: only in the background, only without a loss, and once for a build, so that a page can't reload again and again.
   function reloadQuietly() {
     if (!document.hidden || (last && last.to === latest.built_at)) return;
-    fetch(location.pathname + location.search, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
-      if (!r.ok || !document.hidden) return;
-      var state = save();
-      if (!state.busy && remember(state)) location.reload();
-    }).catch(function () { /* offline: next time */ });
+    var state = save();
+    if (!state.busy && remember(state)) location.reload();
   }
 
   var CSS = '.new-version{position:fixed;right:1rem;bottom:1rem;z-index:10;display:flex;align-items:center;gap:12px;' +
@@ -197,10 +203,12 @@
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (b) {
         if (!(b.built_at > build.built_at)) return;   // both in UTC, "2026-12-31T04:32:07Z": the later one is greater
-        var first = !latest;
         latest = b;
-        if (first) { notice(); document.dispatchEvent(new CustomEvent('krm:new-version')); }
-        reloadQuietly();
+        return arrived().then(function (yes) {
+          if (!yes) return;
+          if (!told) { told = true; notice(); document.dispatchEvent(new CustomEvent('krm:new-version')); }
+          reloadQuietly();
+        });
       })
       .catch(function () { /* offline: next time */ })
       .then(function () { next(document.hidden ? 5 * MINUTE : MINUTE); });

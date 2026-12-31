@@ -13,11 +13,13 @@ Both environments are plain static files. An open page learns about a new build 
 | Caching | Pages: the browser asks every time (`max-age=0`), CloudFront keeps them for 5 minutes; files with a [fingerprint](#names-with-a-fingerprint): a year; `build-site.json`: `max-age=10`; the rest: `max-age=300` | Fixed `max-age=600` on every file, no custom headers possible ([GitHub Support](https://backiee.wasmer.app/http_webapps_stackexchange_com/posts/119294/revisions)) |
 | Footer shows | GitHub mark, version, publish time | The same, plus `gh-pages` |
 | New-build check | `build-site.json` every 60–70 s, in a background tab every 5–6 minutes | Same |
-| Delay an open page sees | Up to ~80 s after the release is announced (poll + 10 s edge cache); up to ~6 minutes in a background tab | Expected about the same; not yet timed |
+| Delay an open page sees | Up to ~80 s after the release is announced (poll + 10 s edge cache); up to ~6 minutes in a background tab | From about a minute up to ~11 minutes: the servers may keep the old page for 10 |
 
-The page always asks for `build-site.json` with `cache: 'no-store'`, so the browser never answers from its own cache. On staging that should be enough, because a new deploy replaces what the GitHub Pages servers hand out; the delay there has not been timed yet. On production, CloudFront may keep a copy for 10 seconds.
+The page always asks for `build-site.json` with `cache: 'no-store'`, so the browser never answers from its own cache. On production, CloudFront may keep a copy for 10 seconds.
 
 `build-site.json` is the last file of a release: it goes up only when CloudFront has dropped the old pages. So whoever hears of the new version and reloads gets it.
+
+Staging has no such order: after a deploy the servers of GitHub Pages may hand out the new `build-site.json` and still the old page, for up to 10 minutes. So before a page tells the reader anything, it asks for its own headers (a `HEAD` request) and compares `Last-Modified` with the time of the new build. While the old copy is there, it waits for the next check.
 
 ## What the reader sees
 
@@ -27,7 +29,7 @@ Every page carries the build it came from, written into it by the build itself. 
 - **The page has been in a background tab for half a minute.** It reloads itself. After that the same paragraph stands at the same height of the window, even if the new version has more text above it, and the same sections are open. An interactive drawing stands as it was left: the globe with its cities, day and angle, the triangle with its corners, the chain with its posts, also when it is a part of an article.
 - **Something would be lost.** With half-typed text, a selection, or a film stopped in the middle, the page doesn't reload by itself and only shows the notice.
 
-A page reloads itself once for a new version. If it still gets the old copy from somewhere on the way, it shows the notice and doesn't try again, so it can't fall into a loop. A page that the new version no longer has stays as it is.
+A page reloads itself once for a new version. If it still gets an old copy from somewhere on the way, it shows the notice and doesn't try again, so it can't fall into a loop. A page that the new version no longer has stays as it is, without a notice.
 
 Phones put background tabs to sleep, and then no script runs. Such a page asks as soon as the reader comes back, and shows the notice.
 
@@ -39,7 +41,7 @@ It also makes the site faster. What never changes can be kept for a year (`max-a
 
 - **The plain names stay** beside the new ones, for links from other sites, GitHub and link previews. The sources know only the plain names; the build does the rest.
 - **The old names stay for two weeks.** A page opened before a release may still ask for the pictures further down. Each build takes over the files that the live site has and the new pages no longer use. After two weeks such a page gets the picture by its plain name.
-- **The pages themselves have no fingerprint,** because their addresses must not change. The browser asks every time whether its copy is still good, and usually gets a short "304 Not Modified". GitHub Pages allows no such rule: there a page can be up to 10 minutes old, and then the notice appears.
+- **The pages themselves have no fingerprint,** because their addresses must not change. The browser asks every time whether its copy is still good, and usually gets a short "304 Not Modified". GitHub Pages allows no such rule: there a page can be up to 10 minutes old, and the notice appears once the new one has arrived.
 
 ## The footer
 
@@ -63,7 +65,7 @@ Each step cuts the delay between a change and what a visitor sees. Steps 0–2 n
 
 | Step | Kind of change | Behaviour of the web page | Comfort for the user | Amount of change and cost | Typical delay | On staging (GitHub Pages) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0. Today | Poll `build-site.json` every 60–70 s | A notice with a reload link; a background tab reloads itself | Good: a page left open is fresh when the reader comes back; on the screen it waits for a click | None | ~10–80 s, in the background up to ~6 min | Same |
+| 0. Today | Poll `build-site.json` every 60–70 s | A notice with a reload link; a background tab reloads itself | Good: a page left open is fresh when the reader comes back; on the screen it waits for a click | None | ~10–80 s, in the background up to ~6 min | Same, but up to 10 min longer |
 | 1. Silent content refresh | The Phase 2 generator writes a content version; the page swaps only the changed section (plain `fetch`, or htmx `hx-trigger="every 30s"`) | Updated section appears in place; scroll position kept; reload link only for code changes | Good: fresh without any action | Part of the Phase 2 generator plus a small script; CloudFront request charges, pennies at this traffic | ~15–60 s | Same; a good place to try the generator before a release |
 | 2. Faster polling | Poll every 5–10 s with ETag, so unchanged answers are empty `304`s | As step 1, quicker | Good; feels near-live for slow-moving data | Config only; requests grow with visitors × frequency | ~5–20 s | Works; GitHub Pages has a soft bandwidth limit, so keep heavy polling for production |
 | 3. Managed push signal | [AWS AppSync](https://aws.amazon.com/appsync/){: .tech} Events (or Pusher, Ably): the release publishes "changed" (from the workflow, or from the S3 upload of `build-site.json` through EventBridge); pages subscribe and refetch through CloudFront | Updates land about a second after publishing; no polling | Very good: feels live | New AWS service, auth, an [IAM](https://aws.amazon.com/iam/){: .tech} permission for the deploy role, ~50 lines of client code; pay per message and connection-minute | ~1 s | Works with a separate channel and its own credential (the AWS role trusts `v*` tags only) |
