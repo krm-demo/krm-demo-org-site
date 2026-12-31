@@ -112,6 +112,8 @@
   }
 
   function restore(s) {
+    // Kept by the script of the version before, which may know fewer parts: those stay as after an ordinary reload.
+    s = Object.assign({ frames: {}, sections: [], panes: {}, tabs: [], unfolded: [] }, s);
     window.krmKept = s.frames;   // each frame takes its part when it loads, see below
     var before = {};
     s.sections.forEach(function (d) { before[d[0]] = d[1]; });
