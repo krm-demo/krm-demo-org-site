@@ -2,6 +2,7 @@
 //   node scripts/check-resume.js dist on|off
 // on:  the link to the resume stands beside every link to the tips page and in the tips page itself, and the resume is there,
 //      closed to search engines until docs/resume/resume.json says "live": true.
+//      The author's email stands on the resume alone, in its text and not in its head.
 // off: nothing of the resume is in the build: no page, no photo, no link, no name. A release stops here otherwise.
 const fs = require('fs'), path = require('path');
 const [dist, resume] = process.argv.slice(2);
@@ -18,6 +19,10 @@ if (resume === 'on') {
     const html = read(page);
     if (html.includes('<meta name="robots" content="noindex">') === live) bad.push(`${page}: noindex is for the time before the release`);
     for (const [, src] of html.matchAll(/<img [^>]*src="(resume\/[^"]+)"/g)) if (!files.includes(path.normalize(src))) bad.push(`${page}: no ${src}`);
+  }
+  for (const f of pages) {
+    const html = read(f), closed = /^resume\.\w+\.html$/.test(f) ? html.slice(0, html.indexOf('</head>')) : html;
+    if (/mailto:|@gmail\.com/.test(closed)) bad.push(`${f}: an email address belongs in the text of the resume only`);
   }
   for (const f of pages) {
     const html = read(f), asks = /href="[^"]*\btips\.\w+\.html|class="tip-form"/.test(html);

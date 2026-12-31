@@ -681,6 +681,9 @@ article .tip-author { margin: -1.1rem 0 2rem; font-size: 0.9rem; color: var(--in
 article .tip-author .resume-link { margin-left: 0.3em; }
 
 /* The resume (docs/resume.<lang>.md): the photo beside the first words */
+.resume .place { display: flex; flex-wrap: wrap; gap: 0.2rem 1.25rem; margin: -0.6rem 0 1rem; color: var(--ink-soft); }
+.resume .place a { white-space: nowrap; }
+.resume .place svg { width: 1em; height: 1em; margin-right: 0.4em; vertical-align: -0.1em; }
 .resume .portrait { float: right; width: 13rem; margin: 0.3rem 0 1rem 1.75rem; }
 .resume .portrait img { display: block; width: 100%; height: auto; border-radius: 10px; }
 .resume h2 { clear: both; }
@@ -693,6 +696,7 @@ html[data-skin="pulp"] .resume img, html[data-skin="scientific"] .resume img { b
 .resume article td { grid-column: 2; padding: 0; border: 0; }
 .resume article td:first-child { grid-column: 1; grid-row: 1 / span 3; font-weight: 400; color: var(--ink-soft); }
 .resume td:nth-child(2) { font-weight: 700; }
+.resume .city { font-weight: 400; color: var(--ink-soft); }
 .resume td:nth-child(3) { font-style: italic; }
 .resume td:last-child { margin-top: 0.25rem; }
 /* Phones: the photo under the name, the dates of a job above it */
