@@ -188,7 +188,8 @@ No reader should be left with an old page or an old picture after a release. Two
 [page-refresh](docs/page-refresh.md) tells how it looks to the reader.
 
 **An open page notices a new version** (`site/new-version.js`). It compares its own build with `build-site.json`, every 60–70 s,
-in a background tab every 5–6 minutes. On the screen it shows a notice with a reload link. In the background it reloads itself
+in a background tab every 5–6 minutes, and asks for the headers of its own address to see whether the new page can be had
+already (GitHub Pages gives the old one for up to 10 minutes after a deploy). On the screen it shows a notice with a reload link. In the background it reloads itself
 and puts the reader back: place in the text, open sections, state of the drawings. A new page of `site/projects/` needs:
 
 - at its end `<script src="../../new-version.js"></script>`;
@@ -293,7 +294,7 @@ Re-release an older tag: **Actions → Release to AWS S3 (krm-demo.org) → Run 
 - **Error pages:** S3 serves `error.html`; GitHub Pages only knows `404.html`, so `pages.yml` copies `error.html` to `404.html`.
 - **Caching:** the release clears CloudFront's cache, so a release is live as soon as the workflow is green. Browsers ask for a page
   every time (`max-age=0`), keep files with a fingerprint for a year and the rest (plain names) for 5 minutes. The preview
-  can't choose: GitHub Pages says 10 minutes for everything, so a page there may be that old, and then shows the notice.
+  can't choose: GitHub Pages says 10 minutes for everything, so a page there may be that old, and shows the notice when the new one can be had.
 - **HTTPS everywhere:** `http://` redirects to `https://`, and `www.krm-demo.org` redirects to `krm-demo.org`.
 
 ## How it is configured (outside this repo)
