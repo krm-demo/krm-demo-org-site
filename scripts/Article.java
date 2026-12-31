@@ -594,6 +594,12 @@ public final class Article {
     static final int BIG_FIGURE = 300 * 1024;
 
     /**
+     * An animation with more frames, x-smooth.svg beside a big x.svg, goes only to windows this wide: on a large screen
+     * the turns of x.svg are visibly stepped, and a phone doesn't have to load the heavier file.
+     */
+    static final String SMOOTH_SCREEN = "(min-width: 1200px)";
+
+    /**
      * The dark blue of names, dots and clocks in the figures drawn by core-utils. Pulp has a color of its own for them:
      * the variable --fig-label in a figure put into the page, a copy x-pulp.svg of a big one (made by build.sh).
      */
@@ -615,20 +621,33 @@ public final class Article {
                 String size = box.find() ? " width=\"" + box.group(1) + "\" height=\"" + box.group(2) + "\"" : "";
                 String rest = "\" alt=\"" + (alt.find() ? alt.group(1) : "") + "\"" + size + " loading=\"lazy\"";
                 String img = "<img src=\"" + src.group(1) + rest;
+                boolean smooth = Files.exists(DOCS.resolve(src.group(1).replace(".svg", "-smooth.svg")));
                 if (!svg.contains(LABELS)) {
-                    return Matcher.quoteReplacement("<figure>" + img + "></figure>");
+                    return Matcher.quoteReplacement("<figure>" + smooth(img + ">", smooth) + "</figure>");
                 }
                 // a hidden lazy picture is not loaded: a reader gets only the one of the skin
                 boolean dark = svg.contains(MERIDIAN);
-                return Matcher.quoteReplacement("<figure>" + img + " class=\"not-pulp" + (dark ? " not-dark" : "") + "\">"
-                    + img.replace(".svg\"", "-pulp.svg\"") + " class=\"only-pulp\">"
-                    + (dark ? img.replace(".svg\"", "-dark.svg\"") + " class=\"only-dark\">" : "") + "</figure>");
+                return Matcher.quoteReplacement("<figure>"
+                    + smooth(img + " class=\"not-pulp" + (dark ? " not-dark" : "") + "\">", smooth)
+                    + smooth(img.replace(".svg\"", "-pulp.svg\"") + " class=\"only-pulp\">", smooth)
+                    + (dark ? smooth(img.replace(".svg\"", "-dark.svg\"") + " class=\"only-dark\">", smooth) : "") + "</figure>");
             }
             svg = svg.replace(LABELS, "var(--fig-label," + LABELS + ")");
             svg = svg.replaceFirst("\\s(width|height)=\"\\d+\"", "").replaceFirst("\\s(width|height)=\"\\d+\"", "");
             String label = alt.find() && !alt.group(1).isEmpty() ? " aria-label=\"" + alt.group(1) + "\"" : "";
             return Matcher.quoteReplacement("<figure role=\"img\"" + label + ">\n" + svg + "\n</figure>");
         });
+    }
+
+    /** The picture of a big figure, with the smoother file for wide windows when there is one: x-dark.svg has x-smooth-dark.svg. */
+    static String smooth(String img, boolean smooth) {
+        if (!smooth) {
+            return img;
+        }
+        Matcher src = Pattern.compile("src=\"([^\"]+?)(-pulp|-dark)?\\.svg\"").matcher(img);
+        src.find();
+        String skin = src.group(2) == null ? "" : src.group(2);
+        return "<picture><source media=\"" + SMOOTH_SCREEN + "\" srcset=\"" + src.group(1) + "-smooth" + skin + ".svg\">" + img + "</picture>";
     }
 
     /** External links open in a new tab; links within this site (relative, or to krm-demo.org) stay in the same one. */
