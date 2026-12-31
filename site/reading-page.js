@@ -131,7 +131,8 @@
   function chosen() { try { return decodeURI(location.hash.slice(1)) || null; } catch (e) { return null; } }
   window.addEventListener('hashchange', function () {
     if (location.hash.charAt(1) !== '/') return;
-    state.page = chosen();
+    if (script.hasAttribute('data-times')) setInterval(function () { if (!document.hidden) { cache = {}; load(); } }, 60000);   // fresh numbers
+  state.page = chosen();
     load();
     $('r-page').scrollIntoView();
   });

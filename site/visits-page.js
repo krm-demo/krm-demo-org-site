@@ -6,16 +6,17 @@
 // robots-<days>.json: {networks, robots: [{name, kind, n, pages, last, checked}], tools, disguised}, from the access logs.
 // The build adds the list of the site's pages and their titles (script#v-pages-data).
 (function () {
-  var READY = 'https://visits.krm-demo.org/ready/' + location.hostname.replace(/^www\./, '') + '/';
+  var own = document.currentScript.getAttribute('data-ready');   // another page may draw numbers of its own from this folder
+  var READY = own || 'https://visits.krm-demo.org/ready/' + location.hostname.replace(/^www\./, '') + '/';
   var TEXT = {
     en: { total: 'page views', today: 'today', countries: 'countries', cities: 'cities', articles: 'pages read',
           before: '(before pages were counted)', all: 'everyone', only: 'Only', clear: 'show everyone', views: 'views',
-          counted: 'Counted {t}, once an hour.', more: '…', none: '—', visitors: 'different visitors a day, added up',
+          counted: 'Counted {t}, once an hour.', fresh: 'Counted {t}.', more: '…', none: '—', visitors: 'different visitors a day, added up',
           tools: 'Other programs', disguised: 'Posing as a browser', pagesOf: 'pages', last: 'last on',
           checked: 'A robot’s name is easy to borrow. ✓ marks those whose requests came from the network of its owner.' },
     ru: { total: 'просмотров', today: 'сегодня', countries: 'стран', cities: 'городов', articles: 'страниц прочитано',
           before: '(до учёта страниц)', all: 'все', only: 'Только', clear: 'показать всех', views: 'просмотров',
-          counted: 'Подсчитано {t}, обновляется раз в час.', more: '…', none: '—', visitors: 'разных посетителей по дням, в сумме',
+          counted: 'Подсчитано {t}, обновляется раз в час.', fresh: 'Подсчитано {t}.', more: '…', none: '—', visitors: 'разных посетителей по дням, в сумме',
           tools: 'Прочие программы', disguised: 'Под видом браузера', pagesOf: 'страниц', last: 'последний раз',
           checked: 'Именем робота легко прикрыться. Галочка ✓ стоит у тех, чьи запросы пришли из сети его владельца.' }
   };
@@ -126,7 +127,7 @@
       (d.visitors && d.visitors.since ? card(d.visitors.total, t().visitors) : '') +
       card(d.countries, t().countries) + card(d.cities, t().cities) +
       (state.page ? '' : card(list('page').filter(function (p) { return known(p[0]); }).length, t().articles));
-    $('v-counted').textContent = !data.counted ? '' : t().counted.replace('{t}',
+    $('v-counted').textContent = !data.counted ? '' : (own ? t().fresh : t().counted).replace('{t}',
       new Date(data.counted).toLocaleString(lang(), { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }));
 
     var f = $('v-filter');
@@ -185,7 +186,7 @@
 
   /** A ready file, asked for once. */
   function file(name) {
-    return cache[name] || (cache[name] = fetch(READY + name, { credentials: 'omit' })
+    return cache[name] || (cache[name] = fetch(READY + name, { credentials: own ? 'same-origin' : 'omit' })
       .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }));
   }
 
@@ -234,5 +235,6 @@
       document.querySelector('.v-controls .chip[data-days="' + s.days + '"]').click();
     }
   };
+  if (own) setInterval(function () { if (!document.hidden) { cache = {}; load(); } }, 60000);
   load();
 })();
