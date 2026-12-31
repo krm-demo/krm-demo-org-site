@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n th:inline="none">
+<head>
+    <title data-ru-text="krm-demo · где залипают">krm-demo · where readers linger</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Site icon [(-)]: site.js swaps these for the current skin (drawn by scripts/Favicons.java). -->
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-light-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-light-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-light-180x180.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#123a73">
+    <link href="kit/v1/head.css" rel="stylesheet">
+    <link href="site.css" rel="stylesheet">
+    <script src="site.js"></script>
+</head>
+<body>
+
+<!-- Header: site name on the left, skin switcher (built by site.js) on the right -->
+<header class="krm-head site-head">
+    <div class="krm-head-row">
+        <a class="krm-brand" href="./" aria-label="krm-demo"><span class="krm-br" aria-hidden="true">[(</span><span class="krm-name" aria-hidden="true">krm-demo</span><span class="krm-br" aria-hidden="true">)]</span></a>
+        <div id="lang-switch"></div>
+        <div id="skin-switch"></div>
+    </div>
+</header>
+
+<main class="wrap visits-page reading-page">
+
+    <!-- The times are drawn in the browser by reading-page.js: ready files of the visits service, counted once an hour
+         (https://github.com/krm-demo/ai-sites-visits), and reading-pages.json of the build (scripts/reading-pages.js). -->
+    <p class="v-back"><a href="visits.html" data-ru-text="← Кто и что читает">← Who reads what</a></p>
+    <h1 data-ru-text="Где залипают">Where readers linger</h1>
+    <p class="section-note" data-ru-text="Сколько времени каждый раздел был на экране и сколько нужно, чтобы его прочесть. Только общие суммы: без cookie, без IP-адресов и без сведений о том, кто читал.">How long each section was on the screen, and how long it takes to read it. Sums only: no cookies, no IP addresses, nothing about who was reading.</p>
+
+    <div class="v-controls" role="group" aria-label="Period" data-ru-label="Период">
+        <button type="button" class="chip" data-days="7" aria-pressed="false"><span data-ru-text="7 дней">7 days</span></button>
+        <button type="button" class="chip" data-days="30" aria-pressed="true"><span data-ru-text="30 дней">30 days</span></button>
+        <button type="button" class="chip" data-days="92" aria-pressed="false"><span data-ru-text="92 дня">92 days</span></button>
+        <span class="v-filter" id="r-counted"></span>
+    </div>
+
+    <p class="empty-note" id="r-empty" hidden data-ru-text="Здесь пока нет чисел: время чтения начали измерять недавно, а подсчёт идёт раз в час.">No numbers here yet: reading times are new, and they are counted once an hour.</p>
+
+    <div id="r-report" hidden>
+        <section aria-labelledby="r-linger"><h2 id="r-linger" data-ru-text="Что держит дольше всего">What holds readers most</h2>
+            <ol id="r-top" class="r-top"></ol></section>
+
+        <section aria-labelledby="r-all"><h2 id="r-all" data-ru-text="Все страницы">All pages</h2>
+            <table class="v-table r-table" id="r-pages"></table></section>
+
+        <section aria-labelledby="r-page"><h2 id="r-page" data-ru-text="Страница по разделам">One page by its sections</h2>
+            <h3 id="r-title"></h3>
+            <div class="v-cards" id="r-cards"></div>
+            <p class="section-note" id="r-older" hidden></p>
+            <p class="r-legend" id="r-legend"></p>
+            <ul class="r-sections" id="r-sections"></ul>
+            <div id="r-links" hidden><h3 data-ru-text="Куда пошли дальше">Where they went next</h3><table class="v-table r-table" id="r-links-list"></table></div></section>
+    </div>
+
+    <section aria-labelledby="r-how"><h2 id="r-how" data-ru-text="Как это измеряется">How it is measured</h2>
+        <ul>
+            <li data-ru-text="Секунда достаётся разделу, который занимает большую часть экрана, и только пока страница видна, а читатель за последние полминуты прокрутил, тронул или нажал что-нибудь.">A second goes to the section that fills most of the screen, and only while the page is visible and the reader has scrolled, touched or pressed something in the last half a minute.</li>
+            <li data-ru-text="Показано время среднего читателя (медиана): половина читала дольше, половина меньше. Забытая открытая вкладка его не меняет.">The time shown is that of the reader in the middle (the median): half of them read longer, half shorter. A tab left open does not change it.</li>
+            <li data-ru-text="Ожидаемое время: 180 слов в минуту, и ещё 10 секунд на каждый рисунок. «Залипают» значит, что средний читатель пробыл в разделе хотя бы в 1,3 раза дольше.">The expected time: 180 words a minute, and 10 seconds more for every picture. “Readers linger” means that the reader in the middle stayed at least 1.3 times as long.</li>
+            <li data-ru-text="Где читателей меньше десяти, времени не видно: по нему можно было бы угадать одного человека.">Where there are fewer than ten readers no time is shown: it could tell about one person.</li>
+            <li data-ru-html="Если браузер просит не следить за ним (&lt;a href=&quot;https://globalprivacycontrol.org/&quot;&gt;Global Privacy Control&lt;/a&gt;), ничего не измеряется.">Nothing is measured when the browser asks not to be tracked (<a href="https://globalprivacycontrol.org/">Global Privacy Control</a>).</li>
+        </ul></section>
+</main>
+
+<p class="tip-line"><a href="tips.en.html?from=reading" data-ru="tips.ru.html?from=reading" data-ru-text="Понравилось? Забашлять автору →">Liked it? Tip the author →</a></p>
+<footer class="site-foot">
+    <div class="wrap"><span id="build-info">loading build info…</span>
+        <div class="site-built"><span data-ru-text="Страницы собирает">Pages built with</span> <a href="https://github.com/krm-demo/core-utils">core-utils</a></div></div>
+</footer>
+<script src="new-version.js"></script>
+<script src="build-site-info.js"></script>
+<script src="reading-page.js" defer></script>
+<script src="https://visits.krm-demo.org/visits.js" data-version-json="build-site.json" data-root="./" async></script>
+<script src="https://visits.krm-demo.org/reading.js" data-root="./" async></script>
+<script src="site-visits.js" defer></script>
+
+</body>
+</html>

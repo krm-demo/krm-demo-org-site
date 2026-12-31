@@ -597,6 +597,34 @@ html[data-skin="dark"] .v-map .leaflet-tile { filter: invert(1) hue-rotate(180de
 .v-code { overflow-x: auto; font-size: 0.8rem; border: 1px solid var(--rule); border-radius: 6px; padding: 0.6rem; }
 .v-none { color: var(--ink-soft); }
 
+/* The report "Where readers linger" (reading.html, reading-page.js) */
+.r-top { padding-left: 1.4rem; }
+.r-top li { margin: 0.5rem 0; }
+.r-top .v-none { list-style: none; margin-left: -1.4rem; }
+.r-longer { font-style: normal; font-weight: 600; font-size: 0.875rem; color: var(--link); }
+.r-table th { text-align: right; font-weight: 400; font-size: 0.8rem; color: var(--ink-soft); padding: 0 0.4rem; }
+.r-table th.v-bar { display: table-cell; min-width: 0; }
+.r-table th:first-child { text-align: left; }
+.r-table tr { cursor: auto; }
+.r-table td { text-align: right; font-variant-numeric: tabular-nums; }
+.r-table td:first-child { text-align: left; }
+.r-table td.v-bar { width: 25%; }
+.r-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; font-size: 0.875rem; color: var(--ink-soft); }
+.r-legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.r-legend i { flex: none; }
+.r-sections { list-style: none; margin: 0; padding: 0; }
+.r-sections li { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 0.8rem; align-items: baseline; margin: 0.8rem 0; }
+.r-sections .r-track, .r-sections .r-longer { grid-column: 1 / -1; }
+.r-linger .r-name { font-weight: 700; }
+.r-told { font-size: 0.875rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.r-track { position: relative; height: 0.65rem; background: var(--surface); border-radius: 3px; }
+.r-bar { display: block; height: 0.65rem; border-radius: 0 4px 4px 0; background: color-mix(in srgb, var(--fig-a) 38%, var(--bg)); }
+.r-legend .r-bar { width: 1.4rem; }
+.r-linger .r-bar, .r-bar.r-linger { background: var(--fig-a); }
+.r-mark { display: block; width: 2px; height: 1.05rem; background: var(--ink); }
+.r-track .r-mark { position: absolute; top: -0.2rem; }
+@media (max-width: 480px) { .r-table th.v-bar, .r-table td.v-bar { display: none; } }
+
 /* Trips: a grid of photo-album covers (each opens its album) and a wide photo with its caption below */
 .album-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; margin: 1.25rem 0 1.75rem; }   /* ten days: 5 × 2 */
 @media (max-width: 720px) { .album-grid { grid-template-columns: repeat(2, 1fr); } }

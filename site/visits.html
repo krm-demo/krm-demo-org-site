@@ -41,8 +41,9 @@
         <button type="button" class="chip" data-days="92" aria-pressed="false"><span data-ru-text="92 дня">92 days</span></button>
         <span class="v-filter" id="v-filter" hidden></span>
     </div>
+    <p class="section-note"><span id="v-counted"></span> <a href="reading.html" data-ru-text="Где залипают: время чтения по разделам →">Where readers linger: reading times by section →</a></p>
 
-    <p class="empty-note" id="v-empty" hidden data-ru-text="Здесь пока нет чисел: посещения считаются только на krm-demo.org, не на превью.">No numbers here yet: visits are counted on krm-demo.org only, not on the preview.</p>
+    <p class="empty-note" id="v-empty" hidden data-ru-text="Здесь пока нет чисел: подсчёт идёт раз в час.">No numbers here yet: they are counted once an hour.</p>
 
     <div class="v-cards" id="v-cards"></div>
 
@@ -64,8 +65,16 @@
             <div><h3 data-ru-text="Языки страниц">Page languages</h3><div id="v-lang"></div></div>
             <div><h3 data-ru-text="Версии сайта">Site versions</h3><div id="v-version"></div></div></div></section>
 
+    <section aria-labelledby="v-robots" id="v-robots-part" hidden><h2 id="v-robots" data-ru-text="Роботы">Robots</h2>
+        <p class="section-note" data-ru-text="Их запросы видны в журналах сайта и в числа выше не входят. Поисковики и ИИ-помощники приводят сюда читателей, поэтому они названы по именам.">Their requests are in the logs of the site and not in the numbers above. Search engines and AI assistants bring readers here, so they are listed by name.</p>
+        <div class="v-cols"><div><h3 data-ru-text="Поисковики">Search engines</h3><div id="v-search"></div></div>
+            <div><h3 data-ru-text="ИИ-помощники">AI assistants</h3><div id="v-ai"></div></div>
+            <div><h3 data-ru-text="Превью ссылок">Link previews</h3><div id="v-preview"></div></div>
+            <div><h3 data-ru-text="Остальные">Others</h3><div id="v-other"></div></div></div>
+        <p class="section-note" id="v-checked"></p></section>
+
     <section aria-labelledby="v-api"><h2 id="v-api" data-ru-text="Те же числа из API">The same numbers from the API</h2>
-        <p class="section-note" data-ru-text="Всё на этой странице — один запрос к общему API. Его можно повторить и сохранить снимок.">Everything on this page is one request to the shared API. Repeat it, or keep a snapshot.</p>
+        <p class="section-note" data-ru-text="Всё на этой странице — один готовый файл общего API, его пересчитывают раз в час. Файл можно запросить самому или сохранить снимок.">Everything on this page is one ready file of the shared API, counted anew once an hour. Ask for it yourself, or keep a snapshot.</p>
         <pre class="v-code" id="v-request"></pre>
         <p><a id="v-download" href="#" download data-ru-text="Скачать этот снимок (JSON)">Download this snapshot (JSON)</a></p>
         <pre class="v-code" id="v-sample"></pre></section>
@@ -82,7 +91,8 @@
 <script src="build-site-info.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin defer></script>
 <script src="visits-page.js" defer></script>
-<script src="https://visits.krm-demo.org/visits.js" data-version-json="build-site.json" defer></script>
+<script src="https://visits.krm-demo.org/visits.js" data-version-json="build-site.json" data-root="./" async></script>
+<script src="https://visits.krm-demo.org/reading.js" data-root="./" async></script>
 <script src="site-visits.js" defer></script>
 
 </body>

@@ -1,6 +1,6 @@
 # Who is reading this? Counting visits without a tracker
 
-*How many people open these pages, measured where the pages are served: what the owner can see, how each article is counted, and which numbers everybody can see. The log counter runs since 2026-11-18, so its numbers start there. Since December 2026 a second, script-based counter adds where readers come from, their devices and the site version they saw ([§6](#s6)). Neither uses a cookie.*
+*How many people open these pages, measured where the pages are served: what the owner can see, how each article is counted, and which numbers everybody can see. The log counter runs since 2026-11-18, so its numbers start there. Since December 2026 a second, script-based counter adds where readers come from, their devices, the site version they saw ([§6](#s6)), and how long each section of a page stays on the screen ([§7](#s7)). Neither uses a cookie.*
 
 **The short version.** krm-demo.org is served by [Amazon CloudFront](https://aws.amazon.com/cloudfront/){: .tech}, and CloudFront counts every request whether we ask it to or not. Totals for the whole site are available today, and so is a list of the most requested pages; both need an [AWS](https://aws.amazon.com/){: .tech} login. The counter that every visitor sees comes from a small scheduled job that turns the request logs into a tiny file of totals, which the page then reads ([§5](#s5)) — the same trick this site uses to notice [a new version of itself](page-refresh.md).
 
@@ -46,9 +46,9 @@ Nothing runs in the reader's browser beyond fetching one small file, and no cook
 
 ## 4. What this kind of counting cannot tell
 
-- **People.** It counts openings, not persons. One reader on a phone and a laptop is two; a reader who comes back every day is counted every day.
+- **People.** It counts openings, not persons. How many different visitors came can be estimated without knowing them ([§6](#s6)), but one reader on a phone and a laptop is two.
 - **Robots that lie.** Search engines say who they are and are easy to leave out. Scrapers that pretend to be a browser are counted as readers.
-- **Attention.** There is no "time on page" and no "read to the end". Only a script in the page could measure that.
+- **Attention.** There is no "time on page" and no "read to the end". Only a script in the page can measure that ([§7](#s7)).
 - **The preview site.** [GitHub Pages](https://pages.github.com/){: .tech} keeps no logs for us, so only krm-demo.org is counted. That is right: the preview is for testing.
 
 A script-based counter errs the other way: it misses every reader whose browser blocks trackers. The two methods never agree, and the truth lies between them. For a site of long articles, "how many times was this opened" is the question, and the logs answer it.
@@ -78,12 +78,28 @@ The log counter answers "how many times was this page opened". A second counter 
 
 - Every page loads one script from `visits.krm-demo.org`. It sends one request per page view, with the page's language and the site version from `build-site.json` (the one in the footer).
 - That request passes through the service's own CloudFront, which adds the reader's approximate country, region, city and device type. A [Lambda](https://aws.amazon.com/lambda/){: .tech} function in Java adds one to a daily counter in [DynamoDB](https://aws.amazon.com/dynamodb/){: .tech}: per country, city, device, system, browser, language and version.
-- No cookie, no IP address. Pages of the preview site are not counted; neither are robots and automated browsers.
+- No cookie, no IP address. The preview site is counted apart from this one.
+- **Different visitors.** The address and the browser are mixed with a random number of the day into a hash, and of that hash only the position of one of 512 small counters and a run of zeros is kept. The method is called [HyperLogLog](https://en.wikipedia.org/wiki/HyperLogLog){: .tech}: it tells how many different visitors came, about 5% off, and cannot tell who. The random number is new every day, so somebody who comes on two days is two.
+- **Robots.** They rarely run scripts, so they are counted from the logs of [§5](#s5), by name: search engines, AI assistants, link previews. A name is easy to borrow, so where the owner of a robot has a network of its own, the request is checked against it. A "browser" on a rented computer is a program too, and is not counted as a reader.
 - Counting per version shows how many readers, and which, saw each release.
+- Once an hour the service adds everything up and puts the results into ready files. The footer and the [visits page](https://krm-demo.org/visits.html) read those files, so a thousand readers a minute cost it no more work than one, and the numbers are up to an hour old.
+- The page does not wait for any of this: the scripts load beside it, and when the service is silent only the numbers are missing.
 
 It complements the log counter instead of replacing it: the logs see every reader, including those who block scripts; the script sees where they come from. The service and its API are described in its [README](https://github.com/krm-demo/ai-sites-visits#readme).
 
-## 7. History: "You are visitor number 001337"
+## 7. Where readers linger
+
+A second script of the same service measures how long each section of a page is on the screen. [Where readers linger](https://krm-demo.org/reading.html) shows the result for every page.
+
+- **Whose second is it?** Once a second the script looks which section fills most of the screen and gives the second to it. The second counts only while the page is visible and the reader has scrolled, touched or pressed something in the last 30 seconds.
+- **What is sent.** One request when the page is hidden or closed: the seconds of each section. Nothing about the reader, the device or the place goes with them, and the service keeps only sums and how many readers fell into each range of times (under 3 seconds, 3 to 5, and so on up to an hour).
+- **What is shown.** The time of the reader in the middle, the median, read off those ranges. A tab left open overnight moves an average, but not a median. Below ten readers no time is shown.
+- **Long compared with what?** A long section takes long. So the build counts the words of each section and allows 180 of them a minute, plus ten seconds for every picture. "Readers linger" stands where the reader in the middle stayed at least 1.3 times as long.
+- **What it cannot tell.** Whether they stayed because it was interesting or because it was hard to follow.
+
+A browser that asks not to be tracked ([Global Privacy Control](https://globalprivacycontrol.org/){: .tech}) is not measured at all.
+
+## 8. History: "You are visitor number 001337"
 
 The first web counters were pictures. In the middle of the 1990s a page would embed an image from a counting service; each time the image was requested the service added one and drew the new number, usually as the rolling digits of a car's odometer. Everyone could see the count, and everyone could raise it by pressing reload.
 

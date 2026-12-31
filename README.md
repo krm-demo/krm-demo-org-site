@@ -92,9 +92,11 @@ How the articles link to each other: [the graph of the articles](ARTICLES.md).
   the profiles by `scripts/Home.java`); articles only in English stay English. On an article the switch opens the
   translation, or is greyed out when there is none. The footer (`build-site-info.js`) speaks both languages.
 - `scripts/install-build-deps.sh` — installs what the build needs (Node: `katex`, `highlight.js`). Run it once before a local build.
-- `site/visits.html` + `site/visits-page.js` — the visits page: one request to the shared visits API drawn as cards, a chart by day, a table by article (click one to see only its readers), a map, countries, cities, devices, systems, browsers, languages and site versions, and the request itself with a downloadable JSON snapshot.
-- `site/site-visits.js` — the footer's second line, "Site visits: N today · N last 7 days · N last 30 days · N all time", from the shared visits API ([ai-sites-visits](https://github.com/krm-demo/ai-sites-visits)); page views are sent by its `visits.js`. Empty on the preview, which is not counted.
-- The footer's last line, "Pages built with core-utils" (`.site-built` in `article.html`, `index.html`, `visits.html`), links the library whose th-tool builds the pages.
+- `site/visits.html` + `site/visits-page.js` — the visits page: cards, a chart by day, a table by article (click one to see only its readers), a map, countries, cities, devices, systems, browsers, languages and site versions, different visitors, robots by name (from the access logs), and the file behind it with a downloadable JSON snapshot.
+- `site/reading.html` + `site/reading-page.js` — "Where readers linger": how long each section of a page was on the screen, next to the time its text needs. The sections and those times are `reading-pages.json`, made from the built pages by `scripts/reading-pages.js`.
+- `site/site-visits.js` — the footer's second line, "Site visits: N today · N last 7 days · N last 30 days · N all time".
+- The numbers of these three are **ready files** of the shared visits service ([ai-sites-visits](https://github.com/krm-demo/ai-sites-visits)), counted once an hour: no reader makes the service count anything, and when it does not answer only the numbers are missing. Its scripts `visits.js` (page views) and `reading.js` (reading times) are loaded with `async`, so no page waits for them. The preview is a site of its own there: trying a page out does not raise the numbers of krm-demo.org.
+- The footer's last line, "Pages built with core-utils" (`.site-built` in `article.html`, `index.html`, `visits.html`, `reading.html`), links the library whose th-tool builds the pages.
 - `site/build-site-info.js` also shares its date wording as `window.krmTime` (`relative`, `natural`); `home.js` uses it for the
   "3 hours ago" under the category and date of each entry in Something New.
 - `site/visit-badge.js` — the "Opened this week: N" line on article pages. It reads `stats.json`, which is **not** built here:
@@ -338,6 +340,7 @@ browser ──https──▶ CloudFront E3QPJMC44SZLZV ──http──▶ S3 we
 - **On the site:** the "Opened this week" line on each article and the counts in The Collection, from
   [`stats.json`](https://krm-demo.org/stats.json) (rewritten every hour). These skip anything that calls itself a robot,
   but not robots in disguise — see the article [Who drops by while nobody's home?](docs/visitors.en.md).
+- **Visits and reading times:** [Who reads what](https://krm-demo.org/visits.html) and [Where readers linger](https://krm-demo.org/reading.html), once an hour.
 - **CloudFront reports** (AWS login; last 60 days; times in UTC; robots included):
   [CloudFront console](https://console.aws.amazon.com/cloudfront/v4/home) → *Reports & analytics* →
   **Popular objects** (top 50 files with hits, misses, errors), **Top referrers** (sites that link here),
@@ -389,12 +392,12 @@ Projects have a profile and a `link` instead of Markdown. A bad profile stops th
 - Publish dates: each article page shows, in small type under the navigation, when it first reached the preview and krm-demo.org (first commit of its files, first `v*` tag containing it; `scripts/Article.java`); The Collection shows the date of the last change and when it went live ("preview only" before the first release containing it). Both builds therefore check out the full history with tags.
 - Tips: every page (articles, home, visits) has the same quiet line just above the footer, "Liked it? Tip the author →",
   a link to the tips page `docs/tips.<lang>.md` with `?from=<page>`; the form is only on the tips page (`scripts/Article.java`:
-  `tipLink()`, `tipForm()`; `site/index.html`, `site/visits.html`). It is a
+  `tipLink()`, `tipForm()`; `site/index.html`, `site/visits.html`, `site/reading.html`). It is a
   plain form that opens PayPal in a new tab: the amount, the reader's wish as `item_name` (left empty: the suggested wish of
   the article, or the general one) and the page the reader came from as `item_number`. The PayPal account (its public
   Merchant ID, not an email), the amounts and the general wish are in `docs/tips/tips.json`.
   The link at the top of the tips page leads back to the page named by `?from=`, with that page's name on it: an article (to its tip
-  line, in the reader's language), the visits page, books.krm-demo.org (`books`) or the closed shelf (`bookshelf`). The
+  line, in the reader's language), the visits page, the reading times, books.krm-demo.org (`books`) or the closed shelf (`bookshelf`). The
   build writes the possible addresses into the page (`tipBack()`), so the URL cannot send the reader to another site;
   anything else means Home. A new site that links to the tips page needs a line in `tipBack()`.
 - `docs/categories.json` lists the category chips in order; each has `title.en`/`title.ru` and an `icon` (not used yet).

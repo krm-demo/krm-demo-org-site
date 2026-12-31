@@ -1,17 +1,24 @@
-// visits-page.js — the visits page (visits.html): one request to the shared visits API, drawn as cards, a chart by day,
+// visits-page.js — the visits page (visits.html): one ready file of the shared visits service, drawn as cards, a chart by day,
 // a table by article, a map of places and lists of devices, systems, browsers, languages and site versions.
-// API: https://github.com/krm-demo/ai-sites-visits — GET /stats?days=N answers the daily rows of the site the page comes
-// from (its Origin): {site, zone, today, days, rows: [{day, country, region, city, device, os, browser, lang, version, page, n, lat, lon}]}.
-// The build adds the list of the site's pages and their titles (script#v-pages-data), so rows can be grouped by article.
+// Service: https://github.com/krm-demo/ai-sites-visits — /ready/<site>/summary-<days>.json, counted once an hour: {site, zone,
+// today, counted, days, total, by_day: {day: n}, pages, countries, cities, page: [[path, n]], country: [[code, n]], city: [{city, region,
+// country, n, lat, lon}], device, os, browser, lang, version: [[name, n]]}. pages-<days>.json holds the same for each article: {apart: {path: …}}.
+// robots-<days>.json: {networks, robots: [{name, kind, n, pages, last, checked}], tools, disguised}, from the access logs.
+// The build adds the list of the site's pages and their titles (script#v-pages-data).
 (function () {
-  var API = 'https://visits.krm-demo.org/stats';
+  var own = document.currentScript.getAttribute('data-ready');   // another page may draw numbers of its own from this folder
+  var READY = own || 'https://visits.krm-demo.org/ready/' + location.hostname.replace(/^www\./, '') + '/';
   var TEXT = {
     en: { total: 'page views', today: 'today', countries: 'countries', cities: 'cities', articles: 'pages read',
           before: '(before pages were counted)', all: 'everyone', only: 'Only', clear: 'show everyone', views: 'views',
-          rows: 'rows', none: '—' },
+          counted: 'Counted {t}, once an hour.', fresh: 'Counted {t}.', more: '…', none: '—', visitors: 'different visitors a day, added up',
+          tools: 'Other programs', disguised: 'Posing as a browser', pagesOf: 'pages', last: 'last on',
+          checked: 'A robot’s name is easy to borrow. ✓ marks those whose requests came from the network of its owner.' },
     ru: { total: 'просмотров', today: 'сегодня', countries: 'стран', cities: 'городов', articles: 'страниц прочитано',
           before: '(до учёта страниц)', all: 'все', only: 'Только', clear: 'показать всех', views: 'просмотров',
-          rows: 'строк', none: '—' }
+          counted: 'Подсчитано {t}, обновляется раз в час.', fresh: 'Подсчитано {t}.', more: '…', none: '—', visitors: 'разных посетителей по дням, в сумме',
+          tools: 'Прочие программы', disguised: 'Под видом браузера', pagesOf: 'страниц', last: 'последний раз',
+          checked: 'Именем робота легко прикрыться. Галочка ✓ стоит у тех, чьи запросы пришли из сети его владельца.' }
   };
   var pages = {};
   try { pages = JSON.parse(document.getElementById('v-pages-data').textContent || '{}'); } catch (e) {}
@@ -31,19 +38,12 @@
              : { key: path, title: path, href: null };
   }
 
-  function group(rows, keyOf) {
-    var m = {};
-    rows.forEach(function (r) { var k = keyOf(r); m[k] = (m[k] || 0) + r.n; });
-    return Object.keys(m).map(function (k) { return { key: k, n: m[k] }; })
-      .sort(function (a, b) { return b.n - a.n || (a.key < b.key ? -1 : 1); });
-  }
-
   function bars(items, label, limit) {
     if (!items.length) return '<p class="v-none">' + t().none + '</p>';
-    var max = items[0].n;
+    var max = items[0][1];
     return '<ul class="v-bars">' + items.slice(0, limit || 12).map(function (it) {
-      return '<li><span class="v-bar-label">' + label(it.key) + '</span><span class="v-bar"><i style="width:' +
-        Math.max(2, Math.round(100 * it.n / max)) + '%"></i></span><b>' + num(it.n) + '</b></li>';
+      return '<li><span class="v-bar-label">' + label(it[0]) + '</span><span class="v-bar"><i style="width:' +
+        Math.max(2, Math.round(100 * it[1] / max)) + '%"></i></span><b>' + num(it[1]) + '</b></li>';
     }).join('') + '</ul>';
   }
 
@@ -54,9 +54,7 @@
     try { return flag(cc) + ' ' + new Intl.DisplayNames([lang()], { type: 'region' }).of(cc); } catch (e) { return cc; }
   }
 
-  function chart(rows, data) {
-    var byDay = {};
-    rows.forEach(function (r) { byDay[r.day] = (byDay[r.day] || 0) + r.n; });
+  function chart(byDay, data) {
     var days = [], end = Date.parse(data.today);
     for (var i = data.days - 1; i >= 0; i--) days.push(new Date(end - i * 86400000).toISOString().slice(0, 10));
     var max = Math.max.apply(null, days.map(function (d) { return byDay[d] || 0; }).concat([1]));
@@ -75,21 +73,13 @@
   // logarithm, so one big city does not hide the rest); a click shows the city, the country and the views.
   // Without Leaflet (its CDN blocked) the map shows the dots on a plain grid instead.
   var lmap = null, layer = null;
-  function places(rows) {
-    var cities = {};
-    rows.forEach(function (r) {
-      if (r.lat == null || r.lon == null) return;
-      var k = r.country + '|' + r.city;
-      var c = cities[k] || (cities[k] = { n: 0, lat: 0, lon: 0, city: r.city, country: r.country });
-      c.n += r.n; c.lat += r.lat * r.n; c.lon += r.lon * r.n;
-    });
-    return Object.keys(cities).map(function (k) {
-      var c = cities[k];
-      return { n: c.n, lat: c.lat / c.n, lon: c.lon / c.n, name: (c.city !== '-' ? c.city + ', ' : '') + country(c.country) };
+  function places(cities) {
+    return cities.filter(function (c) { return c.lat != null && c.lon != null; }).map(function (c) {
+      return { n: c.n, lat: c.lat, lon: c.lon, name: (c.city !== '-' ? c.city + ', ' : '') + country(c.country) };
     });
   }
-  function drawMap(rows) {
-    var pts = places(rows);
+  function drawMap(cities) {
+    var pts = places(cities);
     if (!window.L) {
       var svg = '<svg viewBox="0 0 360 180" role="img" aria-label="map">';
       for (var x = 0; x <= 360; x += 30) svg += '<line x1="' + x + '" y1="0" x2="' + x + '" y2="180" stroke="var(--fig-grid)" stroke-width="0.4"/>';
@@ -123,68 +113,90 @@
     else if (ll.length) lmap.fitBounds(ll, { padding: [40, 40], maxZoom: 7 });
   }
 
-  function render(data) {
-    if (!data || !data.today) {   // no answer (the preview is not counted): an empty period ending today
-      data = { site: location.hostname, today: new Date().toISOString().slice(0, 10), days: state.days, rows: [] };
+  function render(data, apart) {
+    if (!data || !data.today) {   // no file yet: an empty period ending today
+      data = { site: location.hostname, today: new Date().toISOString().slice(0, 10), days: state.days, total: 0 };
     }
-    var all = data.rows || [];
-    $('v-empty').hidden = all.length > 0;
-    var rows = state.page ? all.filter(function (r) { return article(r.page).key === state.page; }) : all;
-    var total = rows.reduce(function (s, r) { return s + r.n; }, 0);
-    var today = rows.filter(function (r) { return r.day === data.today; }).reduce(function (s, r) { return s + r.n; }, 0);
-    var card = function (n, label) { return '<div class="v-card"><b>' + num(n) + '</b><span>' + label + '</span></div>'; };
+    $('v-empty').hidden = data.total > 0;
+    var d = state.page && apart && apart[state.page] || data;
+    if (d === data) state.page = null;
+    var list = function (name) { return d[name] || []; };
+    var card = function (n, label) { return '<div class="v-card"><b>' + num(n || 0) + '</b><span>' + label + '</span></div>'; };
     var known = function (k) { return k && k !== '-'; };
-    $('v-cards').innerHTML = card(total, t().total) + card(today, t().today) +
-      card(group(rows, function (r) { return r.country; }).filter(function (g) { return known(g.key); }).length, t().countries) +
-      card(group(rows, function (r) { return r.city + '|' + r.country; }).filter(function (g) { return known(g.key.split('|')[0]); }).length, t().cities) +
-      card(group(rows, function (r) { return r.page; }).filter(function (g) { return known(g.key); }).length, t().articles);
+    $('v-cards').innerHTML = card(d.total, t().total) + card((d.by_day || {})[data.today], t().today) +
+      (d.visitors && d.visitors.since ? card(d.visitors.total, t().visitors) : '') +
+      card(d.countries, t().countries) + card(d.cities, t().cities) +
+      (state.page ? '' : card(list('page').filter(function (p) { return known(p[0]); }).length, t().articles));
+    $('v-counted').textContent = !data.counted ? '' : (own ? t().fresh : t().counted).replace('{t}',
+      new Date(data.counted).toLocaleString(lang(), { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }));
 
     var f = $('v-filter');
     f.hidden = !state.page;
     if (state.page) f.innerHTML = t().only + ': <b>' + esc(article(state.page).title) + '</b> · <a href="#" id="v-clear">' + t().clear + '</a>';
 
-    $('v-chart').innerHTML = chart(rows, data);
+    $('v-chart').innerHTML = chart(d.by_day || {}, data);
 
-    var byPage = group(all, function (r) { return article(r.page).key; });
-    var max = byPage.length ? byPage[0].n : 1;
-    $('v-pages').innerHTML = byPage.map(function (g) {
-      var a = article(g.key);
+    var byPage = data.page || [];
+    var max = byPage.length ? byPage[0][1] : 1;
+    $('v-pages').innerHTML = byPage.map(function (p) {
+      var a = article(p[0]);
       var name = a.href ? '<a href="' + esc(a.href) + '">' + esc(a.title) + '</a>' : esc(a.title);
-      return '<tr data-page="' + esc(g.key) + '"' + (state.page === g.key ? ' class="v-on"' : '') + '><td>' + name +
-        '</td><td class="v-bar"><i style="width:' + Math.max(2, Math.round(100 * g.n / max)) + '%"></i></td><td>' + num(g.n) + '</td></tr>';
+      return '<tr data-page="' + esc(p[0]) + '"' + (state.page === p[0] ? ' class="v-on"' : '') + '><td>' + name +
+        '</td><td class="v-bar"><i style="width:' + Math.max(2, Math.round(100 * p[1] / max)) + '%"></i></td><td>' + num(p[1]) + '</td></tr>';
     }).join('');
 
-    drawMap(rows);
-    $('v-countries').innerHTML = bars(group(rows, function (r) { return r.country; }), function (k) { return known(k) ? esc(country(k)) : '?'; });
-    $('v-cities').innerHTML = bars(group(rows, function (r) { return [r.city, r.region, r.country].join('|'); }), function (k) {
-      var p = k.split('|');
-      return known(p[0]) ? esc(p[0] + (known(p[1]) && p[1] !== p[0] ? ', ' + p[1] : '') + ' ' + flag(p[2])) : '?';
+    drawMap(list('city'));
+    $('v-countries').innerHTML = bars(list('country'), function (k) { return known(k) ? esc(country(k)) : '?'; });
+    $('v-cities').innerHTML = bars(list('city').map(function (c) { return [c, c.n]; }), function (c) {
+      return known(c.city) ? esc(c.city + (known(c.region) && c.region !== c.city ? ', ' + c.region : '') + ' ' + flag(c.country)) : '?';
     }, 15);
     ['device', 'os', 'browser', 'lang', 'version'].forEach(function (dim) {
-      $('v-' + dim).innerHTML = bars(group(rows, function (r) { return r[dim]; }), function (k) {
+      $('v-' + dim).innerHTML = bars(list(dim), function (k) {
         return known(k) ? esc(dim === 'lang' ? k.toUpperCase() : k) : '?';
       }, 8);
     });
 
-    var url = API + '?days=' + state.days;
-    $('v-request').textContent = 'GET ' + url + '\nOrigin: ' + location.origin + '\n\n' +
-      "curl -s -H 'Origin: " + location.origin + "' '" + url + "'";
-    var json = JSON.stringify(data || {}, null, 2);
+    var url = READY + (state.page ? 'pages-' : 'summary-') + state.days + '.json';
+    $('v-request').textContent = "curl -s '" + url + "'" + (state.page ? " | jq '.apart[\"" + state.page + "\"]'" : '');
     var dl = $('v-download');
     if (dl.href.indexOf('blob:') === 0) URL.revokeObjectURL(dl.href);
-    dl.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
-    dl.setAttribute('download', 'visits-' + (data && data.site || 'site') + '-' + (data && data.today || '') + '-' + state.days + 'd.json');
-    var sample = Object.assign({}, data || {}, { rows: all.slice(0, 2) });
-    $('v-sample').textContent = JSON.stringify(sample, null, 2) + (all.length > 2 ? '\n… ' + num(all.length) + ' ' + t().rows : '');
+    dl.href = URL.createObjectURL(new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' }));
+    dl.setAttribute('download', 'visits-' + data.site + '-' + data.today + '-' + state.days + 'd.json');
+    var sample = {};
+    Object.keys(d).forEach(function (k) {
+      sample[k] = Array.isArray(d[k]) ? d[k].slice(0, 1).concat(d[k].length > 1 ? [t().more] : []) : k === 'by_day' ? t().more : d[k];
+    });
+    $('v-sample').textContent = JSON.stringify(sample, null, 2);
   }
 
+  function drawRobots(data) {
+    $('v-robots-part').hidden = !data || !(data.robots.length || data.tools);
+    if (!data) return;
+    ['search', 'ai', 'preview', 'other'].forEach(function (kind) {
+      var items = data.robots.filter(function (r) { return r.kind === kind; }).map(function (r) { return [r, r.n]; });
+      if (kind === 'other') items = items.concat([[{ name: t().tools }, data.tools], [{ name: t().disguised }, data.disguised]]
+        .filter(function (i) { return i[1]; })).sort(function (a, b) { return b[1] - a[1]; });
+      $('v-' + kind).innerHTML = bars(items, function (r) {
+        return '<span title="' + esc(r.name + (r.pages ? ' · ' + num(r.pages) + ' ' + t().pagesOf + ' · ' + t().last + ' ' + r.last : '')) + '">' +
+          esc(r.name) + (r.checked >= 0.9 ? ' ✓' : '') + '</span>';
+      });
+    });
+    $('v-checked').textContent = data.networks ? t().checked : '';
+  }
+
+  /** A ready file, asked for once. */
+  function file(name) {
+    return cache[name] || (cache[name] = fetch(READY + name, { credentials: own ? 'same-origin' : 'omit' })
+      .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }));
+  }
+
+  // The numbers of single articles are a file of their own, loaded when an article is chosen.
   function load() {
-    var days = state.days;
-    var done = function (d) { cache[days] = d; if (days === state.days) render(d); };
-    if (cache[days]) return render(cache[days]);
-    fetch(API + '?days=' + days, { credentials: 'omit' })
-      .then(function (r) { return r.ok ? r.json() : { rows: [] }; })
-      .then(done, function () { done({ rows: [] }); });
+    var days = state.days, page = state.page;
+    Promise.all([file('summary-' + days + '.json'), page ? file('pages-' + days + '.json') : null]).then(function (got) {
+      if (days === state.days && page === state.page) render(got[0], got[1] && got[1].apart);
+    });
+    file('robots-' + days + '.json').then(function (robots) { if (days === state.days) drawRobots(robots); });
   }
 
   // "Back": to the page the reader came from on this site (an article), otherwise to the home page.
@@ -214,7 +226,7 @@
     }
     if (e.target.id === 'v-clear') { e.preventDefault(); state.page = null; load(); }
   });
-  document.addEventListener('krm:lang', function () { if (cache[state.days]) render(cache[state.days]); });
+  document.addEventListener('krm:lang', load);
   // after a reload by new-version.js the same days and the same article are chosen
   window.krmState = {
     save: function () { return state; },
@@ -223,5 +235,6 @@
       document.querySelector('.v-controls .chip[data-days="' + s.days + '"]').click();
     }
   };
+  if (own) setInterval(function () { if (!document.hidden) { cache = {}; load(); } }, 60000);
   load();
 })();
