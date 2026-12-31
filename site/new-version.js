@@ -13,11 +13,18 @@
 //   window.krmState = { save: function () { return {…} or null when it can't be kept }, restore: function (saved) {…},
 //                       ready: a promise, when the page can't be restored at once };
 // Other scripts read window.krmBuild (the build of this page), call window.krmReload() and hear "krm:new-version".
+//
+// The pages of other krm-demo projects load the same script from the kit (site/kit/v1/README.md, "Fresh pages") and name
+// the build-site.json of their own project, relative to the page:
+//   <script src="https://krm-demo.org/kit/v1/new-version.js" data-check="build-site.json" data-build='{"built_at":"…"}'></script>
+// Behind a sign-in nobody is sent anywhere: a check that is led away to the sign-in is no news, and the page never reloads
+// by itself then. The reader learns that the sign-in has ended.
 (function () {
   var MINUTE = 60 * 1000, KEY = 'krm-reload';
   var me = document.currentScript, build = null;
   try { build = JSON.parse(me.getAttribute('data-build')); } catch (e) { /* served without a build */ }
   window.krmBuild = build;
+  var VERSION = me.hasAttribute('data-check') ? new URL(me.getAttribute('data-check'), location.href) : new URL('build-site.json', me.src);
 
   // ---------- keeping the reader's place ----------
 
@@ -41,6 +48,11 @@
   // The blocks that scroll with the page: the contents beside an article stay in the window.
   function blocks() {
     return named('h1, h2, h3, p, li, tr, pre, figure, summary, iframe', text).filter(function (b) { return !b.node.closest('nav, header, .toc'); });
+  }
+
+  // Parts of the page with a scroll of their own: the contents beside an article, the panes of a report or of JavaDoc.
+  function panes() {
+    return named('body *', function (n) { return (n.id || '') + '.' + (n.getAttribute('class') || ''); });
   }
 
   // What stands at the top edge of the window, and how far from it.
@@ -82,6 +94,8 @@
     s.busy = s.busy || !!String(window.getSelection() || '') ||
       all('video[controls]').some(function (v) { return v.currentTime > 0 && !v.ended; });
     s.place = place();
+    s.panes = {};
+    panes().forEach(function (b) { if (b.node.scrollTop || b.node.scrollLeft) s.panes[b.name] = [b.node.scrollLeft, b.node.scrollTop]; });
     s.sections = sections().map(function (d) { return [d.name, d.node.open]; });
     s.tabs = all('.anim-set').map(function (set) { return all('[role="tab"]', set).findIndex(function (t) { return t.getAttribute('aria-selected') === 'true'; }); });
     s.unfolded = all('[aria-expanded="true"][id]').map(function (n) { return n.id; });
@@ -107,6 +121,8 @@
       var n = document.getElementById(id);
       if (n && n.getAttribute('aria-expanded') === 'false') n.click();
     });
+    function scroll() { panes().forEach(function (b) { if (b.name in s.panes) b.node.scrollTo({ left: s.panes[b.name][0], top: s.panes[b.name][1], behavior: 'instant' }); }); }
+    if (Object.keys(s.panes).length) { scroll(); window.addEventListener('load', scroll); }
     if (s.place) hold(s.place);
     var own = window.krmState;
     if (own && s.own) Promise.resolve(own.ready).then(function () { own.restore(s.own); }).catch(function () { /* as after an ordinary reload */ });
@@ -154,10 +170,18 @@
   // The question is the one a reload asks (cache: 'no-cache'), without the page itself, so nobody counts it as a visit.
   // A page that the new version no longer has never arrives, and the old one stays as it is.
   function arrived() {
-    return fetch(location.pathname + location.search, { method: 'HEAD', cache: 'no-cache' }).then(function (r) {
+    return fetch(location.pathname + location.search, { method: 'HEAD', cache: 'no-cache', redirect: 'manual' }).then(function (r) {
       var written = Date.parse(r.headers.get('Last-Modified') || '');
       return r.ok && !(written < Date.parse(latest.built_at));
     });
+  }
+
+  // The question was led away: the page is behind a sign-in, and that has ended. Said once, to a reader who is there.
+  var ended = false;
+  function signInEnded() {
+    if (ended || document.hidden) return;
+    ended = true;
+    notice('Your sign-in has ended, this page may be out of date', 'Вход закончился, страница могла устареть');
   }
 
   // By itself: only in the background, only without a loss, and once for a build, so that a page can't reload again and again.
@@ -174,7 +198,8 @@
     '.new-version button{opacity:.7;padding:0 4px}.new-version button:hover{opacity:1}' +
     '.new-version :focus-visible{outline:2px solid currentColor;outline-offset:2px}@media print{.new-version{display:none}}';
 
-  function notice() {
+  var shown = null;
+  function notice(en, inRussian) {
     var ru = (document.documentElement.lang || '').indexOf('ru') === 0;
     var box = document.createElement('div'), style = document.createElement('style');
     var reload = document.createElement('a'), close = document.createElement('button');
@@ -188,8 +213,9 @@
     close.textContent = '×';
     close.title = ru ? 'Скрыть' : 'Dismiss';
     close.addEventListener('click', function () { box.remove(); });
-    box.append(style, ru ? 'Опубликована новая версия' : 'New version published', reload, close);
-    document.body.appendChild(box);
+    box.append(style, ru ? inRussian : en, reload, close);
+    if (shown) shown.remove();
+    document.body.appendChild(shown = box);
   }
 
   function next(ms) {   // a little at random, so that open pages don't all ask at the same moment
@@ -199,14 +225,14 @@
 
   function look() {
     clearTimeout(timer);
-    fetch(new URL('build-site.json', me.src), { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    fetch(VERSION, { cache: 'no-store', redirect: 'manual' })
+      .then(function (r) { if (r.type === 'opaqueredirect') signInEnded(); if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (b) {
         if (!(b.built_at > build.built_at)) return;   // both in UTC, "2026-12-31T04:32:07Z": the later one is greater
         latest = b;
         return arrived().then(function (yes) {
           if (!yes) return;
-          if (!told) { told = true; notice(); document.dispatchEvent(new CustomEvent('krm:new-version')); }
+          if (!told) { told = true; notice('New version published', 'Опубликована новая версия'); document.dispatchEvent(new CustomEvent('krm:new-version')); }
           reloadQuietly();
         });
       })

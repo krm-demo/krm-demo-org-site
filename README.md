@@ -197,6 +197,10 @@ and puts the reader back: place in the text, open sections, state of the drawing
   `save()` returns everything as plain data, or `null` when it can't be kept (a half-typed text), and then the page only shows the
   notice. Without `krmState` a page with changed fields only shows the notice, and other changes would be lost: so say what to keep.
 
+The pages of other krm-demo projects, also those behind a sign-in, use the same script: the build puts a copy into the kit,
+`https://krm-demo.org/kit/v1/new-version.js`, and [the kit's README](site/kit/v1/README.md#fresh-pages) says how to switch it on.
+So a change of `site/new-version.js` reaches them with the next release.
+
 **Fingerprinted names** (`scripts/fingerprint.js`, the last step of the build). What a page loads gets a copy named by its content,
 `x.svg` → `x.3fa9c1d2.svg`, and the page asks for that one. Only `dist/` changes: in `docs/` and `site/` write plain names, as always.
 
