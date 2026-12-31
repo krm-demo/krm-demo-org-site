@@ -536,6 +536,8 @@ article .wide-only { display: none; }
 article iframe.demo { display: block; width: 100%; height: 860px; margin: 1rem 0; border: 1px solid var(--rule); border-radius: 8px; background: transparent; }
 /* A turning drawing (site/projects/torricelli/steiner3d.html?embed): square, on every width. */
 article iframe.demo-3d { height: auto; aspect-ratio: 1 / 1; max-width: 620px; margin: 1rem auto; border: 0; }
+/* The hanging chain (site/projects/hanging-chain/demo.html): it sets its own height once it is drawn. */
+article iframe.demo-chain { height: 1100px; border: 0; border-radius: 0; }
 @media (min-width: 1100px) { article .wide-only { display: block; } article .narrow-only { display: none; } }
 article video.anim { display: block; cursor: pointer; width: 100%; max-width: 720px; height: auto; margin: 1rem auto 0.5rem; border-radius: 8px; }
 article video.anim-dark, html[data-skin="dark"] article video.anim-light { display: none; }
@@ -559,6 +561,7 @@ html[data-skin="dark"] article video.anim-dark { display: block; }
 .g-short { color: var(--fig-b); } .g-medium { color: var(--fig-c, #0a8f6a); } .g-long { color: var(--fig-a); }
 article figure svg { display: block; width: 100%; height: auto; max-width: 40rem; margin: 0 auto; font-family: var(--font-body); }
 article figure img { display: block; width: 100%; height: auto; max-width: 40rem; margin: 0 auto; }
+article figure a img { border-radius: 8px; }   /* a photo that links to its source */
 /* A big figure of core-utils has a copy for Pulp, with labels in its ink, and a globe one for dark (scripts/build.sh). */
 article figure img.only-pulp, html[data-skin="pulp"] article figure img.not-pulp,
 article figure img.only-dark, html[data-skin="dark"] article figure img.not-dark { display: none; }

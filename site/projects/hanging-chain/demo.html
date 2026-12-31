@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Висящая цепь — интерактивная картинка</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-light-32x32.png">
+<link rel="stylesheet" href="../../kit/v1/head.css">
+<script src="../../kit/v1/head.js"></script>
+<style>
+/* Interactive drawing for docs/hanging-chain.*.md. The address may name the language and the scene: #ru, #en, #ru-river,
+   #en-stays (default: the cookie "lang", then the browser). Everything is drawn here, in plain SVG. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfcfe,#14181f);--panel:light-dark(#eff3f8,#1e242e);--ink:light-dark(#18212c,#dfe5ee);--mute:light-dark(#5a6777,#97a3b6);--rule:light-dark(#d6dde7,#303a49);--a:light-dark(#1456b8,#8fc1ff);--b:light-dark(#c2410c,#ffb27a);
+--sky1:light-dark(#a9d3f2,#0b1424);--sky2:light-dark(#fdf1dc,#2b3d5c);--sun:light-dark(#fff6d8,#eef2f8);--m1:light-dark(#b9cfe0,#2a3b57);--m2:light-dark(#94b3c8,#22324b);--m3:light-dark(#6f97a8,#1b2a3f);--rock1:light-dark(#a58a72,#3c4250);--rock2:light-dark(#866c58,#2e3440);--rock3:light-dark(#6a5445,#232833);--grass:light-dark(#6f9a4c,#35503f);--tree:light-dark(#3f6b4a,#1d3a30);--water1:light-dark(#8cc3dc,#2a4766);--water2:light-dark(#3f86ad,#13263c);--snow:light-dark(#ffffff,#a9bcd6);--post:light-dark(#4d3a2c,#c9b39c);--steel:light-dark(#4a5666,#aab6c8);--halo:light-dark(#ffffff,#0e131b);
+--font:"Avenir Next","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--math:"KaTeX_Math","Latin Modern Math","STIX Two Text","Times New Roman",serif}
+:root[data-skin=light]{color-scheme:light}
+:root[data-skin=dark]{color-scheme:dark}
+:root[data-skin=scientific]{color-scheme:light;--bg:#fff;--panel:#f5f5f2;--ink:#111;--mute:#555;--rule:#b9b9b9;--a:#1f4e7a;--b:#7a1f2b;--sky1:#f2f2ee;--sky2:#fff;--sun:#fff;--m1:#e4e4df;--m2:#d3d3cd;--m3:#bdbdb6;--rock1:#a9a9a2;--rock2:#8b8b84;--rock3:#6f6f69;--grass:#7d7d75;--tree:#5c5c56;--water1:#dfe6ea;--water2:#b4c2ca;--snow:#fff;--post:#222;--steel:#333;--halo:#fff;--font:"Latin Modern Roman","CMU Serif","STIX Two Text",Cambria,"PT Serif","Times New Roman",serif}
+:root[data-skin=pulp]{color-scheme:light;--bg:#f1e7cf;--panel:#e7dab8;--ink:#1c1814;--mute:#5c5140;--rule:#c3b48c;--a:#1f4e7a;--b:#c62a1d;--sky1:#e9b44c;--sky2:#f6dfa6;--sun:#f7efd2;--m1:#d79a55;--m2:#b9743f;--m3:#8f5a3a;--rock1:#7a4a33;--rock2:#5c3626;--rock3:#40261c;--grass:#5d6b34;--tree:#37492c;--water1:#6fa3a0;--water2:#2f6470;--snow:#f7efd2;--post:#1c1814;--steel:#1c1814;--halo:#f6dfa6;--font:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);overflow-x:clip}
+a{color:var(--a)}
+.in-frame .krm-head{display:none}
+.stage{max-width:1500px;margin:0 auto;padding:14px max(2vw,14px) 28px;display:grid;gap:14px 24px;grid-template-columns:minmax(0,1fr) minmax(300px,24vw);align-items:start}
+.in-frame .stage{padding:2px 0}
+.scenes{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.fig{position:relative;border-radius:12px;overflow:hidden;background:var(--panel);height:min(calc(100vh - 150px),62vw);min-height:340px}
+.in-frame .fig{height:auto;aspect-ratio:16/10}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.fig text{user-select:none;-webkit-user-select:none;font-family:var(--font);font-variant-numeric:tabular-nums}
+.knob{cursor:grab;touch-action:none;outline:none}
+.knob:focus-visible .ring{stroke-width:5}
+.knob .wave{transform-box:fill-box;transform-origin:center;opacity:0}
+.fresh .knob .wave{animation:wave 2s ease-out 5}
+@keyframes wave{from{opacity:.8;transform:scale(.5)}to{opacity:0;transform:scale(1.25)}}
+.drift{animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-5px)}to{transform:translateX(5px)}}
+@media(prefers-reduced-motion:reduce){.drift,.fresh .knob .wave{animation:none}}
+.side{display:flex;flex-direction:column;gap:12px}
+.kind{font-size:19px;font-weight:600;line-height:1.3;margin:0}
+.note{font-size:15px;line-height:1.45;color:var(--mute);margin:3px 0 0;min-height:4.4em}
+.btn{font:inherit;font-size:15px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:9px;min-height:40px;padding:0 12px;cursor:pointer}
+.btn:hover{border-color:var(--a)}
+.btn[aria-pressed=true]{border-color:var(--a);box-shadow:inset 0 0 0 1px var(--a);font-weight:600}
+.btn:focus-visible,input:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.slide{display:block;font-size:15px}
+.slide[hidden]{display:none}
+.slide b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.slide input{display:block;width:100%;height:34px;margin:0;accent-color:var(--b);cursor:pointer;touch-action:pan-y}
+.toggles{display:flex;flex-direction:column}
+.toggles label{display:flex;align-items:center;gap:10px;min-height:36px;cursor:pointer;font-size:15px;line-height:1.3}
+.toggles label[hidden]{display:none}
+.toggles input{width:19px;height:19px;accent-color:var(--a);flex:none;margin:0}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.num b{display:block;font-size:21px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num span{display:block;font-size:13px;line-height:1.3;color:var(--mute)}
+.num.main b{color:var(--b)}.num.push b{color:var(--a)}
+i.m{font-family:var(--math);font-style:italic;font-size:1.1em}
+.small{font-size:13px;line-height:1.4;color:var(--mute);margin:0}
+.presets{display:flex;flex-wrap:wrap;gap:6px}.presets:empty{display:none}
+@media(max-width:820px){
+  .stage{grid-template-columns:minmax(0,1fr);gap:12px}
+  .fig,.in-frame .fig{height:auto;min-height:0;aspect-ratio:1/1}
+  .note{min-height:0}
+  .btn{min-height:42px}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:560px) and (max-width:820px){.fig,.in-frame .fig{aspect-ratio:4/3}.nums{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="krm-head"><div class="krm-head-row"><span class="krm-brand"><a class="krm-br" href="https://krm-demo.org/" aria-label="krm-demo.org">[(</a><a class="krm-name" href="../../">krm-demo</a><span class="krm-sep" aria-hidden="true">/</span><a class="krm-page" href="./demo.html" data-t="title">Висящая цепь</a><a class="krm-br" href="https://krm-demo.org/" aria-hidden="true" tabindex="-1">)]</a></span><a class="krm-aside" id="back" href="../../hanging-chain.ru.html" data-t="back">← К статье</a></div></header>
+<div class="stage">
+  <div class="scenes" id="scenes" role="group"></div>
+  <div class="fig fresh" id="fig"><svg id="cv" role="group"><defs id="defs"></defs><g id="far"></g><g id="near"></g><g id="cabins"></g><g id="marks"></g><g id="knobs"></g></svg></div>
+  <div class="side">
+    <div><p class="kind" id="kind"></p><p class="note" id="note" aria-live="polite"></p></div>
+    <label class="slide"><span id="slideName"></span> <b id="slideValue"></b><input id="len" type="range" min="0" max="1000" value="500"></label>
+    <label class="slide" id="linkRow"><span data-t="links"></span> <b id="linkValue"></b><input id="links" type="range" min="3" max="41" value="9"></label>
+    <div class="presets" id="presets"></div>
+    <div class="nums" id="nums"></div>
+    <div class="toggles">
+      <label><input type="checkbox" id="tForce"><span data-t="tForce"></span></label>
+      <label><input type="checkbox" id="tOther"><span id="otherName"></span></label>
+      <label id="harpRow"><input type="checkbox" id="tHarp"><span data-t="tHarp"></span></label>
+    </div>
+    <p class="small" id="small"></p>
+  </div>
+</div>
+<script>
+const LANGS={
+ ru:{title:'Висящая цепь',back:'← К статье',choose:'Декорация',
+   scenes:{gorge:'Пропасть',river:'Река',ropeway:'Канатная дорога',bridge:'Подвесной мост',stays:'Вантовый мост'},
+   kinds:{gorge:'Цепь над пропастью',river:'Верёвка через реку',ropeway:'Канатная дорога',bridge:'Подвесной мост',stays:'Вантовый мост'},
+   what:{gorge:['цепи','цепь'],river:['верёвки','верёвка'],ropeway:['троса','трос']},
+   len:w=>`Длина ${w}:`,links:'Звеньев:',endless:'бесконечно много',tower:'Высота башен над дорогой:',tForce:'Силы',para:'Парабола с тем же провисом',cat:'Цепная линия с тем же провисом',tHarp:'Ванты параллельно, «арфой»',
+   presets:[['level','Вровень'],['steps','Разные уровни'],['tight','Туго'],['loose','Свободно']],
+   m:'м',cm:'см',num:s=>s.replace('.',','),weight:v=>`вес ${v}`,
+   n:{d:'расстояние между опорами <i class="m">d</i>',v:'разница уровней <i class="m">v</i>',f:'провис',a:w=>`<i class="m">a</i>: натяжение внизу, вес стольких метров ${w}`,l:'натяжение слева, вес стольких метров',r:'натяжение справа, вес стольких метров',
+      span:'пролёт <i class="m">d</i>',h:'башни над дорогой',H:'<i class="m">F</i>: тянет трос, вес стольких метров дороги',N:'<i class="m">N</i>: сжимает дорогу у башни, вес стольких метров дороги',top:'натяжение троса у башни',stay:'самая длинная ванта'},
+   st:{taut:(e,f)=>`Длина всего на ${e} больше прямой, а провис уже ${f}. Совсем прямой её не сделает никакая сила.`,
+       out:'Нижней точки между опорами нет: она осталась бы за нижней опорой, а здесь только подъём.',
+       far:g=>`Провис большой, и парабола заметно отходит: до ${g}.`,
+       mid:w=>`Тяните опоры за кружки. Сильнее всего натянут верхний конец, слабее всего нижняя точка.`,
+       links:(n,g)=>`${n} прямых звеньев отходят от плавной цепной линии самое большее на ${g}. Добавляйте звенья: чем их больше, тем ближе.`,
+       bridge:'Трос тянет массивы на берегах, поэтому они такие тяжёлые. Дорога просто висит.',
+       stays:'Массивы не нужны: ванты прижимают дорогу к башням. Полоса под дорогой показывает, где она сжата сильнее.',
+       harp:'У «арфы» все ванты наклонены одинаково, и дорога у башни сжата вдвое сильнее, чем у «веера».'},
+   small:{chain:'Натяжение измерено в метрах: 20 м значит «столько весят 20 метров этой же цепи».',ropeway:'Кабинки считаем невесомыми: у настоящей дороги их вес добавляет тросу изломы.',bridge:'Вес троса здесь не учтён. Середина троса касается дороги, поэтому провис равен высоте башен.'},
+   knobL:'Левая опора',knobR:'Правая опора',knobs:(x,y)=>`${x} от края, уровень ${y}`},
+ en:{title:'The hanging chain',back:'← Back to the article',choose:'Scenery',
+   scenes:{gorge:'Gorge',river:'River',ropeway:'Cable car',bridge:'Suspension bridge',stays:'Cable-stayed bridge'},
+   kinds:{gorge:'A chain over a gorge',river:'A rope across a river',ropeway:'A cable car',bridge:'A suspension bridge',stays:'A cable-stayed bridge'},
+   what:{gorge:['chain','chain'],river:['rope','rope'],ropeway:['cable','cable']},
+   len:w=>`Length of the ${w}:`,links:'Links:',endless:'infinitely many',tower:'Towers above the deck:',tForce:'Forces',para:'Parabola with the same sag',cat:'Catenary with the same sag',tHarp:'Parallel stays, a “harp”',
+   presets:[['level','Level'],['steps','Different levels'],['tight','Tight'],['loose','Loose']],
+   m:'m',cm:'cm',num:s=>s,weight:v=>`weight of ${v}`,
+   n:{d:'distance between the posts <i class="m">d</i>',v:'difference of levels <i class="m">v</i>',f:'sag',a:w=>`<i class="m">a</i>: tension at the bottom, the weight of so many metres of ${w}`,l:'tension on the left, the weight of so many metres',r:'tension on the right, the weight of so many metres',
+      span:'span <i class="m">d</i>',h:'towers above the deck',H:'<i class="m">F</i>: pulls the cable, the weight of so many metres of deck',N:'<i class="m">N</i>: squeezes the deck at the tower, the weight of so many metres of deck',top:'tension of the cable at the tower',stay:'the longest stay'},
+   st:{taut:(e,f)=>`Only ${e} longer than the straight line, and the sag is already ${f}. No force makes it quite straight.`,
+       out:'There is no lowest point between the posts: it would lie beyond the lower one, here it only climbs.',
+       far:g=>`The sag is large, and the parabola is clearly off: up to ${g}.`,
+       mid:()=>'Drag the posts by the circles. The upper end is pulled hardest, the lowest point least.',
+       links:(n,g)=>`${n} straight links leave the smooth catenary by ${g} at most. Add links: the more of them, the closer.`,
+       bridge:'The cable pulls the blocks on the banks, that is why they are so heavy. The deck just hangs.',
+       stays:'No blocks are needed: the stays press the deck against the towers. The band under the deck shows where it is squeezed harder.',
+       harp:'In a “harp” all the stays have one slope, and the deck at the tower is squeezed twice as hard as in a “fan”.'},
+   small:{chain:'Tension is measured in metres: 20 m means “the weight of 20 metres of the same chain”.',ropeway:'The cabins count as weightless: on a real line their weight adds kinks to the cable.',bridge:'The weight of the cable is left out. The middle of the cable touches the deck, so the sag is the height of the towers.'},
+   knobL:'Left post',knobR:'Right post',knobs:(x,y)=>`${x} from the edge, level ${y}`}};
+const $=id=>document.getElementById(id);
+if(window!==window.parent)document.documentElement.classList.add('in-frame');
+let T=LANGS.ru;
+</script>
+<script>
+{
+// ---- the mathematics: lengths in units of the drawing (its width is 100), heights go up ----
+/** The catenary of length L between (xa, ha) and (xb, hb): y = a·cosh((x − x0)/a) + c. */
+function hang(xa,ha,xb,hb,L){
+  const d=xb-xa,v=hb-ha,r=Math.sqrt(L*L-v*v)/d;let u=r<3?Math.sqrt(6*(r-1)):Math.log(2*r)+Math.log(Math.log(2*r));
+  for(let i=0;i<40;i++){const s=Math.sinh(u)/u-r,k=(u*Math.cosh(u)-Math.sinh(u))/(u*u),n=Math.max(u-s/k,u/4);if(Math.abs(n-u)<1e-13*u)break;u=n}
+  const a=d/2/u,x0=(xa+xb)/2-a*Math.atanh(v/L),c=ha-a*Math.cosh((xa-x0)/a);
+  return {a,x0,c,L,d,v,xa,xb,ha,hb,y:x=>a*Math.cosh((x-x0)/a)+c,pull:x=>a*Math.cosh((x-x0)/a),slope:x=>Math.sinh((x-x0)/a),
+    low:x0<=xa?ha:x0>=xb?hb:a+c,s:x=>a*Math.sinh((x-x0)/a),at:s=>x0+a*Math.asinh(s/a)};
+}
+const chord=(xa,ha,xb,hb)=>Math.hypot(xb-xa,hb-ha),TAUT=1.0005;
+/** The longest chain that does not touch the bottom. */
+function longest(xa,ha,xb,hb,bottom){let lo=chord(xa,ha,xb,hb)*TAUT,hi=lo*9;for(let i=0;i<50;i++){const m=(lo+hi)/2;hang(xa,ha,xb,hb,m).low>bottom?lo=m:hi=m}return lo}
+
+/** The same chain of n straight links joined by hinges: the slope grows by one and the same step l/a from link to link. */
+function linked(c,n){
+  const l=c.L/n,at=(a,t)=>{let x=0,y=0;for(let i=0;i<n;i++){const q=(i-(n-1)/2)*l/a+t,w=l/Math.hypot(1,q);x+=w;y+=w*q}return [x-c.d,y-c.v]};
+  let g=Math.log(c.a),t=(c.s(c.xa)+c.s(c.xb))/2/c.a,r=at(c.a,t);   // Newton's method for ln a and t, a step is halved until it helps
+  for(let i=0;i<80&&Math.hypot(...r)>1e-10*c.L;i++){
+    const e=1e-6,A=at(Math.exp(g+e),t),B=at(Math.exp(g),t+e),[m,q]=A.map((v,k)=>(v-r[k])/e),[u,w]=B.map((v,k)=>(v-r[k])/e),D=m*w-u*q||1e-12,dg=(r[0]*w-u*r[1])/D,dt=(m*r[1]-q*r[0])/D;
+    let k=Math.min(1,1/Math.abs(dg||1e-9)),next;do{next=at(Math.exp(g-k*dg),t-k*dt);k/=2}while(Math.hypot(...next)>=Math.hypot(...r)&&k>1e-6);g-=2*k*dg;t-=2*k*dt;r=next}
+  const a=Math.exp(g);
+  const p=[[c.xa,c.ha]];for(let i=0;i<n;i++){const q=(i-(n-1)/2)*l/a+t,w=l/Math.hypot(1,q);p.push([p[i][0]+w,p[i][1]+w*q])}
+  const pull=s=>a*Math.hypot(1,t+s*c.L/2/a),y=x=>{const i=Math.max(1,p.findIndex(q=>q[0]>=x-1e-9)),[u,v]=[p[i-1],p[i]];return u[1]+(v[1]-u[1])*(x-u[0])/(v[0]-u[0])};
+  let gap=0;for(let i=1;i<300;i++){const x=c.xa+c.d*i/300;gap=Math.max(gap,Math.abs(y(x)-c.y(x)))}
+  return {a,p,l,y,gap,left:pull(-1),right:pull(1)};
+}
+
+// ---- the scenes; k is how many metres one unit is, heights are counted from the usual level of the banks ----
+const S={
+  gorge:{k:.5,post:6.5,A:[22,0],B:[78,0],L:74,n:9},
+  river:{k:1,post:5,A:[16,0],B:[84,4],L:73},
+  ropeway:{k:10,post:9,A:[15,-7],B:[85,9],L:75},
+  bridge:{k:20,x:22,h:13},
+  stays:{k:20,x:22,h:13}};
+const isBridge=()=>scene==='bridge'||scene==='stays';
+let scene='gorge',W=640,H=400,U=6.4,drag=null,wish=null,phase=0;
+const svg=$('cv'),f1=x=>+x.toFixed(1);
+/** Units of height on the picture, the usual level of the banks and the bottom, from the top edge. */
+let tall=62,level=20,floor=55;
+const X=x=>f1(x*U),Y=h=>f1((level-h)*U);
+const LIMIT={up:11,down:12};
+
+// ---- small helpers for the scenery ----
+const rnd=(i,k=1)=>{const s=Math.sin(i*127.1+k*311.7)*43758.5453;return s-Math.floor(s)};
+const P=pts=>pts.map(p=>f1(p[0]*U)+' '+f1(p[1]*U)).join('L');
+const shape=(pts,fill,more='')=>`<path d="M${P(pts)}Z" fill="${fill}" ${more}/>`;
+const stroke=(pts,color,w,more='')=>`<path d="M${P(pts)}" fill="none" stroke="${color}" stroke-width="${f1(w)}" stroke-linecap="round" stroke-linejoin="round" ${more}/>`;
+const ridge=(y,amp,seed,step=2)=>{const p=[];for(let x=-2;x<=102;x+=step)p.push([x,y-amp*(.5*Math.sin(x*.09+seed)+.32*Math.sin(x*.21+seed*2.3)+.18*Math.sin(x*.47+seed*4.1))-amp*.16*(rnd(x,seed)-.5)]);return p};
+const hill=(y,amp,seed,fill,more)=>shape([...ridge(y,amp,seed),[102,tall+2],[-2,tall+2]],fill,more);
+const spruce=(x,y,s,fill='var(--tree)')=>shape([[x,y-s],[x+.17*s,y-.66*s],[x+.1*s,y-.66*s],[x+.27*s,y-.33*s],[x+.15*s,y-.33*s],[x+.34*s,y],[x-.34*s,y],[x-.15*s,y-.33*s],[x-.27*s,y-.33*s],[x-.1*s,y-.66*s],[x-.17*s,y-.66*s]],fill);
+/** Sharp peaks with snow. */
+function peaks(y,amp,seed,fill,snow){const p=[],caps=[];let x=-6,i=0;while(x<106){const w=13+9*rnd(i,seed),h=amp*(.55+.45*rnd(i,seed+3));const top=[x+w/2,y-h];p.push([x,y-h*.18*rnd(i,9)],top);
+    if(snow){const t=.34;caps.push(shape([top,[top[0]+w/2*t,y-h+h*t],[top[0]+w*.07,y-h+h*t*.72],[top[0]-w*.03,y-h+h*t*1.1],[top[0]-w*.1,y-h+h*t*.7],[top[0]-w/2*t,y-h+h*t]],'var(--snow)','opacity=".85"'))}x+=w*.86;i++}
+  return shape([...p,[108,y],[108,tall+2],[-8,tall+2],[-8,y]],fill)+caps.join('')}
+const dark=()=>getComputedStyle(document.documentElement).colorScheme==='dark'||(document.documentElement.dataset.skin||'')==='dark'||(!document.documentElement.dataset.skin&&matchMedia('(prefers-color-scheme: dark)').matches);
+function water(y0,seed){const o=[`<rect x="0" y="${f1(y0*U)}" width="${W}" height="${f1((tall-y0)*U+2)}" fill="url(#gW)"/>`];
+  for(let i=0;i<26;i++){const t=rnd(i,seed),y=y0+.6+(tall-y0)*t*t*.98,w=(2+7*rnd(i,seed+1))*(.5+t),x=rnd(i,seed+2)*100;o.push(`<path class="drift" style="animation-delay:${f1(-9*rnd(i,5))}s" d="M${f1(x*U)} ${f1(y*U)}h${f1(w*U)}" stroke="var(--snow)" stroke-opacity="${f1(.18+.3*t)}" stroke-width="${f1(Math.max(.8,.22*U*(.4+t)))}" stroke-linecap="round"/>`)}return o.join('')}
+
+// ---- what does not move with the posts ----
+function drawFar(){
+  const grad=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--${a})"/><stop offset="1" stop-color="var(--${b})"/></linearGradient>`;
+  $('defs').innerHTML=grad('gS','sky1','sky2')+grad('gW','water1','water2')+grad('gR','rock1','rock3')+`<linearGradient id="gM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky2)" stop-opacity="0"/><stop offset=".55" stop-color="var(--sky2)" stop-opacity=".7"/><stop offset="1" stop-color="var(--sky2)" stop-opacity="0"/></linearGradient><radialGradient id="gG"><stop offset="0" stop-color="var(--sun)" stop-opacity=".75"/><stop offset="1" stop-color="var(--sun)" stop-opacity="0"/></radialGradient>`;
+  const o=[`<rect width="${W}" height="${H}" fill="url(#gS)"/>`],night=dark(),sx=71,sy=Math.min(level*.42,12);
+  if(night)for(let i=0;i<46;i++)o.push(`<circle cx="${f1(rnd(i,21)*W)}" cy="${f1(rnd(i,22)*level*1.1*U)}" r="${f1(.5+rnd(i,23))}" fill="var(--sun)" opacity="${f1(.3+.6*rnd(i,24))}"/>`);
+  o.push(`<circle cx="${X(sx)}" cy="${f1(sy*U)}" r="${f1(15*U)}" fill="url(#gG)" ${night?'opacity=".35"':''}/><circle cx="${X(sx)}" cy="${f1(sy*U)}" r="${f1((night?2.6:3.6)*U)}" fill="var(--sun)"/>`);
+  if(!night)for(const [x,y,s] of[[18,sy*.8,1],[44,sy*1.35,.75],[90,sy*1.7,.6]])o.push(`<g fill="var(--snow)" opacity=".62" transform="translate(${X(x)} ${f1(y*U)}) scale(${f1(s*U*10)/10})"><ellipse rx="6" ry="1.1"/><ellipse cx="-1.5" cy="-1" rx="2.6" ry="1.6"/><ellipse cx="1.8" cy="-.7" rx="2" ry="1.2"/></g>`);
+  const mist=(y,h)=>`<rect x="0" y="${f1(y*U)}" width="${W}" height="${f1(h*U)}" fill="url(#gM)"/>`;
+  if(scene==='gorge'){
+    o.push(peaks(level+4,14,3,'var(--m1)',true),hill(level+3,5,1.7,'var(--m2)'),mist(level-3,9));
+    // the walls of the gorge going away: each pair is nearer, darker and further apart
+    [['m3',.55,15,5.5,41],['rock1',.8,11,2.5,43]].forEach(([c,op,half,dy,seed],n)=>{for(const s of[-1,1]){const y0=level+dy+1.5*n,p=[[50+s*60,y0-1.5]];for(let i=0;i<=9;i++)p.push([50+s*(half+5*(1-i/9)-5+4*rnd(i,seed+s)),y0+(tall-y0+2)*i/9]);p.push([50+s*60,tall+2]);o.push(shape(p,`var(--${c})`,`opacity="${op}"`))}if(!n)o.push(mist(floor-16,16+tall-floor))});
+    o.push(shape([[43,floor+1],[57,floor+1],[74,tall+1],[26,tall+1]],'url(#gW)'));
+    for(let i=0;i<7;i++){const y=floor+1.6+(tall-floor-1.6)*i/7,w=2+i*1.2;o.push(`<path class="drift" style="animation-delay:${-i}s" d="M${f1((48+4*(rnd(i,8)-.5)*(1+i*.6)-w/2)*U)} ${f1(y*U)}h${f1(w*U)}" stroke="var(--snow)" stroke-opacity=".5" stroke-width="${f1(.25*U)}" stroke-linecap="round"/>`)}
+  }else if(scene==='river'){
+    const y=floor;o.push(hill(y-6,7,.6,'var(--m1)'),hill(y-3,5,2.9,'var(--m2)'),mist(y-9,12),hill(y-1,1.6,4.4,'var(--m3)'));
+    for(let i=0;i<40;i++)o.push(spruce(rnd(i,31)*100,y+.5,2.2+2.6*rnd(i,32),'var(--m3)'));
+    o.push(water(y,51));
+  }else if(scene==='ropeway'){
+    o.push(peaks(level+15,27,7,'var(--m1)',true),peaks(level+20,17,12,'var(--m2)',true),mist(level+4,34),hill(floor-3,7,2.1,'var(--m3)'));
+    for(let i=0;i<34;i++){const x=26+48*rnd(i,61),t=rnd(i,62);o.push(spruce(x,floor+(tall-floor)*t,2.4+3.2*t,t>.4?'var(--tree)':'var(--m3)'))}
+  }else{
+    const y=sea();o.push(hill(y-2,8,5.2,'var(--m1)'),hill(y-.5,4.5,1.1,'var(--m2)'),mist(y-10,14),water(y,71));
+  }
+  $('far').innerHTML=o.join('');
+}
+const deckY=()=>level+13,sea=()=>deckY()+8;   // from the top edge
+
+// ---- the banks, the posts and the chain ----
+function bank(side,x,h,kind){
+  const s=side,g=level-h+S[scene].post,out=[],e=x-s*4.2,edge=[],inner=[],n=13,slope=kind==='gorge'?1.5:kind==='river'?13:20;   // the edge of the ground is 4.2 units further in
+  for(let i=0;i<=n;i++){const t=i/n,y=g+((kind==='river'?Math.max(floor+1,g+3):tall+2)-g)*t,j=kind==='gorge'?2.6*(rnd(i,s+7)-.5)*(i?1:0)-1.3*Math.sin(t*3):.9*(rnd(i,s+9)-.5)*(i?1:0);
+    const xx=e-s*(slope*(kind==='gorge'?t*t:Math.pow(t,kind==='river'?.9:.8))+j);edge.push([xx,y]);inner.push([xx+s*(2.2+3.2*rnd(i,s+13)+(kind==='gorge'?t*2:0)),y])}
+  const back=s>0?102:-2;   // side +1 is the right bank
+  const foot=kind==='river'?edge[n][1]+(tall-floor)*.42:tall+2,ground=[[back,g+.3],...(kind==='ropeway'?[[x+s*7,g-3.2]]:[]),...edge,...(kind==='river'?[[(edge[n][0]*2+back)/3,edge[n][1]+(foot-edge[n][1])*.2]]:[]),[back,foot]];
+  if(kind==='gorge'){
+    out.push(shape(ground,'url(#gR)'),shape([...edge,...inner.slice().reverse()],'var(--rock3)','opacity=".55"'));
+    const id='cB'+(s>0?'r':'l');out.push(`<clipPath id="${id}"><path d="M${P(ground)}Z"/></clipPath><g clip-path="url(#${id})">`);
+    for(let i=1;i<9;i++){const y=g+3+i*3.6+rnd(i,s+4),p=[];for(let q=-2;q<=102;q+=4)p.push([q,y+.7*Math.sin(q*.35+i*2+s)]);out.push(stroke(p,i%3?'var(--rock3)':'var(--rock2)',(i%3?.18:.5)*U,'opacity=".5"'))}
+    out.push('</g>');
+  }else if(kind==='river'){   // a slope with grass, then the shore coming towards the reader
+    out.push(shape(ground.map(([a,b])=>[a-s*.5,b+.7]),'var(--rock1)'),shape(ground,'var(--grass)'));
+    for(const [q,op] of[[4,.16],[11,.16]])out.push(shape([...edge.map(([a,b],i)=>[a+s*(q+.5*i+1.6*rnd(i,q)),b]),[back,edge[n][1]+(foot-edge[n][1])*.3],[back,g+.3]],'var(--tree)',`opacity="${op*2}"`));
+    for(let i=0;i<5;i++){const e=edge[4+Math.floor(rnd(i,s+41)*9)];out.push(spruce(e[0]+s*(3+9*rnd(i,s+42)),e[1]+1,3+2.4*rnd(i,s+43)))}}
+  else{
+    out.push(shape(ground,'url(#gR)'),shape([...edge,...inner.slice().reverse()],'var(--snow)','opacity=".5"'));
+    for(let i=0;i<9;i++){const t=.1+.09*i,e=edge[Math.round(t*n)],q=e[0]+s*(5+22*rnd(i,s+21)),y=e[1]+2*rnd(i,s+22),w=2+5*rnd(i,s+23);out.push(shape([[q,y],[q+s*w,y+.5],[q+s*w*.7,y+1.5],[q+s*w*.3,y+1]],'var(--snow)','opacity=".4"'))}
+    for(let i=0;i<15;i++){const e=edge[Math.min(n,2+Math.floor(rnd(i,s+31)*n))],q=e[0]+s*(1.5+24*rnd(i,s+32)*rnd(i,s+33));out.push(spruce(q,e[1]+1.5,2.6+2.6*rnd(i,s+34)))}}
+  // grass or snow on top, trees behind the post
+  const top=kind==='ropeway'?'var(--snow)':'var(--grass)',th=kind==='ropeway'?1.3:1.1;
+  const cap=kind==='ropeway'?[[back,g+.3],[x+s*7,g-3.2],edge[0]]:[[back,g+.3],edge[0]];
+  out.push(shape([...cap,[edge[0][0]-s*.5,g+th*.8],...(kind==='ropeway'?[[x+s*7,g-3.2+th]]:[[x+s*2,g+th*1.3],[x+s*8,g+th*.8]]),[back,g+.3+th]],top));
+  const room=s>0?98-x:x-2;for(let i=0;i<6;i++){const q=x+s*(4+(room-3)*rnd(i,s+15));if(Math.abs(q-x)<room+2){const y=kind==='ropeway'?g-3.2*Math.min(1,Math.abs(q-x)/7)+.6:g+.6;out.push(spruce(q,y,3.6+3.4*rnd(i,s+16)))}}
+  return out.join('');
+}
+function post(x,h,kind,s){
+  const top=level-h,g=top+S[scene].post+.6;
+  if(kind==='ropeway')return stroke([[x-1.5,g],[x-.45,top+1],[x+.45,top+1],[x+1.5,g]],'var(--steel)',.42*U)+[.3,.55,.8].map((t,i)=>{const w=.45+1.05*t,w2=.45+1.05*(t-.25),y=top+1+(g-top-1)*t,y2=top+1+(g-top-1)*(t-.25);return stroke([[x-w,y],[x+(i%2?-1:1)*-0+w,y]],'var(--steel)',.24*U)+stroke([[x-w,y],[x+w2,y2]],'var(--steel)',.2*U)}).join('')+stroke([[x-1.9,top+1],[x+1.9,top+1]],'var(--steel)',.55*U);
+  const w=kind==='gorge'?1.25:.95;return stroke([[x,top-.2],[x,g]],'var(--post)',w*U)+stroke([[x+s*3.6,g],[x+s*.2,top+1.6]],'var(--post)',w*.55*U)+(kind==='gorge'?stroke([[x-1,top+1.7],[x+1,top+1.7]],'var(--post)',w*.5*U):'');
+}
+const line=(fn,a,b,n=90)=>{const p=[];for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;p.push([x,level-fn(x)])}return p};
+const halo=(pts,w)=>stroke(pts,'var(--halo)',w,'opacity=".55"');
+const label=(x,y,s,color='var(--ink)',anchor='middle',size=14)=>`<text x="${f1(x)}" y="${f1(y)}" dy=".35em" text-anchor="${anchor}" font-size="${size}" font-weight="600" fill="${color}" stroke="var(--halo)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${s}</text>`;
+function arrow(x,y,dx,dy,color,w=3.5){const l=Math.hypot(dx,dy)||1,u=[dx/l,dy/l],h=w*3.4,e=[x+dx,y+dy],b=[e[0]-u[0]*h,e[1]-u[1]*h],n=[-u[1]*h*.45,u[0]*h*.45];const d=`M${f1(x)} ${f1(y)}L${f1(b[0])} ${f1(b[1])}`,t=`M${f1(e[0])} ${f1(e[1])}L${f1(b[0]+n[0])} ${f1(b[1]+n[1])}L${f1(b[0]-n[0])} ${f1(b[1]-n[1])}Z`;
+  return `<path d="${d}" stroke="var(--halo)" stroke-width="${w+4}" stroke-linecap="round" opacity=".7"/><path d="${t}" fill="var(--halo)" stroke="var(--halo)" stroke-width="4" stroke-linejoin="round" opacity=".7"/><path d="${d}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"/><path d="${t}" fill="${color}"/>`}
+
+const num=(v,d)=>T.num(v.toFixed(d));
+const metres=v=>{const a=Math.abs(v);return num(v,a>=100?0:a>=10?1:a>=.995?1:2)+'\u202f'+T.m};
+const small=v=>v<.995?num(v*100,v<.02?1:0)+'\u202f'+T.cm:metres(v);
+let now=null;   // the chain of the present picture
+/** The length: what the reader asked for, as far as the posts and the bottom allow. */
+function bounds(){const s=S[scene],[xa,ha]=s.A,[xb,hb]=s.B;return [chord(xa,ha,xb,hb)*TAUT,longest(xa,ha,xb,hb,level-floor+1.5)]}
+function draw(){isBridge()?drawBridge():drawChain();placeKnobs()}
+function drawChain(){
+  const s=S[scene],[xa,ha]=s.A,[xb,hb]=s.B,[lo,hi]=bounds(),L=Math.min(Math.max(wish??s.L,lo),hi),c=now=hang(xa,ha,xb,hb,L);if(drag===null)s.L=L;
+  const o=[bank(-1,xa,ha,scene),bank(1,xb,hb,scene),post(xa,ha,scene,-1),post(xb,hb,scene,1)],n=scene==='gorge'&&s.n<41?s.n:0,q=n?linked(c,n):null,pts=n?q.p.map(p=>[p[0],level-p[1]]):line(c.y,xa,xb);
+  if(scene==='river'){const w=floor,mir=pts.filter(p=>p[1]<w).map(p=>[p[0],w+(w-p[1])*.36]).filter(p=>p[1]<tall);if(mir.length>2)o.unshift(stroke(mir,'var(--b)',.32*U,'opacity=".3" stroke-dasharray="7 4"'))}
+  const w=Math.max(3,Math.min(6,.62*U));o.push(halo(pts,w+4));
+  if(n){for(let i=0;i<n;i++)o.push(stroke([pts[i],pts[i+1]],'var(--b)',Math.min(w*1.25,q.l*U*.3)));for(let i=1;i<n;i++)o.push(`<circle cx="${f1(pts[i][0]*U)}" cy="${f1(pts[i][1]*U)}" r="${f1(Math.min(w*.75,q.l*U*.2))}" fill="var(--halo)" stroke="var(--b)" stroke-width="${f1(Math.min(2.4,q.l*U*.08))}"/>`)}
+  else if(scene==='gorge')o.push(stroke(pts,'var(--b)',w*.45),stroke(pts,'var(--b)',w,`stroke-dasharray="${f1(w*1.1)} ${f1(w*1.9)}"`));
+  else if(scene==='river')o.push(stroke(pts,'var(--b)',w*.95),stroke(pts,'var(--halo)',w*.3,`stroke-dasharray="1 ${f1(w*1.2)}" opacity=".7"`));
+  else o.push(stroke(pts,'var(--b)',w*.7));
+  $('near').innerHTML=o.join('');
+  // the marks: the sag, the lowest point, the parabola, the forces
+  const m=[],shapeY=n?q.y:c.y,line2=x=>ha+(hb-ha)*(x-xa)/(xb-xa),k=s.k,mid=(xa+xb)/2,fMid=line2(mid)-c.y(mid);if(n)m.push(stroke(line(c.y,xa,xb),'var(--ink)',1.8,'stroke-dasharray="5 5"'));
+  let sag=line2(mid)-shapeY(mid),sx=mid;for(let i=1;i<200;i++){const x=xa+(xb-xa)*i/200,g=line2(x)-shapeY(x);if(g>sag+1e-6){sag=g;sx=x}}
+  const para=x=>line2(x)-4*fMid*(x-xa)*(xb-x)/(c.d*c.d);let gap=0;for(let i=1;i<200;i++){const x=xa+(xb-xa)*i/200;gap=Math.max(gap,Math.abs(para(x)-c.y(x)))}
+  if($('tOther').checked){const p=line(para,xa,xb);m.push(halo(p,5),stroke(p,'var(--a)',2.4,'stroke-dasharray="8 6"'))}
+  m.push(stroke([[xa,level-ha],[xb,level-hb]],'var(--ink)',1.3,'stroke-dasharray="3 5" opacity=".65"'));
+  if(sag*U>16){m.push(stroke([[sx,level-line2(sx)],[sx,level-shapeY(sx)]],'var(--ink)',1.5),label(X(sx)+8,Y((line2(sx)+shapeY(sx))/2),metres(sag*k),'var(--ink)','start'))}
+  else m.push(label(X(sx),Y(line2(sx))-15,metres(sag*k)));
+  const inside=c.x0>xa&&c.x0<xb;if(inside&&!n)m.push(`<circle cx="${X(c.x0)}" cy="${Y(c.low)}" r="5.5" fill="var(--halo)" stroke="var(--b)" stroke-width="3"/>`);
+  if($('tForce').checked){
+    const unit=t=>Math.min(26,Math.max(5,9*Math.sqrt(t/c.d)))*U;   // the length grows slower than the force, so that both ends of the scale fit
+    [[xa,ha,1],[xb,hb,-1]].forEach(([x,h,dir])=>{const t=c.pull(x),q=unit(t),g=c.slope(x),n=Math.hypot(1,g),dx=dir*q/n,dy=-dir*q*g/n;m.push(arrow(X(x),Y(h),dx,dy,'var(--a)'))});
+    if(inside&&c.x0-xa>9&&xb-c.x0>9){const q=Math.min(unit(c.a),(Math.min(c.x0-xa,xb-c.x0)-3)*U);for(const d of[-1,1])m.push(arrow(X(c.x0)+d*8,Y(c.low),d*q,0,'var(--a)',3));m.push(label(X(c.x0),Y(c.low)+18,metres(c.a*k),'var(--a)'))}
+  }
+  $('marks').innerHTML=m.join('');
+  // the words and the numbers
+  const what=T.what[scene],over=L/chord(xa,ha,xb,hb)-1,pc=num(over*100,over<.01?2:over<.1?1:0)+'\u202f%';
+  $('kind').textContent=T.kinds[scene];
+  $('note').textContent=n&&over>=.01?T.st.links(n,small(q.gap*k)):over<.01?T.st.taut(pc,metres(sag*k)):!inside?T.st.out:gap/c.d>.02?T.st.far(metres(gap*k)):T.st.mid(what[1]);
+  $('slideName').textContent=T.len(what[0]);$('slideValue').textContent=metres(L*k)+' (+'+pc+')';
+  if(document.activeElement!==$('len')||drag!==null||wish===null)$('len').value=Math.round(1000*Math.log((over||1e-9)/(TAUT-1))/Math.log((hi/lo*TAUT-1)/(TAUT-1)));
+  $('len').setAttribute('aria-valuetext',$('slideValue').textContent);
+  numbers([['',metres(c.d*k),T.n.d],['',metres(Math.abs(c.v)*k),T.n.v],['',metres(sag*k),T.n.f],['main',metres((n?q.a:c.a)*k),T.n.a(what[0])],['',metres((n?q.left:c.pull(xa))*k),T.n.l],['',metres((n?q.right:c.pull(xb))*k),T.n.r]]);
+  $('linkValue').textContent=n||T.endless;$('links').value=s.n||41;$('links').setAttribute('aria-valuetext',$('linkValue').textContent);
+  moveCabins(0);
+}
+const numbers=rows=>{$('nums').innerHTML=rows.map(([c,v,t])=>`<div class="num ${c}"><b>${v}</b><span>${t}</span></div>`).join('')};
+function drawBridge(){
+  const s=S[scene],xl=s.x,xr=100-xl,d=xr-xl,h=s.h,dk=deckY(),y=sea(),o=[],m=[],k=s.k,harp=scene==='stays'&&$('tHarp').checked;now=null;
+  const pull=d*d/8/h*(harp?2:1),share=pull/d,top=dk-h,cw=Math.max(3,Math.min(9,2+.55*U*share));
+  const shore=(q,z)=>{const e=[];for(let i=0;i<=6;i++)e.push([50+q*(50-z-1.8*rnd(i,q+3)+(i*.9)*-1+3),dk-.4+(y+5-dk)*i/6]);return shape([[50+q*52,dk-.4],...e,[50+q*52,y+5]],'url(#gR)')+shape([[50+q*52,dk-.7],e[0],[e[0][0]+q*1.2,dk+.7],[50+q*52,dk+.6]],'var(--grass)')};
+  o.push(shore(-1,8),shore(1,8));
+  const tower=(x,wide)=>{const b=y+2.2;return shape([[x-1.7,b],[x-1.3,b-3],[x+1.3,b-3],[x+1.7,b]],'var(--rock3)')+(wide
+      ?shape([[x-1.05,b-2.6],[x-.75,top-1.2],[x+.75,top-1.2],[x+1.05,b-2.6]],'var(--steel)')+[.12,.4,.68].map(t=>stroke([[x-.35,top+t*h+.3],[x-.35,top+(t+.2)*h]],'var(--halo)',.3*U,'opacity=".35"')).join('')+shape([[x-1.2,top-1.7],[x+1.2,top-1.7],[x+1.2,top-1],[x-1.2,top-1]],'var(--steel)')
+      :shape([[x-1.3,b-2.6],[x-.85,dk],[x-.32,top-2.4],[x+.32,top-2.4],[x+.85,dk],[x+1.3,b-2.6]],'var(--steel)'))};
+  const deck=stroke([[-1,dk],[101,dk]],'var(--ink)',Math.max(3,.75*U),'stroke-linecap="butt"')+stroke([[-1,dk-.12],[101,dk-.12]],'var(--halo)',Math.max(1,.16*U),'opacity=".5" stroke-dasharray="6 7"');
+  if(scene==='bridge'){
+    const cab=x=>-13+h*((x-50)/(d/2))**2,main=line(cab,xl,xr),ends=[5.5,94.5];   // −13 is the deck
+    const hang=[];for(let i=1;i<24;i++){const x=xl+d*i/24;hang.push(`M${X(x)} ${Y(cab(x))}V${f1(dk*U)}`)}
+    const sides=[[xl,ends[0]],[xr,ends[1]]].map(([t,e])=>[[t,top],[e,dk+.8]]);
+    for(const [t,e] of [[xl,ends[0]],[xr,ends[1]]])for(let i=1;i<7;i++){const q=i/7,x=t+(e-t)*q;hang.push(`M${X(x)} ${f1((top+(dk+.8-top)*q)*U)}V${f1(dk*U)}`)}
+    o.push(`<path d="${hang.join('')}" stroke="var(--b)" stroke-width="${f1(Math.max(1,.14*U))}" opacity=".85"/>`,deck,tower(xl,1),tower(xr,1));
+    for(const x of ends)o.push(shape([[x-3,dk-1.4],[x+3,dk-1.4],[x+3.4,dk+3.6],[x-3.4,dk+3.6]],'var(--rock3)','stroke="var(--halo)" stroke-width="1.5" stroke-opacity=".6"'));
+    for(const p of [main,...sides])o.push(halo(p,cw+3),stroke(p,'var(--b)',cw));
+    if($('tOther').checked){const c=hang2(d,h),p=line(x=>-13+c*(Math.cosh((x-50)/c)-1),xl,xr);m.push(halo(p,4),stroke(p,'var(--a)',2.2,'stroke-dasharray="8 6"'))}
+    if($('tForce').checked)for(const [p,q] of sides){const L=Math.hypot(p[0]-q[0],p[1]-q[1]),u=[(p[0]-q[0])/L,(p[1]-q[1])/L],l=Math.min(L*.62,6+9*share)*U,n=[-u[1],u[0]].map(v=>v*Math.sign(-n0(u))*0);m.push(arrow(X(q[0])+n[0],f1(q[1]*U)+n[1],u[0]*l,u[1]*l,'var(--b)',4))}
+    if($('tForce').checked){const l=Math.min(d*.3,5+10*share)*U;for(const q of[-1,1])m.push(arrow(50*U+q*6,dk*U-cw/2,q*l,0,'var(--b)',4));m.push(label(50*U,dk*U-22,'F = '+metres(pull*k),'var(--b)'))}
+  }else{
+    const n=12,side=Math.min(d/2,xl-3),st=[];for(const [t,q] of[[xl,1],[xr,-1]])for(let i=1;i<=n;i++){const r=i/n,y0=harp?dk-h*r:top;st.push(`M${X(t)} ${f1(y0*U)}L${X(t+q*d/2*r)} ${f1(dk*U)}M${X(t)} ${f1(y0*U)}L${X(t-q*side*r)} ${f1(dk*U)}`)}
+    o.push(`<path d="${st.join('')}" stroke="var(--halo)" stroke-width="${f1(Math.max(1.4,.2*U)+2)}" opacity=".4"/><path d="${st.join('')}" stroke="var(--b)" stroke-width="${f1(Math.max(1.4,.2*U))}"/>`);
+    if($('tForce').checked){   // the squeeze along the deck: a fan 1 − (x/(d/2))², a harp 1 − x/(d/2)
+      const hb=Math.min(9,Math.max(1.2,7*share)),band=(t,len,q)=>{const p=[[t,dk]];for(let i=0;i<=24;i++){const r=i/24;p.push([t+q*len*r,dk+hb*(harp?1-r:1-r*r)])}return p};
+      for(const [t,q] of[[xl,1],[xr,-1]])for(const [len,g] of[[d/2,q],[side,-q]])m.push(shape(band(t,len,g),'var(--a)','fill-opacity=".45" stroke="var(--a)" stroke-width="1.5"'));
+      for(const t of[xl,xr])for(const g of[-1,1]){const l=Math.min(d*.3,side*.8,5+6*share)*U;m.push(arrow(X(t)+g*(l+9),(dk+1.6)*U,-g*l,0,'var(--a)',4))}
+      m.push(label(50*U,(dk+hb*.55+2.6)*U,'N = '+metres(pull*k),'var(--a)'))}
+    o.push(deck,tower(xl,0),tower(xr,0));
+  }
+  $('near').innerHTML=o.join('');$('marks').innerHTML=m.join('');$('cabins').innerHTML='';
+  $('kind').textContent=T.kinds[scene];$('note').textContent=harp?T.st.harp:T.st[scene];
+  $('slideName').textContent=T.tower;$('slideValue').textContent=metres(h*k);$('len').value=Math.round(1000*(h-5)/(HMAX()-5));$('len').setAttribute('aria-valuetext',$('slideValue').textContent);
+  numbers([['',metres(d*k),T.n.span],['',metres(h*k),T.n.h],[scene==='bridge'?'main':'push',metres(pull*k),scene==='bridge'?T.n.H:T.n.N],['',metres(scene==='bridge'?pull*k*Math.hypot(1,4*h/d):Math.hypot(d/2,h)*k),scene==='bridge'?T.n.top:T.n.stay]]);
+}
+const n0=u=>u[0];
+/** The parameter a of a catenary with span d and sag f. */
+function hang2(d,f){let lo=1e-3*d,hi=1e4*d;for(let i=0;i<80;i++){const m=Math.sqrt(lo*hi);m*(Math.cosh(Math.min(700,d/2/m))-1)>f?lo=m:hi=m}return lo}
+const HMAX=()=>Math.min(26,deckY()-4.5);
+
+// ---- the cabins ----
+function cabin(i,x,y){const u=U*(W<500?1.25:1);return `<g transform="translate(${f1(x)} ${f1(y)})"><path d="M0 0V${f1(1.3*u)}" stroke="var(--steel)" stroke-width="${f1(.28*u)}"/><rect x="${f1(-1.5*u)}" y="${f1(1.2*u)}" width="${f1(3*u)}" height="${f1(2.5*u)}" rx="${f1(.6*u)}" fill="var(--${i%2?'a':'b'})" stroke="var(--halo)" stroke-width="1"/><rect x="${f1(-1.1*u)}" y="${f1(1.6*u)}" width="${f1(2.2*u)}" height="${f1(.95*u)}" rx="${f1(.25*u)}" fill="var(--sky2)"/></g>`}
+function moveCabins(dt){
+  if(scene!=='ropeway'||!now){$('cabins').innerHTML='';return}
+  phase=(phase+dt*.028)%1;const s0=now.s(now.xa),s1=now.s(now.xb),n=3;
+  $('cabins').innerHTML=[...Array(n).keys()].map(i=>{const q=(i+phase*1)/n+.06,t=.05+.9*(q%1),x=now.at(s0+(s1-s0)*t);return cabin(i,x*U,(level-now.y(x))*U)}).join('');
+}
+let last=0;function tick(t){if(scene==='ropeway'&&last&&!document.hidden)moveCabins(Math.min(.1,(t-last)/1000)*1);last=t;requestAnimationFrame(tick)}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(tick);
+
+// ---- the reader's hand ----
+const knobs=['A','B'].map((n,i)=>{$('knobs').insertAdjacentHTML('beforeend',`<g class="knob" data-i="${i}" tabindex="0" role="button"><circle r="28" fill="transparent"/><circle class="wave" r="26" fill="none" stroke="var(--b)" stroke-width="3"/><circle class="ring" r="10" fill="var(--halo)" stroke="var(--b)" stroke-width="3.5"/><circle r="3" fill="var(--b)"/></g>`);return $('knobs').lastElementChild});
+function placeKnobs(){
+  knobs.forEach((g,i)=>{const s=S[scene],p=isBridge()?[i?100-s.x:s.x,s.h-13]:i?s.B:s.A;g.setAttribute('transform',`translate(${X(p[0])} ${Y(p[1])})`);
+    g.setAttribute('aria-label',(i?T.knobR:T.knobL)+', '+T.knobs(metres(p[0]*s.k),metres(p[1]*s.k)))});
+}
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+/** Moves a post to x, h in units; everything else follows. */
+function put(i,x,h){
+  const s=S[scene];
+  if(isBridge()){s.x=clamp(i?100-x:x,16,36);s.h=clamp(h+13,5,HMAX())}
+  else{const max=Math.min(LIMIT.up,level-(scene==='ropeway'?3:4)),p=[clamp(x,i?60:9,i?91:40),clamp(h,-LIMIT.down,max)];i?s.B=p:s.A=p}
+  draw();
+}
+const where=e=>{const r=svg.getBoundingClientRect();return [(e.clientX-r.left)/U,level-(e.clientY-r.top)/U]};
+let off=[0,0];
+svg.addEventListener('pointerdown',e=>{const g=e.target.closest('.knob');if(!g)return;drag=+g.dataset.i;const s=S[scene],p=isBridge()?[drag?100-s.x:s.x,s.h-13]:drag?s.B:s.A,w=where(e);off=[p[0]-w[0],p[1]-w[1]];if(!isBridge())wish=s.L;$('fig').classList.remove('fresh');svg.setPointerCapture(e.pointerId);svg.style.cursor='grabbing';e.preventDefault()});
+svg.addEventListener('touchstart',e=>{if(e.target.closest('.knob'))e.preventDefault()},{passive:false});
+svg.addEventListener('pointermove',e=>{if(drag===null)return;const w=where(e);put(drag,w[0]+off[0],w[1]+off[1])});
+const stop=()=>{if(drag===null)return;drag=null;if(!isBridge())draw();wish=null;svg.style.cursor=''};
+svg.addEventListener('pointerup',stop);svg.addEventListener('pointercancel',stop);
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.knob'),d={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(!g||!d)return;e.preventDefault();const i=+g.dataset.i,s=S[scene],p=isBridge()?[i?100-s.x:s.x,s.h-13]:i?s.B:s.A;put(i,p[0]+d[0],p[1]+d[1])});
+$('len').addEventListener('input',e=>{const t=e.target.value/1000,s=S[scene];if(isBridge())s.h=5+(HMAX()-5)*t;else{const [lo,hi]=bounds(),c=lo/TAUT;s.L=c*(1+(TAUT-1)*Math.pow((hi/c-1)/(TAUT-1),t));wish=s.L}draw();wish=null});
+$('links').addEventListener('input',e=>{S.gorge.n=+e.target.value;draw()});
+['tForce','tOther','tHarp'].forEach(id=>$(id).addEventListener('change',draw));
+$('presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const s=S[scene],p=b.dataset.p;
+  if(p==='level'){const h=Math.max(-6,Math.min(4,(s.A[1]+s.B[1])/2));s.A=[s.A[0],h];s.B=[s.B[0],h]}
+  if(p==='steps'){s.A=[s.A[0],-9];s.B=[s.B[0],Math.min(LIMIT.up,level-4,9)]}
+  const [lo,hi]=bounds(),c=lo/TAUT;if(p==='tight')s.L=c*1.004;if(p==='loose')s.L=c+(hi-c)*.8;$('fig').classList.remove('fresh');draw()});
+$('scenes').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)show(b.dataset.s)});
+const usual={};
+function show(name){
+  if(scene!==name||!usual[name]){usual[scene]=[$('tForce').checked,$('tOther').checked];scene=name;const b=isBridge();[$('tForce').checked,$('tOther').checked]=usual[name]||[b,false]}
+  const b=isBridge();$('scenes').querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===name));
+  $('tOther').parentNode.hidden=name==='stays';$('harpRow').hidden=name!=='stays';$('linkRow').hidden=name!=='gorge';$('otherName').textContent=b?T.cat:T.para;
+  $('presets').innerHTML=b?'':T.presets.map(([k,t])=>`<button class="btn" type="button" data-p="${k}">${t}</button>`).join('');
+  $('small').textContent=b?T.small.bridge:name==='ropeway'?T.small.chain+' '+T.small.ropeway:T.small.chain;
+  if(name==='stays')$('small').textContent='';
+  resize();
+}
+function resize(){W=svg.clientWidth||640;H=svg.clientHeight||400;U=W/100;tall=H/U;level=Math.max(17,tall*.31);floor=scene==='river'?Math.min(tall*.78,level+24):tall*.9;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  if(isBridge()){level=Math.max(17,tall*.36);S[scene].h=Math.min(S[scene].h,HMAX())}drawFar();draw();tell()}
+/** Inside another page: how high this one is. */
+function tell(){if(window!==window.parent)requestAnimationFrame(()=>{const h=Math.ceil(document.querySelector('.stage').getBoundingClientRect().height)+4;try{window.frameElement.style.height=h+'px'}catch(e){}})}
+function setLang(){
+  const [h,sc]=location.hash.slice(1).split('-'),lang=LANGS[h]?h:(document.cookie.match(/(?:^|; )lang=(en|ru)(?:;|$)/)||[])[1]||((navigator.language||'').startsWith('ru')?'ru':'en');T=LANGS[lang];
+  document.documentElement.lang=lang;document.title=T.title;document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=T[e.dataset.t]});
+  $('back').href='../../hanging-chain.'+lang+'.html';document.querySelector('.krm-page').href='./demo.html#'+lang;$('cv').setAttribute('aria-label',T.title);$('scenes').setAttribute('aria-label',T.choose);
+  $('scenes').innerHTML=Object.entries(T.scenes).map(([k,t])=>`<button class="btn" type="button" data-s="${k}">${t}</button>`).join('');
+  show(S[sc]?sc:scene);
+}
+window.addEventListener('hashchange',setLang);
+new ResizeObserver(()=>{if(svg.clientWidth!==W||svg.clientHeight!==H)resize()}).observe(svg);
+new ResizeObserver(tell).observe(document.querySelector('.side'));
+new MutationObserver(resize).observe(document.documentElement,{attributes:true,attributeFilter:['data-skin']});
+// in the article (an iframe): the skin follows the switch of the page around it
+try{if(window!==window.parent){const r=parent.document.documentElement,follow=()=>{if(r.dataset.skin)document.documentElement.dataset.skin=r.dataset.skin};follow();new MutationObserver(follow).observe(r,{attributes:true,attributeFilter:['data-skin']})}}catch(e){}
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',resize);
+window.CHAIN={S,hang,linked,longest,show,put,draw,get now(){return now}};   // for the checks
+setLang();
+}
+</script>
+</body>
+</html>

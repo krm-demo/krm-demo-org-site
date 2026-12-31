@@ -294,6 +294,8 @@ Foresters have a special tape for this, with its marks already stretched $\pi$ t
 
 Lay the rope along the arc, fold it in three and put it back: the angle is divided into three equal parts. In general, compass and straightedge cannot do this. In the same way the rope divides a circle into seven parts, if there are seven guests round the campfire.
 
+And if you do not stretch the rope but simply hang it between two trees, it draws a curve all by itself. Which one, and what bridges have to do with it, is told in the article [“How a chain hangs and what holds a bridge up”](hanging-chain.en.md).
+
 <details markdown="1"><summary>No longer geometry: where the number e hides in a rope</summary>
 
 **A hanging rope.** Hang a rope between two trees. Let $x$ be the horizontal distance from its lowest point, $s$ the length of the rope from the same point, and $y$ the height. A prime means the derivative with respect to $x$: $y'$ is the slope of the rope. What curve does it draw?
@@ -323,6 +325,8 @@ $$y + s = a\,e^{x/a}, \qquad y - s = a\,e^{-x/a}.$$
 Half their sum is the **catenary**:
 
 $$y = a\,\frac{e^{x/a} + e^{-x/a}}{2}.$$
+
+How it differs from a parabola, and what line the cables of bridges follow, is the subject of the article [“How a chain hangs and what holds a bridge up”](hanging-chain.en.md).
 
 ![A hanging rope: the length a up to the slope of 45°, the rise h and the length s at the distance a](figures/ropes-catenary.svg)
 

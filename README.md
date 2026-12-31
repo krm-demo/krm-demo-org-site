@@ -34,6 +34,11 @@ How the articles link to each other: [the graph of the articles](ARTICLES.md).
   - `docs/figures/ropes-*.svg` (the article ropes) are drawn by `scripts/rope_figures.py`, plain Python with no packages
     (`python3 scripts/rope_figures.py`), with the same conventions; `ropes-golden.svg` is animated the same way, and
     stands still for readers who ask for less motion.
+  - `docs/figures/chain-*.svg` (the article hanging-chain): the figures with forces are drawn by `scripts/chain_figures.py`,
+    plain Python with no packages, with the same conventions; the scenes `chain-gorge`, `chain-suspension` and
+    `chain-stayed` by `scripts/Figures.java hanging-chain` (`CuChain` of core-utils). Its photos of bridges are reduced
+    copies from Wikimedia Commons in `site/projects/hanging-chain/photos/`; the caption of each one names the author,
+    the licence and the source, and stays with it.
   - `docs/figures/fields-*.svg` (the article golden-fields, the sequel) are drawn by `scripts/fields_figures.py`, plain
     Python with no packages that reuses the helpers of `golden_figures.py` (`python3 scripts/fields_figures.py`); the
     figures `golden-stacks-bisection`, `golden-stacks-random`, `golden-row-bisection` and `golden-row-random` it shows
@@ -113,6 +118,10 @@ How the articles link to each other: [the graph of the articles](ARTICLES.md).
   words on the page itself (`#about`) and in `site/llms.txt`: change them together. The short form is
   `krm-demo.org/?cities=…` or `/?sides=…`: a script in `site/index.html` and `site/error.html` leads from there to the page. What both pages share for that (prompts
   with a copy button, saving a file) is in `site/projects/share.js` and `share.css`.
+- `site/projects/hanging-chain/demo.html` is the interactive picture of the article `docs/hanging-chain.<lang>.md`: a chain
+  between two posts that can be dragged, and two kinds of bridges. The address may name the language and the scene
+  (`#ru`, `#en-stays`). In the article it is an iframe (`iframe.demo-chain` in `site.css`) that sets its own height and
+  follows the skin of the page.
 - `notebooks/` — the Math articles as Jupyter notebooks: Python computes, th-tool draws every figure and formula; GitHub
   shows the saved outputs, Colab runs them. An article page links its notebook ("Jupyter", "Colab") when
   `notebooks/<name>.<lang>.ipynb` exists. Rules and the list: [notebooks/README.md](notebooks/README.md); the workflow
