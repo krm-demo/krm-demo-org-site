@@ -3,11 +3,27 @@
 // The rule of the link is written for people in steiner3d.html (#about) and for AI chats in site/llms.txt: change them together.
 // Without "cities" in the address nothing here runs. Loaded before the page's own script, whose names it uses when it draws.
 // The places come from cities.txt (scripts/cities.js). Nothing is sent anywhere: the browser finds and draws them.
+// The names on the globe can be in a language that the page itself does not speak: &labels=ja. The names of each such
+// language are a file of their own, read when it is chosen: line by line those of cities.txt.
 const LIMIT=20;
+/** A language of the names: what it calls itself, its file (whole, for scripts/fingerprint.js), the oceans in the order of
+    OCEANS. Russian and English are in cities.txt and in TEXT of the page. */
+const LABELS={
+  ru:['Русский'],en:['English'],
+  zh:['中文','cities-zh.txt',['太平洋','大西洋','印度洋','北冰洋','南冰洋']],
+  hi:['हिन्दी','cities-hi.txt',['प्रशांत महासागर','अटलांटिक महासागर','हिंद महासागर','आर्कटिक महासागर','दक्षिणी महासागर']],
+  es:['Español','cities-es.txt',['Océano Pacífico','Océano Atlántico','Océano Índico','Océano Ártico','Océano Antártico']],
+  ar:['العربية','cities-ar.txt',['المحيط الهادئ','المحيط الأطلسي','المحيط الهندي','المحيط المتجمد الشمالي','المحيط الجنوبي']],
+  fr:['Français','cities-fr.txt',['Océan Pacifique','Océan Atlantique','Océan Indien','Océan Arctique','Océan Austral']],
+  bn:['বাংলা','cities-bn.txt',['প্রশান্ত মহাসাগর','আটলান্টিক মহাসাগর','ভারত মহাসাগর','উত্তর মহাসাগর','দক্ষিণ মহাসাগর']],
+  pt:['Português','cities-pt.txt',['Oceano Pacífico','Oceano Atlântico','Oceano Índico','Oceano Ártico','Oceano Antártico']],
+  id:['Indonesia','cities-id.txt',['Samudra Pasifik','Samudra Atlantik','Samudra Hindia','Samudra Arktik','Samudra Selatan']],
+  de:['Deutsch','cities-de.txt',['Pazifischer Ozean','Atlantischer Ozean','Indischer Ozean','Arktischer Ozean','Südlicher Ozean']],
+  ja:['日本語','cities-ja.txt',['太平洋','大西洋','インド洋','北極海','南極海']]};
 /** The first part of the address with one of these names, or null. A chat may guess the name. */
 const asked=(...names)=>{for(const[k,v]of new URLSearchParams(location.search))if(names.includes(k.toLowerCase()))return v;return null};
 const askedCities=asked('cities','city','places','place','города','город');
-const mine=askedCities===null?null:{places:[],missing:[],read:[],more:false,day:'',badDate:'',net:{cities:[],pts:[],edges:[]}};
+const mine=askedCities===null?null:{places:[],missing:[],read:[],more:false,day:'',badDate:'',labels:'',badLabels:'',noNames:false,net:{cities:[],pts:[],edges:[]}};
 
 // ---- The list of places, and finding one by its name
 /** A name without case, accents, spaces and hyphens: "Нью Йорк" is "нью-йорк". */
@@ -15,8 +31,31 @@ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[^\p{L}\p{N}]/gu,'');
 let LIST=[];
 const readList=text=>{LIST=text.trim().split('\n').map(line=>{const[en,ru,cc,lat,lon,also]=line.split('|');
   return{en,ru,cc,lat:+lat,lon:+lon,names:[norm(en),norm(ru)],also:also?also.split(',').map(norm):[]}})};
-/** The first, so the most populous, place of that name; its other names count when no place has it as its own. */
-const find=(name,cc)=>{const n=norm(name),here=p=>!cc||p.cc===cc;return n?LIST.find(p=>here(p)&&p.names.includes(n))||LIST.find(p=>here(p)&&p.also.includes(n)):undefined};
+/** A name in the language of the names; the signs that go with a letter stay, in Hindi they are its vowels. */
+const plainName=s=>s.toLowerCase().normalize('NFC').replace(/[^\p{L}\p{M}\p{N}]/gu,'');
+/** The first, so the most populous, place of that name; its other names count when no place has it as its own, and then
+    the names in the language of the names, in Japanese and Chinese also with the word "city": 東京都, 北京市. */
+const find=(name,cc)=>{const n=norm(name),own=plainName(name),plain=own.replace(/^(..+)[市都]$/u,'$1'),here=p=>!cc||p.cc===cc;
+  return n?LIST.find(p=>here(p)&&p.names.includes(n))||LIST.find(p=>here(p)&&p.also.includes(n))||LIST.find(p=>p.local&&here(p)&&(p.key===own||p.key===plain)):undefined};
+// ---- The language of the names
+/** The name of a place as it stands on the globe. */
+const labelOf=p=>mine.labels?p[mine.labels]||p.local||p.en:p[lang];
+const oceanNames=()=>!mine||!mine.labels?t.oceans:TEXT[mine.labels]?.oceans||LABELS[mine.labels][2];
+/** Letters that lean, as the names of the oceans do, and that core-utils can draw: not those of these languages. */
+const otherLetters=()=>!!mine&&['zh','hi','ar','bn','ja'].includes(mine.labels);
+/** The language of the names from what a person or a chat may write: "ja", "ja-JP", "Japanese", "японский", "日本語". */
+function readLabels(text){
+  const s=norm(text),code=text.trim().toLowerCase().split(/[-_]/)[0];if(LABELS[code])return code;
+  return Object.keys(LABELS).find(c=>norm(LABELS[c][0])===s||['en','ru'].some(l=>{try{return norm(new Intl.DisplayNames([l],{type:'language'}).of(c))===s}catch(e){return false}}))}
+/** Reads the names of the chosen language into the list of places. The latest choice wins. */
+async function loadNames(){
+  const code=mine.labels,file=code&&LABELS[code][1];mine.noNames=false;for(const p of LIST){p.local='';p.key=''}
+  if(!file)return;
+  try{const r=await fetch(file);if(!r.ok)throw r.status;const names=(await r.text()).split('\n');
+    if(mine.labels===code)LIST.forEach((p,i)=>{p.local=names[i];p.key=names[i]?plainName(names[i]):''})}
+  catch(e){if(mine.labels===code)mine.noNames=true}
+}
+
 /** The code of a country by its code or its name in English or Russian. */
 const country=s=>{const n=norm(s),short={usa:'US',сша:'US',uk:'GB',england:'GB',англия:'GB'}[n];if(short)return short;
   return[...new Set(LIST.map(p=>p.cc))].find(cc=>cc&&(norm(cc)===n||['en','ru'].some(l=>norm(countryName(cc,l))===n)))};
@@ -42,7 +81,7 @@ const known=p=>mine.places.some(q=>q.lat===p.lat&&q.lon===p.lon&&q.en===p.en);
 function addPlaces(text){
   const added=[];let last=null;
   const add=p=>{if(known(p))return;if(mine.places.length>=LIMIT){mine.more=true;return}mine.places.push(p);added.push(p)};
-  for(const m of text.matchAll(/([^,;@]*)@\s*(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)|[^,;]+/g)){
+  for(const m of text.replace(/[，、،؛；]/g,',').matchAll(/([^,;@]*)@\s*(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)|[^,;]+/g)){
     const word=m[0].trim();if(!word)continue;
     if(m[2]!==undefined&&Math.abs(m[2])<=90&&Math.abs(m[3])<=180){
       const lat=+m[2],lon=+m[3],name=m[1].trim().slice(0,40)||`${lat}, ${lon}`;add({en:name,ru:name,lat,lon,own:true});last=null;continue}
@@ -66,7 +105,7 @@ const isDate=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&!isNaN(new Date(s))&&new Date(s).to
 function linkTo(){
   const plain=s=>s.replace(/,/g,'').replace(/[^\p{L}\p{N}.-]/gu,c=>c===' '?'+':c==='('?'%28':c===')'?'%29':encodeURIComponent(c));
   const name=p=>p.own?`${plain(p[lang])}@${p.lat},${p.lon}`:plain(find(p[lang])===p?p[lang]:`${p[lang]} (${p.cc})`);
-  return'?cities='+mine.places.map(name).join(',')+(mine.day?'&date='+mine.day:'')+(query.has('lang')?'&lang='+lang:'');
+  return'?cities='+mine.places.map(name).join(',')+(mine.day?'&date='+mine.day:'')+(mine.labels?'&labels='+mine.labels:'')+(query.has('lang')?'&lang='+lang:'');
 }
 const MONTHS=['янв','фев','мар','апр','ма[йя]','июн','июл','авг','сен','окт','ноя','дек'];
 /** A day as YYYY-MM-DD, or "today", from what a person or a chat may write; undefined when it is no day. */
@@ -168,9 +207,9 @@ function showMine(changed){
   const notes=mine.missing.map(word=>{const p=document.createElement('p'),near=closest(word);p.append(`${t.missing} «${word}». `);
     if(near.length)p.append(t.maybe+' ',...near.map(c=>button(c.cc?`${c[lang]} (${countryName(c.cc,lang)})`:c[lang],t.add,()=>{mine.missing=mine.missing.filter(w=>w!==word);if(!known(c)&&mine.places.length<LIMIT)mine.places.push(c);face([c]);showMine(true)})));
     else p.append(t.byPoint);return p});
-  for(const text of[...mine.read.map(([word,p])=>t.read(word,p[lang])),mine.more&&t.more,mine.badDate&&`${t.badDate} «${mine.badDate}».`,mine.noList&&t.noList])if(text){const p=document.createElement('p');p.textContent=text;notes.push(p)}
+  for(const text of[...mine.read.map(([word,p])=>t.read(word,p[lang])),mine.more&&t.more,mine.badDate&&`${t.badDate} «${mine.badDate}».`,mine.badLabels&&`${t.badLabels} «${mine.badLabels}».`,mine.noList&&t.noList,mine.noNames&&t.noNames])if(text){const p=document.createElement('p');p.textContent=text;notes.push(p)}
   by('notes').replaceChildren(...notes);
-  by('day').value=day;by('today').disabled=mine.day==='today';by('undated').disabled=!day;by('copy').textContent=t.copy;
+  by('day').value=day;by('today').disabled=mine.day==='today';by('undated').disabled=!day;by('labels').replaceChildren(...[['',[t.labelsAsPage]],...Object.entries(LABELS)].map(([code,[name]])=>{const o=new Option(name,code,false,code===mine.labels);if(code)o.lang=code;return o}));by('copy').textContent=t.copy;
   if(changed)history.replaceState(null,'',linkTo());
   earth.label();earth.paint();if(LIST.length||mine.noList)code();
 }
@@ -183,16 +222,19 @@ function savePicture(){
 async function startMine(){
   document.querySelectorAll('figcaption').forEach(e=>e.remove());   // they tell of the tunnels
   const day=asked('date','day','дата','день');if(day){mine.day=readDay(day)||'';if(!mine.day)mine.badDate=day.slice(0,40)}
+  const labels=asked('labels','label','подписи');if(labels){mine.labels=readLabels(labels)||'';if(!mine.labels)mine.badLabels=labels.slice(0,40)}
   const fit=()=>root.style.setProperty('--head',document.querySelector('.krm-head').offsetHeight+'px');fit();addEventListener('resize',fit);
   by('add').addEventListener('submit',e=>{e.preventDefault();const field=by('city');mine.missing=[];mine.read=[];const added=addPlaces(field.value);if(added.length)face(added);if(added.length||!mine.missing.length)field.value='';showMine(true)});
   by('city').addEventListener('input',e=>{const n=norm(e.target.value);by('names').replaceChildren(...(n.length<2?[]:LIST.filter(p=>p.names.some(x=>x.startsWith(n))).slice(0,8)).map(p=>new Option(find(p[lang])===p?p[lang]:`${p[lang]} (${p.cc})`)))});
   const setDay=day=>{const other=!day!==!mine.day;mine.badDate='';mine.day=day;if(other)face(mine.places);showMine(true)};
   by('day').addEventListener('change',e=>setDay(isDate(e.target.value)?e.target.value:''));
   by('today').addEventListener('click',()=>setDay('today'));by('undated').addEventListener('click',()=>setDay(''));
+  by('labels').addEventListener('change',async e=>{mine.labels=e.target.value;mine.badLabels='';await loadNames();showMine(true)});
   by('copy').addEventListener('click',async()=>{const link=location.origin+location.pathname+linkTo(),b=by('copy');
     if(!await copyText(link,b,t.copied)){const f=by('link');f.hidden=false;f.value=link;f.select()}});
   by('save').addEventListener('click',savePicture);
   showMine();
   try{const r=await fetch('cities.txt');if(!r.ok)throw r.status;readList(await r.text())}catch(e){mine.noList=true}
+  await loadNames();
   addPlaces(askedCities);if(mine.places.length)face(mine.places);showMine();
 }

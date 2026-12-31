@@ -11,13 +11,15 @@ https://krm-demo.org/?cities=CITY,CITY&date=DAY
 - cities: 1 to 20 names separated by commas, in English or Russian. If several cities share a name, the largest is taken; the two-letter code of a country picks another: London (CA).
 - For a small town, a village, a house or any place that a list of 7,000 cities may not have, add latitude and longitude: Name@50.10,36.40. South and west are negative.
 - date (optional): today or YYYY-MM-DD. The Earth is then seen from its orbit, from ahead of it: the Sun is on the right, half of the disc is in the night, and the axis leans as on that day. Without a date the axis is upright and there is no night.
-- lang (optional): en or ru.
+- lang (optional): the language of the page, en or ru.
+- labels (optional): the language of the names on the globe, one of en, ru, zh, hi, es, ar, fr, bn, pt, id, de, ja. Without it they are in the language of the page. With it the cities may also be written in that language: cities=東京,京都&labels=ja
 - Write a space as + or %20. Letters of any alphabet may stay as they are or be percent-encoded.
 
 Examples:
 
 - Kharkiv, Mallorca and New York today: https://krm-demo.org/?cities=Kharkiv,Mallorca,New+York&date=today
 - The same in Russian: https://krm-demo.org/?cities=%D0%A5%D0%B0%D1%80%D1%8C%D0%BA%D0%BE%D0%B2,%D0%9C%D0%B0%D0%BB%D1%8C%D0%BE%D1%80%D0%BA%D0%B0,%D0%9D%D1%8C%D1%8E-%D0%99%D0%BE%D1%80%D0%BA&date=today&lang=ru
+- Names in Spanish: https://krm-demo.org/?cities=London,New+York,Tokyo&labels=es
 - A place by its coordinates: https://krm-demo.org/?cities=Rome,Our+house@50.10,36.40
 
 ## Draw a triangle

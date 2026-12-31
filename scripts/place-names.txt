@@ -1,0 +1,51 @@
+Mallorca|马略卡岛|मायोर्का|Mallorca|ميورقة|Majorque|মাল্লোরকা|Maiorca|Mallorca|Mallorca|マヨルカ島
+Menorca|梅诺卡岛|मिनोर्का|Menorca|منورقة|Minorque|মেনোরকা|Minorca|Menorca|Menorca|メノルカ島
+Ibiza|伊维萨岛|इबिसा|Ibiza|إيبيزا|Ibiza|ইবিজা|Ibiza|Ibiza|Ibiza|イビサ島
+Tenerife|特内里费岛|तेनरीफ़|Tenerife|تنريفي|Ténérife|তেনেরিফে|Tenerife|Tenerife|Teneriffa|テネリフェ島
+Gran Canaria|大加那利岛|ग्रैन कैनरिया|Gran Canaria|كناريا الكبرى|Grande Canarie|গ্র্যান ক্যানারিয়া|Grã Canária|Gran Canaria|Gran Canaria|グラン・カナリア島
+Lanzarote|兰萨罗特岛|लंज़रोते|Lanzarote|لانزاروت|Lanzarote|ল্যাঞ্জারোতে|Lanzarote|Lanzarote|Lanzarote|ランサローテ島
+Fuerteventura|富埃特文图拉岛|फुएट्रेवेन्चुरा|Fuerteventura|فويرتيفنتورا|Fuerteventura|ফুয়েরতেভেঞ্চুরা|Fuerteventura|Fuerteventura|Fuerteventura|フエルテベントゥラ島
+Canary Islands|加那利群岛|कैनरी द्वीपसमूह|Islas Canarias|جزر الكناري|Îles Canaries|কানারি দ্বীপপুঞ্জ|Ilhas Canárias|Kepulauan Canaria|Kanarische Inseln|カナリア諸島
+Madeira|马德拉群岛|मदेरा|Madeira|ماديرا|Madère|মাদেইরা|Madeira|Madeira|Madeira|マデイラ島
+Azores|亚速尔群岛|अज़ोरेस|Azores|الأزور|Açores|আজোরেস|Açores|Azores|Azoren|アゾレス諸島
+Crete|克里特岛|क्रीत|Creta|كريت|Crète|ক্রিট|Creta|Kreta|Kreta|クレタ島
+Rhodes|罗得岛|रोड्स|Rodas|رودس|Rhodes|রোডস|Rodes|Rodos|Rhodos|ロドス島
+Corfu|科孚岛|कोर्फ़ू|Corfú|كورفو|Corfou|কর্ফু|Corfu|Korfu|Korfu|コルフ島
+Santorini|圣托里尼|सेंटोरिनी|Santorini|سانتوريني|Santorin|সান্তোরিনি|Santorini|Santorini|Santorin|サントリーニ島
+Cyprus|塞浦路斯|साइप्रस|Chipre|قبرص|Chypre|সাইপ্রাস|Chipre|Siprus|Zypern|キプロス
+Malta|马耳他|माल्टा|Malta|مالطا|Malte|মাল্টা|Malta|Malta|Malta|マルタ
+Sicily|西西里岛|सिसिली|Sicilia|صقلية|Sicile|সিসিলি|Sicília|Sicilia|Sizilien|シチリア島
+Sardinia|撒丁岛|सार्डिनिया|Cerdeña|سردينيا|Sardaigne|সার্ডিনিয়া|Sardenha|Sardinia|Sardinien|サルデーニャ島
+Corsica|科西嘉岛|कोर्सिका|Córcega|كورسيكا|Corse|কর্সিকা|Córsega|Korsika|Korsika|コルシカ島
+Iceland|冰岛|आइसलैण्ड|Islandia|آيسلندا|Islande|আইসল্যান্ড|Islândia|Islandia|Island|アイスランド
+Greenland|格陵兰|ग्रीनलैण्ड|Groenlandia|جرينلاند|Groenland|গ্রিনল্যান্ড|Groenlândia|Greenland|Grönland|グリーンランド
+Spitsbergen|斯匹次卑尔根岛|स्पिट्सबर्गन|Spitsbergen|سبيتسبرغن|Spitzberg|স্পিটসবার্গেন|Spitsbergen|Spitsbergen|Spitzbergen|スピッツベルゲン島
+Bali|巴厘岛|बाली|Bali|بالي|Bali|বালি|Bali|Bali|Bali|バリ島
+Phuket|普吉岛|फुकेट|Phuket|بوكيت|Phuket|ফুকেট|Phuket|Phuket|Phuket|プーケット島
+Ko Samui|苏梅岛|को समुई|Ko Samui|كو ساموي|Ko Samui|কো সামুই|Ko Samui|Ko Samui|Ko Samui|サムイ島
+Sri Lanka|斯里兰卡|श्रीलंका|Sri Lanka|سريلانكا|Sri Lanka|শ্রীলঙ্কা|Sri Lanka|Sri Lanka|Sri Lanka|スリランカ
+Maldives|马尔代夫|मालदीव|Maldivas|المالديف|Maldives|মালদ্বীপ|Maldivas|Maladewa|Malediven|モルディブ
+Seychelles|塞舌尔|सेशेल्स|Seychelles|سيشل|Seychelles|সেশেলস|Seychelles|Seychelles|Seychellen|セーシェル
+Mauritius|毛里求斯|मॉरिशस|Mauricio|موريشيوس|Maurice|মরিশাস|Maurícia|Mauritius|Mauritius|モーリシャス
+Madagascar|马达加斯加|मेडागास्कर|Madagascar|مدغشقر|Madagascar|মাদাগাস্কার|Madagáscar|Madagaskar|Madagaskar|マダガスカル
+Zanzibar|桑给巴尔岛|ज़ांज़ीबार|Zanzíbar|زنجبار|Zanzibar|জানজিবার|Zanzibar|Zanzibar|Sansibar|ザンジバル
+Goa|果阿|गोआ|Goa|غوا|Goa|গোয়া|Goa|Goa|Goa|ゴア
+Hainan|海南岛|हाइनान|Hainan|هاينان|Hainan|হাইনান|Hainan|Hainan|Hainan|海南島
+Sakhalin|萨哈林岛|सखालिन|Sajalín|سخالين|Sakhaline|সাখালিন|Sacalina|Sakhalin|Sachalin|サハリン
+Baikal|贝加尔湖|बयकाल झील|Baikal|بحيرة بايكال|Baïkal|বৈকাল হ্রদ|Baikal|Baikal|Baikalsee|バイカル湖
+Kamchatka|堪察加半岛|कमचातका|Kamchatka|كامتشاتكا|Kamtchatka|কামচাটকা|Kamchatka|Kamchatka|Kamtschatka|カムチャツカ半島
+Hawaii|夏威夷|हवाई|Hawái|هاواي|Hawaï|হাওয়াই|Havaí|Hawaii|Hawaii|ハワイ
+Maui|毛伊岛|मावी|Maui|ماوي|Maui|মাউই|Maui|Maui|Maui|マウイ島
+Long Island|长岛|लॉन्ग आइलैंड|Long Island|لونغ آيلند|Long Island|লং আইল্যান্ড|Long Island|Long Island|Long Island|ロングアイランド
+Manhattan|曼哈顿|मैनहट्टन|Manhattan|مانهاتن|Manhattan|ম্যানহাটন|Manhattan|Manhattan|Manhattan|マンハッタン
+Brooklyn|布鲁克林|ब्रुकलिन|Brooklyn|بروكلين|Brooklyn|ব্রুকলিন|Brooklyn|Brooklyn|Brooklyn|ブルックリン
+Puerto Rico|波多黎各|पोर्टो रीको|Puerto Rico|بورتوريكو|Porto Rico|পুয়ের্তো রিকো|Porto Rico|Puerto Riko|Puerto Rico|プエルトリコ
+Cuba|古巴|क्यूबा|Cuba|كوبا|Cuba|কিউবা|Cuba|Kuba|Kuba|キューバ
+Jamaica|牙买加|जमैका|Jamaica|جامايكا|Jamaïque|জ্যামাইকা|Jamaica|Jamaika|Jamaika|ジャマイカ
+Bahamas|巴哈马|बहामास|Bahamas|الباهاماس|Bahamas|বাহামা|Bahamas|Bahama|Bahamas|バハマ
+Barbados|巴巴多斯|बारबाडोस|Barbados|باربادوس|Barbade|বার্বাডোস|Barbados|Barbados|Barbados|バルバドス
+Bermuda|百慕大|बरमूडा|Bermudas|برمودا|Bermudes|বারমুডা|Bermudas|Bermuda|Bermuda|バミューダ
+Galapagos|加拉帕戈斯群岛|गैलापागोस द्वीपसमूह|Islas Galápagos|أرخبيل غالاباغوس|Îles Galápagos|গালাপাগোস দ্বীপপুঞ্জ|Galápagos|Kepulauan Galapagos|Galápagos-Inseln|ガラパゴス諸島
+Easter Island|复活节岛|ईस्टर द्वीप|Isla de Pascua|جزيرة القيامة|Île de Pâques|ইস্টার দ্বীপ|Ilha de Páscoa|Pulau Paskah|Osterinsel|イースター島
+Tahiti|塔希提岛|ताहिती|Tahití|تاهيتي|Tahiti|তাহিতি|Taiti|Tahiti|Tahiti|タヒチ島
+Fiji|斐济|फ़िजी|Fiyi|فيجي|Fidji|ফিজি|Fiji|Fiji|Fidschi|フィジー

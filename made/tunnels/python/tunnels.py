@@ -1,0 +1,15 @@
+import th_tool as th
+
+th.run("eval", "--output", "tunnels.svg", """cu.globe()
+  .place('Осло', 59.91, 10.75)
+  .place('Tokyo', 35.68, 139.69)
+  .place('Sydney', -33.87, 151.21)
+  .place('Rio', -22.91, -43.17)
+  .network()
+  .shadows()
+  .center(25, -20)
+  .transparent(0.75)
+  .tropics()
+  .rollingTube()
+  .zeroMeridian()
+  .spin()""")

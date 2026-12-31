@@ -6,8 +6,9 @@ const round=(x,n=2)=>+x.toFixed(n),wrap=lon=>lon-360*Math.round(lon/360);
 const HAND={ru:'SVG вращается сам, рукой его не повернуть.',en:'The SVG turns by itself, not by hand.'};
 const note=(ru,en)=>({ru:ru.replace('HAND',HAND.ru),en:en.replace('HAND',HAND.en)});
 
-/** The reader's cities [{name, lat, lon}] on a day (YYYY-MM-DD) or without one: steiner3d.html?cities=… */
-function globe(places,day){
+/** The reader's cities [{name, lat, lon}] on a day (YYYY-MM-DD) or without one: steiner3d.html?cities=… The names on the page
+    may be in letters that core-utils has no outlines for (other): Chinese, Arabic. */
+function globe(places,day,other){
   const rad=Math.PI/180,sum=[0,0,0];
   for(const p of places){const c=Math.cos(p.lat*rad);sum[0]+=c*Math.cos(p.lon*rad);sum[1]+=c*Math.sin(p.lon*rad);sum[2]+=Math.sin(p.lat*rad)}
   const flat=Math.hypot(sum[0],sum[1]),seen=Math.hypot(flat,sum[2])>.05,lon=Math.atan2(sum[1],sum[0])/rad;
@@ -16,9 +17,10 @@ function globe(places,day){
   if(day){const hour=((Math.round(6-(lon-6)/15)%24)+24)%24;calls.push(['fromOrbit',day+(seen?`T${String(hour).padStart(2,'0')}:00`:'')])}
   else if(seen)calls.push(['center',Math.round(Math.max(-37,Math.min(37,Math.atan2(sum[2],flat)/rad))),Math.round(wrap(lon+11))]);
   calls.push(['transparent',.5],['tropics'],['rollingTube'],['spin']);
+  const say=(ru,en)=>note(ru+(other?' Рисует th-tool пока только латиницу и кириллицу, поэтому города здесь названы на языке страницы.':''),en+(other?' So far th-tool draws Latin and Cyrillic letters only, so the cities here have their names in the language of the page.':''));
   return{file:'globe',java:'CuGlobe',from:'globe',calls,name:{ru:'Глобус',en:'Globe'},
-    note:day?note('HAND Буквы и цвета у th-tool свои, названий океанов и значка Солнца нет, зато в углу написаны дата и время.','HAND The letters and colours are those of th-tool, without the names of the oceans and the sign of the Sun, but with the date and time in the corner.')
-      :note('HAND Буквы и цвета у th-tool свои, названий океанов нет.','HAND The letters and colours are those of th-tool, without the names of the oceans.')};
+    note:day?say('HAND Буквы и цвета у th-tool свои, названий океанов и значка Солнца нет, зато в углу написаны дата и время.','HAND The letters and colours are those of th-tool, without the names of the oceans and the sign of the Sun, but with the date and time in the corner.')
+      :say('HAND Буквы и цвета у th-tool свои, названий океанов нет.','HAND The letters and colours are those of th-tool, without the names of the oceans.')};
 }
 /** The shortest network of tunnels between cities: steiner3d.html. */
 function tunnels(places){return{file:'tunnels',java:'CuGlobe',from:'globe',name:{ru:'Глобус с тоннелями',en:'Globe with tunnels'},

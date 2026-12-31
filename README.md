@@ -118,7 +118,8 @@ How the articles link to each other: [the graph of the articles](ARTICLES.md).
   With cities in its address, `steiner3d.html?cities=Kharkiv,Mallorca,New+York&date=2026-12-30&lang=en`, the page shows
   the globe alone with these cities and lets the reader change them. With a date the Earth is seen from its orbit, from ahead,
   the Sun on the right and the axis leaning as on that day; without one the axis is upright (`my-cities.js`; the places are
-  in `cities.txt`, made by `scripts/cities.js`). Such a link is easy for an AI chat to write, so its rule stands in plain
+  in `cities.txt`, made by `scripts/cities.js`). With `&labels=ja` the names on the globe are Japanese, one of twelve
+  languages; those that the page does not speak have a file each, `cities-ja.txt`, read only when it is chosen. Such a link is easy for an AI chat to write, so its rule stands in plain
   words on the page itself (`#about`) and in `site/llms.txt`: change them together. The short form is
   `krm-demo.org/?cities=…`, `/?sides=…`, `/?bridge=…` or `/?hang=…`: a script in `site/index.html` and `site/error.html` leads from there to the page. What the pages share for that (prompts
   with a copy button, saving a file) is in `site/projects/share.js` and `share.css`.
