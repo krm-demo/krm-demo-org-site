@@ -1,10 +1,10 @@
 // site-visits.js — the second line of the footer: "Site visits: 12 today · 80 last 7 days · 310 last 30 days · 1 204 all time".
 // The numbers are a ready file of the shared visits service (https://github.com/krm-demo/ai-sites-visits), counted once an
-// hour: a page never waits for them, and many readers cost the service nothing. The preview has numbers of its own. Page
+// hour: a page never waits for them, and many readers cost the service nothing. The preview shows the same numbers. Page
 // views are sent by visits.js, loaded next to this script. English or Russian, after <html lang>.
 // "Site visits" opens visits.html, the details by article, place, device and version; the last link reading.html.
 (function () {
-  var TOTALS = 'https://visits.krm-demo.org/ready/' + location.hostname.replace(/^www\./, '') + '/totals.json';
+  var TOTALS = 'https://visits.krm-demo.org/ready/krm-demo.org/totals.json';   // on the preview too: it has no readers of its own
   var L = {
     en: { visits: 'Site visits', today: 'today', week: 'last 7 days', month: 'last 30 days', all: 'all time', linger: 'where readers linger', counted: 'Counted once an hour, last at ' },
     ru: { visits: 'Посещения сайта', today: 'сегодня', week: 'за 7 дней', month: 'за 30 дней', all: 'за всё время', linger: 'где залипают', counted: 'Считается раз в час, последний раз в ' }

@@ -581,7 +581,7 @@ article figure + p { margin-bottom: 1.75rem; font-size: 0.875em; line-height: 1.
 .v-table tr { cursor: pointer; }
 .v-table tr.v-on td { background: color-mix(in srgb, var(--accent) 12%, transparent); }
 .v-bar { display: inline-block; width: 100%; min-width: 4rem; }
-.v-table td.v-bar { width: 35%; }
+.v-table td.v-bar { display: table-cell; width: 35%; vertical-align: middle; }
 .v-bar i { display: block; height: 0.55rem; border-radius: 3px; background: var(--fig-a); }
 .v-bars { list-style: none; padding: 0; margin: 0; }
 .v-bars li { display: grid; grid-template-columns: minmax(0, 11rem) 1fr 3rem; gap: 0.5rem; align-items: center; padding: 0.12rem 0; }

@@ -7,7 +7,7 @@
 // The build adds the list of the site's pages and their titles (script#v-pages-data).
 (function () {
   var own = document.currentScript.getAttribute('data-ready');   // another page may draw numbers of its own from this folder
-  var READY = own || 'https://visits.krm-demo.org/ready/' + location.hostname.replace(/^www\./, '') + '/';
+  var READY = own || 'https://visits.krm-demo.org/ready/krm-demo.org/';   // on the preview too: it has no readers of its own
   var TEXT = {
     en: { total: 'page views', today: 'today', countries: 'countries', cities: 'cities', articles: 'pages read',
           before: '(before pages were counted)', all: 'everyone', only: 'Only', clear: 'show everyone', views: 'views',
@@ -115,7 +115,7 @@
 
   function render(data, apart) {
     if (!data || !data.today) {   // no file yet: an empty period ending today
-      data = { site: location.hostname, today: new Date().toISOString().slice(0, 10), days: state.days, total: 0 };
+      data = { site: 'krm-demo.org', today: new Date().toISOString().slice(0, 10), days: state.days, total: 0 };
     }
     $('v-empty').hidden = data.total > 0;
     var d = state.page && apart && apart[state.page] || data;
