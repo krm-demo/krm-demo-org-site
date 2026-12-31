@@ -5,20 +5,35 @@
 <a href="https://www.linkedin.com/in/aleksey-kurmanov-9b0a328a/"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg>LinkedIn</a></div>
 <div class="portrait"><img src="resume/portrait.jpg" alt="Aleksey Kurmanov" width="560" height="560"></div>
 
-I studied applied mathematics in Kharkiv and have spent more than twenty years writing software, mostly in Java, mostly where data has to arrive on time and stay correct: trading, payments, reference data and ad exchanges.
+I have been writing software for more than twenty years, mostly in Java, where data has to arrive on time and stay correct: trading, payments, reference data and ad exchanges. I am a mathematician by education and studied in Kharkiv.
+
+I write [articles on mathematics and engineering](https://krm-demo.org/), collect [a library of books](https://books.krm-demo.org/) and make [open source tools](https://github.com/krm-demo/core-utils).
 
 ## At a glance
 
 - **Native languages**: Java, from the core to Spring and GraalVM native images, and SQL
 - **Fluent**: Go, Python, JavaScript and TypeScript
 - **Read and maintain**: Scala, Groovy, Lua
+- **Frameworks**: Spring Boot, Spring WebFlux and Project Reactor, React and Angular
+- **Databases**: any relational one, plus DynamoDB, Google Firestore and Spanner, document and graph databases
+- **Services and messaging**: Kafka and other message queues, REST, GraphQL, gRPC, Server-Sent Events (SSE)
+- **Graphics**: SVG drawn by code, animated, interactive and adapting to the size it is shown at
+- **Clouds**: AWS and Google Cloud in my own projects, Microsoft Azure through GitHub Actions and part of a client’s system
+- **Containers**: Docker, Kubernetes, OpenShift, Cloud Foundry
+- **Delivery**: GitHub Actions, Jenkins, Gradle, Maven, Linux
+- **AI**: Claude Code and other coding agents every day, and an MCP server that lets assistants search my book library
+
+<details markdown="1"><summary>All technologies by name</summary>
+
+- **Languages**: Java, SQL, Go, Python, JavaScript, TypeScript, Scala, Groovy, Lua
 - **Frameworks**: Spring Boot, Spring WebFlux, Project Reactor, Spring Batch, Hibernate, MyBatis, jOOQ, React, Angular
 - **Databases**: Oracle, PostgreSQL, SQL Server, MySQL, DynamoDB, Google Firestore, Google Spanner, MongoDB, Cassandra, Neo4j, ArangoDB, Redis, Apache Ignite
 - **Services and messaging**: Kafka, RabbitMQ, TIBCO, SQS, REST, Server-Sent Events (SSE), GraphQL, gRPC
-- **Graphics**: SVG drawn by code, animated, interactive and adapting to the size it is shown at
-- **Clouds**: AWS and Google Cloud in my own projects, Microsoft Azure through GitHub Actions and part of a client’s system. Also Kubernetes, OpenShift, Cloud Foundry and Docker
-- **Delivery**: GitHub Actions, Jenkins, Gradle, Maven, Linux
-- **AI**: Claude Code and other coding agents every day, and an MCP server that lets assistants search my book library
+- **Clouds and containers**: AWS, Google Cloud, Microsoft Azure, Docker, Kubernetes, OpenShift, Cloud Foundry
+- **Delivery**: GitHub Actions, Jenkins, Gradle, Maven, Linux, GraalVM native images
+- **Graphics and AI**: SVG, Claude Code, MCP
+
+</details>
 
 ## What I make in the open
 
@@ -33,11 +48,11 @@ I studied applied mathematics in Kharkiv and have spent more than twenty years w
 
 ## About the author
 
-krm-demo.org is where the two halves meet. One article looks for the shortest road between cities on a globe, another explains why a hanging chain is not a parabola, and a third makes thirteen databases compete at the same job. The mathematics belongs to other people, and I only look for a clear way to show it. Most of the pictures are drawn by my own code, and several can be turned or dragged by hand.
+krm-demo.org is where mathematics meets programming. One article looks for the shortest road between cities on a globe, another explains why a hanging chain is not a parabola, and a third makes thirteen databases compete at the same job. The mathematics belongs to other people, and I only look for a clear way to show it. Most of the pictures are drawn by my own code, and several can be turned or dragged by hand.
 
 I build all of it together with AI coding agents, most of all Claude. They write much of the code; I set the goals, argue about the design and decide what gets released.
 
-If something here made you curious, or you think I got it wrong, [I would like to hear from you](mailto:aleksey.kurmanov@gmail.com).
+Found a mistake, or want to talk something over? [Write to me](mailto:aleksey.kurmanov@gmail.com).
 
 ### Away from the keyboard
 
