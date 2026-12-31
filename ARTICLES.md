@@ -14,7 +14,11 @@ articles, run it and commit the result: `python3 scripts/article_graph.py`.
 ## Links in the text
 
 ```mermaid
-flowchart LR
+flowchart TB
+  subgraph projects["Projects"]
+    crud_benchmark["What does the cruiser Aurora dream of?"]
+    th_tool_native["The Holy Grail and th-tool"]
+  end
   subgraph math["Math"]
     chebyshev["Chebyshev polynomials"]
     fft["DFT and FFT"]
@@ -32,13 +36,11 @@ flowchart LR
     jackson_vs_jq["How Jackson beat jq"]
     turnkey_site["A turnkey site for a friend"]
   end
-  subgraph projects["Projects"]
-    crud_benchmark["What does the cruiser Aurora dream of?"]
-    th_tool_native["The Holy Grail and th-tool"]
-  end
   subgraph trips["Trips"]
     mallorca_2026["Mallorca by catamaran"]
   end
+  math ~~~ it
+  it ~~~ trips
   chebyshev <--> fft
   fft <--> sampling
   fft <--> gauss_integral
@@ -55,14 +57,10 @@ flowchart LR
   turnkey_site --> visit_counter
   crud_benchmark --> golden_frogs
   crud_benchmark --> golden_fields
-  classDef mathNode stroke:#3b82f6,stroke-width:2px
-  class chebyshev,fft,sampling,torricelli,gauss_integral,golden_frogs,golden_fields,ropes mathNode
-  classDef itNode stroke:#d97706,stroke-width:2px
-  class page_refresh,visit_counter,visitors,jackson_vs_jq,turnkey_site itNode
-  classDef projectsNode stroke:#16a34a,stroke-width:2px
-  class crud_benchmark,th_tool_native projectsNode
-  classDef tripsNode stroke:#0d9488,stroke-width:2px
-  class mallorca_2026 tripsNode
+  style projects fill:none,stroke:#16a34a,stroke-width:2px
+  style math fill:none,stroke:#3b82f6,stroke-width:2px
+  style it fill:none,stroke:#d97706,stroke-width:2px
+  style trips fill:none,stroke:#0d9488,stroke-width:2px
   click chebyshev href "https://github.com/krm-demo/krm-demo-org-site/blob/main/docs/chebyshev.en.md" _blank
   click fft href "https://github.com/krm-demo/krm-demo-org-site/blob/main/docs/fft.en.md" _blank
   click sampling href "https://github.com/krm-demo/krm-demo-org-site/blob/main/docs/sampling.en.md" _blank
@@ -86,7 +84,7 @@ flowchart LR
 The two to four articles that the profile `docs/<id>.json` names in `related`.
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph math["Math"]
     chebyshev["Chebyshev polynomials"]
     fft["DFT and FFT"]
@@ -97,6 +95,10 @@ flowchart LR
     golden_fields["Golden points and rough surfaces"]
     ropes["Rope and pegs"]
   end
+  subgraph projects["Projects"]
+    crud_benchmark["What does the cruiser Aurora dream of?"]
+    th_tool_native["The Holy Grail and th-tool"]
+  end
   subgraph it["IT"]
     page_refresh["Noticing a new version"]
     visit_counter["Counting visits"]
@@ -104,13 +106,11 @@ flowchart LR
     jackson_vs_jq["How Jackson beat jq"]
     turnkey_site["A turnkey site for a friend"]
   end
-  subgraph projects["Projects"]
-    crud_benchmark["What does the cruiser Aurora dream of?"]
-    th_tool_native["The Holy Grail and th-tool"]
-  end
   subgraph trips["Trips"]
     mallorca_2026["Mallorca by catamaran"]
   end
+  math ~~~ projects
+  it ~~~ trips
   chebyshev <--> fft
   chebyshev <--> sampling
   chebyshev <--> gauss_integral
@@ -137,14 +137,10 @@ flowchart LR
   jackson_vs_jq <--> th_tool_native
   crud_benchmark --> turnkey_site
   crud_benchmark <--> th_tool_native
-  classDef mathNode stroke:#3b82f6,stroke-width:2px
-  class chebyshev,fft,sampling,torricelli,gauss_integral,golden_frogs,golden_fields,ropes mathNode
-  classDef itNode stroke:#d97706,stroke-width:2px
-  class page_refresh,visit_counter,visitors,jackson_vs_jq,turnkey_site itNode
-  classDef projectsNode stroke:#16a34a,stroke-width:2px
-  class crud_benchmark,th_tool_native projectsNode
-  classDef tripsNode stroke:#0d9488,stroke-width:2px
-  class mallorca_2026 tripsNode
+  style math fill:none,stroke:#3b82f6,stroke-width:2px
+  style projects fill:none,stroke:#16a34a,stroke-width:2px
+  style it fill:none,stroke:#d97706,stroke-width:2px
+  style trips fill:none,stroke:#0d9488,stroke-width:2px
   click chebyshev href "https://github.com/krm-demo/krm-demo-org-site/blob/main/docs/chebyshev.en.md" _blank
   click fft href "https://github.com/krm-demo/krm-demo-org-site/blob/main/docs/fft.en.md" _blank
   click sampling href "https://github.com/krm-demo/krm-demo-org-site/blob/main/docs/sampling.en.md" _blank

@@ -72,27 +72,36 @@ def title(profile):
     return profile["title"]["en"]["medium"]
 
 
+def frames(articles, links, categories):
+    """The categories that have articles, from top to bottom: one that links to another more than back stands above it."""
+    order = [c for c in categories if any(p["category"] == c for p in articles.values())]
+    between = [(articles[a]["category"], articles[b]["category"]) for a, b in links]
+    for frame in list(order):
+        below = [c for c in order[:order.index(frame)] if between.count((frame, c)) > between.count((c, frame))]
+        if below:
+            order.remove(frame)
+            order.insert(order.index(below[0]), frame)
+    return order, between
+
+
 def graph(articles, links, categories):
     """One Mermaid flowchart: a frame for each category, an arrow for each link, a double arrow for a pair of them."""
     ids = {a: a.replace("-", "_") for a in articles}
-    out = ["```mermaid", "flowchart LR"]
-    for category, name in categories.items():
-        members = [a for a in articles if articles[a]["category"] == category]
-        if members:
-            out.append(f'  subgraph {category}["{name}"]')
-            out += [f'    {ids[a]}["{title(articles[a])}"]' for a in members]
-            out.append("  end")
-    order = list(articles)
-    for a, b in sorted(links, key=lambda e: (order.index(e[0]), order.index(e[1]))):
+    order, between = frames(articles, links, categories)
+    out = ["```mermaid", "flowchart TB"]
+    for category in order:
+        out.append(f'  subgraph {category}["{categories[category]}"]')
+        out += [f'    {ids[a]}["{title(p)}"]' for a, p in articles.items() if p["category"] == category]
+        out.append("  end")
+    # An invisible link puts a frame under the one before it, where no article links them: the picture stays narrow.
+    out += [f"  {a} ~~~ {b}" for a, b in zip(order, order[1:]) if (a, b) not in between and (b, a) not in between]
+    place = list(articles)
+    for a, b in sorted(links, key=lambda e: (place.index(e[0]), place.index(e[1]))):
         if (b, a) not in links:
             out.append(f"  {ids[a]} --> {ids[b]}")
-        elif order.index(a) < order.index(b):
+        elif place.index(a) < place.index(b):
             out.append(f"  {ids[a]} <--> {ids[b]}")
-    for category in categories:
-        members = [ids[a] for a in articles if articles[a]["category"] == category]
-        if members:
-            out.append(f"  classDef {category}Node stroke:{COLOURS[category]},stroke-width:2px")
-            out.append(f"  class {','.join(members)} {category}Node")
+    out += [f"  style {category} fill:none,stroke:{COLOURS[category]},stroke-width:2px" for category in order]
     out += [f'  click {ids[a]} href "{SOURCES}{files(a)[0][1]}" _blank' for a in articles]
     return "\n".join(out + ["```"])
 
