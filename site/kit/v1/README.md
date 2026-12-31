@@ -8,6 +8,7 @@ works with JavaScript turned off as well).
 | --- | --- |
 | `head.css` | the whole look: the band, the wordmark, the four skins (light, dark, scientific, pulp), phones |
 | `head.js` | optional: applies the skin chosen on krm-demo.org (cookie `skin`) |
+| `new-version.js` | optional: an open page notices that its project was published again, see "Fresh pages" (a copy of `site/new-version.js`, made by the build) |
 | `fonts/` | the wordmark font, JetBrains Mono (SIL Open Font License, `fonts/JetBrainsMono-OFL.txt`), Latin only |
 
 The header is **static HTML written when the page is built** (a template, a script, a report writer): it shows without
@@ -60,6 +61,39 @@ version is in the path: a change that would break the markup above goes into `ki
 **A self-contained folder** (test reports, Jenkins artifacts, whose Content-Security-Policy forbids scripts and
 stylesheets of other origins) gets `head.css` (and `fonts/`, if fonts are allowed there) **copied next to its pages**
 and links it by a relative path, without `head.js`.
+
+## Fresh pages
+
+An open page learns that its project was published again, by the rules of
+[krm-demo.org/page-refresh.html](https://krm-demo.org/page-refresh.html#the-rules): on the screen a small notice, in a background tab
+one quiet reload to the same place. The script is the one of krm-demo.org, and it also works behind a sign-in. A project
+switches it on where it publishes, not in its templates, so a local copy of its pages stays without scripts:
+
+```bash
+# site/ is what goes out, to https://<host>/$FOLDER/
+export BUILT=$(date -u +%Y-%m-%dT%H:%M:%SZ) FOLDER=my-project
+printf '{"built_at":"%s"}\n' "$BUILT" > build-site.json        # beside site/, not in it: it goes up last
+find site -name '*.html' -print0 | xargs -0 perl -0pi -e \
+  's{(</body>)(?!.*</body>)}{<script src="https://krm-demo.org/kit/v1/new-version.js" data-check="/$ENV{FOLDER}/build-site.json" data-build=\x27{"built_at":"$ENV{BUILT}"}\x27></script>\n$1}si'
+
+aws s3 sync site/ "s3://$BUCKET/$FOLDER/" --delete --exclude build-site.json \
+  --cache-control "max-age=0, must-revalidate, s-maxage=86400"
+aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION" --paths "/$FOLDER/*"
+aws s3 cp build-site.json "s3://$BUCKET/$FOLDER/build-site.json" \
+  --content-type application/json --cache-control "max-age=0, s-maxage=10"
+```
+
+- **`data-build`** is the build that wrote the page, **`data-check`** the address of the newest one. The page compares their
+  `built_at`, a time in UTC taken before the upload.
+- **Nobody has to wait for the invalidation.** Before a page says anything, it asks for its own headers, and tells the reader
+  only when `Last-Modified` is as new as the build.
+- **`Cache-Control` on every file.** With `max-age=0` the browser asks each time and gets a short "304", so no old picture can
+  stay, and names with a fingerprint are not needed. Without the header a browser guesses how long to keep a file.
+- **Behind a sign-in** the check may be led away to it when the session has ended. That is never taken for a new version, and
+  nobody is sent to a sign-in page: the page stays as it is, and tells a reader who is there that the sign-in has ended.
+- **A page with a state of its own** (something dragged, a film, a filter) says how to keep it: `window.krmState = { save, restore }`,
+  described at the top of the script. With `save` returning `null` the page never reloads by itself and only shows the notice.
+- **Not for an application** that brings its data by itself or sleeps while nobody asks: the check would only add questions.
 
 ## What it guarantees
 

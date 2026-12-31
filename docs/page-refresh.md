@@ -56,6 +56,13 @@ It also makes the site faster. What never changes can be kept for a year (`max-a
 - **The old names stay for two weeks.** A page opened before a release may still ask for the pictures further down. Each build takes over the files that the live site has and the new pages no longer use. After two weeks such a page gets the picture by its plain name.
 - **The pages themselves have no fingerprint,** because their addresses must not change. The browser asks every time whether its copy is still good, and usually gets a short "304 Not Modified". GitHub Pages allows no such rule: there a page can be up to 10 minutes old, and the notice appears once the new one has arrived.
 
+## Other projects, and pages behind a sign-in
+
+The pages of the other krm-demo projects can follow the same rules. They load the same script from this site, and each project has its own `build-site.json`. Two things may differ there:
+
+- **Pictures without a fingerprint** are treated like the pages: the browser asks every time whether its copy is still good.
+- **A sign-in that has ended.** A page for invited readers can't ask for news any more when the reader's sign-in is over. Then it stays as it is, never jumps to a sign-in page by itself, and says "Your sign-in has ended, this page may be out of date" to a reader who comes back to it. The Reload link leads through the sign-in and back to the same page.
+
 ## The footer
 
 The footer is filled by `build-site-info.js` with the build of the page itself: the data of `build-site.json` (build number, tag or branch, commit, workflow run, time, target), which every build writes into its pages too.

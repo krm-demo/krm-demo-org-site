@@ -13,6 +13,8 @@ cd "$(dirname "$0")/.."
 
 rm -rf dist
 cp -R site dist
+# The pages of other krm-demo projects load the check for a new version from the kit (site/kit/v1/README.md, "Fresh pages").
+cp site/new-version.js dist/kit/v1/
 
 # Articles: every docs/*.md becomes dist/<same name>.html, from the th-tool template site/article.html and
 # scripts/Article.java (cu.article): a stub per article in build/pages/ names it, one th-tool run renders them all.
