@@ -1,6 +1,6 @@
 // The reader's own cities on the globe of steiner3d.html: ?cities=Kharkiv,Mallorca,New+York&date=2026-12-30&lang=en.
 // The rule of the link is written for people in steiner3d.html (#about) and for AI chats in site/llms.txt: change them together.
-// Without "cities" in the address only the copy buttons of the prompts in #about are made. Loaded before the page's own script, whose names it uses when it draws.
+// Without "cities" in the address nothing here runs. Loaded before the page's own script, whose names it uses when it draws.
 // The places come from cities.txt (scripts/cities.js). Nothing is sent anywhere: the browser finds and draws them.
 const LIMIT=20;
 const mine=new URLSearchParams(location.search).has('cities')?{places:[],missing:[],more:false,badDate:'',sun:0,net:{cities:[],pts:[],edges:[]}}:null;
@@ -131,20 +131,16 @@ function showMine(changed){
   by('notes').replaceChildren(...notes);
   by('day').value=mine.date||today();by('today').disabled=!mine.date;by('copy').textContent=t.copy;
   if(changed)history.replaceState(null,'',linkTo());
-  earth.paint();
+  earth.label();earth.paint();
 }
-/** Copies the text; false where the browser does not allow it. */
-const copyText=async(text,b,done)=>{try{await navigator.clipboard.writeText(text);b.textContent=done;return true}catch(e){return false}};
-/** The buttons of the prompts for AI chats in #about; where copying is not allowed, the text gets selected. */
-function copyPrompts(){document.querySelectorAll('.prompt').forEach(p=>{p.querySelector('button')?.remove();const text=p.textContent.trim();
-  p.append(button(t.copyPrompt,t.copyPrompt,async e=>{if(!await copyText(text,e.target,t.copied))getSelection().selectAllChildren(p)}))})}
 /** The picture as it is now, on the background of the page, without the empty sides of a wide window. */
 function savePicture(){
   const cv=earth.cv,w=Math.min(cv.width,Math.round(cv.height*1.4)),out=document.createElement('canvas');out.width=w;out.height=cv.height;
   const x=out.getContext('2d');x.fillStyle=rgba(colours.bg,1);x.fillRect(0,0,w,cv.height);x.drawImage(cv,(w-cv.width)/2,0);
-  out.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='globe.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)},'image/png');
+  out.toBlob(b=>saveFile(b,'globe.png'),'image/png');
 }
 async function startMine(){
+  document.querySelectorAll('figcaption').forEach(e=>e.remove());   // they tell of the tunnels
   const asked=query.get('date');if(asked)isDate(asked)?mine.date=asked:mine.badDate=asked.slice(0,40);
   const fit=()=>root.style.setProperty('--head',document.querySelector('.krm-head').offsetHeight+'px');fit();addEventListener('resize',fit);
   by('add').addEventListener('submit',e=>{e.preventDefault();const field=by('city');mine.missing=[];const added=addPlaces(field.value);if(added.length)face(added);if(added.length||!mine.missing.length)field.value='';showMine(true)});

@@ -1,0 +1,15 @@
+/* The words under an interactive page: what its link can say, and prompts for AI chats with a copy button (share.js).
+   The colours --bg, --ink, --rule and --a come from the page. */
+#about{max-width:46rem;margin:0 auto;padding:8px 16px 40px;font-size:16px;line-height:1.55}
+#about h2{font-size:21px;line-height:1.35;margin:.8em 0 .4em}
+#about a{color:var(--a)}
+#about code{font-size:14px;overflow-wrap:anywhere}
+#about li{margin:.35em 0}
+#about form{display:flex;gap:6px;margin:1em 0}
+#about form input{flex:1;min-width:0}
+#about input{font:inherit;height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+#about button{font:inherit;font-size:14px;min-height:40px;padding:0 11px;border-radius:9px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+#about :is(input,button):focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.prompt{position:relative;margin:.7em 0;padding:10px 12px 52px;border:1px solid var(--rule);border-radius:9px;font-size:15px;overflow-wrap:anywhere}
+#about .prompt button{position:absolute;right:6px;bottom:6px}
+:root[lang=ru] #about [lang=en],:root[lang=en] #about [lang=ru]{display:none}

@@ -44,7 +44,7 @@ public final class Home {
     static final String SITE_URL = "https://krm-demo.org/";
 
     /** The interactive pages that people look for by themselves, both languages in one file: listed in sitemap.xml. */
-    static final List<String> INTERACTIVE = List.of("projects/torricelli/steiner3d.html");
+    static final List<String> INTERACTIVE = List.of("projects/torricelli/demo.html", "projects/torricelli/steiner3d.html");
 
     /** A formula in a summary. */
     private static final Pattern SUMMARY_MATH = Pattern.compile("\\$([^$]+)\\$");
