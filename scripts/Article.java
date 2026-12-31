@@ -223,7 +223,7 @@ public final class Article {
             String inline = "<details class=\"toc-inline\"><summary" + both(lang, "text", "contents") + ">" + ui.get("contents")
                 + "</summary>" + tocList
                 + "</details>";
-            body = Pattern.compile("(<h1>.*?</h1>\\s*(?:<div class=\"portrait\">.*?</div>\\s*)?<p>.*?</p>)", Pattern.DOTALL).matcher(body)
+            body = Pattern.compile("(<h1>.*?</h1>\\s*(?:<div class=\"(?:place|portrait)\">.*?</div>\\s*)*<p>.*?</p>)", Pattern.DOTALL).matcher(body)
                 .replaceFirst(m -> Matcher.quoteReplacement(m.group(1) + "\n" + inline));
             tocHtml = "    <nav class=\"toc\"" + both(lang, "label", "contents") + ">\n"
                 + "        <details open><summary" + both(lang, "text", "contents") + ">" + ui.get("contents") + "</summary>"

@@ -425,7 +425,8 @@ with the icon of a visiting card.
   search engines (`noindex`, not in the sitemap), and a release to krm-demo.org is built without any trace of them, which the same
   script checks. `"live": true` puts them into the next release. Only the owner decides that.
 - The author's name stands on this page only. Photos are committed without metadata (`convert -strip`) and small, for the repository
-  is public; no email address, phone number or home address in the text.
+  is public. The owner put two contacts there, an email address and LinkedIn: the address stands on this page only (the same script
+  checks it), and there is no phone number and no home address.
 
 ## Private articles
 
