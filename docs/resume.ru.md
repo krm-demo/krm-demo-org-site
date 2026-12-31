@@ -37,13 +37,13 @@
 
 ## Что я делаю открыто
 
+- **[Ваши города на вращающемся глобусе](https://krm-demo.org/?cities=Харьков,Мальорка,Нью-Йорк&date=today)** и **[треугольник с биссектрисами](https://krm-demo.org/?sides=3,4,5&point=I)**: поменяйте ссылку, и поменяется рисунок.
 - **[krm-demo.org](https://krm-demo.org/)**: 17 статей о математике и инженерном деле, большинство на английском и русском. Поиск на главной странице отвечает, пока вы печатаете. [Исходники](https://github.com/krm-demo/krm-demo-org-site)
 - **[Личная библиотека книг](https://books.krm-demo.org/)**: больше 1500 книг, которые находятся по контексту, пока вы печатаете: место, река, битва, век, герой. Индекс отвечает за несколько миллисекунд, и ИИ-ассистенты тоже умеют в нём искать. [Исходники](https://github.com/krm-demo/ai-litres)
 - **[Бенчмарки](https://krm-demo.github.io/ai-benchmarks/)**: одна и та же работа на 13 хранилищах в AWS, в Google Cloud и на одной машине, с ценой прогона, и Jackson против jq. [Исходники](https://github.com/krm-demo/ai-benchmarks)
 - **[core-utils](https://github.com/krm-demo/core-utils)**: библиотека на Java, которая рисует графики, формулы LaTeX и записи терминала в SVG без шрифтов. Картинки умеют двигаться, отвечать на мышь и подстраиваться под свой размер. Apache License 2.0, на Maven Central. [Галерея](https://krm-demo.github.io/core-utils/main/gallery/)
 - **[th-tool](https://github.com/krm-demo/core-utils/tree/main/th-tool)**: шаблонизатор для командной строки на основе этой библиотеки. Работает и из Python, и из Node.js.
-- **[db-tool](https://github.com/krm-demo/core-utils/tree/main/db-tool)**: выполняет SQL в любой базе с JDBC и показывает результат таблицей в консоли, веб-страницей или картинкой. Его собрат для PostgreSQL — [pg-tool](https://github.com/krm-demo/core-utils/tree/main/pg-tool).
-- **[Ваши города на вращающемся глобусе](https://krm-demo.org/?cities=Харьков,Мальорка,Нью-Йорк&date=today)** и **[треугольник с биссектрисами](https://krm-demo.org/?sides=3,4,5&point=I)**: поменяйте ссылку, и поменяется рисунок.
+- **[db-tool](https://github.com/krm-demo/core-utils/tree/main/db-tool)**: выполняет SQL в любой базе с JDBC и показывает результат таблицей в консоли, веб-страницей или картинкой. Для PostgreSQL есть отдельный [pg-tool](https://github.com/krm-demo/core-utils/tree/main/pg-tool).
 - **Отзывы об ИИ-инструментах**: сообщал в Anthropic о проблемах в Claude Duet и Claude Code (2026).
 
 ## Об авторе
