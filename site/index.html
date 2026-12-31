@@ -1,11 +1,23 @@
 <!DOCTYPE html>
 <html lang="en" data-i18n th:inline="none">
 <head>
+    <script>
+    // The short link of llms.txt, krm-demo.org/?cities=… or /?sides=…, opens the page that draws it.
+    (function () {
+        var page = '';
+        new URLSearchParams(location.search).forEach(function (value, key) {
+            if (/^(cities|city|places|place|города|город)$/i.test(key)) page = 'steiner3d.html';
+            if (/^(sides|angles)$/i.test(key)) page = page || 'demo.html';
+        });
+        if (page) location.replace('' + 'projects/torricelli/' + page + location.search + location.hash);
+    })();
+    </script>
     <title data-ru-text="krm-demo: статьи о математике и программировании">krm-demo: articles on mathematics and programming</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Articles on mathematics and programming in English and Russian, with proofs, pictures and code: Fibonacci numbers, Fourier transform, Gaussian integral, sampling theorem, benchmarks of cloud databases and GraalVM.">
     <link rel="canonical" href="https://krm-demo.org/">
+    <link rel="alternate" type="text/plain" href="llms.txt" title="For AI chats: links that draw a globe or a triangle">
     <!-- The preview of a shared link, and the site's name for search engines (schema.org). -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="krm-demo">
@@ -125,6 +137,17 @@
             </li>
         </ul>
         <p class="empty-note" hidden data-ru-text="Ничего не нашлось. Попробуйте меньше слов или больше категорий.">No exhibits match. Try fewer words or more chips.</p>
+    </section>
+
+    <!-- What the site draws from a link. In words on this very page, because an AI chat often reads only the page it was
+         told of (the rule in full: llms.txt; the script at the top leads from such a link to the page that draws). -->
+    <section aria-labelledby="by-link">
+        <h2 id="by-link" data-ru-text="Рисуем по ссылке">Drawn by a link</h2>
+        <p class="section-note" data-ru-text="Впишите в ссылку своё или попросите Gemini, ChatGPT или Claude: такую ссылку составит любой чат.">Put your own words into the link, or ask Gemini, ChatGPT or Claude: any chat can make such a link.</p>
+        <ul class="by-link">
+            <li data-ru-html="Свои города на глобусе, сегодня: &lt;a href=&quot;?cities=Харьков,Мальорка,Нью-Йорк&amp;amp;date=today&quot;&gt;&lt;code&gt;https://krm-demo.org/?cities=Харьков,Мальорка,Нью-Йорк&amp;amp;date=today&lt;/code&gt;&lt;/a&gt;">Your cities on a globe, today: <a href="?cities=Kharkiv,Mallorca,New+York&amp;date=today"><code>https://krm-demo.org/?cities=Kharkiv,Mallorca,New+York&amp;date=today</code></a></li>
+            <li data-ru-html="Треугольник по сторонам или по углам (&lt;code&gt;angles=50,60,70&lt;/code&gt;): &lt;a href=&quot;?sides=3,4,5&amp;amp;point=I&quot;&gt;&lt;code&gt;https://krm-demo.org/?sides=3,4,5&amp;amp;point=I&lt;/code&gt;&lt;/a&gt;">A triangle by its sides, or by its angles (<code>angles=50,60,70</code>): <a href="?sides=3,4,5&amp;point=I"><code>https://krm-demo.org/?sides=3,4,5&amp;point=I</code></a></li>
+        </ul>
     </section>
 
     <!-- Guestbook: a way to write to the owner, still to come. -->

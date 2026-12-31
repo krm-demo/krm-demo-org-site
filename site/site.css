@@ -349,6 +349,10 @@ html[data-skin="pulp"] .chip-all { border-width: 2px; }
     font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; color: var(--ink-soft);
 }
 
+/* The links that draw (home page): long addresses wrap. */
+.by-link { padding-left: 1.2rem; }
+.by-link code { font-size: 0.875rem; overflow-wrap: anywhere; }
+
 /* Guestbook: a framed empty card for now. */
 .guestbook-card {
     padding: 1.5rem 1.75rem; border: 1px dashed var(--rule); border-radius: 0.5rem;

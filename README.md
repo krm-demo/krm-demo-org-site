@@ -103,9 +103,11 @@ Sources of https://krm-demo.org.
   `GlobeTunnels.java` of core-utils (`examples/jbang`). The networks and the coastline are in `steiner-data.js`, computed by
   `scripts/steiner_networks.js` (plain Node, run by hand; the commands are at its top).
   With cities in its address, `steiner3d.html?cities=Kharkiv,Mallorca,New+York&date=2026-12-30&lang=en`, the page shows
-  the globe alone with these cities, by day and by night, and lets the reader change them (`my-cities.js`; the places are
+  the globe alone with these cities and lets the reader change them. With a date the Earth is seen from its orbit, from ahead,
+  the Sun on the right and the axis leaning as on that day; without one the axis is upright (`my-cities.js`; the places are
   in `cities.txt`, made by `scripts/cities.js`). Such a link is easy for an AI chat to write, so its rule stands in plain
-  words on the page itself (`#about`) and in `site/llms.txt`: change them together. What both pages share for that (prompts
+  words on the page itself (`#about`) and in `site/llms.txt`: change them together. The short form is
+  `krm-demo.org/?cities=…` or `/?sides=…`: a script in `site/index.html` and `site/error.html` leads from there to the page. What both pages share for that (prompts
   with a copy button, saving a file) is in `site/projects/share.js` and `share.css`.
 - `notebooks/` — the Math articles as Jupyter notebooks: Python computes, th-tool draws every figure and formula; GitHub
   shows the saved outputs, Colab runs them. An article page links its notebook ("Jupyter", "Colab") when
