@@ -3,16 +3,21 @@
 // Service: https://github.com/krm-demo/ai-sites-visits — /ready/<site>/summary-<days>.json, counted once an hour: {site, zone,
 // today, counted, days, total, by_day: {day: n}, pages, countries, cities, page: [[path, n]], country: [[code, n]], city: [{city, region,
 // country, n, lat, lon}], device, os, browser, lang, version: [[name, n]]}. pages-<days>.json holds the same for each article: {apart: {path: …}}.
+// robots-<days>.json: {networks, robots: [{name, kind, n, pages, last, checked}], tools, disguised}, from the access logs.
 // The build adds the list of the site's pages and their titles (script#v-pages-data).
 (function () {
   var READY = 'https://visits.krm-demo.org/ready/' + location.hostname.replace(/^www\./, '') + '/';
   var TEXT = {
     en: { total: 'page views', today: 'today', countries: 'countries', cities: 'cities', articles: 'pages read',
           before: '(before pages were counted)', all: 'everyone', only: 'Only', clear: 'show everyone', views: 'views',
-          counted: 'Counted {t}, once an hour.', more: '…', none: '—' },
+          counted: 'Counted {t}, once an hour.', more: '…', none: '—', visitors: 'different visitors a day, added up',
+          tools: 'Other programs', disguised: 'Posing as a browser', pagesOf: 'pages', last: 'last on',
+          checked: 'A robot’s name is easy to borrow. ✓ marks those whose requests came from the network of its owner.' },
     ru: { total: 'просмотров', today: 'сегодня', countries: 'стран', cities: 'городов', articles: 'страниц прочитано',
           before: '(до учёта страниц)', all: 'все', only: 'Только', clear: 'показать всех', views: 'просмотров',
-          counted: 'Подсчитано {t}, обновляется раз в час.', more: '…', none: '—' }
+          counted: 'Подсчитано {t}, обновляется раз в час.', more: '…', none: '—', visitors: 'разных посетителей по дням, в сумме',
+          tools: 'Прочие программы', disguised: 'Под видом браузера', pagesOf: 'страниц', last: 'последний раз',
+          checked: 'Именем робота легко прикрыться. Галочка ✓ стоит у тех, чьи запросы пришли из сети его владельца.' }
   };
   var pages = {};
   try { pages = JSON.parse(document.getElementById('v-pages-data').textContent || '{}'); } catch (e) {}
@@ -118,8 +123,9 @@
     var card = function (n, label) { return '<div class="v-card"><b>' + num(n || 0) + '</b><span>' + label + '</span></div>'; };
     var known = function (k) { return k && k !== '-'; };
     $('v-cards').innerHTML = card(d.total, t().total) + card((d.by_day || {})[data.today], t().today) +
+      (d.visitors && d.visitors.since ? card(d.visitors.total, t().visitors) : '') +
       card(d.countries, t().countries) + card(d.cities, t().cities) +
-      card(list('page').filter(function (p) { return known(p[0]); }).length, t().articles);
+      (state.page ? '' : card(list('page').filter(function (p) { return known(p[0]); }).length, t().articles));
     $('v-counted').textContent = !data.counted ? '' : t().counted.replace('{t}',
       new Date(data.counted).toLocaleString(lang(), { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }));
 
@@ -162,6 +168,21 @@
     $('v-sample').textContent = JSON.stringify(sample, null, 2);
   }
 
+  function drawRobots(data) {
+    $('v-robots-part').hidden = !data || !(data.robots.length || data.tools);
+    if (!data) return;
+    ['search', 'ai', 'preview', 'other'].forEach(function (kind) {
+      var items = data.robots.filter(function (r) { return r.kind === kind; }).map(function (r) { return [r, r.n]; });
+      if (kind === 'other') items = items.concat([[{ name: t().tools }, data.tools], [{ name: t().disguised }, data.disguised]]
+        .filter(function (i) { return i[1]; })).sort(function (a, b) { return b[1] - a[1]; });
+      $('v-' + kind).innerHTML = bars(items, function (r) {
+        return '<span title="' + esc(r.name + (r.pages ? ' · ' + num(r.pages) + ' ' + t().pagesOf + ' · ' + t().last + ' ' + r.last : '')) + '">' +
+          esc(r.name) + (r.checked >= 0.9 ? ' ✓' : '') + '</span>';
+      });
+    });
+    $('v-checked').textContent = data.networks ? t().checked : '';
+  }
+
   /** A ready file, asked for once. */
   function file(name) {
     return cache[name] || (cache[name] = fetch(READY + name, { credentials: 'omit' })
@@ -174,6 +195,7 @@
     Promise.all([file('summary-' + days + '.json'), page ? file('pages-' + days + '.json') : null]).then(function (got) {
       if (days === state.days && page === state.page) render(got[0], got[1] && got[1].apart);
     });
+    file('robots-' + days + '.json').then(function (robots) { if (days === state.days) drawRobots(robots); });
   }
 
   // "Back": to the page the reader came from on this site (an article), otherwise to the home page.

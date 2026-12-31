@@ -46,7 +46,7 @@ Nothing runs in the reader's browser beyond fetching one small file, and no cook
 
 ## 4. What this kind of counting cannot tell
 
-- **People.** It counts openings, not persons. One reader on a phone and a laptop is two; a reader who comes back every day is counted every day.
+- **People.** It counts openings, not persons. How many different visitors came can be estimated without knowing them ([§6](#s6)), but one reader on a phone and a laptop is two.
 - **Robots that lie.** Search engines say who they are and are easy to leave out. Scrapers that pretend to be a browser are counted as readers.
 - **Attention.** There is no "time on page" and no "read to the end". Only a script in the page can measure that ([§7](#s7)).
 - **The preview site.** [GitHub Pages](https://pages.github.com/){: .tech} keeps no logs for us, so only krm-demo.org is counted. That is right: the preview is for testing.
@@ -78,7 +78,9 @@ The log counter answers "how many times was this page opened". A second counter 
 
 - Every page loads one script from `visits.krm-demo.org`. It sends one request per page view, with the page's language and the site version from `build-site.json` (the one in the footer).
 - That request passes through the service's own CloudFront, which adds the reader's approximate country, region, city and device type. A [Lambda](https://aws.amazon.com/lambda/){: .tech} function in Java adds one to a daily counter in [DynamoDB](https://aws.amazon.com/dynamodb/){: .tech}: per country, city, device, system, browser, language and version.
-- No cookie, no IP address. The preview site is counted apart from this one. Robots that say so and automated browsers are not counted.
+- No cookie, no IP address. The preview site is counted apart from this one.
+- **Different visitors.** The address and the browser are mixed with a random number of the day into a hash, and of that hash only the position of one of 512 small counters and a run of zeros is kept. The method is called [HyperLogLog](https://en.wikipedia.org/wiki/HyperLogLog){: .tech}: it tells how many different visitors came, about 5% off, and cannot tell who. The random number is new every day, so somebody who comes on two days is two.
+- **Robots.** They rarely run scripts, so they are counted from the logs of [§5](#s5), by name: search engines, AI assistants, link previews. A name is easy to borrow, so where the owner of a robot has a network of its own, the request is checked against it. A "browser" on a rented computer is a program too, and is not counted as a reader.
 - Counting per version shows how many readers, and which, saw each release.
 - Once an hour the service adds everything up and puts the results into ready files. The footer and the [visits page](https://krm-demo.org/visits.html) read those files, so a thousand readers a minute cost it no more work than one, and the numbers are up to an hour old.
 - The page does not wait for any of this: the scripts load beside it, and when the service is silent only the numbers are missing.
