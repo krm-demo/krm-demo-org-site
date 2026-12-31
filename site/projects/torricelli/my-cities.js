@@ -172,7 +172,7 @@ function showMine(changed){
   by('notes').replaceChildren(...notes);
   by('day').value=day;by('today').disabled=mine.day==='today';by('undated').disabled=!day;by('copy').textContent=t.copy;
   if(changed)history.replaceState(null,'',linkTo());
-  earth.label();earth.paint();code();
+  earth.label();earth.paint();if(LIST.length||mine.noList)code();
 }
 /** The picture as it is now, on the background of the page, without the empty sides of a wide window. */
 function savePicture(){
