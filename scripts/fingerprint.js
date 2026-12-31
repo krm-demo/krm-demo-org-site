@@ -85,6 +85,7 @@ async function takeOver(list, now) {
   let before;
   try { before = JSON.parse(await get(live + LIST) || '{}'); } catch (e) { return console.log(`::warning::${live + LIST}: ${e.message}; no old copies are kept`); }
   const old = Object.entries(before).filter(([name]) => HASHED.test(name) && !name.split('/').includes('..') && !(name in list))
+    .filter(([name]) => !name.startsWith('resume/'))   // a photo taken out of the resume is gone with the next build
     .map(([name, since]) => [name, since || now]).filter(([, since]) => Date.parse(now) - Date.parse(since) < KEEP_DAYS * 864e5);
   await Promise.all(Array.from({ length: 8 }, async () => {
     for (let next; (next = old.pop());) {

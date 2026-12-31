@@ -216,7 +216,7 @@ So a change of `site/new-version.js` reaches them with the next release.
   the header kit, the icons, link previews, links on GitHub.
 - The names of the versions before stay for 14 days (`KEEP_DAYS`): the build takes these files over from the live site.
   `fingerprints.json` on the site is the list. So a picture removed from the site stays under its fingerprinted name for up to
-  14 days. To remove it at once, set `KEEP_DAYS` to 0 for that release.
+  14 days. To remove it at once, set `KEEP_DAYS` to 0 for that release. The photos of the resume (`resume/`) are never kept so.
 
 ## Skins
 

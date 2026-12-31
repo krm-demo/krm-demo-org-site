@@ -9,9 +9,10 @@ I studied applied mathematics in Kharkiv and have spent more than twenty years w
 - **Native languages**: Java, from the core to Spring and GraalVM native images, and SQL
 - **Fluent**: Go, Python, JavaScript and TypeScript
 - **Read and maintain**: Scala, Groovy, Lua
-- **Frameworks**: Spring Boot, Spring Batch, Hibernate, MyBatis, jOOQ, React, Angular
-- **Databases**: Oracle, PostgreSQL, SQL Server, MySQL, DynamoDB, MongoDB, Cassandra, Neo4j, ArangoDB, Redis, Apache Ignite
-- **Services and messaging**: Kafka, RabbitMQ, TIBCO, SQS, REST, GraphQL, gRPC
+- **Frameworks**: Spring Boot, Spring WebFlux, Project Reactor, Spring Batch, Hibernate, MyBatis, jOOQ, React, Angular
+- **Databases**: Oracle, PostgreSQL, SQL Server, MySQL, DynamoDB, Google Firestore, Google Spanner, MongoDB, Cassandra, Neo4j, ArangoDB, Redis, Apache Ignite
+- **Services and messaging**: Kafka, RabbitMQ, TIBCO, SQS, REST, Server-Sent Events (SSE), GraphQL, gRPC
+- **Graphics**: SVG drawn by code, animated, interactive and adapting to the size it is shown at
 - **Clouds**: AWS and Google Cloud in my own projects, Microsoft Azure through GitHub Actions and part of a client’s system. Also Kubernetes, OpenShift, Cloud Foundry and Docker
 - **Delivery**: GitHub Actions, Jenkins, Gradle, Maven, Linux
 - **AI**: Claude Code and other coding agents every day, and an MCP server that lets assistants search my book library
@@ -21,7 +22,7 @@ I studied applied mathematics in Kharkiv and have spent more than twenty years w
 - **[krm-demo.org](https://krm-demo.org/)**: 17 articles on mathematics and engineering, most of them in English and Russian. The search on the home page answers as you type. [Sources](https://github.com/krm-demo/krm-demo-org-site)
 - **[A personal book library](https://books.krm-demo.org/)**: more than 1,500 books, found by context while you type: a place, a river, a battle, a century, a hero. The index answers in a few milliseconds, and AI assistants can search it too. [Sources](https://github.com/krm-demo/ai-litres)
 - **[Benchmarks](https://krm-demo.github.io/ai-benchmarks/)**: the same job on 13 storages in AWS, Google Cloud and on one machine, with the cost of a run, and Jackson against jq. [Sources](https://github.com/krm-demo/ai-benchmarks)
-- **[core-utils](https://github.com/krm-demo/core-utils)**: a Java library that draws plots, LaTeX formulas and terminal recordings as SVG without fonts. Apache License 2.0, on Maven Central. [Gallery](https://krm-demo.github.io/core-utils/main/gallery/)
+- **[core-utils](https://github.com/krm-demo/core-utils)**: a Java library that draws plots, LaTeX formulas and terminal recordings as SVG without fonts. The pictures can move, respond to the mouse and adapt to their size. Apache License 2.0, on Maven Central. [Gallery](https://krm-demo.github.io/core-utils/main/gallery/)
 - **[th-tool](https://github.com/krm-demo/core-utils/tree/main/th-tool)**: a command-line template tool built on that library. It also runs from Python and Node.js.
 - **[db-tool](https://github.com/krm-demo/core-utils/tree/main/db-tool)**: runs SQL on any JDBC database and shows the result as a console table, a web page or a picture. Its sibling for PostgreSQL is [pg-tool](https://github.com/krm-demo/core-utils/tree/main/pg-tool).
 - **[Your cities on a turning globe](https://krm-demo.org/?cities=Kharkiv,Mallorca,New+York&date=today)** and **[a triangle with its bisectors](https://krm-demo.org/?sides=3,4,5&point=I)**: change the link, and the drawing changes.
@@ -65,8 +66,3 @@ If something here made you curious, or you think I got it wrong, I would like to
 Kharkov State Polytechnic University, applied mathematics, both degrees with honors: Bachelor of Science (July 1998) and Master of Science (February 2000).
 
 Courses on Coursera, 2023: cloud-native development with Kubernetes and OpenShift (three courses by Red Hat), Neural Networks and Deep Learning (DeepLearning.AI).
-
-<div class="snapshots">
-<figure><img src="resume/new-york-night.jpg" alt="Evening selfie by the Hudson with the lights of Manhattan" width="720" height="541" loading="lazy"><figcaption>New York at night, October 2026</figcaption></figure>
-<figure><img src="resume/yacht-mallorca.jpg" alt="Selfie on a catamaran with a furled sail and the coast behind" width="720" height="541" loading="lazy"><figcaption>On a yacht off Mallorca, November 2026</figcaption></figure>
-</div>
