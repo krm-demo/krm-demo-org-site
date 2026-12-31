@@ -40,6 +40,7 @@ button{font:inherit;font-size:14px;min-width:40px;height:40px;padding:0 11px;bor
 .own .wrap{display:block;max-width:none;padding:0}
 .own #earth{display:flex;flex-direction:column;min-height:calc(100svh - var(--head,56px))}
 .own canvas{flex:1 1 0;aspect-ratio:auto;height:0;min-height:min(100vw,56svh);max-height:104vw;touch-action:none}
+@media(max-aspect-ratio:3/4){.own #earth{min-height:0}}
 .own.embed #earth{display:block}.own.embed canvas{height:100vh;max-height:none}
 .own .bar{right:12px;top:10px}
 #mine{display:none}
