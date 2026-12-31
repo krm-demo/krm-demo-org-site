@@ -9,8 +9,8 @@ I studied applied mathematics in Kharkiv and have spent more than twenty years w
 - **Native languages**: Java, from the core to Spring and GraalVM native images, and SQL
 - **Fluent**: Go, Python, JavaScript and TypeScript
 - **Read and maintain**: Scala, Groovy, Lua
-- **Frameworks**: Spring Boot, Spring Batch, Hibernate, MyBatis, jOOQ, React, Angular
-- **Databases**: Oracle, PostgreSQL, SQL Server, MySQL, DynamoDB, MongoDB, Cassandra, Neo4j, ArangoDB, Redis, Apache Ignite
+- **Frameworks**: Spring Boot, Spring WebFlux, Project Reactor, Spring Batch, Hibernate, MyBatis, jOOQ, React, Angular
+- **Databases**: Oracle, PostgreSQL, SQL Server, MySQL, DynamoDB, Google Firestore, Google Spanner, MongoDB, Cassandra, Neo4j, ArangoDB, Redis, Apache Ignite
 - **Services and messaging**: Kafka, RabbitMQ, TIBCO, SQS, REST, GraphQL, gRPC
 - **Clouds**: AWS and Google Cloud in my own projects, Microsoft Azure through GitHub Actions and part of a client’s system. Also Kubernetes, OpenShift, Cloud Foundry and Docker
 - **Delivery**: GitHub Actions, Jenkins, Gradle, Maven, Linux

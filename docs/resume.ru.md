@@ -9,8 +9,8 @@
 - **Родные языки**: Java, от самых основ до Spring и нативных образов GraalVM, и SQL
 - **Говорю свободно**: Go, Python, JavaScript и TypeScript
 - **Читаю и поддерживаю**: Scala, Groovy, Lua
-- **Фреймворки**: Spring Boot, Spring Batch, Hibernate, MyBatis, jOOQ, React, Angular
-- **Базы данных**: Oracle, PostgreSQL, SQL Server, MySQL, DynamoDB, MongoDB, Cassandra, Neo4j, ArangoDB, Redis, Apache Ignite
+- **Фреймворки**: Spring Boot, Spring WebFlux, Project Reactor, Spring Batch, Hibernate, MyBatis, jOOQ, React, Angular
+- **Базы данных**: Oracle, PostgreSQL, SQL Server, MySQL, DynamoDB, Google Firestore, Google Spanner, MongoDB, Cassandra, Neo4j, ArangoDB, Redis, Apache Ignite
 - **Сервисы и обмен сообщениями**: Kafka, RabbitMQ, TIBCO, SQS, REST, GraphQL, gRPC
 - **Облака**: AWS и Google Cloud в моих собственных проектах, Microsoft Azure через GitHub Actions и в части системы одного из клиентов. А также Kubernetes, OpenShift, Cloud Foundry и Docker
 - **Сборка и выпуск**: GitHub Actions, Jenkins, Gradle, Maven, Linux
