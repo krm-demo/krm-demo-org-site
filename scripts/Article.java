@@ -44,6 +44,7 @@ import java.util.stream.Stream;
  *   <li>Math: $...$ (inline) and $$...$$ (display), drawn here with KaTeX, so the page needs only its stylesheet. A
  *       formula KaTeX cannot parse stops the build. Without Node or KaTeX the browser draws the formulas.</li>
  *   <li>Code: fenced blocks with a language (```python) are highlighted with highlight.js, if it is installed.</li>
+ *   <li>Prompts for AI chats: a fenced block ```prompt; site.js wraps its lines and adds a button that copies it.</li>
  *   <li>Proofs and long listings: &lt;details markdown="1"&gt;&lt;summary&gt;Proof&lt;/summary&gt; (a blank line)
  *       ... &lt;/details&gt;.</li>
  *   <li>Technologies: link the first mention of every library, tool or platform to its official page and mark it:

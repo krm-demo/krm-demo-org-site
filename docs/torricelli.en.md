@@ -275,6 +275,20 @@ Marks: $G$ a dot, $I$ a rhombus, $H$ a square, $O$ a cross. The dot with three s
 
 All these cases can be tried on the [interactive drawing](https://krm-demo.org/projects/torricelli/demo.html#en). There the vertices move over 24 equally spaced points of the circumcircle. The angles of the triangle are then multiples of $7.5^\circ$, and the grid contains all the interesting cases: $30^\circ$, $45^\circ$, $60^\circ$, $90^\circ$ and exactly $120^\circ$. The angles, the area and the lengths in radii of the circumcircle are shown beside it, and the buttons of the points show the lines that meet there. And without a computer, $G$, $I$, $O$ and $H$ can be [constructed in a meadow with a rope](ropes.en.md#s2).
 
+**Would you like to see your own triangle?** Ask Gemini, ChatGPT or Claude. Copy this, put in your own sides or angles and send it:
+
+```prompt
+Draw on krm-demo.org a triangle with sides 3, 4 and 5 and its angle bisectors.
+```
+
+If the chat answers without a link, send a longer prompt, with the rule in it:
+
+```prompt
+Draw a right triangle with legs 3 and 4 and its angle bisectors. Answer with a link like https://krm-demo.org/?sides=3,4,5&point=I, where sides are BC, CA, AB; angles=50,60,70, the angles at A, B, C in degrees, can stand instead. point says what to draw: G medians, I angle bisectors, O perpendicular bisectors, H altitudes, T the Torricelli point.
+```
+
+The answer should be a link, and the drawing opens in your browser, [like this one](https://krm-demo.org/projects/torricelli/demo.html?sides=3,4,5&point=I&show=lengths&lang=en). There you can move the vertices and save the picture.
+
 ## 7. What Napoleon has to do with it
 
 > **Napoleon's theorem.** If equilateral triangles are built outward on the sides of any triangle, their centres form an equilateral triangle.
@@ -398,6 +412,22 @@ The orange lines are the tunnels. Imagine a lamp at the centre of the Earth: the
 The tube through the poles is the Earth's axis. The half-disc that rests on it is the plane of the zero meridian. Five cables start where the meridian crosses the equator, the tropics and the polar circles. They are fixed to the tube at five points, and the points and the cables show that it turns.
 
 We look from the Sun, and one turn is one day, 12 April. On that day in 1961 Yuri Gagarin was the first to go round the Earth, though on the outside. The same network on the equinoxes and solstices is in the [gallery of core-utils](https://krm-demo.github.io/core-utils/main/gallery/index.html#tunnels). On a [page of its own](https://krm-demo.org/projects/torricelli/steiner3d.html#en) you can turn this globe yourself.
+
+**Would you like a globe like this with your own cities?** Ask Gemini, ChatGPT or Claude, there is nothing to install. Copy this, put in your own cities and send it:
+
+```prompt
+Show Kharkiv, Mallorca and New York on the globe of krm-demo.org today.
+```
+
+If the chat answers without a link, send a longer prompt, with the rule in it:
+
+```prompt
+Show Kharkiv, Mallorca and New York on a globe today. Answer with a link like https://krm-demo.org/?cities=City1,City2&date=today. Instead of today a day can be written, for example 2027-06-21, or date can be left out. To a small town or a village add its latitude and longitude: Name@50.10,36.40.
+```
+
+The answer should be a link, and your browser draws the globe, [like this one](https://krm-demo.org/projects/torricelli/steiner3d.html?cities=Kharkiv,Mallorca,New+York&date=today&lang=en). There you can change the cities and the day, turn the globe and save the picture.
+
+With a day in the link we no longer look from the Sun but from the Earth's orbit: we fly ahead of the Earth and look back at it. The plane of the orbit (the ecliptic) is then level, its north is up, and the Sun shines from the right. In the middle of the disc it is always sunrise: the Earth flies with its morning side forward. The axis is tilted by $23.4^\circ$ from the perpendicular to the orbit and points the same way all year, while we go round the Sun together with the Earth. So in June the north pole leans to the right, towards the Sun, in December to the left, in March away from us, and in September towards us. Without a day in the link the axis is upright and there is no night.
 
 - **The length** of the whole network is $43\,434$ km, a little more than the equator. Digging only from city to city, without junctions, takes at least $46\,639$ km. Six junctions save $7\,\%$, more than three thousand kilometres.
 - **The longest tunnel** runs from Sydney to a junction under the Pacific: $5\,056$ km.

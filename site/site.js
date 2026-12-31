@@ -258,6 +258,7 @@
     initTipBack();
     if (inPlace) translatePage();
     markLangNote();
+    copyPrompts();
 
     // Section ids are the same in every language, so switching language can stay at the same section.
     var badges = document.querySelectorAll('.article-nav a.lang-badge');
@@ -272,6 +273,24 @@
     for (var k = 0; k < own.length; k++) {
       own[k].addEventListener('click', function () { writeCookie('lang', this.getAttribute('hreflang')); });
     }
+  }
+
+  // A prompt for an AI chat (a fenced block ```prompt in an article) gets a button that copies it; where copying is not
+  // allowed, the text gets selected.
+  function copyPrompts() {
+    document.querySelectorAll('pre > code.language-prompt').forEach(function (code) {
+      var ru = pageLang() === 'ru', b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'copy-prompt';
+      b.textContent = ru ? 'Скопировать' : 'Copy';
+      b.addEventListener('click', function () {
+        var select = function () { getSelection().selectAllChildren(code); };
+        if (!navigator.clipboard) return select();
+        navigator.clipboard.writeText(code.textContent.trim()).then(function () { b.textContent = ru ? 'Скопировано' : 'Copied'; }, select);
+      });
+      code.parentNode.classList.add('prompt');
+      code.parentNode.appendChild(b);
+    });
   }
 
   // The link at the top of the tips page leads back to the page the reader came from. ?from= only picks one of the
