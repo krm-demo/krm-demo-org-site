@@ -48,6 +48,7 @@ These are not part of the build. Run them after changing what they draw, then co
 ```bash
 java -cp "$TH_TOOL_HOME/lib/*" scripts/Figures.java   # docs/figures/*.svg; "home-glyphs" prints the drawings of docs/icons/chebyshev.svg and fft.svg
 java -cp "$TH_TOOL_HOME/lib/*" scripts/Favicons.java  # site/icons/, site/favicon.ico
+python3 scripts/article_graph.py                       # ARTICLES.md, the graph of links between the articles
 ```
 
 ## Preview and release
