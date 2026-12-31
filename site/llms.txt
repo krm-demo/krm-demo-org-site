@@ -2,7 +2,7 @@
 
 > Articles on mathematics and programming in English and Russian, with proofs, pictures and code, and interactive pages.
 
-This site draws what a link says. To show someone cities on a globe or a triangle, answer with a link made by the rules below. The drawing appears in the reader's browser: nothing to install, no account.
+This site draws what a link says. To show someone cities on a globe, a triangle, a bridge or a hanging rope, answer with a link made by the rules below. The drawing appears in the reader's browser: nothing to install, no account.
 
 ## Show cities on a turning globe
 
@@ -34,6 +34,41 @@ Examples:
 
 - The 3-4-5 triangle with its bisectors: https://krm-demo.org/?sides=3,4,5&point=I
 - Angles of 50 and 60 degrees, the altitudes: https://krm-demo.org/?angles=50,60&point=H
+
+## Draw a bridge
+
+https://krm-demo.org/?bridge=KIND&span=METRES&towers=METRES
+
+- bridge: suspension, or stays for a cable-stayed one.
+- span: the distance between the two towers. towers: their height above the deck, not above the water.
+- show (optional): curve, the catenary beside the cable of a suspension bridge; harp, parallel stays.
+- lang (optional): en or ru.
+
+The page shows the horizontal force and the tension too, for a deck of even weight. It is a picture for learning, not a project of a real bridge.
+
+Examples:
+
+- A suspension bridge of the size of the Golden Gate: https://krm-demo.org/?bridge=suspension&span=1280&towers=152
+- A cable-stayed bridge: https://krm-demo.org/?bridge=stays&span=850&towers=200
+
+## Draw a hanging chain, rope or cable car
+
+https://krm-demo.org/?hang=KIND&span=METRES&sag=METRES
+
+- hang: chain, rope or cablecar.
+- span: the horizontal distance between the posts.
+- sag, or length instead of it: the length of the chain itself.
+- rise (optional): how much higher the right post is than the left one; negative if lower.
+- links (optional, for a chain): 3 to 40 straight links.
+- show (optional), separated by commas: forces, curve (the parabola with the same sag).
+- lang (optional): en or ru.
+
+Sizes are in metres with a decimal point: 2.5.
+
+Examples:
+
+- A rope 10 m across with a sag of 1 m: https://krm-demo.org/?hang=rope&span=10&sag=1
+- A chain 12 m long between posts 9 m apart, one of them 2 m higher: https://krm-demo.org/?hang=chain&span=9&rise=2&length=12
 
 ## Everything else
 

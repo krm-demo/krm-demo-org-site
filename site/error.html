@@ -31,14 +31,15 @@
 </main>
 
 <script>
-    // The short link of llms.txt, krm-demo.org/?cities=… or /?sides=…, opens the page that draws it.
+    // The short link of llms.txt, krm-demo.org/?cities=…, /?sides=… or /?bridge=…, opens the page that draws it.
     (function () {
         var page = '';
         new URLSearchParams(location.search).forEach(function (value, key) {
-            if (/^(cities|city|places|place|города|город)$/i.test(key)) page = 'steiner3d.html';
-            if (/^(sides|angles)$/i.test(key)) page = page || 'demo.html';
+            if (/^(cities|city|places|place|города|город)$/i.test(key)) page = 'torricelli/steiner3d.html';
+            if (/^(sides|angles)$/i.test(key)) page = page || 'torricelli/demo.html';
+            if (/^(bridge|hang)$/i.test(key)) page = page || 'hanging-chain/demo.html';
         });
-        if (page) location.replace(document.querySelector('main a').getAttribute('href') + 'projects/torricelli/' + page + location.search + location.hash);
+        if (page) location.replace(document.querySelector('main a').getAttribute('href') + 'projects/' + page + location.search + location.hash);
     })();
     </script>
 
