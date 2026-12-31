@@ -2,6 +2,8 @@
 
 Sources of https://krm-demo.org.
 
+How the articles link to each other: [the graph of the articles](ARTICLES.md).
+
 > **⚠️ This repository is wired to publish automatically. Read this before pushing.**
 >
 > | You do | What happens | Where |
@@ -55,6 +57,8 @@ Sources of https://krm-demo.org.
     animation toggles whose videos carry the class `anim-set`: `site.js` turns them into tabs, or into one row across a
     wide window that opens and plays together.
   - The full list of what an article may contain is at the top of `scripts/Article.java`.
+- [`ARTICLES.md`](ARTICLES.md) — the graph of the articles: which one links to which, in the text and in "Read next". Not a page of the site;
+  written by `scripts/article_graph.py` (plain Python), run by hand after a change of links, titles or articles, result committed.
 - `scripts/build.sh <target>` — the build used by both workflows: copies `site/` to `dist/`, generates the article pages,
   copies KaTeX's stylesheet and fonts to `dist/vendor/katex/`, and writes `dist/build-site.json`.
 - Search engines: `site/robots.txt` points to `sitemap.xml`, which the th-tool template `site/sitemap.xml` becomes during the build
