@@ -9,6 +9,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-light-32x32.png">
 <link rel="stylesheet" href="../../kit/v1/head.css">
 <script src="../../kit/v1/head.js"></script>
+<link rel="stylesheet" href="../share.css">
 <style>
 /* Two turning drawings for docs/torricelli.*.md §10 and §11: the shortest network of a cube's corners, and of ten cities by
    straight tunnels inside the Earth. No libraries: a 2D canvas each. The globe shows what the figure of §11 shows, drawn by
@@ -52,11 +53,6 @@ button{font:inherit;font-size:14px;min-width:40px;height:40px;padding:0 11px;bor
 input{font:inherit;height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
 input:focus-visible{outline:2px solid var(--a);outline-offset:1px}
 #city{width:15em}#link{width:100%}
-#about{max-width:46rem;margin:0 auto;padding:8px 16px 40px}
-#about h2{font-size:21px;margin:.8em 0 .4em}#about a{color:var(--a)}#about code{font-size:14px;overflow-wrap:anywhere}#about li{margin:.35em 0}
-.prompt{position:relative;margin:.7em 0;padding:10px 12px 52px;border:1px solid var(--rule);border-radius:9px;font-size:15px;overflow-wrap:anywhere}.prompt button{position:absolute;right:6px;bottom:6px}
-#about form{display:flex;gap:6px;margin:1em 0}#about form input{flex:1}
-:root[lang=ru] #about [lang=en],:root[lang=en] #about [lang=ru]{display:none}
 </style>
 </head>
 <body>
@@ -119,6 +115,7 @@ ChatGPT, Claude) can make one for you, and you can share it. There is nothing to
 </div>
 </section>
 <script src="steiner-data.js"></script>
+<script src="../share.js"></script>
 <script src="my-cities.js"></script>
 <script>
 const TEXT={
@@ -351,7 +348,7 @@ const earth=new Turning('earth',-1.22,.436,(ctx,w,h,m)=>{
 });
 
 function setLang(){const h=query.get('lang')||location.hash.slice(1);lang=TEXT[h]?h:(document.cookie.match(/(?:^|; )lang=(en|ru)(?:;|$)/)||[])[1]||((navigator.language||'').startsWith('ru')?'ru':'en');t=TEXT[lang];root.lang=lang;document.title=mine?t.mine:t.title;
-  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t[mine&&e.dataset.t==='title'?'mine':e.dataset.t]});document.querySelectorAll('[data-p]').forEach(e=>{e.placeholder=t[e.dataset.p];e.setAttribute('aria-label',e.placeholder)});document.getElementById('back').href=`../../torricelli.${lang}.html#s${mine?11:10}`;label();paint();copyPrompts();if(mine)showMine()}
+  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t[mine&&e.dataset.t==='title'?'mine':e.dataset.t]});document.querySelectorAll('[data-p]').forEach(e=>{e.placeholder=t[e.dataset.p];e.setAttribute('aria-label',e.placeholder)});document.getElementById('back').href=`../../torricelli.${lang}.html#s${mine?11:10}`;label();paint();copyPrompts(t.copyPrompt,t.copied);if(mine)showMine()}
 function label(){const b=document.getElementById('next');b.textContent=`${t.next} ${which+1}/${STEINER.cube.length}`;b.title=t.nextTitle;cube.label();earth.label()}
 function paint(){readColours();cube.paint();earth.paint()}
 document.getElementById('next').addEventListener('click',()=>{which=(which+1)%STEINER.cube.length;label();cube.paint()});

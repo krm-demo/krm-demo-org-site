@@ -96,6 +96,7 @@ Sources of https://krm-demo.org.
   its profile `docs/<name>.json` like an article). None at the moment; `site/projects/torricelli/demo.html` is not a project
   of its own but the interactive drawing of the article `docs/torricelli.<lang>.md` (language from `#ru` / `#en`), linked from its text.
   With a point in the address, `#ru-G` (`G`, `I`, `H`, `O` or `T`), it opens with the lines of that point drawn, on the triangle of the article `ropes`.
+  With a triangle in the address, `demo.html?sides=3,4,5&point=I` or `?angles=50,60,70`, it draws that one.
   `steiner3d.html` beside it is linked from §10 and §11: a cube and the Earth with the shortest networks inside, to turn by hand. Its globe
   shows what `-earth.svg` shows (the axis, the zero meridian, the shadows, the shafts): change the two together. The article
   itself shows `docs/figures/torricelli-cube.svg`, `-cubes.svg` and `-earth.svg`, drawn by `CubeNetwork.java` and
@@ -104,7 +105,8 @@ Sources of https://krm-demo.org.
   With cities in its address, `steiner3d.html?cities=Kharkiv,Mallorca,New+York&date=2026-12-30&lang=en`, the page shows
   the globe alone with these cities, by day and by night, and lets the reader change them (`my-cities.js`; the places are
   in `cities.txt`, made by `scripts/cities.js`). Such a link is easy for an AI chat to write, so its rule stands in plain
-  words on the page itself (`#about`) and in `site/llms.txt`: change them together.
+  words on the page itself (`#about`) and in `site/llms.txt`: change them together. What both pages share for that (prompts
+  with a copy button, saving a file) is in `site/projects/share.js` and `share.css`.
 - `notebooks/` — the Math articles as Jupyter notebooks: Python computes, th-tool draws every figure and formula; GitHub
   shows the saved outputs, Colab runs them. An article page links its notebook ("Jupyter", "Colab") when
   `notebooks/<name>.<lang>.ipynb` exists. Rules and the list: [notebooks/README.md](notebooks/README.md); the workflow
