@@ -120,6 +120,10 @@ How the articles link to each other: [the graph of the articles](ARTICLES.md).
   words on the page itself (`#about`) and in `site/llms.txt`: change them together. The short form is
   `krm-demo.org/?cities=…` or `/?sides=…`: a script in `site/index.html` and `site/error.html` leads from there to the page. What both pages share for that (prompts
   with a copy button, saving a file) is in `site/projects/share.js` and `share.css`.
+- The code under the interactive pages ("The same picture from code": tabs with bash, JBang, Python and Node.js) is made by
+  `site/projects/code-tabs.js` (+ `.css`) from what the reader sees: a page calls `showCode(lang, items)` after every change, and
+  `site/projects/code-pictures.js` says each picture as one expression of th-tool. In a frame of an article there is none.
+  `scripts/check-code-tabs.js` runs the code of every tab with the published packages (job `code` of the workflow "Check").
 - `site/projects/hanging-chain/demo.html` is the interactive picture of the article `docs/hanging-chain.<lang>.md`: a chain
   between two posts that can be dragged, and two kinds of bridges. The address may name the language and the scene
   (`#ru`, `#en-stays`). In the article it is an iframe (`iframe.demo-chain` in `site.css`) that sets its own height and

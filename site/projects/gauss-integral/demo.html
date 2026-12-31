@@ -7,6 +7,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-light-32x32.png">
 <link rel="stylesheet" href="../../kit/v1/head.css">
 <script src="../../kit/v1/head.js"></script>
+<link rel="stylesheet" href="../code-tabs.css">
 <style>
 /* Interactive page for docs/gauss-integral.*.md. Self-contained; language from #ru / #en (default: the cookie "lang", then the browser).
    Two bells e^(-(x²+y²)/2): over a square with a cartesian grid and over a disc with rings and diameters.
@@ -47,6 +48,9 @@ a{color:var(--blue)}
   <p class="note" data-t="n1">Тяните колокол мышью или пальцем: оба поворачиваются вместе. На квадратном колоколе линии сетки — срезы x = const и y = const, каждый из них снова гауссиана. На круглом кольца — линии равной высоты, а диаметры — линии самого крутого спуска.</p>
   <p class="note" data-t="n2">«Квант Габора» — чистый тон с гауссовой огибающей, так звучит гауссиана во времени. «Колокол» — удар и несколько затухающих обертонов с соотношениями частот, как у классического колокола.</p>
 </div>
+<section id="code"></section>
+<script src="../code-tabs.js"></script>
+<script src="../code-pictures.js"></script>
 <script>
 const LANGS={
  ru:{title:'Колокол Гаусса',back:'← К статье',sq:'Квадрат: сетка x, y',rd:'Круг: кольца и диаметры',spin:'Вращать',gabor:'▶ Квант Габора',bell:'▶ Колокол',
@@ -59,7 +63,7 @@ let L10N=LANGS.ru;
 function setLang(){const h=location.hash.slice(1);const lang=LANGS[h]?h:(document.cookie.match(/(?:^|; )lang=(en|ru)(?:;|$)/)||[])[1]||((navigator.language||'').startsWith('ru')?'ru':'en');L10N=LANGS[lang];
   document.documentElement.lang=lang;document.title=L10N.title;
   document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=L10N[e.dataset.t]});
-  document.getElementById('back').href='../../gauss-integral.'+lang+'.html';}
+  document.getElementById('back').href='../../gauss-integral.'+lang+'.html';showCode(lang,codePictures.bells());}   // ../code-tabs.js
 
 const f=(x,y)=>Math.exp(-(x*x+y*y)/2), HZ=3.2;
 function mesh(kind){                     // cells (4 corners) and grid lines (polylines) in the plane

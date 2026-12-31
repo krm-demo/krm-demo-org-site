@@ -62,3 +62,25 @@ jobs:
           path: dist
           if-no-files-found: ignore   # the build itself may have failed
           retention-days: 1
+
+  # The code that the interactive pages offer to copy (site/projects/code-tabs.js): th-tool is installed as each tab says,
+  # from the public channels, and every picture is made from bash, JBang, Python and Node.js. So a new release of core-utils
+  # that breaks a command is seen here.
+  code:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install th-tool as the tabs say
+        run: |
+          mkdir "$RUNNER_TEMP/code" && cd "$RUNNER_TEMP/code"
+          python3 -m venv python
+          printf '%s\n' "$HOME/.jbang/bin" "$PWD/python/bin" /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH"   # the last one is found first
+          export PATH="$PWD/python/bin:/home/linuxbrew/.linuxbrew/bin:$PATH"
+          for tab in 0 1 2 3; do
+            line="$(node -p "require('$GITHUB_WORKSPACE/site/projects/code-tabs.js').TABS[$tab].install()")"
+            echo "+ $line"; bash -c "$line"
+          done
+      - name: Run the code of every tab
+        run: |
+          type -a th-tool jbang python
+          node scripts/check-code-tabs.js "$RUNNER_TEMP/code"
