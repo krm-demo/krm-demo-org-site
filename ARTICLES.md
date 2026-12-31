@@ -4,7 +4,7 @@
 
 <!-- Written by scripts/article_graph.py: change the script, not this file. -->
 
-The 16 articles of https://krm-demo.org, from their sources in [`docs/`](docs). A frame is a category of the home page,
+The 17 articles of https://krm-demo.org, from their sources in [`docs/`](docs). A frame is a category of the home page,
 an arrow goes from the article that has the link to the article it opens, and a double arrow means that both link to
 each other. A click on an article opens its source.
 
@@ -28,6 +28,7 @@ flowchart TB
     golden_frogs["Frogs and sunflowers"]
     golden_fields["Golden points and rough surfaces"]
     ropes["Rope and pegs"]
+    hanging_chain["The hanging chain and bridges"]
   end
   subgraph it["IT"]
     page_refresh["Noticing a new version"]
@@ -51,6 +52,7 @@ flowchart TB
   golden_frogs <--> ropes
   golden_fields --> fft
   golden_fields --> sampling
+  ropes <--> hanging_chain
   page_refresh <--> visit_counter
   visitors --> page_refresh
   visitors --> visit_counter
@@ -69,6 +71,7 @@ flowchart TB
   click golden_frogs href "https://github.com/krm-demo/krm-demo-org-site/blob/main/docs/golden-frogs.en.md" _blank
   click golden_fields href "https://github.com/krm-demo/krm-demo-org-site/blob/main/docs/golden-fields.en.md" _blank
   click ropes href "https://github.com/krm-demo/krm-demo-org-site/blob/main/docs/ropes.en.md" _blank
+  click hanging_chain href "https://github.com/krm-demo/krm-demo-org-site/blob/main/docs/hanging-chain.en.md" _blank
   click page_refresh href "https://github.com/krm-demo/krm-demo-org-site/blob/main/docs/page-refresh.md" _blank
   click visit_counter href "https://github.com/krm-demo/krm-demo-org-site/blob/main/docs/visit-counter.md" _blank
   click visitors href "https://github.com/krm-demo/krm-demo-org-site/blob/main/docs/visitors.en.md" _blank
@@ -94,6 +97,7 @@ flowchart TB
     golden_frogs["Frogs and sunflowers"]
     golden_fields["Golden points and rough surfaces"]
     ropes["Rope and pegs"]
+    hanging_chain["The hanging chain and bridges"]
   end
   subgraph projects["Projects"]
     crud_benchmark["What does the cruiser Aurora dream of?"]
@@ -126,7 +130,9 @@ flowchart TB
   golden_frogs <--> golden_fields
   golden_frogs <--> ropes
   golden_fields --> fft
-  ropes --> golden_fields
+  ropes <--> hanging_chain
+  hanging_chain --> torricelli
+  hanging_chain --> gauss_integral
   page_refresh <--> visit_counter
   page_refresh <--> visitors
   page_refresh <--> turnkey_site
@@ -149,6 +155,7 @@ flowchart TB
   click golden_frogs href "https://github.com/krm-demo/krm-demo-org-site/blob/main/docs/golden-frogs.en.md" _blank
   click golden_fields href "https://github.com/krm-demo/krm-demo-org-site/blob/main/docs/golden-fields.en.md" _blank
   click ropes href "https://github.com/krm-demo/krm-demo-org-site/blob/main/docs/ropes.en.md" _blank
+  click hanging_chain href "https://github.com/krm-demo/krm-demo-org-site/blob/main/docs/hanging-chain.en.md" _blank
   click page_refresh href "https://github.com/krm-demo/krm-demo-org-site/blob/main/docs/page-refresh.md" _blank
   click visit_counter href "https://github.com/krm-demo/krm-demo-org-site/blob/main/docs/visit-counter.md" _blank
   click visitors href "https://github.com/krm-demo/krm-demo-org-site/blob/main/docs/visitors.en.md" _blank
@@ -170,7 +177,8 @@ flowchart TB
 | The area under the bell curve | [en](docs/gauss-integral.en.md) · [ru](docs/gauss-integral.ru.md) | DFT and FFT | DFT and FFT | Chebyshev polynomials, DFT and FFT, Golden points and rough surfaces |
 | Frogs and sunflowers | [en](docs/golden-frogs.en.md) · [ru](docs/golden-frogs.ru.md) | The shortest road, Golden points and rough surfaces, Rope and pegs | Golden points and rough surfaces, Rope and pegs, What does the cruiser Aurora dream of? | How many dots for the Earth, The shortest road, Golden points and rough surfaces, Rope and pegs |
 | Golden points and rough surfaces | [en](docs/golden-fields.en.md) · [ru](docs/golden-fields.ru.md) | DFT and FFT, How many dots for the Earth, Frogs and sunflowers | Frogs and sunflowers, What does the cruiser Aurora dream of? | DFT and FFT, How many dots for the Earth, Frogs and sunflowers |
-| Rope and pegs | [en](docs/ropes.en.md) · [ru](docs/ropes.ru.md) | The shortest road, Frogs and sunflowers | The shortest road, Frogs and sunflowers | The shortest road, Frogs and sunflowers, Golden points and rough surfaces |
+| Rope and pegs | [en](docs/ropes.en.md) · [ru](docs/ropes.ru.md) | The shortest road, Frogs and sunflowers, The hanging chain and bridges | The shortest road, Frogs and sunflowers, The hanging chain and bridges | The shortest road, Frogs and sunflowers, The hanging chain and bridges |
+| The hanging chain and bridges | [en](docs/hanging-chain.en.md) · [ru](docs/hanging-chain.ru.md) | Rope and pegs | Rope and pegs | The shortest road, The area under the bell curve, Rope and pegs |
 | Noticing a new version | [en](docs/page-refresh.md) | Counting visits | Counting visits, Who drops by at night | Counting visits, Who drops by at night, A turnkey site for a friend |
 | Counting visits | [en](docs/visit-counter.md) | Noticing a new version | Noticing a new version, Who drops by at night, A turnkey site for a friend | Noticing a new version, Who drops by at night, A turnkey site for a friend |
 | Who drops by at night | [en](docs/visitors.en.md) · [ru](docs/visitors.ru.md) | Noticing a new version, Counting visits | – | Noticing a new version, Counting visits, A turnkey site for a friend |
