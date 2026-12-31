@@ -5,7 +5,7 @@
   "languages": [
     "en"
   ],
-  "link": "projects/torricelli/steiner3d.html?cities=Kharkiv,Mallorca,New+York",
+  "link": "projects/torricelli/steiner3d.html?cities=Kharkiv,Mallorca,New+York&date=today",
   "linkLabel": "Globe",
   "title": {
     "en": {
@@ -20,8 +20,8 @@
     }
   },
   "summary": {
-    "en": "A turning globe with your own cities, by day and by night. The cities are written in the link, so Gemini, ChatGPT or Claude can make one for you.",
-    "ru": "Вращающийся глобус с вашими городами, днём и ночью. Города записаны прямо в ссылке, поэтому её может составить Gemini, ChatGPT или Claude."
+    "en": "A turning globe with your own cities, on any day of the year. The cities are written in the link, so Gemini, ChatGPT or Claude can make one for you.",
+    "ru": "Вращающийся глобус с вашими городами в любой день года. Города записаны прямо в ссылке, поэтому её может составить Gemini, ChatGPT или Claude."
   },
   "icon": {
     "large": "icons/globe.svg",

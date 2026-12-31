@@ -30,5 +30,17 @@
     <p>The address may be mistyped, or the page may have moved. Start again from the <a href="/">home page</a>.</p>
 </main>
 
+<script>
+    // The short link of llms.txt, krm-demo.org/?cities=… or /?sides=…, opens the page that draws it.
+    (function () {
+        var page = '';
+        new URLSearchParams(location.search).forEach(function (value, key) {
+            if (/^(cities|city|places|place|города|город)$/i.test(key)) page = 'steiner3d.html';
+            if (/^(sides|angles)$/i.test(key)) page = page || 'demo.html';
+        });
+        if (page) location.replace(document.querySelector('main a').getAttribute('href') + 'projects/torricelli/' + page + location.search + location.hash);
+    })();
+    </script>
+
 </body>
 </html>

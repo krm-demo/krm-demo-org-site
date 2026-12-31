@@ -112,9 +112,10 @@ td small{color:var(--mute);font-size:inherit;margin-right:.45em}
 <form action="demo.html"><input name="sides" aria-label="Три стороны через запятую" placeholder="Стороны: 3, 4, 5"><button>Показать</button></form>
 <form action="demo.html"><input name="angles" aria-label="Углы через запятую" placeholder="Углы: 50, 60, 70"><button>Показать</button></form>
 <h2>Что написать в Gemini, ChatGPT или Claude</h2>
-<p>Скопируйте, впишите свой треугольник и отправьте. В ответ придёт ссылка, она откроет чертёж.</p>
-<p class="prompt">Нарисуй прямоугольный треугольник с катетами 3 и 4 и его вписанную окружность. Ответь ссылкой вида https://krm-demo.org/projects/torricelli/demo.html?sides=3,4,5&amp;point=I&amp;lang=ru, где sides — стороны BC, CA, AB; вместо них можно angles=50,60,70 — углы A, B, C в градусах. point — что провести: G медианы, I биссектрисы, O серединные перпендикуляры, H высоты, T точку Торричелли. Чтобы подписать длины, добавь &amp;show=lengths.</p>
-<p class="prompt">Нарисуй треугольник с углами 50° и 60° и проведи в нём высоты. Ответь ссылкой вида https://krm-demo.org/projects/torricelli/demo.html?sides=3,4,5&amp;point=I&amp;lang=ru, где sides — стороны BC, CA, AB; вместо них можно angles=50,60,70 — углы A, B, C в градусах. point — что провести: G медианы, I биссектрисы, O серединные перпендикуляры, H высоты, T точку Торричелли. Чтобы подписать длины, добавь &amp;show=lengths.</p>
+<p>Скопируйте, впишите свои стороны или углы и отправьте. В ответ должна прийти ссылка, она откроет чертёж.</p>
+<p class="prompt">Нарисуй на krm-demo.org треугольник со сторонами 3, 4 и 5 и его биссектрисы.</p>
+<p>Если чат ответил без ссылки, отправьте запрос подлиннее, в нём уже есть правило:</p>
+<p class="prompt">Нарисуй прямоугольный треугольник с катетами 3 и 4 и его биссектрисы. Ответь ссылкой вида https://krm-demo.org/?sides=3,4,5&amp;point=I, где sides — стороны BC, CA, AB; вместо них можно angles=50,60,70 — углы A, B, C в градусах. point — что провести: G медианы, I биссектрисы, O серединные перпендикуляры, H высоты, T точку Торричелли.</p>
 <h2>Как устроена ссылка</h2>
 <ul>
 <li><code>sides</code> — стороны <i class="m">BC</i>, <i class="m">CA</i>, <i class="m">AB</i> через запятую, в любых единицах. Дробь пишите с точкой: <code>2.5,3,4</code>.</li>
@@ -125,9 +126,9 @@ td small{color:var(--mute);font-size:inherit;margin-right:.45em}
 </ul>
 <p>Три примера:</p>
 <ul>
-<li>Египетский треугольник и его биссектрисы:<br><a href="?sides=3,4,5&amp;point=I&amp;show=lengths&amp;lang=ru"><code>https://krm-demo.org/projects/torricelli/demo.html?sides=3,4,5&amp;point=I&amp;show=lengths&amp;lang=ru</code></a></li>
-<li>Углы 50° и 60°, высоты:<br><a href="?angles=50,60&amp;point=H&amp;lang=ru"><code>https://krm-demo.org/projects/torricelli/demo.html?angles=50,60&amp;point=H&amp;lang=ru</code></a></li>
-<li>Точка Торричелли треугольника со сторонами 5, 6 и 7:<br><a href="?sides=5,6,7&amp;point=T&amp;show=equilateral&amp;lang=ru"><code>https://krm-demo.org/projects/torricelli/demo.html?sides=5,6,7&amp;point=T&amp;show=equilateral&amp;lang=ru</code></a></li>
+<li>Египетский треугольник и его биссектрисы:<br><a href="?sides=3,4,5&amp;point=I"><code>https://krm-demo.org/?sides=3,4,5&amp;point=I</code></a></li>
+<li>Углы 50° и 60°, высоты:<br><a href="?angles=50,60&amp;point=H"><code>https://krm-demo.org/?angles=50,60&amp;point=H</code></a></li>
+<li>Точка Торричелли треугольника со сторонами 5, 6 и 7:<br><a href="?sides=5,6,7&amp;point=T&amp;show=equilateral"><code>https://krm-demo.org/?sides=5,6,7&amp;point=T&amp;show=equilateral</code></a></li>
 </ul>
 </div>
 <div lang="en">
@@ -136,9 +137,10 @@ td small{color:var(--mute);font-size:inherit;margin-right:.45em}
 <form action="demo.html"><input name="sides" aria-label="Three sides, separated by commas" placeholder="Sides: 3, 4, 5"><button>Show</button></form>
 <form action="demo.html"><input name="angles" aria-label="Angles, separated by commas" placeholder="Angles: 50, 60, 70"><button>Show</button></form>
 <h2>What to type into Gemini, ChatGPT or Claude</h2>
-<p>Copy it, put in your own triangle and send it. The answer is a link that opens the drawing.</p>
-<p class="prompt">Draw a right triangle with legs 3 and 4 and its incircle. Answer with a link like https://krm-demo.org/projects/torricelli/demo.html?sides=3,4,5&amp;point=I&amp;lang=en, where sides are BC, CA, AB; angles=50,60,70, the angles at A, B, C in degrees, can stand instead. point says what to draw: G medians, I angle bisectors, O perpendicular bisectors, H altitudes, T the Torricelli point. To write the lengths, add &amp;show=lengths.</p>
-<p class="prompt">Draw a triangle with angles of 50° and 60° and its altitudes. Answer with a link like https://krm-demo.org/projects/torricelli/demo.html?sides=3,4,5&amp;point=I&amp;lang=en, where sides are BC, CA, AB; angles=50,60,70, the angles at A, B, C in degrees, can stand instead. point says what to draw: G medians, I angle bisectors, O perpendicular bisectors, H altitudes, T the Torricelli point. To write the lengths, add &amp;show=lengths.</p>
+<p>Copy it, put in your own sides or angles and send it. The answer should be a link that opens the drawing.</p>
+<p class="prompt">Draw on krm-demo.org a triangle with sides 3, 4 and 5 and its angle bisectors.</p>
+<p>If the chat answers without a link, send a longer prompt, with the rule in it:</p>
+<p class="prompt">Draw a right triangle with legs 3 and 4 and its angle bisectors. Answer with a link like https://krm-demo.org/?sides=3,4,5&amp;point=I, where sides are BC, CA, AB; angles=50,60,70, the angles at A, B, C in degrees, can stand instead. point says what to draw: G medians, I angle bisectors, O perpendicular bisectors, H altitudes, T the Torricelli point.</p>
 <h2>How the link is made</h2>
 <ul>
 <li><code>sides</code>: the sides <i class="m">BC</i>, <i class="m">CA</i>, <i class="m">AB</i>, separated by commas, in any unit.</li>
@@ -149,9 +151,9 @@ td small{color:var(--mute);font-size:inherit;margin-right:.45em}
 </ul>
 <p>Three examples:</p>
 <ul>
-<li>The 3-4-5 triangle and its bisectors:<br><a href="?sides=3,4,5&amp;point=I&amp;show=lengths&amp;lang=en"><code>https://krm-demo.org/projects/torricelli/demo.html?sides=3,4,5&amp;point=I&amp;show=lengths&amp;lang=en</code></a></li>
-<li>Angles of 50° and 60°, the altitudes:<br><a href="?angles=50,60&amp;point=H&amp;lang=en"><code>https://krm-demo.org/projects/torricelli/demo.html?angles=50,60&amp;point=H&amp;lang=en</code></a></li>
-<li>The Torricelli point of the triangle with sides 5, 6 and 7:<br><a href="?sides=5,6,7&amp;point=T&amp;show=equilateral&amp;lang=en"><code>https://krm-demo.org/projects/torricelli/demo.html?sides=5,6,7&amp;point=T&amp;show=equilateral&amp;lang=en</code></a></li>
+<li>The 3-4-5 triangle and its bisectors:<br><a href="?sides=3,4,5&amp;point=I"><code>https://krm-demo.org/?sides=3,4,5&amp;point=I</code></a></li>
+<li>Angles of 50° and 60°, the altitudes:<br><a href="?angles=50,60&amp;point=H"><code>https://krm-demo.org/?angles=50,60&amp;point=H</code></a></li>
+<li>The Torricelli point of the triangle with sides 5, 6 and 7:<br><a href="?sides=5,6,7&amp;point=T&amp;show=equilateral"><code>https://krm-demo.org/?sides=5,6,7&amp;point=T&amp;show=equilateral</code></a></li>
 </ul>
 </div>
 </section>
