@@ -4,13 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Висящая цепь — интерактивная картинка</title>
+<meta name="description" content="Подвесной или вантовый мост, цепь, верёвка или канатная дорога с вашими размерами, по ссылке: провис, натяжение, силы. Draw a suspension or a cable-stayed bridge, a chain, a rope or a cable car with your own sizes, by a link: sag, tension, forces.">
+<link rel="canonical" href="https://krm-demo.org/projects/hanging-chain/demo.html">
 <link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-light-32x32.png">
 <link rel="stylesheet" href="../../kit/v1/head.css">
 <script src="../../kit/v1/head.js"></script>
 <link rel="stylesheet" href="../code-tabs.css">
+<link rel="stylesheet" href="../share.css">
 <style>
 /* Interactive drawing for docs/hanging-chain.*.md. The address may name the language and the scene: #ru, #en, #ru-river,
-   #en-stays (default: the cookie "lang", then the browser). Everything is drawn here, in plain SVG. */
+   #en-stays (default: the cookie "lang", then the browser). Everything is drawn here, in plain SVG.
+   A link with sizes, ?bridge=suspension&span=1280&towers=152 or ?hang=rope&span=10&sag=1, draws that bridge or that rope;
+   the rule of the link is written in #about and in site/llms.txt: change them together. */
 :root{color-scheme:light dark;--bg:light-dark(#fbfcfe,#14181f);--panel:light-dark(#eff3f8,#1e242e);--ink:light-dark(#18212c,#dfe5ee);--mute:light-dark(#5a6777,#97a3b6);--rule:light-dark(#d6dde7,#303a49);--a:light-dark(#1456b8,#8fc1ff);--b:light-dark(#c2410c,#ffb27a);
 --sky1:light-dark(#a9d3f2,#0b1424);--sky2:light-dark(#fdf1dc,#2b3d5c);--sun:light-dark(#fff6d8,#eef2f8);--m1:light-dark(#b9cfe0,#2a3b57);--m2:light-dark(#94b3c8,#22324b);--m3:light-dark(#6f97a8,#1b2a3f);--rock1:light-dark(#a58a72,#3c4250);--rock2:light-dark(#866c58,#2e3440);--rock3:light-dark(#6a5445,#232833);--grass:light-dark(#6f9a4c,#35503f);--tree:light-dark(#3f6b4a,#1d3a30);--water1:light-dark(#8cc3dc,#2a4766);--water2:light-dark(#3f86ad,#13263c);--snow:light-dark(#ffffff,#a9bcd6);--post:light-dark(#4d3a2c,#c9b39c);--steel:light-dark(#4a5666,#aab6c8);--halo:light-dark(#ffffff,#0e131b);
 --font:"Avenir Next","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--math:"KaTeX_Math","Latin Modern Math","STIX Two Text","Times New Roman",serif}
@@ -21,7 +26,8 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);overflow-x:clip}
 a{color:var(--a)}
-.in-frame .krm-head{display:none}
+.in-frame :is(.krm-head,#about){display:none}
+#problem{margin:0;padding:8px 12px;border:1px solid var(--b);border-radius:9px;font-size:15px}#problem[hidden]{display:none}
 .stage{max-width:1500px;margin:0 auto;padding:14px max(2vw,14px) 28px;display:grid;gap:14px 24px;grid-template-columns:minmax(0,1fr) minmax(300px,24vw);align-items:start}
 .in-frame .stage{padding:2px 0}
 .scenes{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
@@ -73,6 +79,7 @@ i.m{font-family:var(--math);font-style:italic;font-size:1.1em}
   <div class="scenes" id="scenes" role="group"></div>
   <div class="fig fresh" id="fig"><svg id="cv" role="group"><defs id="defs"></defs><g id="far"></g><g id="near"></g><g id="cabins"></g><g id="marks"></g><g id="knobs"></g></svg></div>
   <div class="side">
+    <p id="problem" role="status" hidden></p>
     <div><p class="kind" id="kind"></p><p class="note" id="note" aria-live="polite"></p></div>
     <label class="slide"><span id="slideName"></span> <b id="slideValue"></b><input id="len" type="range" min="0" max="1000" value="500"></label>
     <label class="slide" id="linkRow"><span data-t="links"></span> <b id="linkValue"></b><input id="links" type="range" min="3" max="41" value="9"></label>
@@ -87,6 +94,66 @@ i.m{font-family:var(--math);font-style:italic;font-size:1.1em}
   </div>
 </div>
 <section id="code"></section>
+<section id="about">
+<div><button type="button" id="copy" data-t="copyLink"></button> <button type="button" id="save" data-t="savePicture"></button><p><input id="link" readonly hidden></p></div>
+<div lang="ru">
+<h2>Нарисуй свой мост или свою верёвку</h2>
+<p>Размеры записаны прямо в ссылке, поэтому её может составить любой чат с ИИ (Gemini, ChatGPT, Claude), и ей можно поделиться. Рисует ваш браузер, ставить ничего не нужно.</p>
+<form action="demo.html"><input type="hidden" name="bridge" value="suspension"><input name="span" inputmode="decimal" aria-label="Пролёт моста, м" placeholder="Пролёт моста, м"><input name="towers" inputmode="decimal" aria-label="Башни над дорогой, м" placeholder="Башни над дорогой, м"><button>Мост</button></form>
+<form action="demo.html"><input type="hidden" name="hang" value="rope"><input name="span" inputmode="decimal" aria-label="Между опорами, м" placeholder="Между опорами, м"><input name="sag" inputmode="decimal" aria-label="Провис, м" placeholder="Провис, м"><button>Верёвка</button></form>
+<h2>Что написать в Gemini, ChatGPT или Claude</h2>
+<p>Скопируйте, впишите свои размеры и отправьте. В ответ должна прийти ссылка, она откроет картинку.</p>
+<p class="prompt">Нарисуй на krm-demo.org подвесной мост с пролётом 1280 метров и башнями 152 метра над дорогой.</p>
+<p>Если чат ответил без ссылки, отправьте запрос подлиннее, в нём уже есть правило:</p>
+<p class="prompt">Нарисуй подвесной мост с пролётом 1280 метров и башнями 152 метра над дорогой. Ответь ссылкой вида https://krm-demo.org/?bridge=suspension&amp;span=1280&amp;towers=152. Для вантового моста bridge=stays. Верёвка между опорами: https://krm-demo.org/?hang=rope&amp;span=10&amp;sag=1, где span — расстояние между опорами, sag — провис; вместо sag можно length — длину верёвки. Все размеры в метрах.</p>
+<h2>Как устроена ссылка</h2>
+<ul>
+<li><code>bridge</code> — мост: <code>suspension</code> подвесной или <code>stays</code> вантовый. <code>span</code> — пролёт между башнями, <code>towers</code> — высота башен над дорогой.</li>
+<li><code>hang</code> — что висит: <code>chain</code> цепь над пропастью, <code>rope</code> верёвка через реку, <code>cablecar</code> канатная дорога. <code>span</code> — расстояние между опорами по горизонтали, а ещё <code>sag</code> — провис, или вместо него <code>length</code> — длина.</li>
+<li><code>rise</code> — на сколько правая опора выше левой; с минусом, если ниже.</li>
+<li><code>links</code> — сколько звеньев у цепи, от 3 до 40.</li>
+<li>Все размеры в метрах, дробь с точкой: <code>2.5</code>.</li>
+<li><code>show</code> — что ещё показать, через запятую: <code>forces</code> силы (у мостов они видны сразу), <code>curve</code> параболу рядом с цепью, а у подвесного моста цепную линию, <code>harp</code> ванты параллельно.</li>
+<li><code>lang</code> — язык страницы: <code>ru</code> или <code>en</code>.</li>
+</ul>
+<p>Четыре примера:</p>
+<ul>
+<li>Подвесной мост размером с «Золотые Ворота»:<br><a href="?bridge=suspension&amp;span=1280&amp;towers=152"><code>https://krm-demo.org/?bridge=suspension&amp;span=1280&amp;towers=152</code></a></li>
+<li>Вантовый мост с пролётом 850 метров:<br><a href="?bridge=stays&amp;span=850&amp;towers=200"><code>https://krm-demo.org/?bridge=stays&amp;span=850&amp;towers=200</code></a></li>
+<li>Верёвка между берегами в 10 метрах друг от друга с провисом 1 метр:<br><a href="?hang=rope&amp;span=10&amp;sag=1"><code>https://krm-demo.org/?hang=rope&amp;span=10&amp;sag=1</code></a></li>
+<li>Канатная дорога в гору, 250 метров вверх:<br><a href="?hang=cablecar&amp;span=900&amp;rise=250&amp;length=960"><code>https://krm-demo.org/?hang=cablecar&amp;span=900&amp;rise=250&amp;length=960</code></a></li>
+</ul>
+</div>
+<div lang="en">
+<h2>Draw your own bridge or rope</h2>
+<p>The sizes are written in the link itself, so any AI chat (Gemini, ChatGPT, Claude) can make one for you, and you can share it. Your browser draws it, there is nothing to install.</p>
+<form action="demo.html"><input type="hidden" name="bridge" value="suspension"><input name="span" inputmode="decimal" aria-label="Span of the bridge, m" placeholder="Span of the bridge, m"><input name="towers" inputmode="decimal" aria-label="Towers above the deck, m" placeholder="Towers above the deck, m"><button>Bridge</button></form>
+<form action="demo.html"><input type="hidden" name="hang" value="rope"><input name="span" inputmode="decimal" aria-label="Between the posts, m" placeholder="Between the posts, m"><input name="sag" inputmode="decimal" aria-label="Sag, m" placeholder="Sag, m"><button>Rope</button></form>
+<h2>What to type into Gemini, ChatGPT or Claude</h2>
+<p>Copy it, put in your own sizes and send it. The answer should be a link that opens the picture.</p>
+<p class="prompt">Draw on krm-demo.org a suspension bridge with a span of 1280 metres and towers 152 metres above the deck.</p>
+<p>If the chat answers without a link, send a longer prompt, with the rule in it:</p>
+<p class="prompt">Draw a suspension bridge with a span of 1280 metres and towers 152 metres above the deck. Answer with a link like https://krm-demo.org/?bridge=suspension&amp;span=1280&amp;towers=152. For a cable-stayed bridge write bridge=stays. A rope between two posts: https://krm-demo.org/?hang=rope&amp;span=10&amp;sag=1, where span is the distance between the posts and sag is the sag; length, the length of the rope, can stand instead of sag. All sizes are in metres.</p>
+<h2>How the link is made</h2>
+<ul>
+<li><code>bridge</code>: <code>suspension</code> or <code>stays</code>, a cable-stayed one. <code>span</code> is the distance between the towers, <code>towers</code> their height above the deck.</li>
+<li><code>hang</code>: what hangs, a <code>chain</code> over a gorge, a <code>rope</code> across a river or a <code>cablecar</code>. <code>span</code> is the horizontal distance between the posts; then <code>sag</code>, or <code>length</code> instead of it.</li>
+<li><code>rise</code>: how much higher the right post is than the left one; negative if lower.</li>
+<li><code>links</code>: how many links the chain has, 3 to 40.</li>
+<li>All sizes are in metres, with a decimal point: <code>2.5</code>.</li>
+<li><code>show</code>: what else to show, separated by commas: <code>forces</code> (on the bridges they are there from the start), <code>curve</code>, the parabola beside the chain or the catenary beside the cable of a suspension bridge, <code>harp</code>, parallel stays.</li>
+<li><code>lang</code>: the language of the page, <code>en</code> or <code>ru</code>.</li>
+</ul>
+<p>Four examples:</p>
+<ul>
+<li>A suspension bridge of the size of the Golden Gate:<br><a href="?bridge=suspension&amp;span=1280&amp;towers=152"><code>https://krm-demo.org/?bridge=suspension&amp;span=1280&amp;towers=152</code></a></li>
+<li>A cable-stayed bridge with a span of 850 metres:<br><a href="?bridge=stays&amp;span=850&amp;towers=200"><code>https://krm-demo.org/?bridge=stays&amp;span=850&amp;towers=200</code></a></li>
+<li>A rope between banks 10 metres apart, with a sag of 1 metre:<br><a href="?hang=rope&amp;span=10&amp;sag=1"><code>https://krm-demo.org/?hang=rope&amp;span=10&amp;sag=1</code></a></li>
+<li>A cable car up a mountain, 250 metres of climb:<br><a href="?hang=cablecar&amp;span=900&amp;rise=250&amp;length=960"><code>https://krm-demo.org/?hang=cablecar&amp;span=900&amp;rise=250&amp;length=960</code></a></li>
+</ul>
+</div>
+</section>
+<script src="../share.js"></script>
 <script src="../code-tabs.js"></script>
 <script src="../code-pictures.js"></script>
 <script>
@@ -109,6 +176,10 @@ const LANGS={
        stays:'Массивы не нужны: ванты прижимают дорогу к башням. Полоса под дорогой показывает, где она сжата сильнее.',
        harp:'У «арфы» все ванты наклонены одинаково, и дорога у башни сжата вдвое сильнее, чем у «веера».'},
    small:{chain:'Натяжение измерено в метрах: 20 м значит «столько весят 20 метров этой же цепи».',ropeway:'Кабинки считаем невесомыми: у настоящей дороги их вес добавляет тросу изломы.',bridge:'Вес троса здесь не учтён. Середина троса касается дороги, поэтому провис равен высоте башен.'},
+   copyLink:'Скопировать ссылку на эту картинку',savePicture:'Сохранить картинку',copy:'Скопировать',copied:'Скопировано',
+   bad:{kind:w=>`Не знаю, что такое «${w}». Мосты: suspension, stays. Висят: chain, rope, cablecar.`,number:w=>`«${w}» — не размер. Нужно число метров больше нуля, например span=10.`,span:()=>'Нужен ещё span: расстояние между опорами в метрах.',
+     short:(l,d)=>`Длина ${l}, а между опорами по прямой ${d}. Не достанет.`,steep:()=>'Одна опора слишком высоко над другой: такая картинка не помещается.',towers:(a,b)=>`Для этого пролёта страница рисует башни от ${a} до ${b}. Показаны самые близкие.`,
+     tight:(f,l)=>`Туже страница не рисует. Показан провис ${f} при длине ${l}.`,deep:(f,l)=>`Такой большой провис не помещается. Показан провис ${f} при длине ${l}.`},
    knobL:'Левая опора',knobR:'Правая опора',knobs:(x,y)=>`${x} от края, уровень ${y}`},
  en:{title:'The hanging chain',back:'← Back to the article',choose:'Scenery',
    scenes:{gorge:'Gorge',river:'River',ropeway:'Cable car',bridge:'Suspension bridge',stays:'Cable-stayed bridge'},
@@ -128,6 +199,10 @@ const LANGS={
        stays:'No blocks are needed: the stays press the deck against the towers. The band under the deck shows where it is squeezed harder.',
        harp:'In a “harp” all the stays have one slope, and the deck at the tower is squeezed twice as hard as in a “fan”.'},
    small:{chain:'Tension is measured in metres: 20 m means “the weight of 20 metres of the same chain”.',ropeway:'The cabins count as weightless: on a real line their weight adds kinks to the cable.',bridge:'The weight of the cable is left out. The middle of the cable touches the deck, so the sag is the height of the towers.'},
+   copyLink:'Copy the link to this picture',savePicture:'Save the picture',copy:'Copy',copied:'Copied',
+   bad:{kind:w=>`“${w}” is unknown here. Bridges: suspension, stays. What hangs: chain, rope, cablecar.`,number:w=>`“${w}” is not a size. A number of metres above zero is needed, such as span=10.`,span:()=>'span is needed too: the distance between the posts in metres.',
+     short:(l,d)=>`The length is ${l}, but the posts are ${d} apart in a straight line. It does not reach.`,steep:()=>'One post is too high above the other: such a picture does not fit.',towers:(a,b)=>`For this span the page draws towers from ${a} to ${b}. The nearest ones are shown.`,
+     tight:(f,l)=>`The page draws nothing tighter. Shown is a sag of ${f} with a length of ${l}.`,deep:(f,l)=>`Such a deep sag does not fit. Shown is a sag of ${f} with a length of ${l}.`},
    knobL:'Left post',knobR:'Right post',knobs:(x,y)=>`${x} from the edge, level ${y}`}};
 const $=id=>document.getElementById(id);
 if(window!==window.parent)document.documentElement.classList.add('in-frame');
@@ -169,6 +244,55 @@ const S={
   ropeway:{k:10,post:9,A:[15,-7],B:[85,9],L:75},
   bridge:{k:20,x:22,h:13},
   stays:{k:20,x:22,h:13}};
+// ---- the sizes of the address ----
+const query=new URLSearchParams(location.search),said=k=>(query.get(k)||'').trim();
+const KINDS={bridge:[[/^(suspension|suspended|hanging|подвесной|висячий)/i,'bridge'],[/^(stay|cable.?stay|вант)/i,'stays']],
+  hang:[[/^(chain|цеп)/i,'gorge'],[/^(rope|cable$|string|wire|line|верёвк|веревк|трос|канат$|провод)/i,'river'],[/^(cable.?(car|way)|ropeway|gondola|канатная|фуникул)/i,'ropeway']]};
+/** What the link asks for: the scene and its sizes in metres; null without a link. */
+let own=null,problem=null;
+/** Towers from 5 to 25.5 units, half a span from 14 to 34 units: what the picture can show in every window. */
+const TOWERS=[5,25.5],HALF=[14,34];
+function readSizes(){
+  const key=['bridge','hang'].find(k=>query.has(k));if(!key)return;
+  const fail=(why,w='')=>{problem=()=>T.bad[why](w.slice(0,40))},kind=KINDS[key].find(([re])=>re.test(said(key)));
+  if(!kind&&said(key))fail('kind',said(key));
+  own={scene:kind?kind[1]:key==='bridge'?'bridge':'gorge'};if(problem){return}
+  const v={};for(const k of['span','towers','rise','sag','length','links'])if(said(k)){
+    const x=+said(k).replace(/[\s\u00a0\u202f]*(m|м|metres?|meters?|метр\S*)\.?$/i,'').replace(',','.').replace('−','-');
+    if(!Number.isFinite(x)||Math.abs(x)>1e6||(k!=='rise'&&x<=0)||(k!=='rise'&&x<1e-3))return fail('number',said(k));v[k]=x}
+  if(!v.span)return Object.keys(v).some(k=>k!=='links')?fail('span'):0;
+  if(key==='bridge'){own.span=v.span;own.towers=v.towers||v.span*13/56;return}
+  const {span:d,rise=0}=v,far=Math.hypot(d,rise);if(Math.abs(rise)>1.1*d)return fail('steep');
+  let L=v.length||far*{gorge:1.32,river:1.08,ropeway:1.07}[own.scene];
+  if(v.sag&&!v.length){let lo=far*(1+1e-7),hi=far+4*v.sag+d;for(let i=0;i<60;i++){const m=(lo+hi)/2;deepest(hang(0,0,d,rise,m))<v.sag?lo=m:hi=m}L=(lo+hi)/2}
+  if(L<=far)return problem=()=>T.bad.short(metres(L),metres(far));
+  Object.assign(own,{span:d,rise,length:L,links:v.links?Math.min(40,Math.max(3,Math.round(v.links))):0});
+}
+/** The sag: the largest height of the straight line between the posts above the chain. */
+const deepest=c=>{const x=c.at(c.a*c.v/c.d);return c.ha+c.v*(x-c.xa)/c.d-c.y(x)};
+/** Puts the asked sizes into the scene, as large as this window can show them. */
+function fit(){
+  if(!own?.span||own.scene!==scene)return;const s=S[scene];
+  if(isBridge()){
+    let half=Math.min(28,HALF[1]);const ratio=own.towers/own.span,h=q=>2*q*ratio;
+    if(h(half)<TOWERS[0])half=Math.min(HALF[1],TOWERS[0]/2/ratio);if(h(half)>TOWERS[1])half=Math.max(HALF[0],TOWERS[1]/2/ratio);
+    s.x=50-half;s.k=own.span/2/half;s.h=clamp(h(half),...TOWERS);
+    if(Math.abs(s.h-h(half))>1e-6)problem=()=>T.bad.towers(metres(TOWERS[0]*own.span/2/HALF[1]),metres(TOWERS[1]*own.span/2/HALF[0]));
+    return}
+  const usual={gorge:56,river:68,ropeway:70}[scene];let d,k,v;
+  for(d=usual;d>=20;d-=1){k=own.span/d;v=own.rise/k;if(Math.abs(v)<=22&&own.length/k<=longest(50-d/2,-v/2,50+d/2,v/2,level-floor+1.5))break}
+  d=Math.max(d,20);k=own.span/d;v=own.rise/k;Object.assign(s,{k,A:[50-d/2,-v/2],B:[50+d/2,v/2],L:own.length/k});if(own.links)s.n=own.links;else if(scene==='gorge')s.n=41;
+  const [lo,hi]=bounds();problem=null;
+  if(s.L<lo*(1-1e-9)||s.L>hi*(1+1e-9)){const why=s.L<lo?'tight':'deep',L=s.L<lo?lo:hi,f=deepest(hang(...s.A,...s.B,L));problem=()=>T.bad[why](metres(f*k),metres(L*k))}
+}
+/** The reader moves something: from now on the picture is theirs, and nothing is fitted to the link. */
+const loosen=()=>{own=null;problem=null};
+/** The picture as it is now, in the words of the address. */
+function linkTo(){
+  const s=S[scene],n=x=>+(x*s.k).toPrecision(6),show=[['tForce','forces'],['tOther','curve'],['tHarp','harp']].filter(([id])=>$(id).checked&&!(isBridge()&&id==='tForce')&&(scene==='stays'?id==='tHarp':id!=='tHarp')).map(x=>x[1]);
+  return'?'+(isBridge()?`bridge=${scene==='stays'?'stays':'suspension'}&span=${n(100-2*s.x)}&towers=${n(s.h)}`
+    :`hang=${{gorge:'chain',river:'rope',ropeway:'cablecar'}[scene]}&span=${n(now.d)}${Math.abs(now.v)>1e-9?'&rise='+n(now.v):''}&length=${n(now.L)}${scene==='gorge'&&s.n<41?'&links='+s.n:''}`)
+    +(show.length?'&show='+show:'')+'&lang='+document.documentElement.lang}
 const isBridge=()=>scene==='bridge'||scene==='stays';
 let scene='gorge',W=640,H=400,U=6.4,drag=null,wish=null,phase=0;
 const svg=$('cv'),f1=x=>+x.toFixed(1);
@@ -266,7 +390,7 @@ const small=v=>v<.995?num(v*100,v<.02?1:0)+'\u202f'+T.cm:metres(v);
 let now=null;   // the chain of the present picture
 /** The length: what the reader asked for, as far as the posts and the bottom allow. */
 function bounds(){const s=S[scene],[xa,ha]=s.A,[xb,hb]=s.B;return [chord(xa,ha,xb,hb)*TAUT,longest(xa,ha,xb,hb,level-floor+1.5)]}
-function draw(){isBridge()?drawBridge():drawChain();placeKnobs();code()}
+function draw(){isBridge()?drawBridge():drawChain();$('problem').hidden=!problem;if(problem)$('problem').textContent=problem();placeKnobs();code()}
 /** The code of the picture for th-tool: ../code-tabs.js. */
 function code(){const s=S[scene],k=s.k,curve=$('tOther').checked;showCode(document.documentElement.lang,[codePictures.hanging(isBridge()
   ?{scene,span:(100-2*s.x)*k,towers:s.h*k,curve,harp:$('tHarp').checked}
@@ -367,6 +491,7 @@ function placeKnobs(){
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 /** Moves a post to x, h in units; everything else follows. */
 function put(i,x,h){
+  loosen();
   const s=S[scene];
   if(isBridge()){s.x=clamp(i?100-x:x,16,36);s.h=clamp(h+13,5,HMAX())}
   else{const max=Math.min(LIMIT.up,level-(scene==='ropeway'?3:4)),p=[clamp(x,i?60:9,i?91:40),clamp(h,-LIMIT.down,max)];i?s.B=p:s.A=p}
@@ -380,14 +505,14 @@ svg.addEventListener('pointermove',e=>{if(drag===null)return;const w=where(e);pu
 const stop=()=>{if(drag===null)return;drag=null;if(!isBridge())draw();wish=null;svg.style.cursor=''};
 svg.addEventListener('pointerup',stop);svg.addEventListener('pointercancel',stop);
 svg.addEventListener('keydown',e=>{const g=e.target.closest('.knob'),d={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(!g||!d)return;e.preventDefault();const i=+g.dataset.i,s=S[scene],p=isBridge()?[i?100-s.x:s.x,s.h-13]:i?s.B:s.A;put(i,p[0]+d[0],p[1]+d[1])});
-$('len').addEventListener('input',e=>{const t=e.target.value/1000,s=S[scene];if(isBridge())s.h=5+(HMAX()-5)*t;else{const [lo,hi]=bounds(),c=lo/TAUT;s.L=c*(1+(TAUT-1)*Math.pow((hi/c-1)/(TAUT-1),t));wish=s.L}draw();wish=null});
-$('links').addEventListener('input',e=>{S.gorge.n=+e.target.value;draw()});
+$('len').addEventListener('input',e=>{loosen();const t=e.target.value/1000,s=S[scene];if(isBridge())s.h=5+(HMAX()-5)*t;else{const [lo,hi]=bounds(),c=lo/TAUT;s.L=c*(1+(TAUT-1)*Math.pow((hi/c-1)/(TAUT-1),t));wish=s.L}draw();wish=null});
+$('links').addEventListener('input',e=>{loosen();S.gorge.n=+e.target.value;draw()});
 ['tForce','tOther','tHarp'].forEach(id=>$(id).addEventListener('change',draw));
-$('presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const s=S[scene],p=b.dataset.p;
+$('presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;loosen();const s=S[scene],p=b.dataset.p;
   if(p==='level'){const h=Math.max(-6,Math.min(4,(s.A[1]+s.B[1])/2));s.A=[s.A[0],h];s.B=[s.B[0],h]}
   if(p==='steps'){s.A=[s.A[0],-9];s.B=[s.B[0],Math.min(LIMIT.up,level-4,9)]}
   const [lo,hi]=bounds(),c=lo/TAUT;if(p==='tight')s.L=c*1.004;if(p==='loose')s.L=c+(hi-c)*.8;$('fig').classList.remove('fresh');draw()});
-$('scenes').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)show(b.dataset.s)});
+$('scenes').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){if(own?.scene!==b.dataset.s)problem=null;show(b.dataset.s)}});
 const usual={};
 function show(name){
   if(scene!==name||!usual[name]){usual[scene]=[$('tForce').checked,$('tOther').checked];scene=name;const b=isBridge();[$('tForce').checked,$('tOther').checked]=usual[name]||[b,false]}
@@ -399,15 +524,16 @@ function show(name){
   resize();
 }
 function resize(){W=svg.clientWidth||640;H=svg.clientHeight||400;U=W/100;tall=H/U;level=Math.max(17,tall*.31);floor=scene==='river'?Math.min(tall*.78,level+24):tall*.9;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  if(isBridge()){level=Math.max(17,tall*.36);S[scene].h=Math.min(S[scene].h,HMAX())}drawFar();draw();tell()}
+  if(isBridge()){level=Math.max(17,tall*.36);S[scene].h=Math.min(S[scene].h,HMAX())}fit();drawFar();draw();tell()}
 /** Inside another page: how high this one is. */
 function tell(){if(window!==window.parent)requestAnimationFrame(()=>{const h=Math.ceil(document.querySelector('.stage').getBoundingClientRect().height)+4;try{window.frameElement.style.height=h+'px'}catch(e){}})}
+readSizes();let first=own?.scene;   // the scene of the link, for the start only
 function setLang(){
-  const [h,sc]=location.hash.slice(1).split('-'),lang=LANGS[h]?h:(document.cookie.match(/(?:^|; )lang=(en|ru)(?:;|$)/)||[])[1]||((navigator.language||'').startsWith('ru')?'ru':'en');T=LANGS[lang];
+  const [h,sc]=location.hash.slice(1).split('-'),lang=LANGS[h]?h:LANGS[query.get('lang')]?query.get('lang'):(document.cookie.match(/(?:^|; )lang=(en|ru)(?:;|$)/)||[])[1]||((navigator.language||'').startsWith('ru')?'ru':'en');T=LANGS[lang];
   document.documentElement.lang=lang;document.title=T.title;document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=T[e.dataset.t]});
   $('back').href='../../hanging-chain.'+lang+'.html';document.querySelector('.krm-page').href='./demo.html#'+lang;$('cv').setAttribute('aria-label',T.title);$('scenes').setAttribute('aria-label',T.choose);
   $('scenes').innerHTML=Object.entries(T.scenes).map(([k,t])=>`<button class="btn" type="button" data-s="${k}">${t}</button>`).join('');
-  show(S[sc]?sc:scene);
+  copyPrompts(T.copy,T.copied);show(S[sc]?sc:first||scene);first='';
 }
 window.addEventListener('hashchange',setLang);
 new ResizeObserver(()=>{if(svg.clientWidth!==W||svg.clientHeight!==H)resize()}).observe(svg);
@@ -418,10 +544,20 @@ try{if(window!==window.parent){const r=parent.document.documentElement,follow=()
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',resize);
 window.CHAIN={S,hang,linked,longest,show,put,draw,get now(){return now}};   // for the checks
 setLang();
+if(query.has('show')){for(const [word,id] of[['forces','tForce'],['curve','tOther'],['harp','tHarp']])if(said('show').toLowerCase().split(/[\s,;]+/).includes(word))$(id).checked=true;draw()}
+// ---- the link and the picture ----
+$('copy').addEventListener('click',async()=>{const link=location.origin+location.pathname+linkTo();if(!await copyText(link,$('copy'),T.copied)){const f=$('link');f.hidden=false;f.value=link;f.select()}
+  else setTimeout(()=>{$('copy').textContent=T.copyLink},2000)});
+/** The picture as a file that needs no page: its colours and fonts written out, without the circles to drag. */
+$('save').addEventListener('click',()=>{const style=getComputedStyle(document.documentElement),c=svg.cloneNode(true),probe=document.createElement('i');document.body.append(probe);
+  const value=name=>{const v=style.getPropertyValue(name).trim();if(/font|math/.test(name))return v.replace(/"/g,"'");probe.style.color=`var(${name})`;return getComputedStyle(probe).color};
+  c.querySelector('#knobs').remove();c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.setAttribute('width',Math.round(W));c.setAttribute('height',Math.round(H));c.setAttribute('font-family','var(--font)');
+  const text=new XMLSerializer().serializeToString(c).replace(/var\((--[a-z0-9]+)\)/g,(m,name)=>value(name));probe.remove();
+  saveFile(new Blob([text],{type:'image/svg+xml'}),isBridge()?'bridge.svg':'chain.svg')});
 // after a reload by new-version.js the scenes stand as they stood
 const TICKS=['tForce','tOther','tHarp'];
-window.krmState={save:()=>({scene,S,usual,ticks:TICKS.map(id=>$(id).checked)}),
-  restore:s=>{for(const k in S)Object.assign(S[k],s.S[k]);Object.assign(usual,s.usual);show(s.scene);TICKS.forEach((id,i)=>{$(id).checked=s.ticks[i]});draw()}};
+window.krmState={save:()=>({scene,S,usual,own,ticks:TICKS.map(id=>$(id).checked)}),
+  restore:s=>{for(const k in S)Object.assign(S[k],s.S[k]);Object.assign(usual,s.usual);own=s.own||null;problem=null;show(s.scene);TICKS.forEach((id,i)=>{$(id).checked=s.ticks[i]});draw()}};
 }
 </script>
 <script src="../../new-version.js"></script>

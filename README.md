@@ -118,7 +118,7 @@ How the articles link to each other: [the graph of the articles](ARTICLES.md).
   the Sun on the right and the axis leaning as on that day; without one the axis is upright (`my-cities.js`; the places are
   in `cities.txt`, made by `scripts/cities.js`). Such a link is easy for an AI chat to write, so its rule stands in plain
   words on the page itself (`#about`) and in `site/llms.txt`: change them together. The short form is
-  `krm-demo.org/?cities=…` or `/?sides=…`: a script in `site/index.html` and `site/error.html` leads from there to the page. What both pages share for that (prompts
+  `krm-demo.org/?cities=…`, `/?sides=…`, `/?bridge=…` or `/?hang=…`: a script in `site/index.html` and `site/error.html` leads from there to the page. What the pages share for that (prompts
   with a copy button, saving a file) is in `site/projects/share.js` and `share.css`.
 - The code under the interactive pages ("The same picture from code": tabs with bash, JBang, Python and Node.js) is made by
   `site/projects/code-tabs.js` (+ `.css`) from what the reader sees: a page calls `showCode(lang, items)` after every change, and
@@ -126,7 +126,8 @@ How the articles link to each other: [the graph of the articles](ARTICLES.md).
   `scripts/check-code-tabs.js` runs the code of every tab with the published packages (job `code` of the workflow "Check").
 - `site/projects/hanging-chain/demo.html` is the interactive picture of the article `docs/hanging-chain.<lang>.md`: a chain
   between two posts that can be dragged, and two kinds of bridges. The address may name the language and the scene
-  (`#ru`, `#en-stays`). In the article it is an iframe (`iframe.demo-chain` in `site.css`) that sets its own height and
+  (`#ru`, `#en-stays`). With sizes in the address, `?bridge=suspension&span=1280&towers=152` or `?hang=rope&span=10&sag=1`,
+  it draws that bridge or rope; the rule stands in `#about` of the page and in `site/llms.txt`. In the article it is an iframe (`iframe.demo-chain` in `site.css`) that sets its own height and
   follows the skin of the page.
 - `notebooks/` — the Math articles as Jupyter notebooks: Python computes, th-tool draws every figure and formula; GitHub
   shows the saved outputs, Colab runs them. An article page links its notebook ("Jupyter", "Colab") when
