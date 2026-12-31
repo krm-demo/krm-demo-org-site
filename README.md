@@ -58,7 +58,7 @@ Sources of https://krm-demo.org.
 - `scripts/build.sh <target>` — the build used by both workflows: copies `site/` to `dist/`, generates the article pages,
   copies KaTeX's stylesheet and fonts to `dist/vendor/katex/`, and writes `dist/build-site.json`.
 - Search engines: `site/robots.txt` points to `sitemap.xml`, which the th-tool template `site/sitemap.xml` becomes during the build
-  (the home page and every page from `docs/*.md`, `<lastmod>` from the last change of the article's files in git; not in the preview, whose
+  (the home page, every page from `docs/*.md` and the interactive pages named in `scripts/Home.java`, `<lastmod>` from the last change of the article's files in git; not in the preview, whose
   robots.txt is not at the root of its host). Every article page has a canonical link and `hreflang` links to its
   translations, all absolute on `https://krm-demo.org/`, so the preview counts as a copy of the live site.
   A release also tells Bing, Yandex and the other engines of [IndexNow](https://www.indexnow.org/) which pages changed
@@ -89,6 +89,7 @@ Sources of https://krm-demo.org.
 - `scripts/install-build-deps.sh` — installs what the build needs (Node: `katex`, `highlight.js`). Run it once before a local build.
 - `site/visits.html` + `site/visits-page.js` — the visits page: one request to the shared visits API drawn as cards, a chart by day, a table by article (click one to see only its readers), a map, countries, cities, devices, systems, browsers, languages and site versions, and the request itself with a downloadable JSON snapshot.
 - `site/site-visits.js` — the footer's second line, "Site visits: N today · N last 7 days · N last 30 days · N all time", from the shared visits API ([ai-sites-visits](https://github.com/krm-demo/ai-sites-visits)); page views are sent by its `visits.js`. Empty on the preview, which is not counted.
+- The footer's last line, "Pages built with core-utils" (`.site-built` in `article.html`, `index.html`, `visits.html`), links the library whose th-tool builds the pages.
 - `site/build-site-info.js` also shares its date wording as `window.krmTime` (`relative`, `natural`); `home.js` uses it for the
   "3 hours ago" under the category and date of each entry in Something New.
 - `site/visit-badge.js` — the "Opened this week: N" line on article pages. It reads `stats.json`, which is **not** built here:
@@ -100,11 +101,19 @@ Sources of https://krm-demo.org.
   its profile `docs/<name>.json` like an article). None at the moment; `site/projects/torricelli/demo.html` is not a project
   of its own but the interactive drawing of the article `docs/torricelli.<lang>.md` (language from `#ru` / `#en`), linked from its text.
   With a point in the address, `#ru-G` (`G`, `I`, `H`, `O` or `T`), it opens with the lines of that point drawn, on the triangle of the article `ropes`.
+  With a triangle in the address, `demo.html?sides=3,4,5&point=I` or `?angles=50,60,70`, it draws that one.
   `steiner3d.html` beside it is linked from §10 and §11: a cube and the Earth with the shortest networks inside, to turn by hand. Its globe
   shows what `-earth.svg` shows (the axis, the zero meridian, the shadows, the shafts): change the two together. The article
   itself shows `docs/figures/torricelli-cube.svg`, `-cubes.svg` and `-earth.svg`, drawn by `CubeNetwork.java` and
   `GlobeTunnels.java` of core-utils (`examples/jbang`). The networks and the coastline are in `steiner-data.js`, computed by
   `scripts/steiner_networks.js` (plain Node, run by hand; the commands are at its top).
+  With cities in its address, `steiner3d.html?cities=Kharkiv,Mallorca,New+York&date=2026-12-30&lang=en`, the page shows
+  the globe alone with these cities and lets the reader change them. With a date the Earth is seen from its orbit, from ahead,
+  the Sun on the right and the axis leaning as on that day; without one the axis is upright (`my-cities.js`; the places are
+  in `cities.txt`, made by `scripts/cities.js`). Such a link is easy for an AI chat to write, so its rule stands in plain
+  words on the page itself (`#about`) and in `site/llms.txt`: change them together. The short form is
+  `krm-demo.org/?cities=…` or `/?sides=…`: a script in `site/index.html` and `site/error.html` leads from there to the page. What both pages share for that (prompts
+  with a copy button, saving a file) is in `site/projects/share.js` and `share.css`.
 - `site/projects/hanging-chain/demo.html` is the interactive picture of the article `docs/hanging-chain.<lang>.md`: a chain
   between two posts that can be dragged, and two kinds of bridges. The address may name the language and the scene
   (`#ru`, `#en-stays`). In the article it is an iframe (`iframe.demo-chain` in `site.css`) that sets its own height and
@@ -134,7 +143,7 @@ Where the links go:
 | Link | Goes to |
 |---|---|
 | an entry of **Projects** on the home page | the root page of the site of the project |
-| the door of an article about one part of a project (`private.url`) | the page of that part, not the root page: `swept-amount-math` opens `plans-math/` (Cash-Sweep-Math) |
+| the door of an article about one part of a project (`private.url`) | the page of that part, not the root page |
 | a line with the GitHub mark (`private.origin`) | the repository on github.com |
 
 When a link or a text contradicts these rules, correct it, or change the rules here first.

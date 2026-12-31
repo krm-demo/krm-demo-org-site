@@ -2,7 +2,7 @@
 
 *For anyone who misses mathematics while out in nature. How to construct four remarkable points of a triangle and the golden angle in a meadow, and what they might be good for in a forest or on the shore of a lake. The proofs are folded: click a heading to open one.*
 
-**In short.** A taut rope is a ruler, and a rope looped over a peg is a compass. So whatever can be constructed on paper can be constructed in a meadow. And a little more: a rope can be wrapped round a circle, and that is exactly how the golden angle comes out, which compass and straightedge cannot construct. The same trick divides any angle into equal parts and measures the thickness of a tree.
+**In short.** A taut rope is a ruler, and a rope looped over a peg is a compass. So whatever can be constructed on paper can be constructed in a meadow. And a little more: a rope can be wrapped round a circle, and that is exactly how the golden angle comes out, which compass and straightedge cannot construct. The same trick divides any angle into equal parts and measures the thickness of a tree. And with a rubber band added, the band finds the Torricelli point and the shortest round trip by itself.
 
 ## 1. The kit and four moves
 
@@ -31,7 +31,7 @@ With a rope of 12 equal steps, the triple $3, 4, 5$ does the job.
 
 ## 2. Four points of a triangle
 
-Drive in three pegs $A$, $B$, $C$: in the figures $AB$, $BC$ and $AC$ are about 7, 6.5 and 4.7 metres. From here on, $a$, $b$ and $c$ are the lengths of the sides opposite the vertices $A$, $B$ and $C$, and $S$ is the area of the triangle. This triangle has a Torricelli point, the shortest road to all three vertices, and there is [a separate article](torricelli.en.md) about it. Here are [the other four](torricelli.en.md#s6).
+Drive in three pegs $A$, $B$, $C$: in the figures $AB$, $BC$ and $AC$ are about 7, 6.5 and 4.7 metres. From here on, $a$, $b$ and $c$ are the lengths of the sides opposite the vertices $A$, $B$ and $C$, and $S$ is the area of the triangle. This triangle has a Torricelli point, the shortest road to all three vertices, and there is [a separate article](torricelli.en.md) about it; a rubber band helps to find it in [§6](#s6). Here are [the other four](torricelli.en.md#s6).
 
 ### 2.1. Point G: balance
 
@@ -195,6 +195,7 @@ And a lucky coincidence: with steps of 30 cm, a ring of 21 steps is a circle of 
 | $I$ | Find the place for a tent that is farthest from three paths around it. Mark out the largest round clearing. |
 | $O$ | Hang a lantern equally far from three trees: three equal ropes will do. Find the centre of a round meadow from three pegs on its edge. |
 | $H$ | The point itself is for the soul, but the feet of the altitudes give the shortest round trip to three paths. |
+| $T$ | Tread the shortest paths that connect a tent, a campfire and a spring. |
 | Golden angle | Seat guests without knowing how many will come. Lay out a sunflower bed. |
 
 If three tents form an obtuse triangle, the point $O$ is outside and far away. Then the middle of the longest side is a better place for a common campfire: from there the farthest tent is as near as it can be.
@@ -344,6 +345,98 @@ $$T' = \mu T, \qquad T = T_0\,e^{\mu\theta}.$$
 Here $\theta$ is the angle of wrap in radians, the prime is the derivative with respect to it, $T_0$ is the pull of your hand, and $\mu$ is the coefficient of friction between the rope and the post. With $\mu = 0.3$ one turn holds 6.6 times as much, and two turns 43 times, so a small boat can be held with one hand. Friction depends a lot on the rope and the post: for a dry hemp rope on wood a handbook gives $\mu \approx 0.5$, while a wet or smooth one slips more easily.
 
 **Careful:** do not wrap the rope round your hand, and keep your fingers away from the post. If the boat jerks, the rope will press them against it.
+
+</details>
+
+## 6. And if you bring a rubber band too
+
+A rope keeps its length, while a rubber band always tries to get shorter. So we construct with the rope, and the band searches by itself. Let it slide over pegs and rings without friction. A real one catches a little: wiggle the ring until it stops creeping to a new place.
+
+### 6.1. Point T: the ring finds it by itself
+
+![One band runs from the ring at the point T round each peg and back](figures/ropes-band-t.svg)
+
+From the ring to each peg the band runs there and back. At the point $T$ its three branches part at angles of $120^\circ$.
+
+The Torricelli point $T$ is the one with the smallest sum of distances to the three vertices.
+
+1. Pass the band through the ring, take it round $A$ and back through the ring. Do the same round $B$ and round $C$, and tie the ends together.
+2. Let the ring go. When it is at a point $P$, the length of the band is
+
+$$2\,(PA + PB + PC).$$
+
+The band shortens as long as it can and stops the ring where this sum is smallest, that is, at $T$. [See the point T](https://krm-demo.org/projects/torricelli/demo.html#en-T).
+
+**Check with a rope.** With two ropes of length $AB$, from $A$ and from $B$, find the point $C'$ on the other side from $C$: the triangle $ABC'$ is equilateral. A rope from $C$ to $C'$ passes through $T$, and its length is
+
+$$CC' = TA + TB + TC.$$
+
+In our meadow that is 10.4 metres. And if you stretch one more rope like this from $A$, the two cross at $T$, and no band is needed.
+
+If one of the angles of the triangle is $120^\circ$ or more, the ring moves to its vertex.
+
+And with more than three places, the shortest network of paths has several junctions. Such a network is found by [core-utils](https://github.com/krm-demo/core-utils/blob/main/docs/steiner.md){: .tech}: with its help ten cities are joined by tunnels [through the Earth](torricelli.en.md#s11).
+
+<details markdown="1"><summary>Why exactly 120°</summary>
+
+The band slides freely, so its tension $F$ is the same everywhere, and each double branch pulls the ring with the force $2F$. Three equal forces balance only if their arrows, laid head to tail, close into an equilateral triangle. So the branches are $120^\circ$ apart. How exactly the band stretches does not matter: it is enough that the tension is the same everywhere. Other proofs are in [the article on the Torricelli point](torricelli.en.md).
+
+</details>
+
+### 6.2. Three bands and a knot: the points G and I
+
+Now take three separate equal bands, one from each peg, and tie their other ends in a knot. It seems that the result should be the same, but the knot settles not at $T$ but at $G$. A long band pulls harder than a short one, and the knot $P$ looks for the smallest sum not of the distances but of their squares:
+
+$$PA^2 + PB^2 + PC^2.$$
+
+It is smallest at the centre of mass $G$. This is exact for an ideal band: it pulls with a force proportional to its length, and with no load it shrinks almost to a point. With real ones, take them short and stretch them a lot.
+
+If the stiffnesses of the bands to $A$, $B$ and $C$ are in the ratio $a : b : c$, the knot settles at $I$. The stiffness is easy to make up by putting several equal bands together. In our meadow 3, 2 and 3 bands are enough: the knot misses $I$ by 7 cm.
+
+<details markdown="1"><summary>Why G and why I</summary>
+
+Let the stiffnesses be $k_A$, $k_B$ and $k_C$. The knot $P$ stays in place when the forces add up to zero:
+
+$$k_A\overrightarrow{PA} + k_B\overrightarrow{PB} + k_C\overrightarrow{PC} = 0.$$
+
+So $P$ is the centre of mass of three weights $k_A$, $k_B$ and $k_C$ at the vertices. Equal weights give $G$. With the weights $a$, $b$ and $c$, the centre of mass of the pair $B$, $C$ divides the side $BC$, counting from $B$, in the ratio $c : b$. The bisector of the angle $A$ divides it in the same way, in the ratio of the adjacent sides. So $P$ lies on this bisector, and for the same reason on the other two: it is $I$.
+
+</details>
+
+### 6.3. A golden mark for every occasion
+
+![A mark divides the band in the golden ratio on a line and on circles of different size](figures/ropes-band-marks.svg)
+
+One and the same band: almost loose, stretched, and put on two different circles. The point $E$ is always in its place.
+
+An even band stretches the same way all along, so a mark on it keeps its share. Mark the golden division $E$ on it once, as in [§3.1](#s3-1), and you have a tool:
+
+- stretched from $A$ to $B$, it divides any segment in the golden ratio;
+- tied into a ring and put on a round stump, it shows the golden angle, and there is no need to measure the stump.
+
+With marks at equal intervals the band divides any segment, any arc and any circle into equal parts. Seven marks on a ring, and a regular heptagon is ready, though compass and straightedge cannot construct it. On a stump, roll a pencil round the circle under the band so that it stretches evenly.
+
+### 6.4. The shortest round trip by itself
+
+![A band passed through three rings on the sides of a triangle](figures/ropes-band-tour.svg)
+
+The rings slide along the taut sides. Matching arcs mark equal angles.
+
+Stretch a rope along the sides of an acute triangle, put a ring on each side and pass a closed band through the rings. It shortens to the shortest round trip of [§4.1](#s4-1), and the rings settle at the feet of the altitudes $D$, $E$ and $F$ by themselves. At each ring the band leaves the rope at equal angles, like a ray of light from a mirror.
+
+A single ring is even more useful. Stretch a rope along a straight shore, put a ring on it and pass a band through it from the tent to the campfire. The ring shows where to scoop up water so that the way is shortest.
+
+<details markdown="1"><summary>And how does a rubber band hang</summary>
+
+A rope hangs in a catenary, while an ideal rubber band hangs in a parabola. Let $u$ be the mass of the piece of band from the lowest point to the one we look at, $x$ and $y$ its horizontal and vertical distance from the lowest point, $F$ the horizontal pull, and $g$ the acceleration of free fall. An ideal band pulls harder the more it is stretched, that is, the more length there is per unit of mass. Denote the stiffness by the Greek letter $\kappa$ (kappa) and write down the forces, horizontal and vertical:
+
+$$\kappa\,\frac{dx}{du} = F, \qquad \kappa\,\frac{dy}{du} = gu.$$
+
+Hence $x = \frac{Fu}{\kappa}$ and $y = \frac{gu^2}{2\kappa}$, and without $u$
+
+$$y = \frac{\kappa g}{2F^2}\,x^2.$$
+
+A rope is the same at the bottom and at the pegs, while a band is stretched more at the pegs, and each metre of it is lighter there. That is why the curve is different.
 
 </details>
 

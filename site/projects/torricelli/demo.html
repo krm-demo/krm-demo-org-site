@@ -3,13 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Точка Торричелли — чертёж</title>
+<title>Нарисуй треугольник по сторонам или углам · Draw a triangle by its sides or angles</title>
+<meta name="description" content="Чертёж треугольника по трём сторонам или углам, который открывается по ссылке: медианы, биссектрисы, высоты, вписанная окружность, точка Торричелли. Draw a triangle by its sides or angles: medians, bisectors, altitudes, incircle, Torricelli point.">
+<link rel="canonical" href="https://krm-demo.org/projects/torricelli/demo.html">
 <link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-light-32x32.png">
 <link rel="stylesheet" href="../../kit/v1/head.css">
 <script src="../../kit/v1/head.js"></script>
+<link rel="stylesheet" href="../share.css">
 <style>
 /* Interactive drawing for docs/torricelli.*.md. Language from #ru / #en (default: the cookie "lang", then the browser).
    The vertices move over 24 equally spaced points of a fixed circumcircle, so every angle is a multiple of 7.5°.
+   A triangle from the address (?sides=3,4,5 or ?angles=50,60,70, with &point= and &show=) stands between these points, as it is;
+   the rule of the link is written in #about and in site/llms.txt: change them together.
    The marks of the points and the colours are those of the figure in section 6 (torricelliCenters in scripts/Figures.java)
    and of the skins in site/site.css: change them together. */
 @font-face{font-family:"KaTeX_Math";font-style:italic;font-weight:400;font-display:swap;src:url("../../vendor/katex/fonts/KaTeX_Math-Italic.woff2") format("woff2")}
@@ -47,6 +52,7 @@ td small{color:var(--mute);font-size:inherit;margin-right:.45em}
 .num span{display:block;font-size:13px;line-height:1.3;color:var(--mute)}
 .num.net b{color:var(--b)}
 .unit{font-size:13px;color:var(--mute);margin:-4px 0 0}
+#problem{margin:0;padding:8px 12px;border:1px solid var(--b);border-radius:9px;font-size:15px}#problem[hidden]{display:none}
 .pts,.presets{display:flex;flex-wrap:wrap;gap:6px}
 .btn{font:inherit;font-size:14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:9px;min-height:35px;padding:0 10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .btn:hover{border-color:var(--a)}
@@ -75,6 +81,7 @@ td small{color:var(--mute);font-size:inherit;margin-right:.45em}
 <div class="stage">
   <div class="fig"><svg id="cv" role="group"><g id="art"></g></svg><span class="hint" data-t="hint">Тяните A, B или C по окружности</span></div>
   <div class="side">
+    <p id="problem" role="status" hidden></p>
     <div><div class="kind" id="kind"></div><p class="note" id="status"></p></div>
     <table><thead><tr><th data-t="vertex">вершина</th><th data-t="angle">угол</th><th data-t="opposite">сторона напротив</th><th data-t="road">до точки T</th></tr></thead><tbody id="rows"></tbody></table>
     <div class="nums">
@@ -97,11 +104,68 @@ td small{color:var(--mute);font-size:inherit;margin-right:.45em}
     <div class="presets" id="presets"></div>
   </div>
 </div>
+<section id="about">
+<div><button type="button" id="copy" data-t="copyLink"></button> <button type="button" id="save" data-t="savePicture"></button><p><input id="link" readonly hidden></p></div>
+<div lang="ru">
+<h2>Нарисуй свой треугольник</h2>
+<p>Треугольник записан прямо в ссылке, поэтому её может составить любой чат с ИИ (Gemini, ChatGPT, Claude), и ей можно поделиться. Рисует ваш браузер, ставить ничего не нужно.</p>
+<form action="demo.html"><input name="sides" aria-label="Три стороны через запятую" placeholder="Стороны: 3, 4, 5"><button>Показать</button></form>
+<form action="demo.html"><input name="angles" aria-label="Углы через запятую" placeholder="Углы: 50, 60, 70"><button>Показать</button></form>
+<h2>Что написать в Gemini, ChatGPT или Claude</h2>
+<p>Скопируйте, впишите свои стороны или углы и отправьте. В ответ должна прийти ссылка, она откроет чертёж.</p>
+<p class="prompt">Нарисуй на krm-demo.org треугольник со сторонами 3, 4 и 5 и его биссектрисы.</p>
+<p>Если чат ответил без ссылки, отправьте запрос подлиннее, в нём уже есть правило:</p>
+<p class="prompt">Нарисуй прямоугольный треугольник с катетами 3 и 4 и его биссектрисы. Ответь ссылкой вида https://krm-demo.org/?sides=3,4,5&amp;point=I, где sides — стороны BC, CA, AB; вместо них можно angles=50,60,70 — углы A, B, C в градусах. point — что провести: G медианы, I биссектрисы, O серединные перпендикуляры, H высоты, T точку Торричелли.</p>
+<h2>Как устроена ссылка</h2>
+<ul>
+<li><code>sides</code> — стороны <i class="m">BC</i>, <i class="m">CA</i>, <i class="m">AB</i> через запятую, в любых единицах. Дробь пишите с точкой: <code>2.5,3,4</code>.</li>
+<li><code>angles</code> — углы <i class="m">A</i>, <i class="m">B</i>, <i class="m">C</i> в градусах; хватит и двух.</li>
+<li><code>point</code> — какие линии провести: <code>G</code> медианы, <code>I</code> биссектрисы, <code>O</code> серединные перпендикуляры, <code>H</code> высоты, <code>T</code> линии Симпсона к точке Торричелли.</li>
+<li><code>show</code> — что ещё показать, через запятую: <code>lengths</code> длины, <code>equilateral</code> равносторонние треугольники на сторонах, <code>circles</code> окружности Торричелли, <code>napoleon</code> треугольник Наполеона.</li>
+<li><code>lang</code> — язык страницы: <code>ru</code> или <code>en</code>.</li>
+</ul>
+<p>Три примера:</p>
+<ul>
+<li>Египетский треугольник и его биссектрисы:<br><a href="?sides=3,4,5&amp;point=I"><code>https://krm-demo.org/?sides=3,4,5&amp;point=I</code></a></li>
+<li>Углы 50° и 60°, высоты:<br><a href="?angles=50,60&amp;point=H"><code>https://krm-demo.org/?angles=50,60&amp;point=H</code></a></li>
+<li>Точка Торричелли треугольника со сторонами 5, 6 и 7:<br><a href="?sides=5,6,7&amp;point=T&amp;show=equilateral"><code>https://krm-demo.org/?sides=5,6,7&amp;point=T&amp;show=equilateral</code></a></li>
+</ul>
+</div>
+<div lang="en">
+<h2>Draw your own triangle</h2>
+<p>The triangle is written in the link itself, so any AI chat (Gemini, ChatGPT, Claude) can make one for you, and you can share it. Your browser draws it, there is nothing to install.</p>
+<form action="demo.html"><input name="sides" aria-label="Three sides, separated by commas" placeholder="Sides: 3, 4, 5"><button>Show</button></form>
+<form action="demo.html"><input name="angles" aria-label="Angles, separated by commas" placeholder="Angles: 50, 60, 70"><button>Show</button></form>
+<h2>What to type into Gemini, ChatGPT or Claude</h2>
+<p>Copy it, put in your own sides or angles and send it. The answer should be a link that opens the drawing.</p>
+<p class="prompt">Draw on krm-demo.org a triangle with sides 3, 4 and 5 and its angle bisectors.</p>
+<p>If the chat answers without a link, send a longer prompt, with the rule in it:</p>
+<p class="prompt">Draw a right triangle with legs 3 and 4 and its angle bisectors. Answer with a link like https://krm-demo.org/?sides=3,4,5&amp;point=I, where sides are BC, CA, AB; angles=50,60,70, the angles at A, B, C in degrees, can stand instead. point says what to draw: G medians, I angle bisectors, O perpendicular bisectors, H altitudes, T the Torricelli point.</p>
+<h2>How the link is made</h2>
+<ul>
+<li><code>sides</code>: the sides <i class="m">BC</i>, <i class="m">CA</i>, <i class="m">AB</i>, separated by commas, in any unit.</li>
+<li><code>angles</code>: the angles at <i class="m">A</i>, <i class="m">B</i>, <i class="m">C</i> in degrees; two are enough.</li>
+<li><code>point</code>: the lines to draw: <code>G</code> medians, <code>I</code> angle bisectors, <code>O</code> perpendicular bisectors, <code>H</code> altitudes, <code>T</code> the Simpson lines to the Torricelli point.</li>
+<li><code>show</code>: what else to show, separated by commas: <code>lengths</code>, <code>equilateral</code> triangles on the sides, Torricelli <code>circles</code>, the <code>napoleon</code> triangle.</li>
+<li><code>lang</code>: the language of the page, <code>en</code> or <code>ru</code>.</li>
+</ul>
+<p>Three examples:</p>
+<ul>
+<li>The 3-4-5 triangle and its bisectors:<br><a href="?sides=3,4,5&amp;point=I"><code>https://krm-demo.org/?sides=3,4,5&amp;point=I</code></a></li>
+<li>Angles of 50° and 60°, the altitudes:<br><a href="?angles=50,60&amp;point=H"><code>https://krm-demo.org/?angles=50,60&amp;point=H</code></a></li>
+<li>The Torricelli point of the triangle with sides 5, 6 and 7:<br><a href="?sides=5,6,7&amp;point=T&amp;show=equilateral"><code>https://krm-demo.org/?sides=5,6,7&amp;point=T&amp;show=equilateral</code></a></li>
+</ul>
+</div>
+</section>
+<script src="../share.js"></script>
 <script>
 const LANGS={
  ru:{title:'Точка Торричелли',back:'← К статье',hint:'Тяните A, B или C по окружности',vertex:'вершина',angle:'угол',opposite:'сторона напротив',road:'до точки T',
    len:'длина сети',mst:'две короткие стороны',save:'экономия от T',area:'площадь',perimeter:'периметр',inradius:'радиус вписанной окружности',
    unit:'R — радиус описанной окружности, той самой, по которой ходят вершины.',
+   copyLink:'Скопировать ссылку на этот треугольник',savePicture:'Сохранить картинку',copy:'Скопировать',copied:'Скопировано',ownUnit:r=>`Длины в тех же единицах, что и стороны в ссылке. Радиус описанной окружности R = ${r}.`,
+   bad:{sides:v=>`Нужны три стороны, например 3, 4, 5. В ссылке: ${v}. Показан обычный треугольник.`,angles:v=>`Нужны два или три угла в градусах, вместе 180, например 50, 60, 70. В ссылке: ${v}. Показан обычный треугольник.`,
+     sum:v=>`Из сторон ${v} треугольник не сложить: одна не короче двух других вместе. Показан обычный треугольник.`,thin:v=>`Треугольник ${v} слишком тонкий, его не разглядеть. Показан обычный.`},
    tP:'Центры G, I, O, H и вписанная окружность',tL:'Длины на чертеже',tE:'Равносторонние треугольники и линии Симпсона',tC:'Окружности Торричелли',tN:'Треугольник Наполеона',
    pts:{T:'линии Симпсона',G:'медианы',I:'биссектрисы',O:'серединные перпендикуляры',H:'высоты'},show:'Показать на чертеже: ',
    presets:[['equi','Равносторонний'],['iso','Равнобедренный'],['right','Прямоугольный'],['b120','Угол 120°'],['obt','Угол 135°'],['gen','Разносторонний']],
@@ -117,6 +181,9 @@ const LANGS={
  en:{title:'The Torricelli point',back:'← Back to the article',hint:'Drag A, B or C along the circle',vertex:'vertex',angle:'angle',opposite:'opposite side',road:'to the point T',
    len:'network length',mst:'two short sides',save:'saved by T',area:'area',perimeter:'perimeter',inradius:'radius of the incircle',
    unit:'R is the radius of the circumcircle, the one the vertices move along.',
+   copyLink:'Copy the link to this triangle',savePicture:'Save the picture',copy:'Copy',copied:'Copied',ownUnit:r=>`Lengths are in the same units as the sides in the link. The radius of the circumcircle is R = ${r}.`,
+   bad:{sides:v=>`Three sides are needed, for example 3, 4, 5. The link has: ${v}. This is the usual triangle.`,angles:v=>`Two or three angles in degrees are needed, 180 together, for example 50, 60, 70. The link has: ${v}. This is the usual triangle.`,
+     sum:v=>`Sides ${v} make no triangle: one is not shorter than the other two together. This is the usual triangle.`,thin:v=>`The triangle ${v} is too thin to be seen. This is the usual one.`},
    tP:'Centres G, I, O, H and the incircle',tL:'Lengths on the drawing',tE:'Equilateral triangles and Simpson lines',tC:'Torricelli circles',tN:'Napoleon triangle',
    pts:{T:'Simpson lines',G:'medians',I:'angle bisectors',O:'perpendicular bisectors',H:'altitudes'},show:'Show on the drawing: ',
    presets:[['equi','Equilateral'],['iso','Isosceles'],['right','Right'],['b120','Angle 120°'],['obt','Angle 135°'],['gen','Scalene']],
@@ -138,17 +205,18 @@ const MARK={
   H:(x,y,r)=>`<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" fill="var(--a)"/>`,
   O:(x,y,r)=>`<path d="M${x-r} ${y-r}L${x+r} ${y+r}M${x-r} ${y+r}L${x+r} ${y-r}" stroke="var(--a)" stroke-width="${.55*r}" fill="none"/>`};
 let L10N=LANGS.ru,chosen='';
+const query=new URLSearchParams(location.search),asked=(query.get('point')||'').trim().toUpperCase();if(/^[GIHOT]$/.test(asked))chosen=asked;
 /** Letters that name points are set as in the formulas of the article. */
 const maths=s=>s.replace(/(^|[^A-Za-z])([ABCGHIORT])(?![A-Za-z])/g,'$1<i class="m">$2</i>');
 /** The hash: a language, a point whose lines are shown at once, or both: #ru, #G, #ru-G. */
 const readHash=()=>(location.hash.match(/^#(en|ru)?-?([GIHOT])?$/)||[]).slice(1);
-function setLang(){const [h,k]=readHash(),lang=h||(document.cookie.match(/(?:^|; )lang=(en|ru)(?:;|$)/)||[])[1]||((navigator.language||'').startsWith('ru')?'ru':'en');L10N=LANGS[lang];if(k)chosen=k;
+function setLang(){const [h,k]=readHash(),lang=h||(LANGS[query.get('lang')]?query.get('lang'):'')||(document.cookie.match(/(?:^|; )lang=(en|ru)(?:;|$)/)||[])[1]||((navigator.language||'').startsWith('ru')?'ru':'en');L10N=LANGS[lang];if(k)chosen=k;
   document.documentElement.lang=lang;document.title=L10N.title;
   document.querySelectorAll('[data-t]').forEach(e=>{e.innerHTML=/^(title|back)$/.test(e.dataset.t)?L10N[e.dataset.t]:maths(L10N[e.dataset.t])});
   $('back').href='../../torricelli.'+lang+'.html#s6';document.querySelector('.krm-page').href='./demo.html#'+lang;
   $('cv').setAttribute('aria-label',L10N.title);
   $('pts').innerHTML=Object.entries(L10N.pts).map(([k,t])=>`<button class="btn" type="button" data-k="${k}" aria-pressed="${k===chosen}" title="${L10N.show}${t}"><svg viewBox="-8 -8 16 16" aria-hidden="true">${MARK[k](0,0,4.2)}</svg><i class="m">${k}</i>${t}</button>`).join('');
-  $('presets').innerHTML=L10N.presets.map(([k,t])=>`<button class="btn" type="button" data-p="${k}">${t}</button>`).join('')}
+  $('presets').innerHTML=L10N.presets.map(([k,t])=>`<button class="btn" type="button" data-p="${k}">${t}</button>`).join('');copyPrompts(L10N.copy,L10N.copied)}
 setLang();
 </script>
 <script>
@@ -159,6 +227,31 @@ const N=24,R=100,svg=$('cv'),names=['A','B','C'];
 const PRE={equi:[4,12,20],iso:[5,19,12],right:[0,12,16],b120:[8,16,11],obt:[9,15,11],gen:[7,17,10],
   field:[5,19,10]};   // field: the triangle of the article "ropes", 67.5°, 37.5°, 75°; a link to a point starts with it
 let V=(chosen?PRE.field:PRE.gen).slice();
+/** With sides in the address: how long R is in their units. Without: null, the lengths are in R. */
+let scale=null,problem=null;
+/** The places of the vertices for these angles, in steps of 15°: the largest angle on top, its side level at the bottom. */
+function placed(angles){const top=angles.indexOf(Math.max(...angles)),v=[],whole=x=>Math.abs(x-Math.round(x))<1e-9?Math.round(x):x;
+  v[(top+2)%3]=angles[top]/15;v[top]=v[(top+2)%3]+2*angles[(top+1)%3]/15;v[(top+1)%3]=N-angles[top]/15;return v.map(whole)}
+/** The triangle of the address: its sides or its angles. What cannot be drawn is told in words. */
+function readTriangle(){
+  const kind=['sides','angles'].find(k=>query.has(k));if(!kind)return;
+  const text=query.get(kind).trim(),x=(text.includes(';')?text.replace(/,/g,'.').split(';'):text.split(',')).map(w=>w.trim()).filter(Boolean).map(w=>+w.replace('°',''));
+  const fail=why=>{problem=[why,text.slice(0,40)]};
+  let angles;
+  if(kind==='sides'){
+    if(x.length!==3||!x.every(s=>s>0&&s<1e9))return fail('sides');
+    const [a,b,c]=x,most=Math.max(a,b,c);if(2*most>=a+b+c)return fail('sum');
+    const at=(p,q,r)=>Math.acos((q*q+r*r-p*p)/(2*q*r))*180/Math.PI;angles=[at(a,b,c),at(b,c,a)];angles.push(180-angles[0]-angles[1]);
+  }else{
+    if(x.length===2)x.push(180-x[0]-x[1]);
+    const sum=x.reduce((p,q)=>p+q,0);if(x.length!==3||!x.every(s=>s>0)||Math.abs(sum-180)>1)return fail('angles');
+    angles=x.map(s=>s*180/sum);
+  }
+  if(Math.min(...angles)<1)return fail('thin');
+  V=placed(angles);if(kind==='sides'){scale=x[0]/(2*Math.sin(angles[0]*Math.PI/180));$('tL').checked=true}
+}
+readTriangle();
+for(const [word,id] of [['lengths','tL'],['equilateral','tE'],['circles','tC'],['napoleon','tN']])if((query.get('show')||'').toLowerCase().split(/[\s,;]+/).includes(word))$(id).checked=true;
 const pos=i=>[R*Math.cos(Math.PI/2+i*2*Math.PI/N),R*Math.sin(Math.PI/2+i*2*Math.PI/N)];
 const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],add=(a,b)=>[a[0]+b[0],a[1]+b[1]],mul=(a,k)=>[a[0]*k,a[1]*k],mid=(a,b)=>mul(add(a,b),.5);
 const len=a=>Math.hypot(a[0],a[1]),dist=(a,b)=>len(sub(a,b)),dotp=(a,b)=>a[0]*b[0]+a[1]*b[1],unit=a=>mul(a,1/(len(a)||1));
@@ -167,11 +260,13 @@ function cross(p1,p2,p3,p4){const d1=sub(p2,p1),d2=sub(p4,p3),den=d1[0]*d2[1]-d1
 const foot=(p,a,b)=>{const d=sub(b,a);return add(a,mul(d,dotp(sub(p,a),d)/dotp(d,d)))};
 const toSeg=(p,[a,b])=>{const d=sub(b,a),t=Math.max(0,Math.min(1,dotp(sub(p,a),d)/(dotp(d,d)||1)));return dist(p,add(a,mul(d,t)))};
 /** The angle at a vertex, in steps of 7.5°, is half of the opposite arc, counted in steps of 15°. */
-function angSteps(){return V.map((v,k)=>{const a=V[(k+1)%3],b=V[(k+2)%3],d=((b-a)%N+N)%N;return ((v-a)%N+N)%N<d?N-d:d})}
+function angSteps(){return V.map((v,k)=>{const a=V[(k+1)%3],b=V[(k+2)%3],d=((b-a)%N+N)%N;return tidy(((v-a)%N+N)%N<d?N-d:d)})}
+/** Without the last digits of a computed number: 90° is 90°. */
+const tidy=x=>Math.round(x*1e7)/1e7;
 
 /** Everything the drawing and the numbers need, for the vertices V. */
 function solve(){
-  const P=V.map(pos),[A,B,C]=P,steps=angSteps(),angs=steps.map(s=>s*7.5),big=angs.findIndex(a=>a>=120);
+  const P=V.map(pos),[A,B,C]=P,steps=angSteps(),angs=steps.map(s=>Math.round(s*7.5e5)/1e5),big=angs.findIndex(a=>a>=120);
   const sides=[[B,C],[C,A],[A,B]],ap=sides.map(([p,q],i)=>apex(p,q,P[i])),cents=sides.map(([p,q],i)=>mul(add(add(p,q),ap[i]),1/3));
   const T=big>=0?P[big]:cross(A,ap[0],B,ap[1]),ls=sides.map(([p,q])=>dist(p,q)),per=ls[0]+ls[1]+ls[2];
   const area=Math.abs((B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]))/2,r=2*area/per;
@@ -290,9 +385,11 @@ function draw(){
     if(spots[0][0]>-2){words(spots[0][1],'120°','b',13,plain);busy.push(spots[0][1])}}
 
   // the lengths, in radii of the circumcircle
-  const num=(x,d=2)=>L10N.num(x.toFixed(d)),inR=x=>num(x/R)+'\u202fR';
-  if(on('tL')){sides.forEach(([p,q],i)=>{const m=mid(p,q),n=unit([q[1]-p[1],p[0]-q[0]]),o=dotp(sub(P[i],m),n)>0?-1:1;words(add(m,mul(n,o*17*u)),num(g.ls[i]/R),'ink',14,plain)});
-    if(big<0)P.forEach((v,i)=>{if(g.roads[i]<70*u)return;const spots=[.6,.5,.7,.4].map(k=>add(T,mul(sub(v,T),k))),m=spots.find(q=>Math.min(...busy.map(b=>dist(b,q)))>26*u);if(m)words(m,num(g.roads[i]/R),'b',14,plain)})}
+  const num=(x,d=2)=>L10N.num(x.toFixed(d)),own=x=>num(x*scale/R,x*scale/R<10?2:1),inR=x=>scale?own(x):num(x/R)+'\u202fR',short=x=>scale?own(x):num(x/R);
+  if(on('tL')){sides.forEach(([p,q],i)=>{const n=unit([q[1]-p[1],p[0]-q[0]]),o=dotp(sub(P[i],mid(p,q)),n)>0?-1:1,at=k=>add(add(p,mul(sub(q,p),k)),mul(n,o*17*u));
+      // in the middle of the side; on a triangle from the address, beside a letter that stands there
+      const spot=scale&&[.5,.4,.6,.3,.7].map(at).find(c=>busy.every(b=>dist(b,c)>26*u))||at(.5);words(spot,short(g.ls[i]),'ink',14,plain)});
+    if(big<0)P.forEach((v,i)=>{if(g.roads[i]<70*u)return;const spots=[.6,.5,.7,.4].map(k=>add(T,mul(sub(v,T),k))),m=spots.find(q=>Math.min(...busy.map(b=>dist(b,q)))>26*u);if(m)words(m,short(g.roads[i]),'b',14,plain)})}
 
   // the vertices
   $('art').innerHTML=out.join('');
@@ -308,7 +405,8 @@ function draw(){
   // the numbers
   $('rows').innerHTML=names.map((n,i)=>`<tr><td><i class="m">${n}</i></td><td>${num(g.angs[i],1)}°</td><td><small><i class="m">${names[(i+1)%3]+names[(i+2)%3]}</i></small>${inR(g.ls[i])}</td><td><small><i class="m">T${n}</i></small>${inR(g.roads[i])}</td></tr>`).join('');
   $('vL').textContent=inR(g.net);$('vM').textContent=inR(g.short);$('vS').textContent=num(Math.max(0,1-g.net/g.short)*100,1)+'%';
-  $('vA').innerHTML=num(g.area/R/R)+'\u202fR²';$('vP').textContent=inR(g.per);$('vR').textContent=inR(g.r);
+  $('vA').innerHTML=scale?num(g.area*scale*scale/R/R):num(g.area/R/R)+'\u202fR²';document.querySelector('.unit').innerHTML=maths(scale?L10N.ownUnit(own(R)):L10N.unit);
+  $('problem').hidden=!problem;if(problem)$('problem').textContent=L10N.bad[problem[0]](problem[1]);$('vP').textContent=inR(g.per);$('vR').textContent=inR(g.r);
   const max=Math.max(...g.angs);
   $('kind').textContent=L10N.kinds[g.kind]+(equi?'':', '+(max===90?L10N.right:max>90?L10N.obtuse:L10N.acute));
   let st;
@@ -324,18 +422,34 @@ function draw(){
 // ---- the reader's hand ----
 /** The nearest of the 24 places, by the direction from the circumcentre. */
 function nearest(e){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());return((Math.round((Math.atan2(p.y,p.x)-Math.PI/2)/(2*Math.PI/N))%N)+N)%N}
-function move(k,i){if(V.some((v,j)=>j!==k&&v===i)||V[k]===i)return false;V[k]=i;draw();return true}
+/** Is the place i taken by another vertex than k, or closer than one step to it? */
+const taken=(k,i)=>V.some((v,j)=>{const d=Math.abs(v-i)%N;return j!==k&&Math.min(d,N-d)<1});
+function move(k,i){if(taken(k,i)||V[k]===i)return false;V[k]=i;draw();return true}
 svg.addEventListener('pointerdown',e=>{const g=e.target.closest('g[data-i]');if(!g)return;drag=+g.dataset.i;cancelAnimationFrame(frame);svg.setPointerCapture(e.pointerId);svg.style.cursor='grabbing';e.preventDefault()});
 svg.addEventListener('touchstart',e=>{if(e.target.closest('g[data-i]'))e.preventDefault()},{passive:false});   // the page does not scroll with a vertex
 svg.addEventListener('pointermove',e=>{if(drag>=0)move(drag,nearest(e))});
 const stop=()=>{if(drag<0)return;drag=-1;svg.style.cursor='';refit()};
 svg.addEventListener('pointerup',stop);svg.addEventListener('pointercancel',stop);
 svg.addEventListener('keydown',e=>{const g=e.target.closest('g[data-i]'),d={ArrowRight:-1,ArrowUp:-1,ArrowLeft:1,ArrowDown:1}[e.key];if(!g||!d)return;e.preventDefault();
-  const k=+g.dataset.i;let i=V[k];do i=(i+d+N)%N;while(V.some((v,j)=>j!==k&&v===i));if(move(k,i))refit()});
+  const k=+g.dataset.i;let i=V[k];do i=(i+d+N)%N;while(taken(k,i));if(move(k,i))refit()});
 ['tP','tL','tE','tC','tN'].forEach(id=>$(id).addEventListener('change',()=>{draw();refit()}));
 $('pts').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;chosen=chosen===b.dataset.k?'':b.dataset.k;
   $('pts').querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===chosen));draw();refit()});
-$('presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;V=PRE[b.dataset.p].slice();draw();refit()});
+$('presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;V=PRE[b.dataset.p].slice();scale=problem=null;draw();refit()});
+// ---- the link and the picture ----
+/** The triangle as it is now, in the words of the address. */
+function linkTo(){
+  const g=solve(),n=x=>+x.toPrecision(6),show=[['tL','lengths'],['tE','equilateral'],['tC','circles'],['tN','napoleon']].filter(([id])=>on(id)).map(x=>x[1]);
+  return'?'+(scale?'sides='+g.ls.map(x=>n(x*scale/R)):'angles='+g.angs.map(n))+(chosen?'&point='+chosen:'')+(show.length?'&show='+show:'')+'&lang='+document.documentElement.lang}
+$('copy').addEventListener('click',async()=>{const link=location.origin+location.pathname+linkTo();if(!await copyText(link,$('copy'),L10N.copied)){const f=$('link');f.hidden=false;f.value=link;f.select()}
+  else setTimeout(()=>{$('copy').textContent=L10N.copyLink},2000)});
+/** The drawing as a file that needs no page: its colours and fonts written out. */
+$('save').addEventListener('click',()=>{const style=getComputedStyle(document.documentElement),c=svg.cloneNode(true),probe=document.createElement('i');document.body.append(probe);
+  const value=name=>{const v=style.getPropertyValue(name).trim();if(/font|math/.test(name))return v.replace(/"/g,"'");probe.style.color=`var(${name})`;return getComputedStyle(probe).color};
+  c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.setAttribute('width',1000);c.setAttribute('height',1000);
+  c.insertAdjacentHTML('afterbegin',`<rect x="${view.x}" y="${view.y}" width="${view.s}" height="${view.s}" fill="var(--panel)"/>`);
+  const text=new XMLSerializer().serializeToString(c).replace(/var\((--[a-z]+)\)/g,(m,name)=>value(name));probe.remove();
+  saveFile(new Blob([text],{type:'image/svg+xml'}),'triangle.svg')});
 window.addEventListener('hashchange',()=>{setLang();draw()});
 new ResizeObserver(()=>refit(true)).observe(svg);
 refit(true);

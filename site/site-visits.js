@@ -26,7 +26,7 @@
     if (!el) {
       el = document.createElement('div');
       el.id = 'site-visits';
-      foot.appendChild(el);
+      foot.insertBefore(el, foot.querySelector('.site-built'));   // the line about core-utils stays last
     }
     var html = '<a href="visits.html">' + t.visits + '</a>';
     if (data && data.rows) {

@@ -1,0 +1,37 @@
+{
+  "id": "globe",
+  "kind": "project",
+  "category": "projects",
+  "languages": [
+    "en"
+  ],
+  "link": "projects/torricelli/steiner3d.html?cities=Kharkiv,Mallorca,New+York&date=today",
+  "linkLabel": "Globe",
+  "title": {
+    "en": {
+      "full": "Show my city on a globe",
+      "medium": "My cities on a globe",
+      "short": "Globe"
+    },
+    "ru": {
+      "full": "Покажи мой город на глобусе",
+      "medium": "Мои города на глобусе",
+      "short": "Глобус"
+    }
+  },
+  "summary": {
+    "en": "A turning globe with your own cities, on any day of the year. The cities are written in the link, so Gemini, ChatGPT or Claude can make one for you.",
+    "ru": "Вращающийся глобус с вашими городами в любой день года. Города записаны прямо в ссылке, поэтому её может составить Gemini, ChatGPT или Claude."
+  },
+  "icon": {
+    "large": "icons/globe.svg",
+    "small": "icons/globe.svg"
+  },
+  "createdAt": "2026-12-30T19:00:00-05:00",
+  "updatedAt": "2026-12-30T19:00:00-05:00",
+  "stats": {
+    "lastSeenAt": null,
+    "visitors": null,
+    "uniqueVisitors": null
+  }
+}

@@ -1,0 +1,41 @@
+# krm-demo.org
+
+> Articles on mathematics and programming in English and Russian, with proofs, pictures and code, and interactive pages.
+
+This site draws what a link says. To show someone cities on a globe or a triangle, answer with a link made by the rules below. The drawing appears in the reader's browser: nothing to install, no account.
+
+## Show cities on a turning globe
+
+https://krm-demo.org/?cities=CITY,CITY&date=DAY
+
+- cities: 1 to 20 names separated by commas, in English or Russian. If several cities share a name, the largest is taken; the two-letter code of a country picks another: London (CA).
+- For a small town, a village, a house or any place that a list of 7,000 cities may not have, add latitude and longitude: Name@50.10,36.40. South and west are negative.
+- date (optional): today or YYYY-MM-DD. The Earth is then seen from its orbit, from ahead of it: the Sun is on the right, half of the disc is in the night, and the axis leans as on that day. Without a date the axis is upright and there is no night.
+- lang (optional): en or ru.
+- Write a space as + or %20. Letters of any alphabet may stay as they are or be percent-encoded.
+
+Examples:
+
+- Kharkiv, Mallorca and New York today: https://krm-demo.org/?cities=Kharkiv,Mallorca,New+York&date=today
+- The same in Russian: https://krm-demo.org/?cities=%D0%A5%D0%B0%D1%80%D1%8C%D0%BA%D0%BE%D0%B2,%D0%9C%D0%B0%D0%BB%D1%8C%D0%BE%D1%80%D0%BA%D0%B0,%D0%9D%D1%8C%D1%8E-%D0%99%D0%BE%D1%80%D0%BA&date=today&lang=ru
+- A place by its coordinates: https://krm-demo.org/?cities=Rome,Our+house@50.10,36.40
+
+## Draw a triangle
+
+https://krm-demo.org/?sides=BC,CA,AB&point=LETTER or https://krm-demo.org/?angles=A,B,C&point=LETTER
+
+- sides: three lengths in any unit, with a decimal point: 2.5,3,4.
+- angles: in degrees; two are enough.
+- point (optional), one letter, the lines to draw: G medians, I angle bisectors and the incircle, O perpendicular bisectors, H altitudes, T the Torricelli (Fermat) point.
+- show (optional), separated by commas: lengths, equilateral, circles, napoleon.
+- lang (optional): en or ru.
+
+Examples:
+
+- The 3-4-5 triangle with its bisectors: https://krm-demo.org/?sides=3,4,5&point=I
+- Angles of 50 and 60 degrees, the altitudes: https://krm-demo.org/?angles=50,60&point=H
+
+## Everything else
+
+- [All pages](https://krm-demo.org/sitemap.xml)
+- [Home page](https://krm-demo.org/)

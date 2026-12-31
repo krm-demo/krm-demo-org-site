@@ -43,6 +43,9 @@ public final class Home {
     private static final Path DOCS = Path.of("docs");
     static final String SITE_URL = "https://krm-demo.org/";
 
+    /** The interactive pages that people look for by themselves, both languages in one file: listed in sitemap.xml. */
+    static final List<String> INTERACTIVE = List.of("projects/torricelli/demo.html", "projects/torricelli/steiner3d.html");
+
     /** A formula in a summary. */
     private static final Pattern SUMMARY_MATH = Pattern.compile("\\$([^$]+)\\$");
 
@@ -102,7 +105,7 @@ public final class Home {
 
     /**
      * The entries of sitemap.xml (the template site/sitemap.xml): the home page, then every page built from
-     * docs/*.md, by name and language. Each: "loc", "lastmod" (the UTC day of the last change of docs/&lt;name&gt;.*
+     * docs/*.md, by name and language, then {@link #INTERACTIVE}. Each: "loc", "lastmod" (the UTC day of the last change of docs/&lt;name&gt;.*
      * in git, or updatedAt of the profile without git; the home page: the latest of them; null without one) and "alternates" ([{"hreflang", "href"}], the translations and
      * x-default, empty for a page in one language).
      */
@@ -143,6 +146,11 @@ public final class Home {
             }
             versions.values().forEach(url -> entries.add(entry(url, updated.get(name), alternates)));
         });
+        for (String page : INTERACTIVE) {
+            PathHistory git = PathHistory.of(new File("."), "v", "site/" + page);
+            entries.add(entry(SITE_URL + page, git.isKnown()
+                ? git.last().atZoneSameInstant(ZoneId.of("UTC")).toLocalDate().toString() : null, List.of()));
+        }
         return entries;
     }
 
