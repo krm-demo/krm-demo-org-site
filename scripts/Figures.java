@@ -100,7 +100,7 @@ public class Figures {
     static void hangingChain() {
         saveScene("chain-gorge.svg", CuChain.chain().span(100).rise(30).length(140).look("chain"));
         // §9 of the article: exactly the command it shows, th-tool eval 'cu.chain()....svg()'
-        saveScene("chain-agent.svg", CuChain.chain().span(100).rise(20).length(130).look("chain").marks());
+        saveScene("chain-agent.svg", CuChain.chain().span(100).rise(20).length(130).look("chain").scene("river").marks());
         saveScene("chain-suspension.svg", CuChain.suspension().span(100).sag(11));
         saveScene("chain-stayed.svg", CuChain.cableStayed().span(100).stays("fan", 7));
     }

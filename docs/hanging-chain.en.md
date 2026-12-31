@@ -1,12 +1,12 @@
 # How a chain hangs and what holds a bridge up
 
-*Why a hanging chain has an equation of its own, how to solve it in three lines, whether Galileo was wrong, and how a suspension bridge differs from a cable-stayed one. With an interactive picture: you can move the posts. And at the end, a tour of eight bridges. Proofs are folded: click a heading to open one.*
+*Why a hanging chain has an equation of its own, how to solve it in three lines, whether Galileo was wrong, and how a suspension bridge differs from a cable-stayed one. With an interactive picture: you can move the posts. Towards the end, a tour of eight bridges and a prompt for an AI agent that draws such pictures. Proofs are folded: click a heading to open one.*
 
 **In short.** A chain under its own weight hangs along the catenary $y = a\cosh\frac xa$. Here $x$ and $y$ are the distance sideways and the height, $\cosh$ is the hyperbolic cosine, and the number $a$ says how tightly the chain is pulled. The cable of a suspension bridge carries a deck several times heavier than itself, so it hangs almost exactly along a parabola. In a cable-stayed bridge the cables are straight. With the same deck, span and height of the towers, one and the same horizontal force is at work in both bridges. Only in a suspension bridge it stretches the cable, and in a cable-stayed one it squeezes the deck.
 
 ![A chain hangs over a gorge between two posts of different heights](figures/chain-gorge.svg)
 
-A chain over a gorge: the left post is lower than the right one.
+A chain over a gorge: the left post is lower than the right one. How to ask an AI agent for such a picture is told in [§9](#s9).
 
 <details markdown="1"><summary>All the letters of the article in one table</summary>
 
@@ -427,6 +427,62 @@ In 1675 Robert Hooke hid this discovery in an anagram. The solution was printed 
 **St Paul's Cathedral in London.** Christopher Wren knew of Hooke's idea, but he shaped the middle dome along the curve $y = x^3$.
 
 **The arch in St. Louis.** It gets thinner towards the top, so its chain must be heavier at the bottom. Such a curve is called a weighted catenary.
+
+</details>
+
+## 9. Asking an AI agent for such a picture
+
+The gorge and both bridges over the river in this article are drawn by the class [CuChain](https://github.com/krm-demo/core-utils/blob/main/docs/chain.md){: .tech} of the library [core-utils](https://github.com/krm-demo/core-utils){: .tech}. It appeared in version [21.101.1](https://github.com/krm-demo/core-utils/releases/tag/21.101.1). There are examples in the [gallery](https://krm-demo.github.io/core-utils/main/gallery/index.html#chains), where the section on chains holds the bridges too.
+
+The library is described in [Context7](https://context7.com/krm-demo/core-utils){: .tech}, where AI agents get their documentation. So you need not know the commands. Copy the prompt, put in your own numbers and send it to an agent that can run programs, for example [Claude Code](https://claude.com/product/claude-code){: .tech} or [Codex](https://openai.com/codex/){: .tech}:
+
+```prompt
+Draw as an SVG a chain of links over a river between two posts: they are 100 m apart, the right one is 20 m higher than the left one, and the chain is 130 m long. Turn on the marks and tell me the sag of the chain and where its lowest point is. Take the documentation from Context7, library /krm-demo/core-utils, and draw with the th-tool command.
+```
+
+We tried the prompt on an agent that saw only the pages of the library in Context7 and the command [th-tool](https://github.com/krm-demo/core-utils/tree/main/th-tool){: .cmd}. It read two pages and drew the chain with one line:
+
+```bash
+th-tool eval --output chain.svg 'cu.chain().span(100).rise(20).length(130).look("chain").scene("river").marks().svg()'
+```
+
+![A chain of links over a river with the marks a, h, s and 45 degrees](figures/chain-agent.svg)
+
+The picture this command makes.
+
+And it answered the question:
+
+- **The sag** $h$ is $36.2$ m. It is measured vertically from the straight line between the ends of the chain.
+- **The lowest point** is $43.8$ m from the left post and $26.7$ m below the left end of the chain. It is closer to the left post because that post is lower.
+
+The picture also shows the equation from §2. From the lowest point to the place where the chain slopes at $45^\circ$ there are exactly $a$ metres of chain: the tangent there is one, and $y' = \frac sa$.
+
+A bridge is asked for in the same way: “Draw a suspension bridge over a river, span 100 m, sag 11 m” or “Draw a cable-stayed bridge”.
+
+<details markdown="1"><summary>What to set up once</summary>
+
+**Install th-tool.** On macOS and Linux [Homebrew](https://brew.sh){: .tech} does it:
+
+```bash
+brew install krm-demo/native/th-tool
+```
+
+Other ways, Windows included, are in the [description of th-tool](https://github.com/krm-demo/core-utils/blob/main/th-tool/README.md).
+
+**Connect Context7.** This needs [Node.js](https://nodejs.org){: .tech}. The command asks how to connect and has you sign in to Context7. For Codex write `--codex`:
+
+```bash
+npx ctx7 setup --claude
+```
+
+**Instead of Context7** you can install our skill in Claude Code, and the agent will know about `th-tool` by itself:
+
+```text
+/plugin marketplace add krm-demo/core-utils
+/plugin install th-tool@krm-demo
+```
+
+**A chat app on a computer** that doesn't run programs draws a chain through `th-tool mcp`: it has the tool `draw_chain`. How to connect it is told in the [same description](https://github.com/krm-demo/core-utils/blob/main/th-tool/README.md#mcp-for-desktop-chat-apps). Chats in a browser and on a phone can't use it.
 
 </details>
 
