@@ -11,8 +11,18 @@ set -euo pipefail
 TARGET="${1:-local}"
 cd "$(dirname "$0")/.."
 
+# The resume (docs/resume.<lang>.md, the photos in docs/resume/) and the links to it: on the preview always, on
+# krm-demo.org only when docs/resume/resume.json says "live": true. scripts/Article.java leaves the links out without RESUME=on.
+RESUME=on
+if [ "$TARGET" = "aws-s3" ] && [ "$(jq -r .live docs/resume/resume.json)" != "true" ]; then RESUME=off; fi
+export RESUME
+
 rm -rf dist
 cp -R site dist
+if [ "$RESUME" = on ]; then
+  mkdir -p dist/resume
+  cp docs/resume/*.jpg dist/resume/
+fi
 # The pages of other krm-demo projects load the check for a new version from the kit (site/kit/v1/README.md, "Fresh pages").
 cp site/new-version.js dist/kit/v1/
 
@@ -28,6 +38,7 @@ fi
 rm -rf build/pages dist/article.html
 mkdir -p build/pages
 for md in docs/*.md; do
+  case "$RESUME $md" in "off docs/resume."*) continue ;; esac
   echo '<th:block th:replace="~{site/article.html}"></th:block>' > "build/pages/$(basename "${md%.md}").html.th"
 done
 scripts/th-tool.sh process build/pages/*.html.th --output dist/
@@ -55,7 +66,8 @@ fi
 scripts/th-tool.sh process site/index.html --output dist/index.html
 # Visits page: the numbers are drawn in the browser (site/visits-page.js); the template adds the titles of the pages.
 scripts/th-tool.sh process site/visits.html --output dist/visits.html
-# The report "Where readers linger" (site/reading.html): the sections of every page and the time their text needs.
+# The report "Where readers linger" (site/reading.html): the template adds only the link to the resume; the sections of every page and the time their text needs.
+scripts/th-tool.sh process site/reading.html --output dist/reading.html
 node scripts/reading-pages.js dist
 
 # Version shown in the footer.
@@ -106,6 +118,9 @@ if [ "$TARGET" = "gh-pages" ] && [ -f dist/error.html ]; then
   BASE_PATH="/${GITHUB_REPOSITORY#*/}/"
   sed "s#href=\"/\"#href=\"${BASE_PATH}\"#" dist/error.html > dist/404.html
 fi
+
+# The link to the resume stands beside every link to the tips page, or nothing of the resume is in dist/ at all.
+node scripts/check-resume.js dist "$RESUME"
 
 echo "Built dist/ for target '$TARGET':"
 cat dist/build-site.json

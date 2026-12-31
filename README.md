@@ -68,7 +68,8 @@ How the articles link to each other: [the graph of the articles](ARTICLES.md).
   translations, all absolute on `https://krm-demo.org/`, so the preview counts as a copy of the live site.
   A release also tells Bing, Yandex and the other engines of [IndexNow](https://www.indexnow.org/) which pages changed
   (`scripts/indexnow.sh`; the key is the public file `site/<32 hex digits>.txt`). Google does not take part: it reads the sitemap.
-  Only "krm-demo" and "krm-demo.org" are public names: no personal name on any page or in any metadata.
+  Only "krm-demo" and "krm-demo.org" are public names: no personal name on any page or in any metadata. The one exception is
+  the resume, `docs/resume.<lang>.md` (see ["The resume"](#the-resume)): it carries the author's name, the links to it don't.
 - `scripts/th-tool.sh` — runs th-tool with `scripts/Home.java`; th-tool comes from `$TH_TOOL_HOME`, or is built from a clone
   of krm-demo/core-utils in `../core-utils` (Java 25). The workflows build it with `.github/actions/th-tool`.
 - `scripts/Home.java` — the home page's lists: the profiles, sorted by their last change, with the dates from git
@@ -401,12 +402,30 @@ Projects have a profile and a `link` instead of Markdown. A bad profile stops th
   line, in the reader's language), the visits page, the reading times, books.krm-demo.org (`books`) or the closed shelf (`bookshelf`). The
   build writes the possible addresses into the page (`tipBack()`), so the URL cannot send the reader to another site;
   anything else means Home. A new site that links to the tips page needs a line in `tipBack()`.
+- **Wherever there is a link to the tips page, or the form itself, the link to the resume ("About me", «О себе») stands beside it**:
+  see ["The resume"](#the-resume). The build stops when one is missing.
 - `docs/categories.json` lists the category chips in order; each has `title.en`/`title.ru` and an `icon` (not used yet).
   A category without articles has no chip; it appears with its first article. The square button after them (Bootstrap Icons "check-all", MIT) switches all of them.
 - `stats` is reserved. The live numbers are in `stats.json` (hourly, from the CloudFront logs) and are not committed:
   writing counters into git every hour would fill the history with noise and rebuild the preview each time.
   The Collection shows `total` from `stats.json` where it exists. `lastSeenAt` and `uniqueVisitors` need a change to the
   counter function (and, for unique visitors, a field in the logs that tells visitors apart), so they stay `null` for now.
+
+## The resume
+
+`docs/resume.en.md` and `docs/resume.ru.md`, the photos in `docs/resume/`: a page about the author, built like an article (skins,
+languages, contents) but without a profile, so it is in no list of the home page. Readers come to it from the link "About me" / «О себе»
+with the icon of a visiting card.
+
+- **The rule:** wherever there is a link to the tips page, or the form itself, this link stands beside it. Articles get it from
+  `tipLink()`, the tips page from `tipForm()` (`scripts/Article.java`); a page written by hand calls `cu.article.resumeLink('en')`
+  inside its tip line, as `site/index.html` does. `scripts/check-resume.js`, the last step of the build, stops it when a page forgets.
+  The resume itself asks for no tips.
+- **The switch:** `docs/resume/resume.json`. With `"live": false` the resume and all links to it are only on the preview, closed to
+  search engines (`noindex`, not in the sitemap), and a release to krm-demo.org is built without any trace of them, which the same
+  script checks. `"live": true` puts them into the next release. Only the owner decides that.
+- The author's name stands on this page only. Photos are committed without metadata (`convert -strip`) and small, for the repository
+  is public; no email address, phone number or home address in the text.
 
 ## Private articles
 

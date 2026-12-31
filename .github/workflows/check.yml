@@ -55,6 +55,16 @@ jobs:
           text < dist/index.html > build.txt
           diff -u preview.txt build.txt || true
 
+      # The release build, with the resume left out and with it (docs/resume/resume.json); build.sh checks both itself.
+      - name: Release build, without and with the resume
+        run: |
+          for live in false true; do
+            echo "{\"live\": $live}" > docs/resume/resume.json
+            scripts/build.sh aws-s3 > "$RUNNER_TEMP/release.log" 2>&1 || { cat "$RUNNER_TEMP/release.log"; exit 1; }
+            grep '^Resume' "$RUNNER_TEMP/release.log"
+          done
+          git checkout docs/resume/resume.json
+
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

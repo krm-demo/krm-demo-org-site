@@ -673,6 +673,37 @@ article .related li { margin: 0.3rem 0; }
 .tip-line a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 0.2em; }
 .tip-line a:hover { color: var(--link); text-decoration-color: currentColor; }
 .tip-line + .site-foot { margin-top: 1.5rem; }
+/* The link to the resume beside every link to the tips page (scripts/Article.java, resumeLink()): icon and "About me" */
+.tip-line .resume-link { white-space: nowrap; }
+.tip-line .resume-link::before { content: "·"; display: inline-block; margin: 0 0.75em 0 0.5em; color: var(--ink-soft); }
+.resume-link svg { width: 1.3em; height: 1.3em; margin-right: 0.4em; vertical-align: -0.3em; }
+article .tip-author { margin: -1.1rem 0 2rem; font-size: 0.9rem; color: var(--ink-soft); }
+article .tip-author .resume-link { margin-left: 0.3em; }
+
+/* The resume (docs/resume.<lang>.md): the photo beside the first words, two small ones at the end */
+.resume .portrait { float: right; width: 13rem; margin: 0.3rem 0 1rem 1.75rem; }
+.resume .portrait img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.resume h2 { clear: both; }
+.resume .snapshots { display: flex; gap: 1rem; margin: 2.5rem 0 0; }
+.resume .snapshots figure { flex: 0 1 13rem; margin: 0; }
+.resume .snapshots img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.resume .snapshots figcaption { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.4; color: var(--ink-soft); }
+html[data-skin="pulp"] .resume img, html[data-skin="scientific"] .resume img { border-radius: 0; }
+/* A job: the dates on the left; the company, the role and the work on the right, instead of four narrow columns */
+.resume thead { display: none; }
+.resume table, .resume tbody, .resume article td { display: block; }
+.resume tr { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); padding: 0.75rem 0; border-bottom: 1px solid var(--rule); break-inside: avoid; }
+.resume tr:last-child { border-bottom: 0; }
+.resume article td { grid-column: 2; padding: 0; border: 0; }
+.resume article td:first-child { grid-column: 1; grid-row: 1 / span 3; font-weight: 400; color: var(--ink-soft); }
+.resume td:nth-child(2) { font-weight: 700; }
+.resume td:nth-child(3) { font-style: italic; }
+.resume td:last-child { margin-top: 0.25rem; }
+/* Phones: the photo under the name, the dates of a job above it */
+@media (max-width: 40rem) {
+    .resume .portrait { float: none; margin: 0 0 1.25rem; }
+    .resume tr { display: block; }
+}
 article .tip-form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin: 1.5rem 0 2rem; padding: 1.1rem 1.25rem 0.9rem;
     border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
 html[data-skin="pulp"] article .tip-form { border: 2px solid var(--rule); border-radius: 0; }
