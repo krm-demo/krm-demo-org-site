@@ -15,7 +15,7 @@ I write [articles on mathematics and engineering](https://krm-demo.org/), collec
 - **Fluent**: Go, Python, JavaScript and TypeScript
 - **Read and maintain**: Scala, Groovy, Lua
 - **Frameworks**: Spring Boot, Spring WebFlux and Project Reactor, React and Angular
-- **Databases**: all the major relational databases, plus DynamoDB, Google Firestore and Spanner, document and graph databases
+- **Databases**: all the major relational ones, document and graph databases, and in the cloud DynamoDB, Google Firestore and Spanner
 - **Services and messaging**: Kafka and other message queues, REST, GraphQL, gRPC, Server-Sent Events (SSE)
 - **Graphics**: SVG drawn by code, animated, interactive and adapting to the size it is shown at
 - **Clouds**: AWS and Google Cloud in my own projects, Microsoft Azure through GitHub Actions and part of a client’s system
@@ -74,7 +74,7 @@ Found a mistake, or want to talk something over? [Write to me](mailto:aleksey.ku
 | Sep 2019 – May 2021 | Discovery Communications <span class="city">· New York</span> | Senior software engineer, architect | Sign-in and entitlements in Go on AWS for TVs, phones and browsers. Owned the messaging part (Kafka, SQS) and Roku sign-on |
 | May 2018 – May 2019 | InRhythm, for Mastercard <span class="city">· New York</span> | Senior software engineer | Next API gateway on NGINX Plus: reloadable configuration, tracing, protection from replay attacks. Before that, REST services on Apache Camel |
 | Jun 2017 – Nov 2017 | RBC Capital Markets <span class="city">· Jersey City, NJ</span> | Research and development | One logging library for Java, Go and Python over Kafka, Docker images, serverless functions on premises |
-| May 2014 – Apr 2017 | PulsePoint <span class="city">· New York</span> | Senior software engineer, architect | Real-time ad bidding with low latency and high throughput. With two colleagues, measured which part of a page readers really see |
+| May 2014 – Apr 2017 | PulsePoint <span class="city">· New York</span> | Senior software engineer, architect | Real-time ad bidding on about 1,000 servers in Europe and on both US coasts, answering within 40 ms, and within 5 ms for selected clients. With two colleagues, measured which part of a page readers really see |
 | Mar 2012 – Jan 2014 | Luxoft, for Citi <span class="city">· New York</span> | Senior Java developer | Security reference data: a staged, event-driven engine with up to 200 threads and zero data loss allowed |
 | Dec 2004 – Jan 2012 | Luxoft, for Bunge and UBS <span class="city">· Moscow</span> | Delivery manager, team lead | A commodity trading system used by more than ten offices. In 2009 and 2010, also two projects on a UBS banking system |
 | Feb 2004 – Dec 2004 | MIIK (Validio), for JetBrains <span class="city">· Kharkiv</span> | Senior developer | Ready-made libraries for Fabrique, a tool for building web applications: users, security, forums |
