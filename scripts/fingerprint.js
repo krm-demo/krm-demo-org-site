@@ -92,6 +92,8 @@ async function takeOver(list, now) {
       const [name, since] = next;
       const data = await get(live + name).catch(() => null);
       if (!data || hash(data) !== name.match(HASHED)[1]) { console.log(`::warning::${name}: not on the live site as expected, left out`); continue; }
+      // a build without the resume (scripts/build.sh) keeps no list or script that names it, as check-resume.js asks
+      if (process.env.RESUME === 'off' && /\.(js|json|txt)$/.test(name) && /\bresume\.(en|ru)\b|resume-link/.test(data)) continue;
       fs.mkdirSync(path.dirname(file(name)), { recursive: true });
       fs.writeFileSync(file(name), data);
       list[name] = since;
