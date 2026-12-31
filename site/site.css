@@ -7,6 +7,9 @@
 
 /* ---------- skins ---------- */
 
+/* Halos and holes of figures take the color of the page, in every skin. */
+html { --fig-bg: var(--bg); }
+
 :root,
 html[data-skin="light"] {
     color-scheme: light;
