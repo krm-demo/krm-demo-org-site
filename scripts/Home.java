@@ -117,6 +117,9 @@ public final class Home {
                 java.util.regex.Matcher m = java.util.regex.Pattern.compile("(.*)\\.([a-z]{2})").matcher(base);
                 String name = m.matches() ? m.group(1) : base;
                 String lang = m.matches() ? m.group(2) : "";
+                if (name.equals(Article.RESUME_PAGE) && !Article.resumeLive()) {
+                    continue;   // only on the preview for now
+                }
                 pages.computeIfAbsent(name, n -> new java.util.TreeMap<>()).put(lang, SITE_URL + base + ".html");
             }
         } catch (IOException e) {

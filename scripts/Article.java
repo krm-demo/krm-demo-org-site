@@ -103,7 +103,7 @@ public final class Article {
     /**
      * @param stub the stub being rendered: build/pages/&lt;name&gt;[.&lt;lang&gt;].html.th
      * @return the pieces of the page, ready to print: lang, title, description, head (canonical, alternates, {@link #searchHead}, math),
-     *     source, section, home, switcher, dates, body, toc, layoutClass, tip (the link to the tips page, {@link #tipLink}),
+     *     source, section, home, switcher, dates, body, toc, layoutClass, tip (the links to the tips page and the resume, {@link #tipLink}),
      *     back (only on the tips page: where its link at the top may lead, {@link #tipBack})
      */
     public static Map<String, Object> page(File stub) {
@@ -155,7 +155,9 @@ public final class Article {
         body = body.replace("<table>", "<div class=\"table-wrap\"><table>").replace("</table>", "</table></div>");
         // links to the site's own pages are written as https://krm-demo.org/<path> (they work on GitHub too);
         // on the site they are relative, so the preview stays in the preview
-        body = body.replaceAll("href=\"https://krm-demo\\.org/([^\"#][^\"]*)\"", "href=\"$1\"");
+        // (a short link of llms.txt, https://krm-demo.org/?cities=…, belongs to the home page)
+        body = body.replaceAll("href=\"https://krm-demo\\.org/(\\?[^\"]*)\"", "href=\"./$1\"")
+            .replaceAll("href=\"https://krm-demo\\.org/([^\"#][^\"]*)\"", "href=\"$1\"");
         body += privateMore(name, lang);
         body = privateLinks(body, lang);
         body = Pattern.compile("<a\\s[^>]*>").matcher(body).replaceAll(m -> Matcher.quoteReplacement(external(m.group())));
@@ -204,7 +206,9 @@ public final class Article {
             switcher.append("<span class=\"lang-switch\" title=\"").append(ui.get("versions")).append("\">")
                 .append(items).append("</span>");
         }
-        String head = "    <link rel=\"canonical\" href=\"" + SITE_URL + base + ".html\">\n" + alternates
+        // the resume before its release: only on the preview, and search engines are asked to pass it by
+        String head = name.equals(RESUME_PAGE) && !resumeLive() ? "    <meta name=\"robots\" content=\"noindex\">\n" + alternates
+            : "    <link rel=\"canonical\" href=\"" + SITE_URL + base + ".html\">\n" + alternates
             + searchHead(name, lang, SITE_URL + base + ".html", heading, searchTitle, description)
             + (r.formulas == 0 ? "" : r.mathInBrowser ? MATH_HEAD_BROWSER : MATH_HEAD_STATIC);
 
@@ -219,7 +223,7 @@ public final class Article {
             String inline = "<details class=\"toc-inline\"><summary" + both(lang, "text", "contents") + ">" + ui.get("contents")
                 + "</summary>" + tocList
                 + "</details>";
-            body = Pattern.compile("(<h1>.*?</h1>\\s*<p>.*?</p>)", Pattern.DOTALL).matcher(body)
+            body = Pattern.compile("(<h1>.*?</h1>\\s*(?:<div class=\"portrait\">.*?</div>\\s*)?<p>.*?</p>)", Pattern.DOTALL).matcher(body)
                 .replaceFirst(m -> Matcher.quoteReplacement(m.group(1) + "\n" + inline));
             tocHtml = "    <nav class=\"toc\"" + both(lang, "label", "contents") + ">\n"
                 + "        <details open><summary" + both(lang, "text", "contents") + ">" + ui.get("contents") + "</summary>"
@@ -244,7 +248,7 @@ public final class Article {
         page.put("dates", dates(name, lang, REPO_URL + "/blob/main/docs/" + base + ".md"));
         page.put("body", body);
         page.put("toc", tocHtml);
-        page.put("layoutClass", tocList.isEmpty() ? " no-toc" : "");
+        page.put("layoutClass", (tocList.isEmpty() ? " no-toc" : "") + (name.equals(RESUME_PAGE) ? " resume" : ""));
         page.put("related", related(name, lang));
         page.put("tip", tipLink(name, lang));
         page.put("back", name.equals(TIPS_PAGE) ? tipBack() : null);
@@ -255,11 +259,15 @@ public final class Article {
 
     /**
      * Open Graph tags (the preview of a shared link) and schema.org data (JSON-LD: what the page is, its language and
-     * dates). The author is "krm-demo": no personal name on the site.
+     * dates). The author is "krm-demo": no personal name on the site, except on the resume, whose heading is that name.
      */
     static String searchHead(String name, String lang, String url, String heading, String title, String description) {
         ObjectNode ld = JSON.createObjectNode();
-        ld.put("@context", "https://schema.org").put("@type", name.equals(TIPS_PAGE) ? "WebPage" : "Article");
+        ld.put("@context", "https://schema.org").put("@type", name.equals(TIPS_PAGE) ? "WebPage"
+            : name.equals(RESUME_PAGE) ? "ProfilePage" : "Article");
+        if (name.equals(RESUME_PAGE)) {
+            ld.putObject("mainEntity").put("@type", "Person").put("name", heading).put("url", url);
+        }
         ld.put("headline", heading);
         if (!title.equals(heading)) {
             ld.put("alternativeHeadline", title);
@@ -278,7 +286,7 @@ public final class Article {
         }
         StringBuilder sb = new StringBuilder();
         Map<String, String> og = new LinkedHashMap<>();
-        og.put("type", name.equals(TIPS_PAGE) ? "website" : "article");
+        og.put("type", name.equals(TIPS_PAGE) ? "website" : name.equals(RESUME_PAGE) ? "profile" : "article");
         og.put("site_name", "krm-demo");
         og.put("title", title);
         og.put("description", description);
@@ -324,10 +332,10 @@ public final class Article {
     static final Map<String, Map<String, String>> TIP_UI = Map.of(
         "en", Map.of("link", "Liked it? Tip the author →", "amount", "Amount", "other", "More…",
             "otherLabel", "Your amount in US dollars", "wish", "Your wish", "button", "Tip with PayPal",
-            "opens", "PayPal opens in a new tab."),
+            "opens", "PayPal opens in a new tab.", "who", "Who is the author?"),
         "ru", Map.of("link", "Понравилось? Забашлять автору →", "amount", "Сумма", "other", "От души…",
             "otherLabel", "Своя сумма в долларах США", "wish", "Пожелание", "button", "Забашлять через PayPal",
-            "opens", "PayPal откроется в новой вкладке."));
+            "opens", "PayPal откроется в новой вкладке.", "who", "Кто автор?"));
 
     static String tipLang(String lang) {
         return TIP_UI.containsKey(lang) ? lang : "en";
@@ -336,10 +344,10 @@ public final class Article {
     /**
      * The quiet line just above the footer (the same on the home and visits pages): a link to the tips page that names the article (?from=name), so the
      * form there suggests the article's own wish and reports the article to PayPal. "tip": false in the profile
-     * docs/&lt;name&gt;.json leaves it out.
+     * docs/&lt;name&gt;.json leaves it out. The link to the resume stands beside it ({@link #resumeLink}).
      */
     static String tipLink(String name, String lang) {
-        if (name.equals(TIPS_PAGE)) {
+        if (name.equals(TIPS_PAGE) || name.equals(RESUME_PAGE)) {
             return "";
         }
         Path profilePath = DOCS.resolve(name + ".json");
@@ -351,7 +359,35 @@ public final class Article {
         String en = TIPS_PAGE + ".en.html?from=" + name, ru = TIPS_PAGE + ".ru.html?from=" + name;
         return "<p class=\"tip-line\" id=\"tip\"><a href=\"" + pick(l, en, ru) + "\" data-en=\"" + en + "\" data-ru=\"" + ru + "\""
             + pair("text", l, TIP_UI.get("en").get("link"), TIP_UI.get("ru").get("link")) + ">" + TIP_UI.get(l).get("link")
-            + "</a></p>\n";
+            + "</a>" + resumeLink(l) + "</p>\n";
+    }
+
+    // ---------------------------------------------------------------------------------------------- resume ---
+
+    static final String RESUME_PAGE = "resume";
+
+    /** docs/resume/resume.json: {"live": true} lets krm-demo.org have the resume; anything else keeps it on the preview. */
+    static boolean resumeLive() {
+        return readJson(DOCS.resolve("resume/resume.json")).path("live").asBoolean(false);
+    }
+
+    /** Bootstrap Icons "person-vcard" (MIT). */
+    static final String VCARD = "<svg aria-hidden=\"true\" viewBox=\"0 0 16 16\" fill=\"currentColor\"><path d=\"M5 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4"
+        + "m4-2.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5M9 8a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4A.5.5 0 0 1 9 8"
+        + "m1 2.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5\"/><path d=\"M2 2a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"
+        + "M1 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H8.96q.04-.245.04-.5C9 10.567 7.21 9 5 9c-2.086 0-3.8 1.398-3.984 3.181A1 1 0 0 1 1 12z\"/></svg>";
+
+    /**
+     * The link "About me" to the resume, docs/resume.&lt;lang&gt;.md. The rule of the site: wherever a link or a form asks for
+     * a tip, this link stands beside it. Empty when the build has no resume (RESUME=off, scripts/build.sh).
+     */
+    public static String resumeLink(String lang) {
+        if (!"on".equals(System.getenv("RESUME"))) {
+            return "";
+        }
+        String en = RESUME_PAGE + ".en.html", ru = RESUME_PAGE + ".ru.html";
+        return " <a class=\"resume-link\" href=\"" + pick(lang, en, ru) + "\" data-en=\"" + en + "\" data-ru=\"" + ru + "\">" + VCARD
+            + "<span" + pair("text", lang, "About me", "О себе") + ">" + pick(lang, "About me", "О себе") + "</span></a>";
     }
 
     /**
@@ -438,7 +474,8 @@ public final class Article {
             + " maxlength=\"100\" placeholder=\"" + escape(general) + "\"></label>\n"
             + "    <button type=\"submit\">" + ui.get("button") + "</button>\n"
             + "    <p class=\"tip-opens\">" + ui.get("opens") + "</p>\n"
-            + "</form></div>\n";
+            + "</form></div>\n"
+            + (resumeLink(l).isEmpty() ? "" : "<p class=\"tip-author\">" + ui.get("who") + resumeLink(l) + "</p>\n");
     }
 
     private static JsonNode readJson(Path file) {
