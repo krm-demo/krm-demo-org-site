@@ -77,7 +77,7 @@ Found a mistake, or want to talk something over? [Write to me](mailto:aleksey.ku
 | May 2014 – Apr 2017 | PulsePoint <span class="city">· New York</span> | Senior software engineer, architect | Real-time ad bidding with low latency and high throughput. With two colleagues, measured which part of a page readers really see |
 | Mar 2012 – Jan 2014 | Luxoft, for Citi <span class="city">· New York</span> | Senior Java developer | Security reference data: a staged, event-driven engine with up to 200 threads and no data loss allowed |
 | Dec 2004 – Jan 2012 | Luxoft, for Bunge and UBS <span class="city">· Moscow</span> | Delivery manager, team lead | A commodity trading system used by more than ten offices. In 2009 and 2010, also two projects on a UBS banking system |
-| Feb 2004 – Dec 2004 | MIIK (Validio), for JetBrains | Senior developer | Ready-made libraries for Fabrique, a tool for building web applications: users, security, forums |
+| Feb 2004 – Dec 2004 | MIIK (Validio), for JetBrains <span class="city">· Kharkiv</span> | Senior developer | Ready-made libraries for Fabrique, a tool for building web applications: users, security, forums |
 
 ## Education
 
