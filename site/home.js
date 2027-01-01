@@ -111,7 +111,7 @@
   }
   document.addEventListener('krm:lang', showVisits);
 
-  // "3 hours ago" next to the new entries (Something New), with the site's own calendar wording (krmTime in
+  // "3 hours ago" next to the entries of Current Exhibition, with the site's own calendar wording (krmTime in
   // build-site-info.js, loaded before this script); the date itself stays in the line above. Re-checked every minute.
   function showAges() {
     if (!window.krmTime) return;
