@@ -16,7 +16,7 @@ I write [articles on mathematics and engineering](https://krm-demo.org/), collec
 - **Read and maintain**: Scala, Groovy, Lua
 - **Frameworks**: Spring Boot, Spring WebFlux and Project Reactor, React and Angular
 - **Databases**: all the major relational ones, document and graph databases, and in the cloud DynamoDB, Google Firestore and Spanner
-- **Services and messaging**: Kafka and other message queues, REST, GraphQL, gRPC, Server-Sent Events (SSE)
+- **Services and messaging**: Kafka and message queues, REST, GraphQL, gRPC, Server-Sent Events (SSE)
 - **Graphics**: SVG drawn by code, animated, interactive and adapting to the size it is shown at
 - **Clouds**: AWS and Google Cloud in my own projects, Microsoft Azure through GitHub Actions and part of a client’s system
 - **Containers**: Docker, Kubernetes, OpenShift, Cloud Foundry

@@ -16,7 +16,7 @@
 - **Читаю и поддерживаю**: Scala, Groovy, Lua
 - **Фреймворки**: Spring Boot, Spring WebFlux и Project Reactor, React и Angular
 - **Базы данных**: любые реляционные, а также DynamoDB, Google Firestore и Spanner, документные и графовые базы
-- **Сервисы и обмен сообщениями**: Kafka и другие очереди сообщений, REST, GraphQL, gRPC, Server-Sent Events (SSE)
+- **Сервисы и обмен сообщениями**: Kafka и очереди сообщений, REST, GraphQL, gRPC, Server-Sent Events (SSE)
 - **Графика**: SVG, который рисует код: анимированный, интерактивный, подстраивается под размер, в котором его показывают
 - **Облака**: AWS и Google Cloud в моих собственных проектах, Microsoft Azure через GitHub Actions и в части системы одного из клиентов
 - **Контейнеры**: Docker, Kubernetes, OpenShift, Cloud Foundry
