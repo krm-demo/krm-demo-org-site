@@ -28,9 +28,6 @@ const chain={span:28,rise:0,length:37},cases={
   bridge:make.hanging({scene:'bridge',span:560,towers:520}),
   fan:make.hanging({scene:'stays',span:1120}),
   harp:make.hanging({scene:'stays',span:1120,harp:true}),
-  triangle:make.triangle([3,4,5]),
-  'triangle-120':make.triangle([1.9319,.5176,1.5]),
-  'triangle-tiny':make.triangle([3e-8,4e-8,5e-8]),
   'bell-square':make.bells()[0],
   'bell-disc':make.bells()[1]};
 
@@ -42,15 +39,15 @@ async function one(name,item,tab){
   else{const file=tab.file(item),[command,...args]=tab.run(file).split(' ');fs.writeFileSync(path.join(dir,file),code);result=await run(command,args,dir)}
   if(result.error)return{error:result.error.slice(-1500)};
   const pwned=fs.readdirSync(dir).includes('PWNED');if(pwned)return{error:'a command from a name was run'};
-  return{text:item.text?result.out.trim():fs.readFileSync(path.join(dir,item.file+'.svg'),'utf8').trim()};
+  return{text:fs.readFileSync(path.join(dir,item.file+'.svg'),'utf8').trim()};
 }
 (async()=>{
   let failed=0;const jobs=Object.entries(cases);
   const worker=async()=>{for(let job;job=jobs.shift();){
     const[name,item]=job,found=await Promise.all(tabs.TABS.map(t=>one(name,item,t))),bad=[];
     found.forEach((f,i)=>{const id=tabs.TABS[i].id;if(f.error)bad.push(`${id}: ${f.error}`);else if(f.text!==found[0].text)bad.push(`${id}: not the same as bash`);
-      else if(!item.text&&!f.text.startsWith('<svg'))bad.push(`${id}: no SVG`)});
-    if(bad.length){failed++;console.log(`::error::${name}: `+bad.join('\n'))}else console.log(`${name}: ${item.text?found[0].text:Math.round(found[0].text.length/1024)+' KB'}, the same from ${tabs.TABS.map(t=>t.name).join(', ')}`)}};
+      else if(!f.text.startsWith('<svg'))bad.push(`${id}: no SVG`)});
+    if(bad.length){failed++;console.log(`::error::${name}: `+bad.join('\n'))}else console.log(`${name}: ${Math.round(found[0].text.length/1024)} KB, the same from ${tabs.TABS.map(t=>t.name).join(', ')}`)}};
   await Promise.all([worker(),worker(),worker()]);
   // a picture draws its letters as shapes, so the names are read back as text
   for(const name of[EVIL,"Xi'an",'L’Aquila 7',"d'07",'new Москва 🌍','東京']){const{out,error}=await run('bash',['-c',`th-tool eval "'${tabs.plain(name)}'"`],work);

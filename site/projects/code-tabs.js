@@ -3,7 +3,7 @@
 //
 // An item is one picture: {name: {ru, en}, file: 'globe', java: 'CuGlobe', from: 'globe', calls: [['place', 'Oslo', 59.9, 10.7]],
 // note: {ru, en}}: cu.globe().place('Oslo', 59.9, 10.7) in th-tool, CuGlobe.globe().place("Oslo", 59.9, 10.7) in Java. An
-// argument is a string, a number or a list of points. With text: true the result is printed, not saved as FILE.svg.
+// argument is a string or a number.
 //
 // A name may come from a link that somebody else made, and the code is there to be copied into a terminal. So in a string
 // only letters, digits and the signs of PLAIN stay as they are; anything else (quotes, $, `, \, _, %) is written by its number,
@@ -15,9 +15,8 @@ const PLAIN=/[^\p{L}\p{M}\p{N} .,:()+^\/-]/gu;
 const plain=s=>s.replace(/\p{Cc}/gu,'').replace(PLAIN,c=>[...Array(c.length).keys()].map(i=>{const n=c.charCodeAt(i);
   return n<256?'\\'+n.toString(8).padStart(3,'0'):'\\u'+n.toString(16).padStart(4,'0')}).join(''));
 const number=x=>{if(!Number.isFinite(x))throw new Error('not a number: '+x);const s=String(x);return/e/.test(s)?x.toFixed(20).replace(/\.?0+$/,''):s};
-/** An argument for th-tool (quote ', lists {…}) or for Java (quote ", List.of(…)). */
-const argument=(x,java)=>Array.isArray(x)?(java?'List.of(':'{')+x.map(y=>argument(y,java)).join(', ')+(java?')':'}')
-  :typeof x==='string'?(java?`"${plain(x)}"`:`'${plain(x)}'`):number(x);
+/** An argument for th-tool (quote ') or for Java (quote "). */
+const argument=(x,java)=>typeof x==='string'?(java?`"${plain(x)}"`:`'${plain(x)}'`):number(x);
 /** The expression, one call a line. */
 const chain=(item,java)=>(java?item.java:'cu')+`.${item.from}(${(item.with||[]).map(x=>argument(x,java)).join(', ')})`
   +item.calls.map(([name,...args])=>`\n  .${name}(${args.map(x=>argument(x,java)).join(', ')})`).join('');
@@ -26,7 +25,7 @@ const INSTALL='https://github.com/krm-demo/core-utils/blob/main/th-tool/README.m
 /** For each tab: its name, how to install, how to run, the file, and the code: what stands before the expression, the expression, what follows. */
 const TABS=[
  {id:'bash',name:'bash',install:()=>'brew install krm-demo/native/th-tool',more:INSTALL,
-  code:i=>[i.text?'th-tool eval "':`th-tool eval --output ${i.file}.svg "`,chain(i),'"']},
+  code:i=>[`th-tool eval --output ${i.file}.svg "`,chain(i),'"']},
  {id:'jbang',name:'JBang',install:()=>'curl -Ls https://sh.jbang.dev | bash -s - app setup',more:'https://www.jbang.dev/download/',
   file:i=>i.file[0].toUpperCase()+i.file.slice(1)+'.java',run:f=>'jbang '+f,
   code:i=>{const name=i.file[0].toUpperCase()+i.file.slice(1),deep=chain(i,true).replace(/\n/g,'\n    ');
@@ -34,29 +33,29 @@ const TABS=[
 //JAVA 21+
 //DEPS io.github.krm-demo:core-utils:RELEASE
 
-import org.krmdemo.core.${i.text?'math':'plot'}.${i.java};
-import ${i.text?'java.util.List':'java.nio.file.*'};
+import org.krmdemo.core.plot.${i.java};
+import java.nio.file.*;
 
 class ${name} {
   public static void main(String... args) throws Exception {
-    ${i.text?'System.out.println(':`Files.writeString(Path.of("${i.file}.svg"), `}`,deep,`);
+    Files.writeString(Path.of("${i.file}.svg"), `,deep,`);
   }
 }`]}},
  {id:'python',name:'Python',install:()=>'pip install th-tool',more:'https://pypi.org/project/th-tool/',file:i=>i.file+'.py',run:f=>'python '+f,
-  code:i=>['import th_tool as th\n\n'+(i.text?'print(th.eval("""':`th.run("eval", "--output", "${i.file}.svg", """`),chain(i).replace(/\\/g,'\\\\'),i.text?'""").text)':'""")']},
+  code:i=>[`import th_tool as th\n\nth.run("eval", "--output", "${i.file}.svg", """`,chain(i).replace(/\\/g,'\\\\'),'""")']},
  {id:'node',name:'Node.js',install:()=>'npm install th-tool',more:'https://www.npmjs.com/package/th-tool',file:i=>i.file+'.mjs',run:f=>'node '+f,
-  code:i=>[i.text?'import { evaluateSync } from "th-tool";\n\nconsole.log(evaluateSync(`':`import { runSync } from "th-tool";\n\nrunSync(["eval", "--output", "${i.file}.svg", \``,chain(i).replace(/\\/g,'\\\\'),i.text?'`).text);':'`]);']}];
+  code:i=>[`import { runSync } from "th-tool";\n\nrunSync(["eval", "--output", "${i.file}.svg", \``,chain(i).replace(/\\/g,'\\\\'),'`]);']}];
 
 const WORDS={
- ru:{title:'Такая же картинка из кода',titleText:'Те же числа из кода',lead:'Вызов везде один и тот же, он выделен цветом: одно выражение для <a>th-tool</a>. Меняется только обёртка, а в Java ещё и кавычки. Код повторяет то, что вы выбрали на странице.',
+ ru:{title:'Такая же картинка из кода',lead:'Вызов везде один и тот же, он выделен цветом: одно выражение для <a>th-tool</a>. Меняется только обёртка, а в Java ещё и кавычки. Код повторяет то, что вы выбрали на странице.',
   tabs:'Язык',which:'Картинка',once:'Установить один раз',other:'другие способы',copy:'Скопировать',copied:'Скопировано',
   type:'Выполнить в терминале:',
-  save:(f,r)=>['Сохраните как ',f,' и запустите: ',r],out:(i)=>i.text?'Ответ печатается в терминал.':['Получится файл ',i.file+'.svg','.'],
+  save:(f,r)=>['Сохраните как ',f,' и запустите: ',r],out:i=>['Получится файл ',i.file+'.svg','.'],
   shell:['Для macOS и Linux. Если есть JBang, ставить ничего не нужно: вместо ','th-tool',' напишите ','jbang th-tool@krm-demo/core-utils','.']},
- en:{title:'The same picture from code',titleText:'The same numbers from code',lead:'The call is the same everywhere, it is in colour: one expression for <a>th-tool</a>. Only the wrapping differs, and in Java the quotes. The code follows what you have chosen on the page.',
+ en:{title:'The same picture from code',lead:'The call is the same everywhere, it is in colour: one expression for <a>th-tool</a>. Only the wrapping differs, and in Java the quotes. The code follows what you have chosen on the page.',
   tabs:'Language',which:'Picture',once:'Install once',other:'other ways',copy:'Copy',copied:'Copied',
   type:'Run in a terminal:',
-  save:(f,r)=>['Save it as ',f,' and run: ',r],out:(i)=>i.text?'The answer is printed in the terminal.':['It writes the file ',i.file+'.svg','.'],
+  save:(f,r)=>['Save it as ',f,' and run: ',r],out:i=>['It writes the file ',i.file+'.svg','.'],
   shell:['For macOS and Linux. With JBang there is nothing to install: instead of ','th-tool',' write ','jbang th-tool@krm-demo/core-utils','.']}};
 
 /** The whole text of a tab for an item. */
@@ -95,7 +94,7 @@ const showCode=(()=>{
     const text=[block([before,el('b',{},call),after],t.name)];
     text.unshift(el('p',{},...mixed(t.file?w.save(t.file(item),t.run(t.file(item))):w.type)));
     const again=el('div',{},
-      el('h2',{},item.text?w.titleText:w.title),lead,
+      el('h2',{},w.title),lead,
       ...(items.length>1?[row('which',w.which,items.map(i=>i.name[lang]),which,i=>{which=i;draw()})]:[]),
       row('tabs',w.tabs,TABS.map(x=>x.name),TABS.indexOf(t),i=>{tab=TABS[i].id;try{localStorage.setItem('code-tab',tab)}catch(e){}draw()}),
       el('div',{role:'tabpanel',id:'code-panel','aria-labelledby':'code-tabs-'+TABS.indexOf(t)},

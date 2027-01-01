@@ -126,7 +126,8 @@ How the articles link to each other: [the graph of the articles](ARTICLES.md).
   with a copy button, saving a file) is in `site/projects/share.js` and `share.css`.
 - The code under the interactive pages ("The same picture from code": tabs with bash, JBang, Python and Node.js) is made by
   `site/projects/code-tabs.js` (+ `.css`) from what the reader sees: a page calls `showCode(lang, items)` after every change, and
-  `site/projects/code-pictures.js` says each picture as one expression of th-tool. In a frame of an article there is none.
+  `site/projects/code-pictures.js` says each picture as one expression of th-tool. In a frame of an article there is none,
+  nor under the triangle (`torricelli/demo.html`): th-tool doesn't draw it.
   `scripts/check-code-tabs.js` runs the code of every tab with the published packages (job `code` of the workflow "Check").
 - `site/projects/hanging-chain/demo.html` is the interactive picture of the article `docs/hanging-chain.<lang>.md`: a chain
   between two posts that can be dragged, and two kinds of bridges. The address may name the language and the scene

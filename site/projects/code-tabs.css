@@ -2,7 +2,6 @@
    and --a come from the page. */
 #code{max-width:46rem;margin:0 auto;padding:8px 16px 24px;font-size:16px;line-height:1.55}
 #code:empty{display:none}
-#about #code{padding:0}
 #code h2{font-size:21px;line-height:1.35;margin:.8em 0 .4em}
 #code p{margin:.7em 0}
 #code a{color:var(--a,var(--blue))}
