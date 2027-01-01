@@ -2,6 +2,7 @@
   "id": "krm-demo-org-site",
   "kind": "project",
   "category": "projects",
+  "rank": 180,
   "languages": [
     "en"
   ],
@@ -27,7 +28,7 @@
     "small": "icons/krm-demo-org-site.svg"
   },
   "createdAt": "2026-11-16T21:08:05-05:00",
-  "updatedAt": "2026-11-18T22:30:00-05:00",
+  "updatedAt": "2026-11-19T01:10:17-05:00",
   "stats": {
     "lastSeenAt": null,
     "visitors": null,

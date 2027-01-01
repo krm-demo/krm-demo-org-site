@@ -17,7 +17,7 @@ How the articles link to each other: [the graph of the articles](ARTICLES.md).
 
 - `site/` — the hand-written pages and assets: `index.html`, `error.html`, `site.css` (layout and the skins), `site.js` (skin switcher),
   `new-version.js` (an open page notices a new version), `build-site-info.js` (footer), `home.js` (category chips and search on the home page). No CSS framework is used.
-- Home page sections: **Projects** (folded behind the button in the right corner of the first row, only an icon on phones: direct links to the projects with a site of their own, written by hand in `site/index.html`), **Current Exhibition** (a few entries, with a switch: Recommended, what a new reader sees, by the rank in `docs/exhibition.json`, or Recently updated), **The Collection** (everything, newest first, with a search box),
+- Home page sections: **Projects** (folded behind the button in the right corner of the first row, only an icon on phones: direct links to the projects with a site of their own, written by hand in `site/index.html`), **Current Exhibition** (a few entries, with a switch: Recommended, what a new reader sees, by the `rank` in the profiles, or Recently updated), **The Collection** (everything, newest first, with a search box),
   **Guestbook** (placeholder). The Exhibition and the Collection are generated from the profiles below: `site/index.html` is a [th-tool](https://github.com/krm-demo/core-utils) template, and `scripts/Home.java` gives it the lists (`cu.home`).
 - `docs/*.md` — the articles. Each one also needs a profile `docs/<name>.json` (see "Article profiles"). The build turns each one into a page; the pages are not committed.
   - Translations are named `<name>.<lang>.md` (`chebyshev.en.md`, `chebyshev.ru.md`); each page links to the others.
@@ -365,6 +365,8 @@ Projects have a profile and a `link` instead of Markdown. A bad profile stops th
   "id": "fft",                       // = file name; the pages are fft.<lang>.html (or fft.html with one language)
   "kind": "article",                 // article | project
   "category": "math",                // one of docs/categories.json
+  "rank": 50,                        // place among all entries, smaller is higher; every profile needs its own number, see below
+  "beside": "torricelli",            // optional: the article that already links to this entry, see below
   "languages": ["en", "ru"],
   "link": "https://…",               // projects only: where the entry opens
   "linkLabel": "GitHub Pages",       // the badge of a linked entry (default "GitHub")
@@ -377,7 +379,7 @@ Projects have a profile and a `link` instead of Markdown. A bad profile stops th
   "icon": { "large": "icons/fft.svg", "small": "icons/fft.svg" },   // SVG in docs/icons/, stroke="currentColor"
   "badge": "bench",                  // optional: a brand icon in the corner of the article's icon (bench: the μ of the benchmarks)
   "createdAt": "2026-11-18T15:43:15-05:00",
-  "updatedAt": "2026-11-18T17:37:16-05:00",
+  "updatedAt": "2026-11-18T17:37:16-05:00",   // the home page shows it for a project; an article shows the last change of its Markdown
   "stats": { "lastSeenAt": null, "visitors": null, "uniqueVisitors": null }
 }
 ```
@@ -391,12 +393,14 @@ Projects have a profile and a `link` instead of Markdown. A bad profile stops th
   the schema.org data of the page (`searchHead()` in `scripts/Article.java`). Without `search` a page uses its heading and
   the start of its first paragraph. Name only what the article really covers.
 - `icon.large` is drawn about 120×68, `icon.small` about 56×32; both may point to the same file until a simpler small drawing is worth making.
-- **The rank of every entry is chosen by hand** in [`docs/exhibition.json`](docs/exhibition.json): `rank` lists all ids, the best
-  first. The top of the home page shows the first `shown` of them among the categories switched on (Recommended), so it is never
-  empty while a category has entries; editing an article never moves it there. With the switch on Recently updated the same place
-  shows the last changed ones. `together` names an entry that stands inside an article: the summary of `torricelli` links to the
-  globe, so the globe has a row of its own only while the category of that article is off. A new profile needs a place in `rank`:
-  without one, or with an id that is unknown or listed twice, the build stops.
+- **`rank` is the place of an entry among all others**, chosen by hand: a whole number, smaller is higher. The numbers go in steps
+  of ten, so a new article fits between two others without renumbering (25 between 20 and 30). Readers never see the number. The top
+  of the home page (Recommended) shows the four best-ranked entries among the categories switched on, so it is never empty while a
+  category has entries; editing an article never moves it there. With the switch on Recently updated the same place shows the
+  last changed ones. The build stops when a profile has no `rank` or two share one, and names the free numbers.
+  All ranks in order: `jq -r '"\(.rank)\t\(.id)"' docs/*.json | grep -v null | sort -n`.
+- `beside` names the article whose summary already links to this entry: `torricelli` links to the globe, so the globe has a row
+  of its own at the top only while the category of that article is off.
 - Publish dates: each article page shows, in small type under the navigation, when it first reached the preview and krm-demo.org (first commit of its files, first `v*` tag containing it; `scripts/Article.java`); The Collection shows the date of the last change and when it went live ("preview only" before the first release containing it). Both builds therefore check out the full history with tags.
 - Tips: every page (articles, home, visits) has the same quiet line just above the footer, "Liked it? Tip the author →",
   a link to the tips page `docs/tips.<lang>.md` with `?from=<page>`; the form is only on the tips page (`scripts/Article.java`:
