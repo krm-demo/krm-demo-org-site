@@ -396,8 +396,8 @@ Projects have a profile and a `link` instead of Markdown. A bad profile stops th
 - **`rank` is the place of an entry among all others**, chosen by hand: a whole number, smaller is higher. The numbers go in steps
   of ten, so a new article fits between two others without renumbering (25 between 20 and 30). Readers never see the number. The top
   of the home page (Recommended) shows the four best-ranked entries among the categories switched on, so it is never empty while a
-  category has entries; editing an article never moves it there. With the switch on Recently updated the same place shows the
-  last changed ones. The build stops when a profile has no `rank` or two share one, and names the free numbers.
+  category has entries. **Editing an article never changes its rank**: only somebody who changes the number does.
+  With the switch on Recently updated the same place shows the last changed ones. The build stops when a profile has no `rank` or two share one, and names the free numbers.
   All ranks in order: `jq -r '"\(.rank)\t\(.id)"' docs/*.json | grep -v null | sort -n`.
 - `beside` names the article whose summary already links to this entry: `torricelli` links to the globe, so the globe has a row
   of its own at the top only while the category of that article is off.
