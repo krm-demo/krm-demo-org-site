@@ -1,10 +1,15 @@
-// home.js — the category chips, the "All" checkbox and the search box on the home page.
+// home.js — the category chips, the "All" checkbox, the two lists at the top and the search box on the home page.
 // The lists themselves are written at build time (site/index.html is a th-tool template); this only hides and shows their rows.
 //
 // Chips work like checkboxes: each one switches its category on or off, any number at once.
 // The square "all" button is pressed when every chip is on, half-pressed (aria-pressed="mixed", dashed outline)
 // when some are, and not pressed when none are; clicking it switches every chip on, or every chip off when all were on.
-// The choice is kept for a year in the cookie "cats-off": the categories switched OFF, comma-separated,
+//
+// The top of the page shows a few entries (data-shown) among the categories switched on: "Recommended", in the order of
+// docs/exhibition.json, or "Recently updated", the last changed first. A new reader gets Recommended; the choice is kept
+// for a year in the cookie "top-list". The rows of every entry are in the page, so no category ever leaves the list empty.
+//
+// The chips are kept for a year in the cookie "cats-off": the categories switched OFF, comma-separated,
 // so that a category added later shows up switched on. Where stats.json exists, The Collection also
 // shows how many times each page was opened (the same numbers as the badge on the articles).
 (function () {
@@ -36,6 +41,48 @@
     return set;
   }
 
+  // ---------- the top of the page: Recommended or Recently updated ----------
+
+  var top = document.getElementById('exhibition-list');
+  var ranked = top ? Array.prototype.slice.call(top.children) : [];   // as built: the best first
+  var recent = ranked.slice().sort(function (a, b) {
+    return new Date(b.getAttribute('data-changed')) - new Date(a.getAttribute('data-changed'));
+  });
+  var mode = /(?:^|; )top-list=recent(?:;|$)/.test(document.cookie) ? 'recent' : 'recommended';
+
+  // Is the row's article, whose summary links to it, in a category that is on? Then the row does not stand beside it.
+  function inItsArticle(row, cats) {
+    var id = row.getAttribute('data-beside');
+    return !!id && ranked.some(function (r) { return r.getAttribute('data-id') === id && cats[r.getAttribute('data-category')]; });
+  }
+
+  function applyTop(cats) {
+    if (!top) return;
+    var left = Number(top.getAttribute('data-shown'));
+    (mode === 'recent' ? recent : ranked).forEach(function (row) {
+      var ok = left > 0 && !!cats[row.getAttribute('data-category')] && !inItsArticle(row, cats);
+      if (ok) left--;
+      row.hidden = !ok;
+      top.appendChild(row);   // puts the rows in the order of the list
+    });
+    var section = top.parentNode;
+    section.querySelectorAll('[data-list]').forEach(function (n) { n.hidden = n.getAttribute('data-list') !== mode; });
+    section.querySelectorAll('[data-list-option]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-list-option') === mode));
+    });
+    document.documentElement.classList.remove('top-waits');
+  }
+
+  document.querySelectorAll('[data-list-option]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      mode = b.getAttribute('data-list-option');
+      document.cookie = 'top-list=' + mode + '; Max-Age=31536000; Path=/; SameSite=Lax';
+      applyTop(chosen());
+    });
+  });
+
+  // ---------- the chips, the search and both lists together ----------
+
   function apply() {
     var cats = chosen();
     var count = chips.filter(on).length;
@@ -44,13 +91,14 @@
     if (home) home.classList.toggle('no-categories', count === 0);
     if (search) search.disabled = count === 0;
 
+    applyTop(cats);
     var words = (search && search.value || '').toLowerCase().split(/\s+/).filter(Boolean);
     [['#exhibition-list', false], ['#collection-list', true]].forEach(function (pair) {
       var list = document.querySelector(pair[0]);
       if (!list) return;
       var shown = 0;
       Array.prototype.forEach.call(list.children, function (row) {
-        var ok = !!cats[row.getAttribute('data-category')];
+        var ok = pair[1] ? !!cats[row.getAttribute('data-category')] : !row.hidden;   // the top list is already picked
         if (ok && pair[1] && words.length) {
           var text = row.getAttribute('data-search') || '';
           ok = words.every(function (w) { return text.indexOf(w) >= 0; });

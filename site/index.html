@@ -13,6 +13,11 @@
         if (page) location.replace('' + 'projects/' + page + location.search + location.hash);
     })();
     </script>
+    <script>
+    // A reader who has switched categories off or chosen "Recently updated" gets the top list only when home.js has put
+    // it in order, so the other list does not flash before it (.top-waits in site.css). A new reader waits for nothing.
+    if (/(?:^|; )(?:top-list=recent|cats-off=[^;])/.test(document.cookie)) document.documentElement.classList.add('top-waits');
+    </script>
     <title data-ru-text="krm-demo: статьи о математике и программировании">krm-demo: articles on mathematics and programming</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -49,6 +54,9 @@
 </header>
 
 <main class="wrap home">
+
+    <!-- What this site is, for somebody who has just come. -->
+    <h1 class="site-intro" data-ru-text="Статьи о математике и программировании: с доказательствами, кодом и картинками, которые можно покрутить.">Articles on mathematics and programming, with proofs, code and pictures you can turn.</h1>
 
     <!-- A th-tool template (scripts/build.sh): the lists come from the profiles docs/<id>.json through
          scripts/Home.java (cu.home); edit the profiles, not the lists. home.js makes the chips and the search work. -->
@@ -87,13 +95,23 @@
         </div>
     </div>
 
-    <!-- Current Exhibition: where a new reader starts. Chosen by hand in docs/exhibition.json, in that order. -->
-    <section aria-labelledby="exhibition">
-        <h2 id="exhibition" data-ru-text="Текущая экспозиция">Current Exhibition</h2>
-        <p class="section-note" data-ru-text="Впервые у нас? Начните с этих залов.">First time here? Start with these rooms.</p>
-        <ul class="reading-list" id="exhibition-list">
-            <li th:each="p : ${cu.home.exhibition()}" class="entry"
-                th:attr="data-id=${p.id},data-category=${p.category},data-page=${p.page}">
+    <!-- Current Exhibition: two lists of a few entries. "Recommended", what a new reader sees, goes by the rank chosen by hand
+         in docs/exhibition.json; "Recently updated" by the last change. The rows of all entries are here in the order of
+         the rank, the ones after the first few hidden; home.js picks among the categories switched on and remembers the choice. -->
+    <section aria-labelledby="exhibition" class="exhibition">
+        <div class="exhibition-head">
+            <h2 id="exhibition"><span data-list="recommended" data-ru-text="Текущая экспозиция">Current Exhibition</span><span
+                data-list="recent" hidden data-ru-text="Свежее из мастерской">Fresh from the Workshop</span></h2>
+            <div class="list-switch" role="group" aria-label="What to show" data-ru-label="Что показать">
+                <button type="button" data-list-option="recommended" aria-pressed="true" data-ru-text="Рекомендуем">Recommended</button>
+                <button type="button" data-list-option="recent" aria-pressed="false" data-ru-text="Недавно обновлённые">Recently updated</button>
+            </div>
+        </div>
+        <p class="section-note"><span data-list="recommended" data-ru-text="Впервые у нас? Начните с этих залов.">First time here? Start with these rooms.</span><span
+            data-list="recent" hidden data-ru-text="Что повесили или подправили последним.">The last to be hung or touched up.</span></p>
+        <ul class="reading-list" id="exhibition-list" th:attr="data-shown=${cu.home.shown()}">
+            <li th:each="p : ${cu.home.exhibition()}" class="entry" th:hidden="${!p.first}"
+                th:attr="data-id=${p.id},data-category=${p.category},data-page=${p.page},data-changed=${p.changedIso},data-beside=${p.beside}">
                 <th:block th:utext="${p.glyph}"/>
                 <div>
                     <h3><a th:href="${p.urlEn}" th:attr="data-ru=${p.urlRu},data-ru-text=${p.titleFullRu},rel=${p.external ? 'external' : null}"
