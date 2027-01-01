@@ -19,8 +19,8 @@
     }
   },
   "summary": {
-    "en": "Create, load, update with a version check, search, delete and take from a queue on H2, embedded Postgres, MongoDB and MySQL, Aurora PostgreSQL and MySQL, DynamoDB, MongoDB Atlas, S3 and S3 Express, Firestore and Spanner, on 1 to 256 threads: the latency of one operation, the throughput and the speedup, where parallelism stops helping, how a table serves as a queue with SKIP LOCKED, why the number of trips over the network decides more than the cloud, what it all cost, and two traps of optimistic locking found on the way.",
-    "ru": "Создать, прочитать, обновить с проверкой версии, найти, удалить и забрать из очереди на H2, встроенных Postgres, MongoDB и MySQL, Aurora PostgreSQL и MySQL, DynamoDB, MongoDB Atlas, S3 и S3 Express, Firestore и Spanner, в 1–256 потоков: латентность одной операции, пропускная способность и ускорение, где параллельность перестаёт помогать, как таблица служит очередью со SKIP LOCKED, почему число дорог по сети решает больше, чем облако, сколько всё это стоило, и две ловушки оптимистичной блокировки, найденные по дороге."
+    "en": "The same work for thirteen storages, from Postgres to Spanner: which one is faster, what it all cost, and why the number of trips over the network decides everything.",
+    "ru": "Одна и та же работа для тринадцати хранилищ, от Postgres до Spanner: кто быстрее, сколько это стоило и почему всё решает число поездок по сети."
   },
   "badge": "bench",
   "search": {

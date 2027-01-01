@@ -29,7 +29,7 @@ import java.util.stream.Stream;
  * the same as the English one, so the template writes no data-ru-* attribute for it.
  *
  * <p>A bad profile (id not the file name, unknown category, no English title, icon file missing) stops the build, and so
- * does an id in docs/exhibition.json that has no profile or stands there twice.
+ * does an entry without a place in docs/exhibition.json, or an id there that has no profile or stands there twice.
  */
 public final class Home {
 
@@ -46,6 +46,9 @@ public final class Home {
 
     /** The interactive pages that people look for by themselves, both languages in one file: listed in sitemap.xml. */
     static final List<String> INTERACTIVE = List.of("projects/hanging-chain/demo.html", "projects/torricelli/demo.html", "projects/torricelli/steiner3d.html");
+
+    /** A link in a summary, as in Markdown: [words](address); the address is relative to the home page. */
+    private static final Pattern SUMMARY_LINK = Pattern.compile("\\[([^\\]]+)\\]\\(([^()\\s\"]+)\\)");
 
     /** A formula in a summary. */
     private static final Pattern SUMMARY_MATH = Pattern.compile("\\$([^$]+)\\$");
@@ -69,23 +72,49 @@ public final class Home {
         return items;
     }
 
-    /** Current Exhibition: the entries named in docs/exhibition.json, in that order, whatever their dates. */
+    /**
+     * The top of the home page: every entry in the order of docs/exhibition.json ("rank"), the best first. Each one has
+     * also "first" (true: it is among the "shown" that a new reader sees, with every category on) and "beside" (the article
+     * that already links to it: home.js leaves it out while the category of that article is on, "together" in the file).
+     * home.js picks from these rows by the chips and by the reader's choice, Recommended or Recently updated.
+     */
     public static List<Map<String, Object>> exhibition() {
+        JsonNode file = read(DOCS.resolve(EXHIBITION_FILE));
         Map<String, Map<String, Object>> byId = new LinkedHashMap<>();
         items().forEach(p -> byId.put((String) p.get("id"), p));
-        List<Map<String, Object>> chosen = new ArrayList<>();
-        for (JsonNode node : read(DOCS.resolve(EXHIBITION_FILE)).path("exhibition")) {
-            Map<String, Object> p = byId.remove(node.asString());
-            if (p == null) {
-                throw new IllegalStateException(EXHIBITION_FILE + ": '" + node.asString()
-                    + "' has no profile docs/<id>.json, or is listed twice");
+        Map<String, Map<String, Object>> ranked = new LinkedHashMap<>();
+        for (JsonNode node : file.path("rank")) {
+            String id = node.asString();
+            if (!byId.containsKey(id) || ranked.containsKey(id)) {
+                throw new IllegalStateException(EXHIBITION_FILE + ": '" + id + "' in \"rank\" has no profile docs/<id>.json, or is listed twice");
             }
-            chosen.add(p);
+            ranked.put(id, new LinkedHashMap<>(byId.get(id)));
         }
-        if (chosen.isEmpty()) {
-            throw new IllegalStateException(EXHIBITION_FILE + ": \"exhibition\" names no entry");
+        byId.keySet().stream().filter(id -> !ranked.containsKey(id)).findFirst().ifPresent(id -> {
+            throw new IllegalStateException(EXHIBITION_FILE + ": '" + id + "' has no place in \"rank\": put it where it belongs, the best first");
+        });
+        for (Map.Entry<String, JsonNode> pair : file.path("together").properties()) {
+            if (!ranked.containsKey(pair.getKey()) || !ranked.containsKey(pair.getValue().asString())) {
+                throw new IllegalStateException(EXHIBITION_FILE + ": \"together\" names an unknown entry: " + pair);
+            }
+            ranked.get(pair.getKey()).put("beside", pair.getValue().asString());
         }
-        return chosen;
+        int shown = shown();
+        int count = 0;
+        for (Map<String, Object> p : ranked.values()) {
+            p.putIfAbsent("beside", null);
+            p.put("first", p.get("beside") == null && count++ < shown);
+        }
+        return new ArrayList<>(ranked.values());
+    }
+
+    /** How many entries the top of the home page shows: "shown" in docs/exhibition.json. */
+    public static int shown() {
+        int shown = read(DOCS.resolve(EXHIBITION_FILE)).path("shown").asInt(0);
+        if (shown < 1) {
+            throw new IllegalStateException(EXHIBITION_FILE + ": \"shown\" must be a number of entries, at least 1");
+        }
+        return shown;
     }
 
     /**
@@ -291,18 +320,21 @@ public final class Home {
         m.put("langs", langs);
         StringBuilder search = new StringBuilder(category);
         p.path("title").forEach(t -> t.forEach(v -> search.append(' ').append(v.asString())));
-        // a formula is searched by its words: $\log N$ as "log n"
-        p.path("summary").forEach(v -> search.append(' ').append(SUMMARY_MATH.matcher(v.asString())
+        // what search engines show names the topic in plain words, however short or playful the summary is
+        p.path("search").forEach(t -> t.forEach(v -> search.append(' ').append(v.asString())));
+        // a formula is searched by its words: $\log N$ as "log n", a link by its words without the address
+        p.path("summary").forEach(v -> search.append(' ').append(SUMMARY_MATH.matcher(SUMMARY_LINK.matcher(v.asString()).replaceAll("$1"))
             .replaceAll(f -> Matcher.quoteReplacement(f.group(1).replaceAll("[\\\\{}]+", " ").strip()))));
         m.put("search", search.toString().toLowerCase());
         return m;
     }
 
-    /** A summary as HTML: the text escaped, the formulas ($...$, as in the articles) drawn with KaTeX. */
+    /** A summary as HTML: the text escaped, the links written as in Markdown, the formulas ($...$, as in the articles) drawn with KaTeX. */
     static String summaryHtml(String text, Path file) {
         String html = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
         html = SUMMARY_MATH.matcher(html)
             .replaceAll(f -> Matcher.quoteReplacement("<span class=\"math inline\">" + f.group(1) + "</span>"));
+        html = SUMMARY_LINK.matcher(html).replaceAll("<a href=\"$2\">$1</a>");
         Article.Rendered r = Article.render(html, file);
         if (r.formulas() > 0) {
             mathHead = r.mathInBrowser() ? Article.MATH_HEAD_BROWSER : Article.MATH_HEAD_STATIC;

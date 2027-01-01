@@ -19,8 +19,8 @@
     }
   },
   "summary": {
-    "en": "How to join three points by the shortest network: a problem from Fermat's letter to Torricelli, solved three ways (physics, applied math, pure geometry), how this point differs from the other centres of a triangle, why a square has exactly two solutions, and Napoleon's theorem on the side. Plus a turning cube and the Earth with tunnels dug by moles.",
-    "ru": "Как соединить три точки кратчайшей сетью: задача из письма Ферма к Торричелли и три её решения (физика, прикладная математика, чистая геометрия), чем эта точка отличается от других центров треугольника, почему у квадрата ровно два решения, а заодно теорема Наполеона. А ещё вращаются куб и Земля с тоннелями, прорытыми кротами."
+    "en": "How to join three points by the shortest network: a problem from Fermat's letter to Torricelli, solved three ways. Why a square has exactly two solutions, and what tunnels moles would dig through the Earth. [The article on the Torricelli point](torricelli.en.html) comes with [a globe with your own cities](projects/torricelli/steiner3d.html?cities=Kharkiv,Mallorca,New+York&date=today), on any day of the year.",
+    "ru": "Как соединить три точки кратчайшей сетью: задача из письма Ферма к Торричелли и три её решения. Почему у квадрата ровно два решения и какие тоннели прорыли бы сквозь Землю кроты. К [статье про точку Торричелли](torricelli.ru.html) прилагается [глобус с вашими городами](projects/torricelli/steiner3d.html?cities=Kharkiv,Mallorca,New+York&date=today) в любой день года."
   },
   "search": {
     "en": {

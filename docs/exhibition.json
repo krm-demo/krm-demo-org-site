@@ -1,8 +1,27 @@
 {
-  "exhibition": [
+  "shown": 4,
+  "together": {
+    "globe": "torricelli"
+  },
+  "rank": [
     "hanging-chain",
-    "globe",
     "torricelli",
-    "crud-benchmark"
+    "globe",
+    "crud-benchmark",
+    "jackson-vs-jq",
+    "fft",
+    "ropes",
+    "golden-frogs",
+    "sampling",
+    "mallorca-2026",
+    "gauss-integral",
+    "chebyshev",
+    "golden-fields",
+    "th-tool-native",
+    "turnkey-site",
+    "visitors",
+    "visit-counter",
+    "page-refresh",
+    "krm-demo-org-site"
   ]
 }

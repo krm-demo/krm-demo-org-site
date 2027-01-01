@@ -201,8 +201,29 @@ html[data-skin="pulp"] .site-foot { border-top-width: 4px; }
 /* ---------- home page ---------- */
 
 .home { padding-top: 1.1rem; }   /* the category chips sit close under the header */
+/* What the site is, in one line above everything. */
+.site-intro { margin: 0 0 1rem; font: 1.0625rem/1.45 var(--font-body); color: var(--ink-soft); text-wrap: pretty; }
 .home h2 { font-size: clamp(2rem, 6vw, 3.25rem); margin: 0; letter-spacing: -0.01em; }
 .section-note { margin: 0.4rem 0 2rem; color: var(--ink-soft); font-style: italic; }
+
+/* The top of the home page: the heading and, to the right of it or under it, the switch between its two lists (home.js). */
+.exhibition-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1.5rem; }
+.list-switch { display: none; flex: none; border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); border-radius: 0.45rem; }
+.js .list-switch { display: inline-flex; }   /* nothing to switch without scripts */
+.list-switch button {
+    margin: -1px; padding: 0.4rem 0.8rem; border: 1px solid transparent; border-radius: 0.45rem; background: none;
+    color: var(--ink-soft); font: inherit; font-size: 0.85rem; line-height: 1.35; white-space: nowrap; cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.list-switch button:hover { color: var(--link); }
+.list-switch button[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--link) 18%, var(--bg)); border-color: color-mix(in srgb, var(--link) 30%, transparent); color: var(--link);
+}
+html[data-skin="pulp"] .list-switch { border-width: 2px; }
+html[data-skin="pulp"] .list-switch button { text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.8rem; }
+/* Set in the head of the page for a reader with a saved choice, taken off by home.js; shown anyway if home.js never comes. */
+.top-waits .exhibition { visibility: hidden; animation: top-shows 0s 3s forwards; }
+@keyframes top-shows { to { visibility: visible; } }
 
 /* The first row of the home page: the category chips on the left and the button "Projects" in the right corner. The button
    opens the list of projects in the same row, between the chips and the button; on phones the list stands above the chips. */
@@ -271,8 +292,8 @@ html[data-skin="scientific"] .home h2 { font-variant: small-caps; }
 .home section + section { margin-top: 4rem; }
 [hidden] { display: none !important; }
 /* A section with nothing to show (all chips off, or a search that finds nothing): the heading and its note fade. */
-.home section > h2, .home section > .section-note { transition: opacity 0.2s; }
-.home section.is-empty > h2, .home section.is-empty > .section-note { opacity: 0.3; }
+.home section h2, .home section > .section-note { transition: opacity 0.2s; }
+.home section.is-empty h2, .home section.is-empty > .section-note { opacity: 0.3; }
 /* With every category switched off there is nothing to search in: the search box fades and is disabled. */
 .home.no-categories .search { opacity: 0.35; }
 .empty-note { margin: 1rem 0 0; color: var(--ink-soft); font-style: italic; }

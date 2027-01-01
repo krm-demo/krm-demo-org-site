@@ -20,8 +20,8 @@
     }
   },
   "summary": {
-    "en": "A turning globe with your own cities, on any day of the year. The cities are written in the link, so Gemini, ChatGPT or Claude can make one for you.",
-    "ru": "Вращающийся глобус с вашими городами в любой день года. Города записаны прямо в ссылке, поэтому её может составить Gemini, ChatGPT или Claude."
+    "en": "A turning globe with your own cities, on any day of the year. The cities are written in the link, so Gemini, ChatGPT or Claude can make one for you. It goes with [the article on the Torricelli point](torricelli.en.html), about the shortest road between cities.",
+    "ru": "Вращающийся глобус с вашими городами в любой день года. Города записаны прямо в ссылке, поэтому её может составить Gemini, ChatGPT или Claude. Идёт впридачу к [статье про точку Торричелли](torricelli.ru.html), о самой короткой дороге между городами."
   },
   "icon": {
     "large": "icons/globe.svg",
