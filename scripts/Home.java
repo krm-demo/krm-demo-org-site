@@ -28,19 +28,20 @@ import java.util.stream.Stream;
  * ready to print: titles, links, dates already formatted in English and Russian. A Russian value is null when it is
  * the same as the English one, so the template writes no data-ru-* attribute for it.
  *
- * <p>A bad profile (id not the file name, unknown category, no English title, icon file missing) stops the build.
+ * <p>A bad profile (id not the file name, unknown category, no English title, icon file missing) stops the build, and so
+ * does an id in docs/exhibition.json that has no profile or stands there twice.
  */
 public final class Home {
 
-    /** "Something New": featured entries and those changed within this many days, newest first, at most MAX. */
-    static final int RECENT_DAYS = 45;
-    static final int EXHIBITION_MAX = 4;
     static final ZoneId ZONE = ZoneId.of("America/New_York");
     static final String[] MONTHS_EN = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
     static final String[] MONTHS_RU = {"янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"};
 
     private static final ObjectMapper JSON = new ObjectMapper();
     private static final Path DOCS = Path.of("docs");
+    private static final String EXHIBITION_FILE = "exhibition.json";
+    /** The files of docs/ that are not profiles. */
+    private static final List<String> NOT_PROFILES = List.of("categories.json", EXHIBITION_FILE);
     static final String SITE_URL = "https://krm-demo.org/";
 
     /** The interactive pages that people look for by themselves, both languages in one file: listed in sitemap.xml. */
@@ -68,13 +69,23 @@ public final class Home {
         return items;
     }
 
-    /** Something New: featured or recently changed entries, newest first, at most {@value #EXHIBITION_MAX}. */
+    /** Current Exhibition: the entries named in docs/exhibition.json, in that order, whatever their dates. */
     public static List<Map<String, Object>> exhibition() {
-        OffsetDateTime cutoff = OffsetDateTime.now().minusDays(RECENT_DAYS);
-        return items().stream()
-            .filter(p -> Boolean.TRUE.equals(p.get("featured")) || ((OffsetDateTime) p.get("changed")).isAfter(cutoff))
-            .limit(EXHIBITION_MAX)
-            .toList();
+        Map<String, Map<String, Object>> byId = new LinkedHashMap<>();
+        items().forEach(p -> byId.put((String) p.get("id"), p));
+        List<Map<String, Object>> chosen = new ArrayList<>();
+        for (JsonNode node : read(DOCS.resolve(EXHIBITION_FILE)).path("exhibition")) {
+            Map<String, Object> p = byId.remove(node.asString());
+            if (p == null) {
+                throw new IllegalStateException(EXHIBITION_FILE + ": '" + node.asString()
+                    + "' has no profile docs/<id>.json, or is listed twice");
+            }
+            chosen.add(p);
+        }
+        if (chosen.isEmpty()) {
+            throw new IllegalStateException(EXHIBITION_FILE + ": \"exhibition\" names no entry");
+        }
+        return chosen;
     }
 
     /**
@@ -176,7 +187,7 @@ public final class Home {
         List<Map<String, Object>> list = new ArrayList<>();
         try (Stream<Path> files = Files.list(DOCS)) {
             for (Path file : files.filter(f -> f.toString().endsWith(".json")).sorted().toList()) {
-                if (!file.getFileName().toString().equals("categories.json")) {
+                if (!NOT_PROFILES.contains(file.getFileName().toString())) {
                     list.add(item(file, catById));
                 }
             }
@@ -235,7 +246,6 @@ public final class Home {
         m.put("category", category);
         m.put("categoryEn", catTitle.path("en").asString());
         m.put("categoryRu", ru(catTitle.path("ru").asString(null), catTitle.path("en").asString()));
-        m.put("featured", p.path("featured").asBoolean(false));
         // a private article (its full text on private.krm-demo.org, see Article.privateMore): a lock after the title
         m.put("lock", p.has("private") ? "<span class=\"private-mark\" title=\"For invited readers\" data-en-title=\"For invited readers\""
             + " data-ru-title=\"Для приглашённых читателей\">" + Article.LOCK + "</span>" : "");

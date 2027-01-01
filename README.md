@@ -17,7 +17,7 @@ How the articles link to each other: [the graph of the articles](ARTICLES.md).
 
 - `site/` — the hand-written pages and assets: `index.html`, `error.html`, `site.css` (layout and the skins), `site.js` (skin switcher),
   `new-version.js` (an open page notices a new version), `build-site-info.js` (footer), `home.js` (category chips and search on the home page). No CSS framework is used.
-- Home page sections: **Projects** (folded behind the button in the right corner of the first row, only an icon on phones: direct links to the projects with a site of their own, written by hand in `site/index.html`), **Current Exhibition** (new or featured), **The Collection** (everything, with a search box),
+- Home page sections: **Projects** (folded behind the button in the right corner of the first row, only an icon on phones: direct links to the projects with a site of their own, written by hand in `site/index.html`), **Current Exhibition** (where a new reader starts, chosen by hand in `docs/exhibition.json`), **The Collection** (everything, newest first, with a search box),
   **Guestbook** (placeholder). The Exhibition and the Collection are generated from the profiles below: `site/index.html` is a [th-tool](https://github.com/krm-demo/core-utils) template, and `scripts/Home.java` gives it the lists (`cu.home`).
 - `docs/*.md` — the articles. Each one also needs a profile `docs/<name>.json` (see "Article profiles"). The build turns each one into a page; the pages are not committed.
   - Translations are named `<name>.<lang>.md` (`chebyshev.en.md`, `chebyshev.ru.md`); each page links to the others.
@@ -99,7 +99,7 @@ How the articles link to each other: [the graph of the articles](ARTICLES.md).
 - The numbers of these three are **ready files** of the shared visits service ([ai-sites-visits](https://github.com/krm-demo/ai-sites-visits)), counted once an hour: no reader makes the service count anything, and when it does not answer only the numbers are missing. Its scripts `visits.js` (page views) and `reading.js` (reading times) are loaded with `async`, so no page waits for them. The preview is a site of its own there: trying a page out does not raise the numbers of krm-demo.org. Its pages show the visits of krm-demo.org, and only `reading.html` shows reading times of its own.
 - The footer's last line, "Pages built with core-utils" (`.site-built` in `article.html`, `index.html`, `visits.html`, `reading.html`), links the library whose th-tool builds the pages.
 - `site/build-site-info.js` also shares its date wording as `window.krmTime` (`relative`, `natural`); `home.js` uses it for the
-  "3 hours ago" under the category and date of each entry in Something New.
+  "3 hours ago" under the category and date of each entry in Current Exhibition.
 - `site/visit-badge.js` — the "Opened this week: N" line on article pages. It reads `stats.json`, which is **not** built here:
   an hourly function in AWS writes it into the site bucket from the CloudFront access logs.
 - `infra/visit-counter.yaml` — the CloudFormation template for that counter (log bucket, log delivery, function, schedule).
@@ -367,7 +367,6 @@ Projects have a profile and a `link` instead of Markdown. A bad profile stops th
   "languages": ["en", "ru"],
   "link": "https://…",               // projects only: where the entry opens
   "linkLabel": "GitHub Pages",       // the badge of a linked entry (default "GitHub")
-  "featured": true,                  // optional: keep in Current Exhibition however old
   "tip": { "wish": { "en": "…", "ru": "…" } },   // optional: the wish the tips form suggests for this article; "tip": false: no tip link
   "private": { "url": "https://private.krm-demo.org/<repo>/…", "repo": "<repo>" },   // optional: a private article, see below
   "title": { "en": { "full": "…", "medium": "…", "short": "…" }, "ru": { … } },
@@ -391,7 +390,9 @@ Projects have a profile and a `link` instead of Markdown. A bad profile stops th
   the schema.org data of the page (`searchHead()` in `scripts/Article.java`). Without `search` a page uses its heading and
   the start of its first paragraph. Name only what the article really covers.
 - `icon.large` is drawn about 120×68, `icon.small` about 56×32; both may point to the same file until a simpler small drawing is worth making.
-- Current Exhibition = `featured` plus everything updated in the last 45 days, newest first, at most 4 (constants in `scripts/Home.java`).
+- **Current Exhibition, the top of the home page, is chosen by hand**: [`docs/exhibition.json`](docs/exhibition.json) lists the ids
+  in the order they stand there. A new or edited article does not get there by itself: it comes up in The Collection, which is
+  sorted by the last change. An id without a profile, or listed twice, stops the build.
 - Publish dates: each article page shows, in small type under the navigation, when it first reached the preview and krm-demo.org (first commit of its files, first `v*` tag containing it; `scripts/Article.java`); The Collection shows the date of the last change and when it went live ("preview only" before the first release containing it). Both builds therefore check out the full history with tags.
 - Tips: every page (articles, home, visits) has the same quiet line just above the footer, "Liked it? Tip the author →",
   a link to the tips page `docs/tips.<lang>.md` with `?from=<page>`; the form is only on the tips page (`scripts/Article.java`:

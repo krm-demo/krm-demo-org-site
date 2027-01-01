@@ -87,10 +87,10 @@
         </div>
     </div>
 
-    <!-- Current Exhibition: what is new or worth seeing now. -->
+    <!-- Current Exhibition: where a new reader starts. Chosen by hand in docs/exhibition.json, in that order. -->
     <section aria-labelledby="exhibition">
-        <h2 id="exhibition" data-ru-text="Текущая экспозиция">Something New</h2>
-        <p class="section-note" data-ru-text="Новое и заметное: длинные заметки, доказательства на месте.">New and noteworthy: long notes with the proofs left in.</p>
+        <h2 id="exhibition" data-ru-text="Текущая экспозиция">Current Exhibition</h2>
+        <p class="section-note" data-ru-text="Впервые у нас? Начните с этих залов.">First time here? Start with these rooms.</p>
         <ul class="reading-list" id="exhibition-list">
             <li th:each="p : ${cu.home.exhibition()}" class="entry"
                 th:attr="data-id=${p.id},data-category=${p.category},data-page=${p.page}">
