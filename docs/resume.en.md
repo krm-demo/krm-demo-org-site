@@ -37,7 +37,7 @@ I write [articles on mathematics and engineering](https://krm-demo.org/), collec
 
 ## What I make in the open
 
-- **[Your cities on a turning globe](https://krm-demo.org/?cities=Kharkiv,Mallorca,New+York&date=today)** and **[a triangle with its bisectors](https://krm-demo.org/?sides=3,4,5&point=I)**: change the link, and the drawing changes.
+- **[Your cities on a turning globe](https://krm-demo.org/?cities=Kharkiv,Mallorca,New+York&date=today)**: change the cities or the date in the link, and the drawing changes.
 - **[krm-demo.org](https://krm-demo.org/)**: 17 articles on mathematics and engineering, most of them in English and Russian. The search on the home page answers as you type. [Sources](https://github.com/krm-demo/krm-demo-org-site)
 - **[A personal book library](https://books.krm-demo.org/)**: more than 1,500 books, found by context while you type: a place, a river, a battle, a century, a hero. The index answers in a few milliseconds, and AI assistants can search it too. [Sources](https://github.com/krm-demo/ai-litres)
 - **[Benchmarks](https://krm-demo.github.io/ai-benchmarks/)**: the same job on 13 storages in AWS, Google Cloud and on one machine, with the cost of a run, and Jackson against jq. [Sources](https://github.com/krm-demo/ai-benchmarks)

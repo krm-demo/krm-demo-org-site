@@ -10,7 +10,6 @@
 <link rel="stylesheet" href="../../kit/v1/head.css">
 <script src="../../kit/v1/head.js"></script>
 <link rel="stylesheet" href="../share.css">
-<link rel="stylesheet" href="../code-tabs.css">
 <style>
 /* Interactive drawing for docs/torricelli.*.md. Language from #ru / #en (default: the cookie "lang", then the browser).
    The vertices move over 24 equally spaced points of a fixed circumcircle, so every angle is a multiple of 7.5°.
@@ -107,7 +106,6 @@ td small{color:var(--mute);font-size:inherit;margin-right:.45em}
 </div>
 <section id="about">
 <div><button type="button" id="copy" data-t="copyLink"></button> <button type="button" id="save" data-t="savePicture"></button><p><input id="link" readonly hidden></p></div>
-<section id="code"></section>
 <div lang="ru">
 <h2>Нарисуй свой треугольник</h2>
 <p>Треугольник записан прямо в ссылке, поэтому её может составить любой чат с ИИ (Gemini, ChatGPT, Claude), и ей можно поделиться. Рисует ваш браузер, ставить ничего не нужно.</p>
@@ -160,8 +158,6 @@ td small{color:var(--mute);font-size:inherit;margin-right:.45em}
 </div>
 </section>
 <script src="../share.js"></script>
-<script src="../code-tabs.js"></script>
-<script src="../code-pictures.js"></script>
 <script>
 const LANGS={
  ru:{title:'Точка Торричелли',back:'← К статье',hint:'Тяните A, B или C по окружности',vertex:'вершина',angle:'угол',opposite:'сторона напротив',road:'до точки T',
@@ -408,7 +404,6 @@ function draw(){
 
   // the numbers
   $('rows').innerHTML=names.map((n,i)=>`<tr><td><i class="m">${n}</i></td><td>${num(g.angs[i],1)}°</td><td><small><i class="m">${names[(i+1)%3]+names[(i+2)%3]}</i></small>${inR(g.ls[i])}</td><td><small><i class="m">T${n}</i></small>${inR(g.roads[i])}</td></tr>`).join('');
-  showCode(document.documentElement.lang,[codePictures.triangle(g.ls.map(x=>x/R*(scale||1)))]);   // ../code-tabs.js
   $('vL').textContent=inR(g.net);$('vM').textContent=inR(g.short);$('vS').textContent=num(Math.max(0,1-g.net/g.short)*100,1)+'%';
   $('vA').innerHTML=scale?num(g.area*scale*scale/R/R):num(g.area/R/R)+'\u202fR²';document.querySelector('.unit').innerHTML=maths(scale?L10N.ownUnit(own(R)):L10N.unit);
   $('problem').hidden=!problem;if(problem)$('problem').textContent=L10N.bad[problem[0]](problem[1]);$('vP').textContent=inR(g.per);$('vR').textContent=inR(g.r);

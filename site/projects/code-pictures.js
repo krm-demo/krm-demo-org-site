@@ -44,15 +44,10 @@ function hanging({scene,span,rise,length,links,curve,towers,harp}){
   return{...item,from:'chain',calls:[['span',d],['rise',v],['length',L],['look',look],['scene',place],...(place==='valley'?[['cabins',3]]:[]),...(links?[['links',links]]:[]),...(curve?[['parabola']]:[]),['svg']],
     note:say('Стрелок с силами на ней нет, а с .marks() появятся отметки a, s и h.','It has no arrows of the forces; .marks() adds the marks a, s and h.')};
 }
-/** The length of the shortest network of a triangle with the sides BC, CA, AB: torricelli/demo.html. There is no builder of
-    the drawing itself in core-utils. */
-function triangle([a,b,c]){const x=(b*b+c*c-a*a)/(2*c),y=Math.sqrt(Math.max(0,b*b-x*x)),n=Math.max(4,6-Math.floor(Math.log10(c)));
-  return{file:'torricelli',text:true,java:'CuSteiner',from:'steiner',with:[[[0,0],[round(c,n),0],[round(x,n),round(y,n)]]],calls:[],name:{ru:'',en:''},
-    note:note('Это длина сети через точку T и длина двух коротких сторон, как на странице; в скобках координаты вершин A, B и C. Сам чертёж th-tool пока не рисует: для него есть кнопка «Сохранить картинку».','This is the length of the network through T and of the two short sides, as on the page; in the brackets are the coordinates of the vertices A, B and C. th-tool cannot make the drawing itself yet: use the button “Save the picture”.')}}
 /** The two Gaussian bells: gauss-integral/demo.html. */
 const bells=()=>{const bell={java:'CuSurface',from:'surface',with:['e^(-(x^2+y^2)/2)'],note:note('HAND Звуков в th-tool нет.','HAND th-tool has no sounds.')};
   return[{...bell,file:'bell',calls:[['square',-3,3],['spin']],name:{ru:'На квадрате',en:'On a square'}},
     {...bell,file:'bell',calls:[['disc',3.385],['spin']],name:{ru:'На круге',en:'On a disc'}}]};
-return{globe,tunnels,cube,hanging,triangle,bells};
+return{globe,tunnels,cube,hanging,bells};
 })();
 if(typeof module==='object')module.exports=codePictures;
