@@ -5,8 +5,8 @@
 // The square "all" button is pressed when every chip is on, half-pressed (aria-pressed="mixed", dashed outline)
 // when some are, and not pressed when none are; clicking it switches every chip on, or every chip off when all were on.
 //
-// The top of the page shows a few entries (data-shown) among the categories switched on: "Recommended", in the order of
-// docs/exhibition.json, or "Recently updated", the last changed first. A new reader gets Recommended; the choice is kept
+// The top of the page shows a few entries (data-shown) among the categories switched on: "Recommended", by the rank in
+// their profiles (docs/<id>.json), or "Recently updated", the last changed first. A new reader gets Recommended; the choice is kept
 // for a year in the cookie "top-list". The rows of every entry are in the page, so no category ever leaves the list empty.
 //
 // The chips are kept for a year in the cookie "cats-off": the categories switched OFF, comma-separated,

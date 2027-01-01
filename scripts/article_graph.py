@@ -27,8 +27,7 @@ def load():
     """The articles (not the projects), in the order of the categories, then from the oldest to the newest."""
     categories = json.loads((DOCS / "categories.json").read_text("utf-8"))["categories"]
     order = [c["id"] for c in categories]
-    profiles = [json.loads(f.read_text("utf-8")) for f in sorted(DOCS.glob("*.json"))
-                if f.name not in ("categories.json", "exhibition.json")]
+    profiles = [json.loads(f.read_text("utf-8")) for f in sorted(DOCS.glob("*.json")) if f.name != "categories.json"]
     articles = [p for p in profiles if p["kind"] == "article"]
     articles.sort(key=lambda p: (order.index(p["category"]), p["createdAt"]))
     return {c["id"]: c["title"]["en"] for c in categories}, {p["id"]: p for p in articles}

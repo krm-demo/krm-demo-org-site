@@ -47,6 +47,8 @@ Read `README.md` first: it explains the publishing setup (main → GitHub Pages 
 - Articles: link the first mention of every library, tool or platform to its official page, right in the text, marked `{: .tech}` (library, platform, product) or `{: .cmd}` (command-line tool), e.g. `[jq](https://jqlang.org/){: .cmd}`. External links open in a new tab by themselves.
 - Articles: every profile `docs/<name>.json` has `search` (title and description per language) that names the topic in
   plain words, however playful the heading is; private articles go without it (README "Article profiles").
+- Articles: every profile has a `rank` of its own (smaller is higher, in steps of ten): it decides what the top of the home page
+  recommends. Propose a number for a new article to the owner (README "Article profiles").
 - Pushing to `main` updates the public preview. Pushing a `v*` tag updates the live site krm-demo.org — **ask the owner before creating or pushing any tag.**
 - Cloud sessions cannot push tags. To release, after the owner agreed, write the version into `RELEASE` on a branch and merge its PR (the merge is the push to `main`); `release-request.yml` creates the tag (README "Everyday workflow"). Use a new version every time.
 - AWS (account 560574854768, profile from the owner's `aws` CLI): read-only commands are fine; ask before changing IAM, S3 bucket settings, CloudFront, ACM or Route 53.

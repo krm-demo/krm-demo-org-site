@@ -2,6 +2,8 @@
   "id": "globe",
   "kind": "project",
   "category": "projects",
+  "rank": 25,
+  "beside": "torricelli",
   "languages": [
     "en"
   ],
@@ -28,7 +30,7 @@
     "small": "icons/globe.svg"
   },
   "createdAt": "2026-12-30T19:00:00-05:00",
-  "updatedAt": "2026-12-30T19:00:00-05:00",
+  "updatedAt": "2027-01-01T15:26:23-05:00",
   "stats": {
     "lastSeenAt": null,
     "visitors": null,
